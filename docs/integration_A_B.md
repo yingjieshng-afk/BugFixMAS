@@ -5,6 +5,34 @@
 
 ---
 
+## 0. 获取代码与协作方式
+
+仓库：https://github.com/yingjieshng-afk/BugFixMAS
+
+```bash
+git clone https://github.com/yingjieshng-afk/BugFixMAS.git
+cd BugFixMAS
+conda create -n bugfixmas python=3.11 -y && conda activate bugfixmas
+pip install -r requirements.txt
+pytest                      # 应看到 33 passed
+git checkout -b dev-eval    # B 的开发分支，从 main 拉出
+```
+
+| 分支 | 用途 |
+|---|---|
+| `main` | 稳定分支，只通过 PR 合入 |
+| `dev-evolution` | 成员 A：进化引擎 |
+| `dev-eval` | 成员 B：评测器 / 证据提取 / 反馈生成 |
+
+约定：
+
+- B 的代码放在 `src/evaluation/` 下（如 `local_swe_evaluator.py`、`feedback_provider.py`），测试放 `tests/test_evaluation_*.py`。
+- **`src/interfaces/schema.py` 是双方共享契约，修改前先沟通**，改动单独提 PR。
+- API Key 只通过环境变量 `DASHSCOPE_API_KEY` / `.env` 传入，`.env` 已被忽略，切勿提交。
+- 数据集、SWE-bench 仓库克隆放 `datasets/`、`repos/`，实验输出放 `outputs/`，均已被 `.gitignore` 忽略。
+
+---
+
 ## 1. A 侧当前进度
 
 | 计划任务 | 文件 | 状态 |
@@ -112,13 +140,26 @@ class FeedbackProvider(Protocol):
 
 ## 3. 联调步骤
 
-**Step 1（B）基线能跑**：用 `tests/test_schema.py::build_sample_workflow()` 生成的 4 节点工作流，在 1 道题上调 `adapter.evaluate(wf, [task_id])`，检查返回的 `EvaluationResult` 合法。
+**Step 1（B）基线能跑**：用仓库里的 4 节点基线工作流，在 1 道题上调 `adapter.evaluate(wf, [task_id])`，检查返回的 `EvaluationResult` 合法：
+
+```python
+from src.interfaces.schema import WorkflowConfig, EvaluationResult
+wf = WorkflowConfig.load_yaml("configs/baseline_4stage.yaml")   # loc_1 -> fix_1 -> rev_1 -> test_1
+results = adapter.evaluate(wf, ["sympy__sympy-20590"])
+EvaluationResult.model_validate(results[0].model_dump())
+```
+
+可参考 `tests/test_engine_selector.py` 中的 `MockEvaluator`，它就是一个满足接口的最小评测器示例。
 
 **Step 2（A+B）冒烟测试**：5～10 道已检出 `base_commit` 的 sympy / sqlfluff 题：
 
 ```python
 from src.evolution.engine import EvolutionEngine, EngineConfig
-from tests.test_schema import build_sample_workflow
+from src.interfaces.schema import WorkflowConfig
+from src.evaluation.local_swe_evaluator import LocalSweEvaluator, SweEvaluatorAdapter  # B 提供
+
+def build_sample_workflow():
+    return WorkflowConfig.load_yaml("configs/baseline_4stage.yaml")
 
 engine = EvolutionEngine(
     evaluator=SweEvaluatorAdapter(LocalSweEvaluator(...)),
@@ -126,7 +167,7 @@ engine = EvolutionEngine(
     config=EngineConfig(population_size=4, generations=2, seed=0),
 )
 result = engine.run([build_sample_workflow()])
-result.archive.save_json("experiments/pareto_smoke.json")
+result.archive.save_json("outputs/pareto_smoke.json")
 print(result.history)
 print(result.lineage)
 ```
@@ -146,8 +187,22 @@ print(result.lineage)
 
 ---
 
-## 5. 运行环境
+5. B 侧依赖（smolagents / deepseek_harness 等）的版本，请补进 `requirements.txt`。
 
-- conda 环境：`bugfixmas`（Python 3.11），依赖 `pydantic>=2`、`pyyaml`、`pytest`
-- 在项目根目录运行 `pytest` 即可（`pytest.ini` 已限定只跑 `tests/`）
+---
+
+## 5. 关键文件速查
+
+| 文件 | B 需要关注的内容 |
+|---|---|
+| `src/interfaces/schema.py` | `WorkflowConfig`、`EvaluationResult`、`FailureEvidence`、`MutationFeedback` |
+| `configs/baseline_4stage.yaml` | 联调用基线工作流 |
+| `src/evolution/engine.py` | `Evaluator` / `FeedbackProvider` 协议；`HeuristicFeedbackProvider`（B6 规则表参考） |
+| `src/evolution/operators.py` | `MutationType` 七种变异的具体实现 |
+| `tests/test_engine_selector.py` | `MockEvaluator` 示例 |
+
+## 6. 运行环境
+
+- conda 环境：`bugfixmas`（Python 3.11），`pip install -r requirements.txt`
+- 在项目根目录运行 `pytest`（`pytest.ini` 已限定只跑 `tests/`）
 - 导入方式统一用 `from src.xxx import ...`，从项目根目录运行
