@@ -1,0 +1,41 @@
+# 1. API 密钥与敏感配置（绝对禁止上传）
+.env
+.env.*
+*.key
+*.pem
+
+# 2. 庞大的数据集与本地克隆的 SWE-bench 仓库
+dataset/
+datasets/
+repos/
+*.parquet
+*.tar.gz
+*.zip
+
+# 3. 实验运行输出与临时工作区
+output_paper/
+outputs/
+logs/
+tmp/
+_evo_stage/
+*.log
+
+# 4. Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# 5. IDE 编辑器配置
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# 6. 本地临时工作目录
+.dsh-home/
+workspace/

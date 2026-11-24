@@ -1,0 +1,27 @@
+{
+  "experiment_id": "EXP-001",
+  "task": "average-empty-list",
+  "task_type": "synthetic_smoke_test",
+  "architecture": "single-agent",
+  "framework": "DeepSeek Harness",
+  "model": "deepseek-v4.1-flash",
+  "provider": "Alibaba Cloud Bailian",
+  "bug_type": "boundary-condition",
+  "baseline_commit": "a7615b1",
+  "fixed_commit": "e0222d3",
+  "changed_files": [
+    "stats.py"
+  ],
+  "tests_before": {
+    "passed": 2,
+    "failed": 1
+  },
+  "tests_after": {
+    "passed": 3,
+    "failed": 0
+  },
+  "elapsed_seconds": null,
+  "token_usage": null,
+  "api_cost": null,
+  "notes": "首次单智能体功能验证，尚未记录耗时和Token消耗。"
+}
