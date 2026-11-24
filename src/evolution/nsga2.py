@@ -8,13 +8,18 @@ from typing import List, Optional, Sequence, Tuple
 
 @dataclass
 class ObjectiveVector:
-    """双目标评价向量（保留原始语义，不提前合并成单一标量）"""
-    resolved_rate: float   # 目标 1：修复成功率 [0.0, 1.0]，最大化
-    avg_tokens: float      # 目标 2：平均执行 Token 消耗，最小化
+    """双目标评价向量（保留原始语义，不提前合并成单一标量）+ 小样本细粒度进展决胜分"""
+    resolved_rate: float         # 目标 1：修复成功率 [0.0, 1.0]，最大化
+    avg_tokens: float            # 目标 2：平均执行 Token 消耗，最小化
+    progress_score: float = 0.0  # 细粒度进展分 [0.0, 1.0]（补丁应用/编译/单测通过率），仅在 resolved_rate 相同时决胜
 
     def as_minimization_tuple(self) -> Tuple[float, float]:
         """统一转化为最小化目标元组: (-resolved_rate, avg_tokens)"""
         return (-self.resolved_rate, self.avg_tokens)
+
+    def effectiveness_key(self) -> Tuple[float, float]:
+        """目标 1 字典序最小化比较键: (-resolved_rate, -progress_score)"""
+        return (-self.resolved_rate, -self.progress_score)
 
 
 @dataclass
@@ -31,12 +36,15 @@ def dominates(ind_a: Individual, ind_b: Individual) -> bool:
     """
     Pareto 支配判断：当且仅当 ind_a 在所有目标上不差于 ind_b，
     且至少在一个目标上严格优于 ind_b 时返回 True。
+    效果轴采用字典序 (-resolved_rate, -progress_score)，防止小样本下同为 0 修复率的极简废流吞噬高单测通过率方案。
     """
-    obj_a = ind_a.objectives.as_minimization_tuple()
-    obj_b = ind_b.objectives.as_minimization_tuple()
+    eff_a = ind_a.objectives.effectiveness_key()
+    eff_b = ind_b.objectives.effectiveness_key()
+    tok_a = ind_a.objectives.avg_tokens
+    tok_b = ind_b.objectives.avg_tokens
 
-    not_worse_in_all = all(a <= b for a, b in zip(obj_a, obj_b))
-    strictly_better_in_one = any(a < b for a, b in zip(obj_a, obj_b))
+    not_worse_in_all = (eff_a <= eff_b) and (tok_a <= tok_b)
+    strictly_better_in_one = (eff_a < eff_b) or (tok_a < tok_b)
     return not_worse_in_all and strictly_better_in_one
 
 
@@ -98,16 +106,18 @@ def assign_crowding_distance(front: Sequence[Individual]) -> None:
 
     num_objectives = 2
     for m in range(num_objectives):
-        sorted_front = sorted(
-            front,
-            key=lambda ind: ind.objectives.as_minimization_tuple()[m],
-        )
+        coord = (lambda ind: ind.objectives.as_minimization_tuple()[m])
+        sorted_front = sorted(front, key=coord)
+        span = coord(sorted_front[-1]) - coord(sorted_front[0])
+
+        # 当整个前沿在 resolved_rate 上完全同分（如第 0 代全为 0.0）时，回退用 progress_score 计算分布距离
+        if m == 0 and span == 0.0:
+            coord = lambda ind: -ind.objectives.progress_score
+            sorted_front = sorted(front, key=coord)
+            span = coord(sorted_front[-1]) - coord(sorted_front[0])
+
         sorted_front[0].crowding_distance = math.inf
         sorted_front[-1].crowding_distance = math.inf
-
-        f_min = sorted_front[0].objectives.as_minimization_tuple()[m]
-        f_max = sorted_front[-1].objectives.as_minimization_tuple()[m]
-        span = f_max - f_min
 
         # 边界保护：若该前沿在当前目标上所有解数值相同，跳过除法避免除以零
         if span == 0.0:
@@ -116,14 +126,19 @@ def assign_crowding_distance(front: Sequence[Individual]) -> None:
         for idx in range(1, size - 1):
             if math.isinf(sorted_front[idx].crowding_distance):
                 continue
-            prev_val = sorted_front[idx - 1].objectives.as_minimization_tuple()[m]
-            next_val = sorted_front[idx + 1].objectives.as_minimization_tuple()[m]
+            prev_val = coord(sorted_front[idx - 1])
+            next_val = coord(sorted_front[idx + 1])
             sorted_front[idx].crowding_distance += (next_val - prev_val) / span
 
 
-def crowded_comparison_key(ind: Individual) -> Tuple[int, float]:
-    """拥挤度比较算子排序键：rank 越小越优；同 rank 时 crowding_distance 越大越优"""
-    return (ind.rank, -ind.crowding_distance)
+def crowded_comparison_key(ind: Individual) -> Tuple[int, float, float, float]:
+    """拥挤度比较算子排序键：rank 越小越优；同 rank 时 crowding_distance 越大越优；再按有效性与进展决胜"""
+    return (
+        ind.rank,
+        -ind.crowding_distance,
+        -ind.objectives.resolved_rate,
+        -ind.objectives.progress_score,
+    )
 
 
 def crowded_tournament_select(

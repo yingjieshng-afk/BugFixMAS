@@ -172,14 +172,23 @@ EVIDENCE = FailureEvidence(
 )
 
 
-def test_modify_prompt_is_idempotent_in_size():
+def test_modify_prompt_is_idempotent_and_prevents_task_leakage():
     wf = build_sample_workflow()
     m = FeedbackMutator(rng=random.Random(0))
-    out = m.mutate(wf, _feedback(["modify_prompt"], ["fix_1"]), EVIDENCE)
+    leaky_fb = _feedback(["modify_prompt"], ["fix_1"]).model_copy(
+        update={"rationale": "failed test_separability in astropy/modeling/separable.py on astropy__astropy-12907"}
+    )
+    out = m.mutate(wf, leaky_fb, EVIDENCE)
     assert out.applied.mutation_type == MutationType.MODIFY_PROMPT
     prompt = next(n for n in out.workflow.nodes if n.agent_id == "fix_1").prompt_template
-    assert "test_separability" in prompt and out.workflow.version == wf.version + 1
-    out2 = m.mutate(out.workflow, _feedback(["modify_prompt"], ["fix_1"]), EVIDENCE)
+    assert out.workflow.version == wf.version + 1
+    assert "Strategy:" in prompt and "<test_case>" in prompt and "<target_file>" in prompt
+    # 防过拟合校验：工作流级模板严禁混入单题具体测试名、文件路径或断言数值
+    assert "test_separability" not in prompt
+    assert "astropy/modeling/separable.py" not in prompt
+    assert "expected 10, got 8" not in prompt
+
+    out2 = m.mutate(out.workflow, leaky_fb, EVIDENCE)
     prompt2 = next(n for n in out2.workflow.nodes if n.agent_id == "fix_1").prompt_template
     assert prompt2.count(FEEDBACK_MARKER) == 1
 
@@ -207,10 +216,12 @@ def test_add_reviewer_splices_inside_subgraph():
     assert new_id in sg_fix.node_ids and len(sg_fix.internal_edges) == 1
 
 
-def test_add_tester_uses_evidence():
+def test_add_tester_uses_stage_without_leaking_test_name():
     out = FeedbackMutator().mutate(build_sample_workflow(), _feedback(["add_tester"], ["rev_1"]), EVIDENCE)
     node = next(n for n in out.workflow.nodes if n.agent_id == "verify_rev_1")
-    assert node.role == AgentRole.TESTER and "test_separability" in node.prompt_template
+    assert node.role == AgentRole.TESTER
+    assert "boundary cases" in node.prompt_template
+    assert "test_separability" not in node.prompt_template
 
 
 def test_remove_node_bypasses_and_protects_writer():

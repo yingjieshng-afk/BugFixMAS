@@ -22,10 +22,14 @@ class ParetoArchive:
 
     @property
     def members(self) -> List[Individual]:
-        """按修复成功率从高到低排序返回当前档案成员"""
+        """按修复成功率与细粒度进展从高到低排序返回当前档案成员"""
         return sorted(
             self._members,
-            key=lambda ind: (-ind.objectives.resolved_rate, ind.objectives.avg_tokens),
+            key=lambda ind: (
+                -ind.objectives.resolved_rate,
+                -ind.objectives.progress_score,
+                ind.objectives.avg_tokens,
+            ),
         )
 
     def __len__(self) -> int:
@@ -36,8 +40,9 @@ class ParetoArchive:
         if candidate.workflow_id == existing.workflow_id:
             return True
         same_rate = abs(candidate.objectives.resolved_rate - existing.objectives.resolved_rate) <= self.eps
+        same_prog = abs(candidate.objectives.progress_score - existing.objectives.progress_score) <= self.eps
         same_tokens = abs(candidate.objectives.avg_tokens - existing.objectives.avg_tokens) <= self.eps
-        return same_rate and same_tokens
+        return same_rate and same_prog and same_tokens
 
     def update(self, candidates: List[Individual]) -> int:
         """
@@ -76,12 +81,16 @@ class ParetoArchive:
         return len(new_ids - old_ids)
 
     def get_best_by_accuracy(self) -> Optional[Individual]:
-        """获取档案中修复成功率最高的方案"""
+        """获取档案中修复成功率最高的方案（平局按细粒度进展与低 Token 决胜）"""
         if not self._members:
             return None
         return max(
             self._members,
-            key=lambda ind: (ind.objectives.resolved_rate, -ind.objectives.avg_tokens),
+            key=lambda ind: (
+                ind.objectives.resolved_rate,
+                ind.objectives.progress_score,
+                -ind.objectives.avg_tokens,
+            ),
         )
 
     def get_best_by_efficiency(self) -> Optional[Individual]:
@@ -90,7 +99,11 @@ class ParetoArchive:
             return None
         return min(
             self._members,
-            key=lambda ind: (ind.objectives.avg_tokens, -ind.objectives.resolved_rate),
+            key=lambda ind: (
+                ind.objectives.avg_tokens,
+                -ind.objectives.resolved_rate,
+                -ind.objectives.progress_score,
+            ),
         )
 
     def save_json(self, path: str | Path) -> None:
@@ -99,6 +112,7 @@ class ParetoArchive:
             {
                 "workflow_id": ind.workflow_id,
                 "resolved_rate": ind.objectives.resolved_rate,
+                "progress_score": round(ind.objectives.progress_score, 4),
                 "avg_tokens": ind.objectives.avg_tokens,
                 "crowding_distance": (
                     None if ind.crowding_distance == float("inf") else ind.crowding_distance

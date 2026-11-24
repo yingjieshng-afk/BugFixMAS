@@ -40,3 +40,4 @@ pytest            # 在项目根目录运行
 - `main`：稳定分支；`dev-evolution`：成员 A；`dev-eval`：成员 B（建议）
 - 修改 `src/interfaces/schema.py` 前请先沟通
 - 对接说明：[docs/integration_A_B.md](docs/integration_A_B.md)
+- 文献调研与创新性评估：[docs/literature_review_and_assessment.md](docs/literature_review_and_assessment.md)

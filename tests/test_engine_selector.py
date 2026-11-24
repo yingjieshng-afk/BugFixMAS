@@ -7,9 +7,10 @@ from src.evolution.engine import (
     EngineConfig,
     EvolutionEngine,
     HeuristicFeedbackProvider,
+    compute_progress_score,
     workflow_fingerprint,
 )
-from src.evolution.nsga2 import Individual, ObjectiveVector
+from src.evolution.nsga2 import Individual, ObjectiveVector, dominates
 from src.evolution.selector import DefectFeatures, WorkflowSelector, estimate_difficulty
 from src.interfaces.schema import AgentRole, EvaluationResult, WorkflowConfig
 from tests.test_operators import build_variant_workflow
@@ -136,3 +137,65 @@ def test_selector_repo_history_bonus():
     }
     sel = WorkflowSelector(arch, eval_history=history)
     assert sel.select(DefectFeatures("sympy__sympy-99", difficulty=0.5)).individual.workflow_id == "A"
+
+
+def test_progress_tiebreaker_protects_near_miss_from_cheap_junk():
+    # 两个方案在小样本上 resolved_rate 同为 0.0：
+    # near_miss 通过编译且跑过大部分单测 (progress=0.80)，junk 直接补丁损坏秒挂 (progress=0.0, tokens=800)
+    near_miss = Individual("near_miss", ObjectiveVector(0.0, 6000.0, progress_score=0.80))
+    cheap_junk = Individual("cheap_junk", ObjectiveVector(0.0, 800.0, progress_score=0.0))
+    assert not dominates(cheap_junk, near_miss)
+    assert not dominates(near_miss, cheap_junk)
+
+    # 一旦出现真正修好题目的方案 (resolved_rate=0.20)，严格优先于 0 修复高进展方案
+    real_solver = Individual("solver", ObjectiveVector(0.20, 5500.0, progress_score=0.30))
+    assert dominates(real_solver, near_miss)
+
+
+def test_smoke_screening_aborts_broken_offspring_and_protects_archive():
+    class SmokeMockEvaluator:
+        def __init__(self):
+            self.task_runs = 0
+
+        def evaluate(self, wf: WorkflowConfig, task_ids):
+            self.task_runs += len(task_ids)
+            # 若没有审查节点则模拟补丁应用全部失败 (progress=0.0)，触发冒烟早停
+            has_rev = any(n.role == AgentRole.REVIEWER for n in wf.nodes)
+            out = []
+            for i, t in enumerate(task_ids):
+                if not has_rev:
+                    out.append(EvaluationResult.model_validate({
+                        "task_id": t, "workflow_id": wf.workflow_id, "resolved": False,
+                        "test_summary": {"compile_passed": False},
+                        "token_usage": {"input_tokens": 100, "output_tokens": 20},
+                        "failure_evidence": [{
+                            "evidence_id": f"ev_{i}", "stage": "patch_apply",
+                            "category": "corrupt_diff", "message": "patch failed",
+                        }],
+                    }))
+                else:
+                    ok = (i == 0)
+                    out.append(EvaluationResult.model_validate({
+                        "task_id": t, "workflow_id": wf.workflow_id, "resolved": ok,
+                        "test_summary": {"compile_passed": True, "unit_tests_passed": 4, "unit_tests_failed": 0 if ok else 1},
+                        "token_usage": {"input_tokens": 2000, "output_tokens": 500},
+                        "failure_evidence": [] if ok else [{
+                            "evidence_id": f"ev_{i}", "stage": "unit_test",
+                            "category": "assertion", "message": "failed",
+                        }],
+                    }))
+            return out
+
+    seed = build_sample_workflow()
+    ev = SmokeMockEvaluator()
+    cfg = EngineConfig(population_size=4, generations=2, smoke_test_size=2, smoke_min_progress=0.15, seed=3)
+    res = EvolutionEngine(ev, TASKS, cfg).run([seed])
+
+    # 校验细粒度进展分阶梯与冒烟拦截档案保护
+    aborted = [wid for wid, org in res.lineage.items() if "[smoke-aborted]" in org]
+    for wid in aborted:
+        assert len(res.eval_cache[wid]) == 2  # 只跑了 2 道冒烟题即止损，未跑满 10 题
+        assert compute_progress_score(res.eval_cache[wid]) == 0.0
+        assert wid not in {m.workflow_id for m in res.archive.members}
+    for m in res.archive.members:
+        assert len(res.eval_cache[m.workflow_id]) == len(TASKS)

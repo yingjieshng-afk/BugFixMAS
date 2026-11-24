@@ -15,7 +15,7 @@ import json
 import logging
 import random
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Protocol, Sequence, Tuple
+from typing import Dict, List, Optional, Protocol, Sequence, Set, Tuple
 
 from src.evolution.archive import ParetoArchive
 from src.evolution.nsga2 import (
@@ -58,18 +58,69 @@ class FeedbackProvider(Protocol):
 # 占位反馈生成器（模拟 B6 归因 + B7 变异建议）
 # =====================================================================
 
-_STAGE_RULES: Dict[str, Tuple[Tuple[AgentRole, ...], Tuple[str, ...]]] = {
-    "patch_apply": ((AgentRole.REPAIR,), ("modify_prompt", "change_model")),
-    "compile": ((AgentRole.REPAIR,), ("modify_prompt", "add_reviewer", "add_test_feedback_edge")),
-    "unit_test": ((AgentRole.REPAIR, AgentRole.LOCALIZER), ("modify_prompt", "add_tester", "add_test_feedback_edge")),
-    "regression_test": ((AgentRole.REPAIR, AgentRole.REVIEWER), ("add_reviewer", "modify_prompt", "add_test_feedback_edge")),
-    "timeout": ((AgentRole.REPAIR, AgentRole.LOCALIZER), ("adjust_budget", "change_model")),
-    "other": ((AgentRole.REPAIR,), ("change_model", "modify_prompt")),
+_STAGE_RULES: Dict[str, Tuple[Tuple[AgentRole, ...], Tuple[str, ...], str]] = {
+    "patch_apply": (
+        (AgentRole.REPAIR,),
+        ("modify_prompt", "change_model"),
+        "补丁格式或上下文行不匹配，需强化精确 diff 生成约束",
+    ),
+    "compile": (
+        (AgentRole.REPAIR,),
+        ("modify_prompt", "add_reviewer", "add_test_feedback_edge"),
+        "语法或符号导入编译失败，建议加强静态签名检查与编译反馈回流",
+    ),
+    "unit_test": (
+        (AgentRole.REPAIR, AgentRole.LOCALIZER),
+        ("modify_prompt", "add_tester", "add_test_feedback_edge"),
+        "单元测试未通过，建议强化边界条件检查与针对性测试验证",
+    ),
+    "regression_test": (
+        (AgentRole.REPAIR, AgentRole.REVIEWER),
+        ("add_reviewer", "modify_prompt", "add_test_feedback_edge"),
+        "引发回归测试失败，建议加强下游调用影响审查",
+    ),
+    "timeout": (
+        (AgentRole.REPAIR, AgentRole.LOCALIZER),
+        ("adjust_budget", "change_model"),
+        "执行超时或上下文截断，建议调整节点 Token 预算或收敛检索范围",
+    ),
+    "other": (
+        (AgentRole.REPAIR,),
+        ("change_model", "modify_prompt"),
+        "通用执行异常，建议尝试切换基座模型或收敛修改粒度",
+    ),
 }
 
 
+def compute_progress_score(results: Sequence[EvaluationResult]) -> float:
+    """计算小样本细粒度进展分 [0.0, 1.0]，用于 resolved_rate 平局决胜与冒烟早停。
+
+    计分阶梯（单题）：
+    - 已完全修复 (resolved=True): 1.0
+    - 未完全修复：补丁成功应用 +0.15；编译通过 +0.25；单元测试通过比例 ×0.45；回归通过 +0.10（上限 0.95）
+    """
+    if not results:
+        return 0.0
+    total = 0.0
+    for r in results:
+        if r.resolved:
+            total += 1.0
+            continue
+        patch_ok = not any(ev.stage == "patch_apply" for ev in r.failure_evidence)
+        score = 0.15 if patch_ok else 0.0
+        if patch_ok and r.test_summary.compile_passed:
+            score += 0.25
+            ut_total = r.test_summary.unit_tests_passed + r.test_summary.unit_tests_failed
+            if ut_total > 0:
+                score += 0.45 * (r.test_summary.unit_tests_passed / ut_total)
+            if r.test_summary.regression_passed is True:
+                score += 0.10
+        total += min(score, 0.95)
+    return round(total / len(results), 6)
+
+
 class HeuristicFeedbackProvider:
-    """按失败阶段 → (目标角色, 变异类型) 规则表生成 MutationFeedback。
+    """按失败阶段 → (目标角色, 变异类型, 通用原因) 规则表生成 MutationFeedback。
 
     成功率高但 Token 偏多时建议删减审查/验证节点，以推动效率目标。
     """
@@ -89,7 +140,7 @@ class HeuristicFeedbackProvider:
                 if ev.stage in seen_stages:
                     continue
                 seen_stages.add(ev.stage)
-                roles, mtypes = _STAGE_RULES.get(ev.stage, _STAGE_RULES["other"])
+                roles, mtypes, summary = _STAGE_RULES.get(ev.stage, _STAGE_RULES["other"])
                 targets = [nid for r in roles for nid in by_role.get(r, [])]
                 if not targets:
                     continue
@@ -99,7 +150,7 @@ class HeuristicFeedbackProvider:
                         trigger_evidence_id=ev.evidence_id,
                         target_candidates=targets,
                         mutation_type_candidates=list(mtypes),
-                        rationale=f"[{ev.stage}/{ev.category}] {ev.message[:200]}",
+                        rationale=f"[{ev.stage}/{ev.category}] {summary}",
                         confidence=0.5,
                     ),
                     ev,
@@ -134,6 +185,8 @@ class EngineConfig:
     crossover_prob: float = 0.6
     archive_size: int = 30
     max_offspring_attempts: int = 5   # 每个子代槽位生成新颖个体的最大尝试次数
+    smoke_test_size: Optional[int] = None  # 开启两阶段冒烟筛选的子集题数（None 表示每次全量评测）
+    smoke_min_progress: float = 0.15       # 冒烟阶段进展分低于该阈值且 0 修复时提前淘汰，不跑剩余题
     seed: Optional[int] = None
 
 
@@ -183,6 +236,7 @@ class EvolutionEngine:
         self._counter = 0
         self._fp_to_ind: Dict[str, Individual] = {}
         self._results: Dict[str, List[EvaluationResult]] = {}
+        self._aborted_ids: Set[str] = set()  # 冒烟阶段提前淘汰的个体 ID（不进入外部档案）
         self.lineage: Dict[str, str] = {}
 
     # ---------------- 工具 ----------------
@@ -191,20 +245,49 @@ class EvolutionEngine:
         root = base.split("__g")[0]
         return f"{root}__g{self._counter:04d}"
 
-    def _evaluate(self, wf: WorkflowConfig, origin: str) -> Individual:
+    def _evaluate(self, wf: WorkflowConfig, origin: str, allow_smoke: bool = True) -> Individual:
         fp = workflow_fingerprint(wf)
         if fp in self._fp_to_ind:          # 结构等价个体复用评测结果
             return self._fp_to_ind[fp]
-        results = self.evaluator.evaluate(wf, self.task_ids)
-        if not results:
-            raise ValueError(f"评测器未返回结果: {wf.workflow_id}")
+
+        smoke_k = self.cfg.smoke_test_size
+        use_smoke = (
+            allow_smoke
+            and smoke_k is not None
+            and 0 < smoke_k < len(self.task_ids)
+        )
+        if use_smoke:
+            smoke_res = self.evaluator.evaluate(wf, self.task_ids[:smoke_k])
+            if not smoke_res:
+                raise ValueError(f"评测器未返回结果: {wf.workflow_id}")
+            smoke_prog = compute_progress_score(smoke_res)
+            if not any(r.resolved for r in smoke_res) and smoke_prog < self.cfg.smoke_min_progress:
+                results = list(smoke_res)
+                self._aborted_ids.add(wf.workflow_id)
+                origin = f"{origin} [smoke-aborted]"
+            else:
+                rest_res = self.evaluator.evaluate(wf, self.task_ids[smoke_k:])
+                results = list(smoke_res) + list(rest_res)
+        else:
+            results = list(self.evaluator.evaluate(wf, self.task_ids))
+            if not results:
+                raise ValueError(f"评测器未返回结果: {wf.workflow_id}")
+
         resolved_rate = sum(r.resolved for r in results) / len(results)
         avg_tokens = sum(r.token_usage.total_tokens for r in results) / len(results)
-        ind = Individual(wf.workflow_id, ObjectiveVector(resolved_rate, avg_tokens), payload=wf)
+        progress_score = compute_progress_score(results)
+        ind = Individual(
+            wf.workflow_id,
+            ObjectiveVector(resolved_rate, avg_tokens, progress_score=progress_score),
+            payload=wf,
+        )
         self._fp_to_ind[fp] = ind
-        self._results[wf.workflow_id] = list(results)
+        self._results[wf.workflow_id] = results
         self.lineage[wf.workflow_id] = origin
-        logger.info("eval %s rate=%.3f tokens=%.0f (%s)", wf.workflow_id, resolved_rate, avg_tokens, origin)
+        logger.info(
+            "eval %s rate=%.3f prog=%.3f tokens=%.0f (%s)",
+            wf.workflow_id, resolved_rate, progress_score, avg_tokens, origin,
+        )
         return ind
 
     def _random_feedback(self, wf: WorkflowConfig) -> MutationFeedback:
@@ -239,7 +322,7 @@ class EvolutionEngine:
         population: List[Individual] = []
         for s in seeds:
             wf = s.model_copy(update={"workflow_id": self._new_id(s.workflow_id)})
-            population.append(self._evaluate(wf, f"seed:{s.workflow_id}"))
+            population.append(self._evaluate(wf, f"seed:{s.workflow_id}", allow_smoke=False))
         attempts = 0
         while len(population) < self.cfg.population_size and attempts < self.cfg.population_size * 5:
             attempts += 1
@@ -249,7 +332,7 @@ class EvolutionEngine:
             if workflow_fingerprint(child) in self._fp_to_ind:
                 continue
             population.append(self._evaluate(child, f"{origin} <- {parent.workflow_id}"))
-        self.archive.update(population)
+        self.archive.update([ind for ind in population if ind.workflow_id not in self._aborted_ids])
         return population
 
     def _make_offspring(self, population: List[Individual]) -> List[Individual]:
@@ -290,7 +373,8 @@ class EvolutionEngine:
         for gen in range(1, self.cfg.generations + 1):
             offspring = self._make_offspring(population)
             population = environmental_selection(population + offspring, self.cfg.population_size)
-            new_in_archive = self.archive.update(offspring)
+            full_offspring = [ind for ind in offspring if ind.workflow_id not in self._aborted_ids]
+            new_in_archive = self.archive.update(full_offspring)
             history.append(self._stats(gen, len(offspring), new_in_archive))
             if not offspring:
                 logger.warning("第 %d 代未能产生新颖子代，提前停止", gen)

@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import random
+import re
 from collections import defaultdict
 from dataclasses import dataclass, field
 from enum import Enum
@@ -354,6 +355,36 @@ class MutationType(str, Enum):
 
 FEEDBACK_MARKER = "\n\n[Structured feedback]"
 
+_FILE_PATH_RE = re.compile(r"[\w./\\-]+\.(?:py|js|ts|java|cpp|c|go|rs)(?::\d+)?")
+_TEST_IDENT_RE = re.compile(r"\b(?:Test\w+::)?test_[A-Za-z0-9_]+\b")
+_ISSUE_ID_RE = re.compile(r"\b\w+__\w+-\d+\b")
+
+
+def sanitize_feedback_rationale(text: str) -> str:
+    """脱敏单题特异标识符（文件路径、具体测试函数名、实例 ID），防止工作流级 Prompt 过拟合"""
+    cleaned = _ISSUE_ID_RE.sub("<issue_id>", text)
+    cleaned = _FILE_PATH_RE.sub("<target_file>", cleaned)
+    cleaned = _TEST_IDENT_RE.sub("<test_case>", cleaned)
+    return cleaned.strip()
+
+
+def derive_general_guideline(role: AgentRole, evidence: Optional[FailureEvidence]) -> str:
+    """将单次失败阶段转化为跨任务可迁移的通用排错准则（避免注入具体报错值或文件名）"""
+    stage = evidence.stage if evidence is not None else "other"
+    if stage == "patch_apply":
+        return "Verify exact context lines, indentation, and unified diff headers against the current file before emitting a patch."
+    if stage == "compile":
+        return "Check syntax validity, symbol imports, and caller/callee signatures before finalizing edits."
+    if stage == "unit_test":
+        if role == AgentRole.LOCALIZER:
+            return "Trace failure symptoms to root-cause definitions and inspect boundary branches in related helpers."
+        return "Inspect boundary conditions, off-by-one/null/type edge cases, and general specification logic rather than overfitting to a single example."
+    if stage == "regression_test":
+        return "Check downstream callers and shared utilities to preserve existing behavior and avoid unintended side effects."
+    if stage == "timeout":
+        return "Avoid unbounded loops or broad repository scans; keep searches and test execution scoped to relevant modules."
+    return "Keep modifications minimal, cohesive, and aligned with repository conventions."
+
 
 @dataclass
 class MutationRecord:
@@ -457,15 +488,14 @@ class FeedbackMutator:
         new = _copy(wf)
         node = self._node(new, target)
         base = node.prompt_template.split(FEEDBACK_MARKER)[0]  # 只保留一段反馈，防止 Prompt 无限膨胀
-        lines = [f"- Rationale: {feedback.rationale}"]
+        lines = [
+            f"- Strategy: {derive_general_guideline(node.role, evidence)}",
+            f"- Focus: {sanitize_feedback_rationale(feedback.rationale)}",
+        ]
         if evidence is not None:
-            lines.append(f"- Previous failure ({evidence.stage}/{evidence.category}): {evidence.message}")
-            if evidence.test_name:
-                lines.append(f"- Failing test: {evidence.test_name}")
-            if evidence.file_path:
-                lines.append(f"- Suspicious file: {evidence.file_path}")
+            lines.append(f"- Failure pattern: {evidence.stage}/{evidence.category}")
         node.prompt_template = base + FEEDBACK_MARKER + "\n" + "\n".join(lines)
-        return _build(new, new.nodes, new.edges, new.subgraphs), f"prompt 注入反馈 ({feedback.trigger_evidence_id})"
+        return _build(new, new.nodes, new.edges, new.subgraphs), f"prompt 注入通用策略 ({feedback.trigger_evidence_id})"
 
     def _change_model(self, wf, target, feedback, evidence):
         new = _copy(wf)
@@ -513,7 +543,8 @@ class FeedbackMutator:
             role=AgentRole.REVIEWER,
             prompt_template=(
                 f"Review the output of {target} for correctness and regression risks.\n"
-                f"Focus: {feedback.rationale}"
+                f"Strategy: {derive_general_guideline(AgentRole.REVIEWER, evidence)}\n"
+                f"Focus: {sanitize_feedback_rationale(feedback.rationale)}"
             ),
             model_id=ref.model_id,
             tools=["read_file"],
@@ -525,13 +556,17 @@ class FeedbackMutator:
 
     def _add_tester(self, wf, target, feedback, evidence):
         ref = self._node(wf, target)
+        scope = (
+            "Run targeted unit tests and related module regression suites"
+            if evidence and evidence.stage == "regression_test"
+            else "Run targeted unit tests covering modified functions and boundary cases"
+        )
         node = AgentNodeSpec(
             agent_id=f"verify_{target}",
             role=AgentRole.TESTER,
             prompt_template=(
-                f"Run targeted tests to verify the output of {target}.\n"
-                + (f"Prioritise test: {evidence.test_name}\n" if evidence and evidence.test_name else "")
-                + f"Focus: {feedback.rationale}"
+                f"{scope} to verify the output of {target}.\n"
+                f"Focus: {sanitize_feedback_rationale(feedback.rationale)}"
             ),
             model_id=ref.model_id,
             tools=["run_pytest"],
