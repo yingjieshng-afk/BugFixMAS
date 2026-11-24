@@ -1,0 +1,8 @@
+# 核心依赖（进化引擎 + 接口 Schema）
+pydantic>=2.6,<3
+PyYAML>=6.0
+pytest>=8.0
+
+# Agent 运行时（成员 B 侧，按实际使用补充版本）
+# deepseek_harness   # run_*.py 使用，目前非 pip 安装
+# smolagents

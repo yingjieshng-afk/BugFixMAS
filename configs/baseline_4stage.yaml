@@ -1,0 +1,99 @@
+schema_version: '0.1'
+workflow_id: wf_repair_baseline
+version: 1
+description: 4-stage SWE-bench repair workflow
+nodes:
+- agent_id: loc_1
+  role: localizer
+  prompt_template: Locate buggy files and functions for the issue.
+  model_id: Qwen3-8B
+  backend: smolagents
+  tools:
+  - search_code
+  - read_file
+  tool_permissions:
+  - read_only
+  max_tokens: 4096
+- agent_id: fix_1
+  role: repair
+  prompt_template: Generate unified diff patch based on localization.
+  model_id: DeepSeek-V4-Flash
+  backend: sweagent
+  tools:
+  - edit_file
+  - bash
+  tool_permissions:
+  - write_repo
+  max_tokens: 4096
+- agent_id: rev_1
+  role: reviewer
+  prompt_template: Review patch for regression risks.
+  model_id: Qwen3-8B
+  backend: smolagents
+  tools:
+  - read_file
+  tool_permissions:
+  - read_only
+  max_tokens: 4096
+- agent_id: test_1
+  role: tester
+  prompt_template: Run pytest and collect failure logs.
+  model_id: Qwen3-8B
+  backend: smolagents
+  tools:
+  - run_pytest
+  tool_permissions:
+  - exec_test
+  max_tokens: 4096
+edges:
+- source: loc_1
+  target: fix_1
+  data_key: localization_report
+  condition: null
+- source: fix_1
+  target: rev_1
+  data_key: candidate_patch
+  condition: null
+- source: rev_1
+  target: test_1
+  data_key: reviewed_patch
+  condition: null
+subgraphs:
+- subgraph_id: sg_loc
+  subgraph_type: localization
+  node_ids:
+  - loc_1
+  internal_edges: []
+  input_interface:
+    port_name: issue_in
+    required_fields:
+    - issue_text
+    - repo_path
+    data_format: json
+  output_interface:
+    port_name: loc_out
+    required_fields:
+    - candidate_files
+    - evidence
+    data_format: json
+- subgraph_id: sg_fix
+  subgraph_type: patch_generation
+  node_ids:
+  - fix_1
+  internal_edges: []
+  input_interface:
+    port_name: loc_in
+    required_fields:
+    - candidate_files
+    - evidence
+    data_format: json
+  output_interface:
+    port_name: patch_out
+    required_fields:
+    - diff_patch
+    data_format: json
+feedback_policy:
+  max_outer_retries: 2
+  route_on_compile_fail: repair
+  route_on_unit_test_fail: repair
+  route_on_regression_fail: reviewer
