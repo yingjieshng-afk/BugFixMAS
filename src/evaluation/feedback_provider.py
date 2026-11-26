@@ -38,10 +38,7 @@ def _suspects(
 ) -> List[str]:
     stage = (getattr(ev, "stage", "") or "").lower()
     msg = (getattr(ev, "message", "") or "").lower()
-    if stage in {"unit_test", "regression_test"} and "truncat" not in msg and stage != "timeout":
-        roles = ["tester", "repair", "localizer", "reviewer"]
-    else:
-        roles = ["repair", "localizer", "reviewer", "tester"]
+    roles = ["repair", "localizer", "reviewer", "tester"]
 
     nid_to_role = _role_map(wf)
     ranked: List[str] = []
