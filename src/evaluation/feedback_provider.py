@@ -19,12 +19,15 @@ def _role_map(wf: Optional[WorkflowConfig]) -> dict[str, str]:
             getattr(n, "agent_id", None)
             or getattr(n, "node_id", None)
             or getattr(n, "id", None)
-            or getattr(n, "role", "")
             or ""
         ).strip()
-        role = str(getattr(n, "role", "") or "").strip().lower()
+        raw_role = getattr(n, "role", "")
+        role_val = getattr(raw_role, "value", raw_role)
+        role_str = str(role_val or "").strip().lower()
+        if "." in role_str:
+            role_str = role_str.rsplit(".", 1)[-1]
         if nid:
-            mapping[nid] = role
+            mapping[nid] = role_str
     return mapping
 
 
@@ -35,9 +38,7 @@ def _suspects(
 ) -> List[str]:
     stage = (getattr(ev, "stage", "") or "").lower()
     msg = (getattr(ev, "message", "") or "").lower()
-    if stage == "timeout" or "truncat" in msg:
-        roles = ["repair", "localizer", "reviewer", "tester"]
-    elif stage in {"unit_test", "regression_test"}:
+    if stage in {"unit_test", "regression_test"} and "truncat" not in msg and stage != "timeout":
         roles = ["tester", "repair", "localizer", "reviewer"]
     else:
         roles = ["repair", "localizer", "reviewer", "tester"]
@@ -47,7 +48,7 @@ def _suspects(
     for r in roles:
         for nid in node_ids:
             n_role = nid_to_role.get(nid, "")
-            if r in n_role or r in nid.lower():
+            if n_role == r or r in n_role:
                 ranked.append(nid)
     return list(dict.fromkeys(ranked + list(node_ids)))
 
