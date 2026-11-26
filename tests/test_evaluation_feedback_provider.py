@@ -57,10 +57,10 @@ def test_attributed_feedback_provider_resolves_agent_ids_and_valid_mutations() -
     provider = AttributedFeedbackProvider()
 
     cases = [
-        ("patch_apply", "patch_apply_failed", "error: corrupt patch at line 5", "loc_1"),
-        ("compile", "compile_failed", "SyntaxError: invalid syntax", "loc_1"),
-        ("unit_test", "test_failed", "AssertionError: assert 6 == 4", "loc_1"),
-        ("timeout", "timeout", "pytest timeout after 30s", "loc_1"),
+        ("patch_apply", "patch_apply_failed", "error: corrupt patch at line 5", "fix_1"),
+        ("compile", "compile_failed", "SyntaxError: invalid syntax", "fix_1"),
+        ("unit_test", "test_failed", "AssertionError: assert 6 == 4", "fix_1"),
+        ("timeout", "timeout", "pytest timeout after 30s", "fix_1"),
     ]
 
     valid_ids = {n.agent_id for n in wf.nodes}

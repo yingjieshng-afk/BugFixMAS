@@ -12,15 +12,44 @@ def _node_ids(wf: WorkflowConfig) -> List[str]:
     return [i for i in dict.fromkeys(ids) if i]
 
 
-def _suspects(node_ids: List[str], ev: FailureEvidence) -> List[str]:
+def _role_map(wf: Optional[WorkflowConfig]) -> dict[str, str]:
+    mapping: dict[str, str] = {}
+    for n in getattr(wf, "nodes", None) or []:
+        nid = str(
+            getattr(n, "agent_id", None)
+            or getattr(n, "node_id", None)
+            or getattr(n, "id", None)
+            or getattr(n, "role", "")
+            or ""
+        ).strip()
+        role = str(getattr(n, "role", "") or "").strip().lower()
+        if nid:
+            mapping[nid] = role
+    return mapping
+
+
+def _suspects(
+    node_ids: List[str],
+    ev: FailureEvidence,
+    wf: Optional[WorkflowConfig] = None,
+) -> List[str]:
     stage = (getattr(ev, "stage", "") or "").lower()
     msg = (getattr(ev, "message", "") or "").lower()
-    roles = ["tester", "repair", "localizer", "reviewer"] if stage in {"unit_test", "regression_test"} or "truncat" not in msg else ["repair", "localizer", "reviewer", "tester"]
     if stage == "timeout" or "truncat" in msg:
         roles = ["repair", "localizer", "reviewer", "tester"]
-    ranked = [nid for r in roles for nid in node_ids if r in nid.lower()]
-    return list(dict.fromkeys(ranked + node_ids))
+    elif stage in {"unit_test", "regression_test"}:
+        roles = ["tester", "repair", "localizer", "reviewer"]
+    else:
+        roles = ["repair", "localizer", "reviewer", "tester"]
 
+    nid_to_role = _role_map(wf)
+    ranked: List[str] = []
+    for r in roles:
+        for nid in node_ids:
+            n_role = nid_to_role.get(nid, "")
+            if r in n_role or r in nid.lower():
+                ranked.append(nid)
+    return list(dict.fromkeys(ranked + list(node_ids)))
 
 def _muts(ev: FailureEvidence) -> Tuple[List[str], str, float]:
     stage = (getattr(ev, "stage", "") or "other").lower()
@@ -46,7 +75,7 @@ class AttributedFeedbackProvider:
             if getattr(r, "resolved", False):
                 continue
             for ev in (getattr(r, "failure_evidence", None) or []):
-                sus = _suspects(nids, ev)
+                sus = _suspects(nids, ev, workflow)
                 if not sus:
                     continue
                 muts, rat, conf = _muts(ev)
