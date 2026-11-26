@@ -15,7 +15,8 @@ import json
 import logging
 import random
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Protocol, Sequence, Set, Tuple
+from pathlib import Path
+from typing import Dict, List, Literal, Optional, Protocol, Sequence, Set, Tuple
 
 from src.evolution.archive import ParetoArchive
 from src.evolution.nsga2 import (
@@ -26,7 +27,12 @@ from src.evolution.nsga2 import (
     environmental_selection,
     fast_non_dominated_sort,
 )
-from src.evolution.operators import FeedbackMutator, MutationType, subgraph_crossover
+from src.evolution.operators import (
+    FeedbackMutator,
+    MutationType,
+    attribute_crossover,
+    subgraph_crossover,
+)
 from src.interfaces.schema import (
     AgentRole,
     EvaluationResult,
@@ -187,7 +193,52 @@ class EngineConfig:
     max_offspring_attempts: int = 5   # 每个子代槽位生成新颖个体的最大尝试次数
     smoke_test_size: Optional[int] = None  # 开启两阶段冒烟筛选的子集题数（None 表示每次全量评测）
     smoke_min_progress: float = 0.15       # 冒烟阶段进展分低于该阈值且 0 修复时提前淘汰，不跑剩余题
+    selection_mode: Literal["nsga2", "scalar"] = "nsga2"              # 消融：NSGA-II 双目标 vs EvoMAS 标量奖励
+    scalar_beta: float = 1e-5                                         # 标量奖励 R = resolved_rate - beta * avg_tokens
+    crossover_mode: Literal["subgraph", "attribute", "none"] = "subgraph"  # 消融：功能子图交叉 vs 节点属性交叉
+    mutation_mode: Literal["guided", "random", "none"] = "guided"     # 消融：测试证据定向变异 vs 随机探索变异
     seed: Optional[int] = None
+
+    @classmethod
+    def for_experiment_group(
+        cls,
+        group: Literal["C", "D", "E", "F", "G_rand", "H"],
+        **overrides,
+    ) -> "EngineConfig":
+        """一键构造计划书第 8 节对应的进化对照/消融实验组配置"""
+        presets = {
+            # C: 原始 EvoMAS 思想复现（标量加权奖励 + 节点属性级交叉 + 执行反馈变异）
+            "C": dict(selection_mode="scalar", crossover_mode="attribute", mutation_mode="guided"),
+            # D: EvoMAS + NSGA-II（验证独立双目标搜索相对标量奖励的贡献）
+            "D": dict(selection_mode="nsga2", crossover_mode="attribute", mutation_mode="guided"),
+            # E: 同 D 进化档案，推理期搭配 WorkflowSelector 自适应选流
+            "E": dict(selection_mode="nsga2", crossover_mode="attribute", mutation_mode="guided"),
+            # F: 叠加契约化功能子图交叉（对比 D/E 的单父代拓扑属性交叉）
+            "F": dict(selection_mode="nsga2", crossover_mode="subgraph", mutation_mode="guided"),
+            # G_rand: 功能子图交叉 + 纯随机变异对照基线（用于反证组 G/H 结构化测试证据定向变异收益）
+            "G_rand": dict(selection_mode="nsga2", crossover_mode="subgraph", mutation_mode="random"),
+            # H: 完整 BugFixMAS 方法
+            "H": dict(selection_mode="nsga2", crossover_mode="subgraph", mutation_mode="guided"),
+        }
+        if group not in presets:
+            raise ValueError(f"未知实验组标识: {group}")
+        params = dict(presets[group])
+        params.update(overrides)
+        return cls(**params)
+
+
+def scalar_reward(ind: Individual, beta: float = 1e-5) -> float:
+    """EvoMAS 标量奖励基线 R(C) = Metrics(C) - beta * Cost(C)"""
+    return ind.objectives.resolved_rate - beta * ind.objectives.avg_tokens
+
+
+def load_seed_workflows(config_dir: str | Path = "configs") -> List[WorkflowConfig]:
+    """按文件名稳定顺序加载配置目录下的全部合法种子工作流 YAML"""
+    cdir = Path(config_dir)
+    if not cdir.exists():
+        raise FileNotFoundError(f"配置目录不存在: {cdir}")
+    paths = sorted(list(cdir.glob("*.yaml")) + list(cdir.glob("*.yml")))
+    return [WorkflowConfig.load_yaml(p) for p in paths]
 
 
 @dataclass
@@ -302,18 +353,43 @@ class EvolutionEngine:
         )
 
     def _mutate(self, wf: WorkflowConfig, source_id: str) -> Tuple[WorkflowConfig, str]:
-        """优先用来源个体的评测反馈做定向变异，失败则随机探索"""
-        feedback_items = self.feedback_provider.generate(wf, self._results.get(source_id, []))
-        self.rng.shuffle(feedback_items)
-        for fb, ev in feedback_items:
-            fb = fb.model_copy(update={"workflow_id": wf.workflow_id})
-            out = self.mutator.mutate(wf, fb, ev)
-            if out.applied:
-                return out.workflow, f"mutate[{out.applied.mutation_type.value}@{out.applied.target}]"
+        """按 mutation_mode 执行测试证据定向变异或纯随机变异"""
+        if self.cfg.mutation_mode == "none":
+            return wf, "noop"
+        if self.cfg.mutation_mode == "guided":
+            feedback_items = self.feedback_provider.generate(wf, self._results.get(source_id, []))
+            self.rng.shuffle(feedback_items)
+            for fb, ev in feedback_items:
+                fb = fb.model_copy(update={"workflow_id": wf.workflow_id})
+                out = self.mutator.mutate(wf, fb, ev)
+                if out.applied:
+                    return out.workflow, f"mutate[{out.applied.mutation_type.value}@{out.applied.target}]"
         out = self.mutator.mutate(wf, self._random_feedback(wf))
         if out.applied:
             return out.workflow, f"explore[{out.applied.mutation_type.value}@{out.applied.target}]"
         return wf, "noop"
+
+    def _select_parents(self, population: List[Individual], count: int = 2) -> List[Individual]:
+        if self.cfg.selection_mode == "scalar":
+            beta = self.cfg.scalar_beta
+            key_fn = lambda ind: (scalar_reward(ind, beta), ind.objectives.progress_score)
+            chosen: List[Individual] = []
+            for _ in range(count):
+                a, b = self.rng.sample(population, 2) if len(population) >= 2 else (population[0], population[0])
+                chosen.append(a if key_fn(a) >= key_fn(b) else b)
+            return chosen
+        return crowded_tournament_select(population, count, rng=self.rng)
+
+    def _select_survivors(self, combined: List[Individual]) -> List[Individual]:
+        if self.cfg.selection_mode == "scalar":
+            beta = self.cfg.scalar_beta
+            ordered = sorted(
+                combined,
+                key=lambda ind: (scalar_reward(ind, beta), ind.objectives.progress_score),
+                reverse=True,
+            )
+            return ordered[: self.cfg.population_size]
+        return environmental_selection(combined, self.cfg.population_size)
 
     # ---------------- 主流程 ----------------
     def initialize(self, seeds: Sequence[WorkflowConfig]) -> List[Individual]:
@@ -336,18 +412,28 @@ class EvolutionEngine:
         return population
 
     def _make_offspring(self, population: List[Individual]) -> List[Individual]:
-        fronts = fast_non_dominated_sort(population)
-        for f in fronts:
-            assign_crowding_distance(f)
+        if self.cfg.selection_mode == "nsga2":
+            fronts = fast_non_dominated_sort(population)
+            for f in fronts:
+                assign_crowding_distance(f)
         offspring: List[Individual] = []
         target = self.cfg.population_size
         slots = 0
         while len(offspring) < target and slots < target * self.cfg.max_offspring_attempts:
             slots += 1
-            p1, p2 = crowded_tournament_select(population, 2, rng=self.rng)
+            p1, p2 = self._select_parents(population, 2)
             candidates: List[Tuple[WorkflowConfig, str, str]] = []
-            if p1.workflow_id != p2.workflow_id and self.rng.random() < self.cfg.crossover_prob:
-                res = subgraph_crossover(p1.payload, p2.payload, rng=self.rng)
+            if (
+                self.cfg.crossover_mode != "none"
+                and p1.workflow_id != p2.workflow_id
+                and self.rng.random() < self.cfg.crossover_prob
+            ):
+                cx_fn = (
+                    subgraph_crossover
+                    if self.cfg.crossover_mode == "subgraph"
+                    else attribute_crossover
+                )
+                res = cx_fn(p1.payload, p2.payload, rng=self.rng)
                 if res.swapped:
                     tag = f"crossover{res.swapped} <- {p1.workflow_id} x {p2.workflow_id}"
                     candidates += [(res.child1, tag, p1.workflow_id), (res.child2, tag, p2.workflow_id)]
@@ -372,7 +458,7 @@ class EvolutionEngine:
         history = [self._stats(0, len(population), len(population))]
         for gen in range(1, self.cfg.generations + 1):
             offspring = self._make_offspring(population)
-            population = environmental_selection(population + offspring, self.cfg.population_size)
+            population = self._select_survivors(population + offspring)
             full_offspring = [ind for ind in offspring if ind.workflow_id not in self._aborted_ids]
             new_in_archive = self.archive.update(full_offspring)
             history.append(self._stats(gen, len(offspring), new_in_archive))

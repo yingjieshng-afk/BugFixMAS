@@ -41,3 +41,4 @@ pytest            # 在项目根目录运行
 - 修改 `src/interfaces/schema.py` 前请先沟通
 - 对接说明：[docs/integration_A_B.md](docs/integration_A_B.md)
 - 文献调研与创新性评估：[docs/literature_review_and_assessment.md](docs/literature_review_and_assessment.md)
+- 阶段成果整合与联调核对：[docs/team_progress_and_audit.md](docs/team_progress_and_audit.md)

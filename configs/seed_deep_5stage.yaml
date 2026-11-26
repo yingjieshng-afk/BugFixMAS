@@ -1,0 +1,123 @@
+schema_version: '0.1'
+workflow_id: wf_deep_5stage
+version: 1
+description: Deep 5-stage planning, localization, repair, self-review, and testing workflow
+nodes:
+- agent_id: plan_deep
+  role: planner
+  prompt_template: Decompose the GitHub issue into root-cause hypotheses and module search plan.
+  model_id: Qwen3-8B
+  backend: smolagents
+  tools:
+  - search_code
+  tool_permissions:
+  - read_only
+  max_tokens: 3072
+- agent_id: loc_deep
+  role: localizer
+  prompt_template: Execute the search plan across callers and callees to locate exact buggy lines and evidence.
+  model_id: Qwen3-8B
+  backend: smolagents
+  tools:
+  - search_code
+  - read_file
+  tool_permissions:
+  - read_only
+  max_tokens: 4096
+- agent_id: fix_deep
+  role: repair
+  prompt_template: Synthesize a comprehensive unified diff patch handling boundary conditions and type contracts.
+  model_id: DeepSeek-V4-Flash
+  backend: sweagent
+  tools:
+  - edit_file
+  - bash
+  tool_permissions:
+  - write_repo
+  max_tokens: 6144
+- agent_id: rev_deep
+  role: reviewer
+  prompt_template: Audit the candidate patch against downstream callers, edge cases, and regression risks.
+  model_id: DeepSeek-V4-Flash
+  backend: smolagents
+  tools:
+  - read_file
+  tool_permissions:
+  - read_only
+  max_tokens: 4096
+- agent_id: test_deep
+  role: tester
+  prompt_template: Execute targeted unit tests and related regression suites, summarizing failure diagnostics.
+  model_id: Qwen3-8B
+  backend: smolagents
+  tools:
+  - run_pytest
+  tool_permissions:
+  - exec_test
+  max_tokens: 4096
+edges:
+- source: plan_deep
+  target: loc_deep
+  data_key: search_plan
+  condition: null
+- source: loc_deep
+  target: fix_deep
+  data_key: localization_report
+  condition: null
+- source: fix_deep
+  target: rev_deep
+  data_key: candidate_patch
+  condition: null
+- source: rev_deep
+  target: test_deep
+  data_key: reviewed_patch
+  condition: null
+subgraphs:
+- subgraph_id: sg_loc_deep
+  subgraph_type: localization
+  node_ids:
+  - plan_deep
+  - loc_deep
+  internal_edges:
+  - source: plan_deep
+    target: loc_deep
+    data_key: search_plan
+    condition: null
+  input_interface:
+    port_name: issue_in
+    required_fields:
+    - issue_text
+    - repo_path
+    data_format: json
+  output_interface:
+    port_name: loc_out
+    required_fields:
+    - candidate_files
+    - evidence
+    data_format: json
+- subgraph_id: sg_fix_deep
+  subgraph_type: patch_generation
+  node_ids:
+  - fix_deep
+  - rev_deep
+  internal_edges:
+  - source: fix_deep
+    target: rev_deep
+    data_key: candidate_patch
+    condition: null
+  input_interface:
+    port_name: loc_in
+    required_fields:
+    - candidate_files
+    - evidence
+    data_format: json
+  output_interface:
+    port_name: patch_out
+    required_fields:
+    - diff_patch
+    data_format: json
+feedback_policy:
+  max_outer_retries: 3
+  route_on_compile_fail: repair
+  route_on_unit_test_fail: repair
+  route_on_regression_fail: reviewer

@@ -339,6 +339,73 @@ def subgraph_crossover(
     return CrossoverResult(c1, c2, swapped=(sg1_id, sg2_id))
 
 
+def attribute_crossover(
+    p1: WorkflowConfig,
+    p2: WorkflowConfig,
+    rng: Optional[random.Random] = None,
+) -> CrossoverResult:
+    """EvoMAS 基线交叉算子（用于对照/消融实验组 C、D、F）：
+
+    子代完整继承单一父代的通信拓扑（节点集合、边与子图结构不变），
+    仅在两个父代的相同 AgentRole 节点之间重组节点级属性（Prompt、模型、预算与兼容工具）。
+    """
+    rng = rng or random.Random()
+    p1_by_role: Dict[AgentRole, List[AgentNodeSpec]] = defaultdict(list)
+    p2_by_role: Dict[AgentRole, List[AgentNodeSpec]] = defaultdict(list)
+    for n in p1.nodes:
+        p1_by_role[n.role].append(n)
+    for n in p2.nodes:
+        p2_by_role[n.role].append(n)
+
+    shared_roles = [r for r in p1_by_role if r in p2_by_role]
+    if not shared_roles:
+        return CrossoverResult(
+            _copy(p1),
+            _copy(p2),
+            swapped=None,
+            rejected=["两个父代不存在相同角色的节点，无法执行属性级交叉"],
+        )
+
+    c1 = _copy(p1)
+    c2 = _copy(p2)
+    chosen_role = rng.choice(shared_roles)
+    swapped_roles: Set[str] = set()
+
+    def _recombine(child: WorkflowConfig, donor_map: Dict[AgentRole, List[AgentNodeSpec]]) -> None:
+        for node in child.nodes:
+            donors = donor_map.get(node.role)
+            if not donors:
+                continue
+            if node.role != chosen_role and rng.random() >= 0.5:
+                continue
+            donor = rng.choice(donors)
+            node.prompt_template = donor.prompt_template
+            node.model_id = donor.model_id
+            node.max_tokens = donor.max_tokens
+            node.backend = donor.backend
+            # 仅当工具权限完全一致时同步 tools，避免破坏 WRITE_REPO 唯一写隔离
+            if set(node.tool_permissions) == set(donor.tool_permissions):
+                node.tools = list(donor.tools)
+            swapped_roles.add(node.role.value)
+
+    _recombine(c1, p2_by_role)
+    _recombine(c2, p1_by_role)
+
+    next_ver = max(p1.version, p2.version) + 1
+    role_tag = ",".join(sorted(swapped_roles))
+    c1 = _build(
+        c1, c1.nodes, c1.edges, c1.subgraphs,
+        version=next_ver,
+        description=f"attr_crossover({p1.workflow_id} <- {p2.workflow_id}:{role_tag})",
+    )
+    c2 = _build(
+        c2, c2.nodes, c2.edges, c2.subgraphs,
+        version=next_ver,
+        description=f"attr_crossover({p2.workflow_id} <- {p1.workflow_id}:{role_tag})",
+    )
+    return CrossoverResult(c1, c2, swapped=("attr", role_tag))
+
+
 # =====================================================================
 # 4. 结构化反馈定向变异
 # =====================================================================

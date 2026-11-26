@@ -4,10 +4,10 @@
 *.key
 *.pem
 
-# 2. 庞大的数据集与本地克隆的 SWE-bench 仓库
-dataset/
-datasets/
-repos/
+# 2. 庞大的数据集与本地克隆的 SWE-bench 仓库（加前导 / 仅忽略根目录，放行 src/dataset/ 源码包）
+/dataset/
+/datasets/
+/repos/
 *.parquet
 *.tar.gz
 *.zip
