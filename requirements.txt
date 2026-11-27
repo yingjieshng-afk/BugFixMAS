@@ -3,6 +3,7 @@ pydantic>=2.6,<3
 PyYAML>=6.0
 pytest>=8.0
 
-# Agent 运行时（成员 B 侧，按实际使用补充版本）
-# deepseek_harness   # run_*.py 使用，目前非 pip 安装
-# smolagents
+# 成员 B 侧评测器与跨仓库测试辅助依赖（MultiAgentDAGEvaluator 仅依赖标准库 urllib + git worktree）
+packaging>=23.0
+requests>=2.31
+mpmath>=1.3
