@@ -29,12 +29,13 @@
 
 ## 二、成员 A 本轮收官升级内容
 
-1. **递进式三档防卡死 Prompt 变异（`src/evolution/operators.py`）**
-   - 针对同一失败阶段连续触发 `modify_prompt` 时原策略文本不变的问题，新增三档互补通用排错策略（`tier 1 → tier 2 → tier 3`），并在三档用尽或无实质变更时自动顺延尝试下一变异算子（如切换模型、插入审查节点、调整预算），彻底消除原地踏步克隆。
+1. **递进式三档防卡死 Prompt 变异 + 可选轻量 Meta-LLM 语义改写算子（`src/evolution/operators.py`）**
+   - 针对同一失败阶段连续触发 `modify_prompt` 时原策略文本不变的问题，新增三档互补通用排错策略（`tier 1 → tier 2 → tier 3`），并在三档用尽或无实质变更时自动顺延尝试下一变异算子（如切换模型、插入审查节点、调整预算），彻底消除原地踏步克隆；
+   - 新增可选的轻量语义改写器 `LLMPromptRewriter`（命令行 `--enable-meta-rewriter` 开启）：调用前后执行双重正则脱敏防单题路径/测试名泄漏，自动将改写消耗累计至 `EvolutionResult.meta_search_tokens` 纳入系统总账，遇到异常或重复自动回退确定性三档策略库。
 2. **跨格式仓库名归一化匹配（`src/evolution/selector.py`）**
    - 新增 `normalize_repo_name()`，同时兼容 SWE-bench（`sympy__sympy-20590`）与本地 F2P 任务（`requests__f2p_super_len`、`psf/requests`），确保训练集同仓库历史胜率加分在未见新题上精准生效。
-3. **算子真实改进率统计与未见测试集泛化评估（`src/evolution/generalization.py` + `scripts/run_experiment_groups.py`）**
-   - 实现 `analyze_operator_effectiveness()`（自动统计各交叉/变异算子支配父代率与入档存活率）与 `evaluate_heldout_generalization()`（内置训练/测试集重叠防泄漏拦截，一键对比自适应选流器与 3 种静态最优基线在未见新题上的表现，对应计划书实验组 E）。
+3. **算子真实改进率统计、Group A 单智能体基线与未见测试集泛化评估（`src/evolution/generalization.py` + `scripts/run_experiment_groups.py`）**
+   - 实现 `analyze_operator_effectiveness()`（自动统计各交叉/变异算子支配父代率与入档存活率）、`build_single_agent_baseline_workflow()`（实验组 A 单智能体合法基线）与 `evaluate_heldout_generalization()`（内置训练/测试集重叠防泄漏拦截，一键对比自适应选流器、静态最优基线与 Group A/B 在未见新题上的表现，对应计划书实验组 A/B/E/H）。
 
 ---
 
