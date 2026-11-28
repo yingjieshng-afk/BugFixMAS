@@ -27,6 +27,8 @@ class F2PTaskSpec:
     problem_statement: str = ""
     python_executable: str | None = None
     extra_relpaths: tuple[str, ...] = ()
+    base_commit: str = "HEAD"
+    test_patch: str = ""
 
 
 DEFAULT_F2P_TASKS: dict[str, F2PTaskSpec] = {
@@ -615,7 +617,32 @@ CROSS_REPO_5_TASK_IDS: list[str] = [
     "astropy__f2p_minversion",
 ]
 
+from src.dataset.swebench_historical_tasks import (
+    GENERALIZATION_TEST_10_IDS,
+    GENERALIZATION_TRAIN_10_IDS,
+    SWEBENCH_GOLD_PATCHES,
+    SWEBENCH_HISTORICAL_10_IDS,
+    SWEBENCH_HISTORICAL_SPECS_RAW,
+)
+
 CROSS_REPO_F2P_TASK_IDS: list[str] = list(DEFAULT_F2P_TASKS.keys())
+
+SWEBENCH_HISTORICAL_TASKS: dict[str, F2PTaskSpec] = {
+    item["task_id"]: F2PTaskSpec(
+        task_id=item["task_id"],
+        repo_name=item["repo_name"],
+        target_relpath=item["target_relpath"],
+        pytest_args=list(item["pytest_args"]),
+        bug_patch="",
+        anchor_hint=item.get("anchor_hint"),
+        problem_statement=item.get("problem_statement", ""),
+        python_executable=item.get("python_executable"),
+        extra_relpaths=tuple(item.get("extra_relpaths", ())),
+        base_commit=item["base_commit"],
+        test_patch=item["test_patch"],
+    )
+    for item in SWEBENCH_HISTORICAL_SPECS_RAW
+}
 
 
 class F2PPatchEvaluator:
@@ -628,7 +655,7 @@ class F2PPatchEvaluator:
         timeout_sec: int = 30,
     ) -> None:
         self.repos_dir = Path(repos_dir).resolve()
-        self.tasks = tasks or DEFAULT_F2P_TASKS
+        self.tasks = tasks or {**DEFAULT_F2P_TASKS, **SWEBENCH_HISTORICAL_TASKS}
         self.timeout_sec = timeout_sec
 
     def _worktree_env(self, wt_dir: Path) -> dict[str, str]:
@@ -723,26 +750,44 @@ class F2PPatchEvaluator:
         }
 
         try:
+            base_ref = getattr(spec, "base_commit", None) or "HEAD"
             subprocess.run(
-                ["git", "worktree", "add", "--detach", str(wt_dir), "HEAD"],
+                ["git", "worktree", "add", "--detach", str(wt_dir), base_ref],
                 cwd=repo_dir,
                 check=True,
                 capture_output=True,
                 text=True,
             )
 
-            bug_proc = subprocess.run(
-                ["git", "apply", "--whitespace=nowarn", "-"],
-                cwd=wt_dir,
-                input=spec.bug_patch,
-                capture_output=True,
-                text=True,
+            if (spec.bug_patch or "").strip():
+                bug_proc = subprocess.run(
+                    ["git", "apply", "--whitespace=nowarn", "-"],
+                    cwd=wt_dir,
+                    input=spec.bug_patch,
+                    capture_output=True,
+                    text=True,
+                )
+                if bug_proc.returncode != 0:
+                    raise RuntimeError(f"Bug injection failed for {task_id}: {bug_proc.stderr.strip()}")
+
+            test_patch = getattr(spec, "test_patch", "") or ""
+            if test_patch.strip():
+                tp_proc = subprocess.run(
+                    ["git", "apply", "--whitespace=nowarn", "-"],
+                    cwd=wt_dir,
+                    input=test_patch,
+                    capture_output=True,
+                    text=True,
+                )
+                if tp_proc.returncode != 0:
+                    raise RuntimeError(f"Test patch injection failed for {task_id}: {tp_proc.stderr.strip()}")
+
+            py_exec = self._resolve_python_executable(
+                wt_dir, spec.repo_name, spec.python_executable
             )
-            if bug_proc.returncode != 0:
-                raise RuntimeError(f"Bug injection failed for {task_id}: {bug_proc.stderr.strip()}")
 
             pre_rc, pre_out = self._run_pytest(
-                wt_dir, spec.pytest_args, spec.repo_name, python_executable=spec.python_executable
+                wt_dir, spec.pytest_args, spec.repo_name, python_executable=py_exec
             )
             diag["precheck_failed"] = pre_rc != 0
             if pre_rc == 0:
@@ -777,9 +822,6 @@ class F2PPatchEvaluator:
                 ), diag
             diag["patch_applied"] = True
 
-            py_exec = self._resolve_python_executable(
-                wt_dir, spec.repo_name, spec.python_executable
-            )
             compile_targets = list(
                 dict.fromkeys([spec.target_relpath, *(getattr(spec, "extra_relpaths", ()) or ())])
             )
@@ -799,7 +841,7 @@ class F2PPatchEvaluator:
             diag["compile_passed"] = True
 
             post_rc, post_out = self._run_pytest(
-                wt_dir, spec.pytest_args, spec.repo_name, python_executable=spec.python_executable
+                wt_dir, spec.pytest_args, spec.repo_name, python_executable=py_exec
             )
             diag["postcheck_passed"] = post_rc == 0
             if post_rc == 0:
