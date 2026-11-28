@@ -11,17 +11,24 @@
 
 ```
 src/
-  interfaces/schema.py   # 工作流编码 + A/B 联调数据结构（EvaluationResult / MutationFeedback）
-  evolution/
-    nsga2.py             # NSGA-II 算子
-    archive.py           # Pareto 外部档案
-    operators.py         # 子图接口检查 / 功能子图交叉 / 反馈定向变异
-    engine.py            # 进化主循环 EvolutionEngine
-    selector.py          # 自适应工作流选择器 WorkflowSelector
-  evaluation/            # 成员 B：SWE-bench 评测与证据提取
-configs/                 # 工作流 YAML 配置
-docs/                    # 设计与对接文档
-tests/                   # 单元测试
+  interfaces/schema.py             # 工作流 DAG 编码 + A/B 联调契约（EvaluationResult / MutationFeedback）
+  evolution/                       # 成员 A：多目标进化搜索与自适应选流
+    nsga2.py                       # NSGA-II 快速非支配排序与拥挤度算子
+    archive.py                     # 固定容量 Pareto 外部档案
+    operators.py                   # 子图端口契约检查 / 功能子图交叉 / 递进式反馈定向变异
+    engine.py                      # 进化主循环 EvolutionEngine（支持消融实验组配置与两阶段早停）
+    selector.py                    # 基于缺陷特征的自适应工作流选择器 WorkflowSelector
+    metrics.py                     # 2D 超体积（Hypervolume）、消融汇总表与原生 SVG 演化图生成
+    generalization.py              # 算子真实改进率分析与未见测试集泛化对比评估（防数据泄漏）
+  dataset/
+    f2p_patch_evaluator.py         # 成员 B：跨仓库 20 题真实 Git Worktree 隔离 F2P 补丁评测器
+  evaluation/                      # 成员 B：真实多智能体 DAG 调度与故障归因
+    dag_llm_evaluator.py           # 按拓扑序执行 WorkflowConfig 的多 Agent LLM 评测器
+    feedback_provider.py           # 拓扑感知的测试失败归因与结构化变异建议生成
+configs/                           # 异构种子工作流库（2/4/5 阶段 YAML 配置）
+scripts/                           # 端到端闭环验证与多组消融实验运行脚本
+docs/                              # 架构设计、文献综述、联调契约与阶段交接文档
+tests/                             # 单元测试与集成测试套件
 ```
 
 ## 快速开始

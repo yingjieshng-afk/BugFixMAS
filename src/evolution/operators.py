@@ -435,22 +435,54 @@ def sanitize_feedback_rationale(text: str) -> str:
     return cleaned.strip()
 
 
-def derive_general_guideline(role: AgentRole, evidence: Optional[FailureEvidence]) -> str:
-    """将单次失败阶段转化为跨任务可迁移的通用排错准则（避免注入具体报错值或文件名）"""
+_STAGE_STRATEGY_TIERS: Dict[str, Tuple[str, ...]] = {
+    "patch_apply": (
+        "Verify exact context lines, indentation, and unified diff headers against the current file before emitting a patch.",
+        "Emit minimal single-responsibility edit blocks copying verbatim surrounding lines without line-number prefixes.",
+        "Split multi-hunk edits into isolated, non-overlapping OLD/NEW blocks anchored on unique function signatures.",
+    ),
+    "compile": (
+        "Check syntax validity, symbol imports, and caller/callee signatures before finalizing edits.",
+        "Audit bracket/indentation balance and verify every referenced helper or constant is defined in scope.",
+        "Preserve existing function parameter defaults and return types to maintain module import compatibility.",
+    ),
+    "unit_test_localizer": (
+        "Trace failure symptoms to root-cause definitions and inspect boundary branches in related helpers.",
+        "Cross-check caller-to-callee data flow across coupled functions and configuration loaders.",
+        "Identify all co-dependent functions sharing state or invariants before narrowing edit lines.",
+    ),
+    "unit_test_default": (
+        "Inspect boundary conditions, off-by-one/null/type edge cases, and general specification logic rather than overfitting to a single example.",
+        "Trace intermediate state transformations step-by-step and verify invariants for empty, singleton, and multi-element inputs.",
+        "Check coupled helper functions in the same or imported modules so state updates remain consistent end-to-end.",
+    ),
+    "regression_test": (
+        "Check downstream callers and shared utilities to preserve existing behavior and avoid unintended side effects.",
+        "Guard new conditional branches conservatively so legacy code paths keep identical outputs.",
+        "Verify backward compatibility of return types, exception types, and default arguments across callers.",
+    ),
+    "timeout": (
+        "Avoid unbounded loops or broad repository scans; keep searches and test execution scoped to relevant modules.",
+        "Check loop termination conditions and recursion base cases, and keep generated explanations concise.",
+        "Eliminate redundant repeated traversals and bound output strictly to the required edit blocks.",
+    ),
+    "other": (
+        "Keep modifications minimal, cohesive, and aligned with repository conventions.",
+        "Re-verify assumptions against surrounding code context and handle unexpected None or type mismatches.",
+        "Prefer surgical fixes at the root cause over broad refactoring.",
+    ),
+}
+
+
+def derive_general_guideline(role: AgentRole, evidence: Optional[FailureEvidence], tier: int = 0) -> str:
+    """将单次失败阶段转化为跨任务可迁移的递进式通用排错准则（支持多轮演化递进，避免原地重复）"""
     stage = evidence.stage if evidence is not None else "other"
-    if stage == "patch_apply":
-        return "Verify exact context lines, indentation, and unified diff headers against the current file before emitting a patch."
-    if stage == "compile":
-        return "Check syntax validity, symbol imports, and caller/callee signatures before finalizing edits."
     if stage == "unit_test":
-        if role == AgentRole.LOCALIZER:
-            return "Trace failure symptoms to root-cause definitions and inspect boundary branches in related helpers."
-        return "Inspect boundary conditions, off-by-one/null/type edge cases, and general specification logic rather than overfitting to a single example."
-    if stage == "regression_test":
-        return "Check downstream callers and shared utilities to preserve existing behavior and avoid unintended side effects."
-    if stage == "timeout":
-        return "Avoid unbounded loops or broad repository scans; keep searches and test execution scoped to relevant modules."
-    return "Keep modifications minimal, cohesive, and aligned with repository conventions."
+        key = "unit_test_localizer" if role == AgentRole.LOCALIZER else "unit_test_default"
+    else:
+        key = stage if stage in _STAGE_STRATEGY_TIERS else "other"
+    tiers = _STAGE_STRATEGY_TIERS[key]
+    return tiers[min(max(tier, 0), len(tiers) - 1)]
 
 
 @dataclass
@@ -520,6 +552,7 @@ class FeedbackMutator:
             self.rng.shuffle(mtypes)
             self.rng.shuffle(targets)
 
+        base_snapshot = wf.model_dump(mode="json", exclude={"workflow_id", "version", "description"})
         for mtype in mtypes:
             for target in targets:
                 try:
@@ -527,6 +560,10 @@ class FeedbackMutator:
                 except (OperatorError, ValidationError) as exc:
                     msg = "; ".join(_validation_reasons(exc)) if isinstance(exc, ValidationError) else str(exc)
                     skipped.append(f"{mtype.value}@{target}: {msg}")
+                    continue
+                new_snapshot = new_wf.model_dump(mode="json", exclude={"workflow_id", "version", "description"})
+                if new_snapshot == base_snapshot:
+                    skipped.append(f"{mtype.value}@{target}: 未产生实质结构或属性变更，自动顺延下一候选")
                     continue
                 new_wf = new_wf.model_copy(update={"version": wf.version + 1})
                 return MutationOutcome(new_wf, MutationRecord(mtype, target, detail), skipped)
@@ -554,15 +591,29 @@ class FeedbackMutator:
     def _modify_prompt(self, wf, target, feedback, evidence):
         new = _copy(wf)
         node = self._node(new, target)
-        base = node.prompt_template.split(FEEDBACK_MARKER)[0]  # 只保留一段反馈，防止 Prompt 无限膨胀
+        parts = node.prompt_template.split(FEEDBACK_MARKER, 1)
+        base = parts[0]  # 只保留一段反馈，防止 Prompt 无限膨胀
+        existing_fb = parts[1] if len(parts) > 1 else ""
+
+        # 若该节点已注入过当前失败阶段的某档策略，严格单调递进到下一档（1 -> 2 -> 3）；全部档位用尽后交由后续候选变异算子接手
+        current_max_tier = -1
+        for tier_idx in range(3):
+            if derive_general_guideline(node.role, evidence, tier=tier_idx) in existing_fb:
+                current_max_tier = tier_idx
+        next_tier_idx = current_max_tier + 1
+        if next_tier_idx >= 3:
+            raise OperatorError("该失败阶段的递进式 Prompt 策略档位已用尽")
+        chosen_guideline = derive_general_guideline(node.role, evidence, tier=next_tier_idx)
+        chosen_tier = next_tier_idx + 1
+
         lines = [
-            f"- Strategy: {derive_general_guideline(node.role, evidence)}",
+            f"- Strategy: [tier {chosen_tier}] {chosen_guideline}",
             f"- Focus: {sanitize_feedback_rationale(feedback.rationale)}",
         ]
         if evidence is not None:
             lines.append(f"- Failure pattern: {evidence.stage}/{evidence.category}")
         node.prompt_template = base + FEEDBACK_MARKER + "\n" + "\n".join(lines)
-        return _build(new, new.nodes, new.edges, new.subgraphs), f"prompt 注入通用策略 ({feedback.trigger_evidence_id})"
+        return _build(new, new.nodes, new.edges, new.subgraphs), f"prompt 注入第{chosen_tier}档通用策略 ({feedback.trigger_evidence_id})"
 
     def _change_model(self, wf, target, feedback, evidence):
         new = _copy(wf)

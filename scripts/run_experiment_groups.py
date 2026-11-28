@@ -15,6 +15,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from src.dataset.f2p_patch_evaluator import (
     CROSS_REPO_5_TASK_IDS,
     CROSS_REPO_F2P_TASK_IDS,
+    DEFAULT_F2P_TASKS,
     F2PPatchEvaluator,
 )
 from src.evaluation.dag_llm_evaluator import MultiAgentDAGEvaluator
@@ -24,6 +25,10 @@ from src.evolution.engine import (
     EvolutionEngine,
     load_seed_workflows,
     workflow_fingerprint,
+)
+from src.evolution.generalization import (
+    analyze_operator_effectiveness,
+    evaluate_heldout_generalization,
 )
 from src.evolution.metrics import render_pareto_front_svg, summarize_evolution_run
 from src.evolution.selector import DefectFeatures, WorkflowSelector
@@ -40,10 +45,23 @@ HARD_8_TASK_IDS: list[str] = [
     "astropy__f2p_state_context_coupled",
 ]
 
+
+def _build_balanced_train12() -> list[str]:
+    by_repo: dict[str, list[str]] = {}
+    for tid in CROSS_REPO_F2P_TASK_IDS:
+        repo = DEFAULT_F2P_TASKS[tid].repo_name
+        by_repo.setdefault(repo, []).append(tid)
+    selected: list[str] = []
+    for repo_tasks in by_repo.values():
+        selected.extend(repo_tasks[:3])
+    return selected
+
+
 SUITES: dict[str, list[str]] = {
     "hard8": HARD_8_TASK_IDS,
     "5": CROSS_REPO_5_TASK_IDS,
     "12": CROSS_REPO_F2P_TASK_IDS[:12],
+    "train12_balanced": _build_balanced_train12(),
     "20": CROSS_REPO_F2P_TASK_IDS,
 }
 
@@ -138,8 +156,8 @@ def run_selector_demo(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="BugFixMAS 计划书第 8 节正式消融实验组（Group C/D/G_rand/H）")
-    parser.add_argument("--suite", choices=["hard8", "5", "12", "20"], default="hard8")
+    parser = argparse.ArgumentParser(description="BugFixMAS 计划书第 8 节正式消融实验组（Group C/D/E/F/G_rand/H）")
+    parser.add_argument("--suite", choices=["hard8", "5", "12", "train12_balanced", "20"], default="hard8")
     parser.add_argument("--groups", nargs="+", choices=["C", "D", "E", "F", "G_rand", "H"], default=["C", "D", "G_rand", "H"])
     parser.add_argument("--pop-size", type=int, default=3)
     parser.add_argument("--generations", type=int, default=2)
@@ -148,6 +166,8 @@ def main() -> None:
     parser.add_argument("--max-rounds-cap", type=int, default=2)
     parser.add_argument("--token-heavy-threshold", type=float, default=2400.0)
     parser.add_argument("--ref-max-tokens", type=float, default=12000.0)
+    parser.add_argument("--eval-heldout", action="store_true", help="在剩余未见任务上评估 WorkflowSelector 泛化对比（实验组 E）")
+    parser.add_argument("--heldout-token-budget", type=float, default=None, help="未见测试集可选的统一 Token 预算约束")
     parser.add_argument("--no-shared-cache", action="store_true")
     parser.add_argument("--out-dir", type=str, default=None)
     args = parser.parse_args()
@@ -233,6 +253,7 @@ def main() -> None:
                 "seed": cfg.seed,
             },
             "audit": audit,
+            "operator_effectiveness": analyze_operator_effectiveness(res),
             "history": [asdict(h) for h in res.history],
             "lineage": res.lineage,
             "pareto_front": pareto_members,
@@ -246,6 +267,32 @@ def main() -> None:
         )
         if grp == "H" or (grp == args.groups[-1] and not selector_demos):
             selector_demos = run_selector_demo(res.archive, res.eval_cache, f2p, tasks)
+            if args.eval_heldout:
+                heldout_ids = [tid for tid in CROSS_REPO_F2P_TASK_IDS if tid not in set(tasks)]
+                if heldout_ids:
+                    heldout_features = [
+                        DefectFeatures(
+                            task_id=tid,
+                            issue_text=DEFAULT_F2P_TASKS[tid].problem_statement,
+                            repo=DEFAULT_F2P_TASKS[tid].repo_name,
+                            suspected_files=[
+                                DEFAULT_F2P_TASKS[tid].target_relpath,
+                                *DEFAULT_F2P_TASKS[tid].extra_relpaths,
+                            ],
+                            token_budget=args.heldout_token_budget,
+                        )
+                        for tid in heldout_ids
+                    ]
+                    heldout_report = evaluate_heldout_generalization(
+                        res.archive,
+                        evaluator,
+                        heldout_features,
+                        train_eval_history=res.eval_cache,
+                    )
+                    group_reports[grp]["heldout_generalization"] = heldout_report
+                    (out_dir / f"heldout_generalization_group_{grp}.json").write_text(
+                        json.dumps(heldout_report, ensure_ascii=False, indent=2), encoding="utf-8"
+                    )
 
     svg_path = render_pareto_front_svg(
         fronts_for_svg,

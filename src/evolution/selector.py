@@ -52,9 +52,31 @@ def estimate_difficulty(features: DefectFeatures) -> float:
     return round(0.4 * length_score + 0.35 * file_score + 0.25 * no_trace, 4)
 
 
+def normalize_repo_name(raw: str) -> str:
+    """统一归一化不同格式的仓库名/任务 ID，确保同仓库历史表现加分准确命中：
+
+    - SWE-bench 实例 ID: "sympy__sympy-12345" -> "sympy"
+    - 本地 F2P 任务 ID:  "requests__f2p_super_len" -> "requests"
+    - Owner/Repo 格式:   "psf/requests" 或 "sympy/sympy" -> "requests" / "sympy"
+    - 任务路径变体:      "requests/f2p_super_len" -> "requests"
+    """
+    s = (raw or "").strip().lower()
+    if not s:
+        return ""
+    if "__" in s:
+        return s.split("__", 1)[0]
+    if "/" in s:
+        parts = [p for p in s.split("/") if p]
+        if not parts:
+            return ""
+        if parts[-1].startswith(("f2p_", "bug_", "fix_")):
+            return parts[0]
+        return parts[-1]
+    return s.split("-", 1)[0]
+
+
 def _repo_of(task_id: str) -> str:
-    # SWE-bench 风格: "sympy__sympy-12345" -> "sympy/sympy"
-    return task_id.split("-")[0].replace("__", "/") if "__" in task_id else ""
+    return normalize_repo_name(task_id)
 
 
 class WorkflowSelector:
@@ -95,7 +117,7 @@ class WorkflowSelector:
         tokens = [m.objectives.avg_tokens for m in feasible]
         r_lo, r_hi = min(rates), max(rates)
         t_lo, t_hi = min(tokens), max(tokens)
-        repo = features.repo or _repo_of(features.task_id)
+        repo = normalize_repo_name(features.repo) if features.repo else _repo_of(features.task_id)
 
         ranking: List[Tuple[Individual, float]] = []
         for m in feasible:
