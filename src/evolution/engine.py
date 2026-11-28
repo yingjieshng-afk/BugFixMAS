@@ -258,6 +258,7 @@ class EvolutionResult:
     history: List[GenerationStats] = field(default_factory=list)
     lineage: Dict[str, str] = field(default_factory=dict)          # workflow_id -> 来源说明
     eval_cache: Dict[str, List[EvaluationResult]] = field(default_factory=dict)
+    meta_search_tokens: int = 0                                    # 可选 Meta-LLM 改写算子累计消耗 Token
 
 
 def workflow_fingerprint(wf: WorkflowConfig) -> str:
@@ -466,8 +467,12 @@ class EvolutionEngine:
                 logger.warning("第 %d 代未能产生新颖子代，提前停止", gen)
                 break
         return EvolutionResult(
-            archive=self.archive, population=population, history=history,
-            lineage=dict(self.lineage), eval_cache=dict(self._results),
+            archive=self.archive,
+            population=population,
+            history=history,
+            lineage=dict(self.lineage),
+            eval_cache=dict(self._results),
+            meta_search_tokens=int(getattr(self.mutator, "meta_tokens_used", 0)),
         )
 
     def _stats(self, gen: int, evaluated: int, new_in_archive: int) -> GenerationStats:

@@ -17,7 +17,58 @@ from src.evolution.archive import ParetoArchive
 from src.evolution.engine import Evaluator, EvolutionResult, scalar_reward
 from src.evolution.nsga2 import Individual, ObjectiveVector, dominates
 from src.evolution.selector import DefectFeatures, WorkflowSelector, normalize_repo_name
-from src.interfaces.schema import EvaluationResult
+from src.interfaces.schema import (
+    AgentNodeSpec,
+    AgentRole,
+    EvaluationResult,
+    FeedbackPolicy,
+    FunctionalSubgraphSpec,
+    SubgraphPortSpec,
+    SubgraphType,
+    ToolPermission,
+    WorkflowConfig,
+)
+
+
+def build_single_agent_baseline_workflow(
+    model_id: str = "Qwen3-8B",
+    max_tokens: int = 4096,
+) -> WorkflowConfig:
+    """构造计划书第 8 节实验组 A（Single-Agent 单智能体基线）合法工作流配置。
+
+    仅含单一修复节点（兼顾代码阅读与补丁生成，无定位/审查/测试分工与外层回流重试）。
+    """
+    return WorkflowConfig(
+        workflow_id="wf_single_agent_baseline",
+        version=1,
+        description="Group A: Single-Agent end-to-end bug repair baseline",
+        nodes=[
+            AgentNodeSpec(
+                agent_id="fix_single",
+                role=AgentRole.REPAIR,
+                model_id=model_id,
+                prompt_template=(
+                    "Inspect the failing issue and code directly, identify the root cause, "
+                    "and emit a minimal, cohesive fix patch."
+                ),
+                tools=["file_viewer", "code_editor"],
+                tool_permissions=[ToolPermission.READ_ONLY, ToolPermission.WRITE_REPO],
+                max_tokens=max_tokens,
+            )
+        ],
+        edges=[],
+        subgraphs=[
+            FunctionalSubgraphSpec(
+                subgraph_id="sg_fix",
+                subgraph_type=SubgraphType.PATCH_GENERATION,
+                node_ids=["fix_single"],
+                input_interface=SubgraphPortSpec(port_name="in_issue", required_fields=["issue"]),
+                output_interface=SubgraphPortSpec(port_name="out_patch", required_fields=["patch_diff"]),
+                internal_edges=[],
+            )
+        ],
+        feedback_policy=FeedbackPolicy(max_outer_retries=0),
+    )
 
 _PARENT_ID_RE = re.compile(r"\b[A-Za-z0-9_]+__g\d{4}\b")
 
@@ -103,12 +154,14 @@ def evaluate_heldout_generalization(
     heldout_features: Sequence[DefectFeatures],
     train_eval_history: Optional[Mapping[str, Sequence[EvaluationResult]]] = None,
     scalar_beta: float = 1e-5,
+    extra_baselines: Optional[Mapping[str, WorkflowConfig]] = None,
+    include_single_agent_baseline: bool = False,
 ) -> Dict[str, Any]:
-    """在未参与进化的独立验证/测试集上评估自适应工作流选择器的泛化效果（对应实验组 E / H）。
+    """在未参与进化的独立验证/测试集上评估自适应工作流选择器的泛化效果（对应实验组 A / B / E / H）。
 
     严格隔离原则：
     - WorkflowSelector 仅读取 train_eval_history 中的训练集历史统计，绝不读取 heldout_features 的评测结果；
-    - 自动缓存档案成员在各测试题上的评测结果，公平对比自适应选流与三种静态单工作流基线。
+    - 自动缓存各候选工作流在未见测试题上的评测结果，公平对比自适应选流、静态最优解及外部基线（如 Group A/B）。
     """
     members = archive.members
     if not members:
@@ -136,9 +189,20 @@ def evaluate_heldout_generalization(
 
     adaptive_picks = {f.task_id: selector.select(f) for f in heldout_features}
 
-    # 仅对至少被一种策略选中的档案工作流执行未见测试题评测，按 (workflow_id, task_id) 缓存
+    external_wfs: Dict[str, WorkflowConfig] = dict(extra_baselines or {})
+    if include_single_agent_baseline and "group_A_single_agent" not in external_wfs:
+        external_wfs["group_A_single_agent"] = build_single_agent_baseline_workflow()
+
+    # 仅对至少被一种策略选中的工作流执行未见测试题评测，按 (workflow_id, task_id) 缓存
     needed_by_wf: Dict[str, List[str]] = defaultdict(list)
-    ind_by_id = {m.workflow_id: m for m in members}
+    wf_lookup: Dict[str, WorkflowConfig] = {}
+    for m in members:
+        if m.payload is not None:
+            wf_lookup[m.workflow_id] = m.payload
+    for policy_key, ext_wf in external_wfs.items():
+        ext_id = f"__ext__{policy_key}__{ext_wf.workflow_id}"
+        wf_lookup[ext_id] = ext_wf
+
     for f in heldout_features:
         picked_ids = {
             adaptive_picks[f.task_id].individual.workflow_id,
@@ -146,14 +210,16 @@ def evaluate_heldout_generalization(
             best_eff_ind.workflow_id,
             best_scalar_ind.workflow_id,
         }
+        for policy_key, ext_wf in external_wfs.items():
+            picked_ids.add(f"__ext__{policy_key}__{ext_wf.workflow_id}")
         for wid in picked_ids:
             needed_by_wf[wid].append(f.task_id)
 
     heldout_cache: Dict[tuple[str, str], EvaluationResult] = {}
     for wid, tids in needed_by_wf.items():
-        wf_obj = ind_by_id[wid].payload
+        wf_obj = wf_lookup.get(wid)
         if wf_obj is None:
-            raise ValueError(f"档案个体 {wid} 未挂载 WorkflowConfig payload")
+            raise ValueError(f"工作流 {wid} 未挂载 WorkflowConfig payload")
         unique_tids = list(dict.fromkeys(tids))
         for res in evaluator.evaluate(wf_obj, unique_tids):
             heldout_cache[(wid, res.task_id)] = res
@@ -164,6 +230,7 @@ def evaluate_heldout_generalization(
         for f in heldout_features:
             wid = policy_fn(f)
             res = heldout_cache[(wid, f.task_id)]
+            display_wid = wf_lookup[wid].workflow_id if wid.startswith("__ext__") else wid
             repo = normalize_repo_name(f.repo or f.task_id) or "unknown"
             by_repo[repo]["total"] += 1
             by_repo[repo]["resolved"] += int(res.resolved)
@@ -172,7 +239,7 @@ def evaluate_heldout_generalization(
                 {
                     "task_id": f.task_id,
                     "repo": repo,
-                    "selected_workflow_id": wid,
+                    "selected_workflow_id": display_wid,
                     "resolved": res.resolved,
                     "total_tokens": res.token_usage.total_tokens,
                 }
@@ -204,6 +271,9 @@ def evaluate_heldout_generalization(
         "static_best_efficiency": _summarize_policy(lambda f: best_eff_ind.workflow_id),
         "static_best_scalar": _summarize_policy(lambda f: best_scalar_ind.workflow_id),
     }
+    for policy_key, ext_wf in external_wfs.items():
+        ext_id = f"__ext__{policy_key}__{ext_wf.workflow_id}"
+        policies[policy_key] = _summarize_policy(lambda f, _eid=ext_id: _eid)
     return {
         "num_heldout_tasks": len(heldout_features),
         "policies": policies,

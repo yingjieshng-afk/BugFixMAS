@@ -6,10 +6,11 @@ from src.evolution.archive import ParetoArchive
 from src.evolution.engine import EngineConfig, EvolutionEngine, load_seed_workflows
 from src.evolution.generalization import (
     analyze_operator_effectiveness,
+    build_single_agent_baseline_workflow,
     evaluate_heldout_generalization,
 )
 from src.evolution.nsga2 import Individual, ObjectiveVector
-from src.evolution.operators import FEEDBACK_MARKER, FeedbackMutator, MutationType
+from src.evolution.operators import FEEDBACK_MARKER, FeedbackMutator, LLMPromptRewriter, MutationType
 from src.evolution.selector import DefectFeatures, WorkflowSelector, normalize_repo_name
 from src.interfaces.schema import EvaluationResult, FailureEvidence, MutationFeedback, WorkflowConfig
 from tests.test_engine_selector import TASKS, MockEvaluator
@@ -133,6 +134,7 @@ def test_operator_effectiveness_and_heldout_generalization():
         MockEvaluator(),
         heldout,
         train_eval_history=evo_res.eval_cache,
+        include_single_agent_baseline=True,
     )
     assert gen_report["num_heldout_tasks"] == 2
     policies = gen_report["policies"]
@@ -141,6 +143,59 @@ def test_operator_effectiveness_and_heldout_generalization():
         "static_best_accuracy",
         "static_best_efficiency",
         "static_best_scalar",
+        "group_A_single_agent",
     }
     # 自适应选流应比全程死用最高开销模型更省 Token
     assert policies["adaptive_selector"]["avg_tokens"] <= policies["static_best_accuracy"]["avg_tokens"]
+
+
+def test_meta_llm_prompt_rewriter_sanitizes_and_tracks_tokens():
+    class FakeMetaClient:
+        def __init__(self):
+            self.calls = 0
+
+        def chat(self, messages, max_tokens=128):
+            self.calls += 1
+            # 故意在 LLM 返回中混入敏感路径与测试函数名，验证双重脱敏防泄漏
+            return {
+                "content": "Check edge types before mutating astropy/modeling/separable.py in test_separability on astropy__astropy-12907.",
+                "input_tokens": 85,
+                "output_tokens": 25,
+            }
+
+    wf = build_sample_workflow()
+    fake_client = FakeMetaClient()
+    rewriter = LLMPromptRewriter(fake_client)
+    mutator = FeedbackMutator(rng=random.Random(0), prompt_rewriter=rewriter)
+
+    ev = FailureEvidence(
+        evidence_id="ev_meta",
+        stage="unit_test",
+        category="assertion_failure",
+        message="AssertionError",
+    )
+    fb = MutationFeedback(
+        workflow_id=wf.workflow_id,
+        trigger_evidence_id="ev_meta",
+        target_candidates=["fix_1"],
+        mutation_type_candidates=["modify_prompt"],
+        rationale="failed test_separability in src/requests/utils.py",
+        confidence=0.9,
+    )
+    out = mutator.mutate(wf, fb, ev)
+    assert out.applied is not None and out.applied.mutation_type == MutationType.MODIFY_PROMPT
+    prompt = next(n for n in out.workflow.nodes if n.agent_id == "fix_1").prompt_template
+    assert "[meta-llm]" in prompt
+    assert "separable.py" not in prompt
+    assert "test_separability" not in prompt
+    assert "astropy__astropy-12907" not in prompt
+    assert mutator.meta_tokens_used == 110
+
+    # 验证重复返回同一句时自动降级到确定性 tier 1，不会死循环
+    out2 = mutator.mutate(out.workflow, fb.model_copy(update={"workflow_id": out.workflow.workflow_id}), ev)
+    prompt2 = next(n for n in out2.workflow.nodes if n.agent_id == "fix_1").prompt_template
+    assert "[tier 1]" in prompt2
+
+    # 验证 Single-Agent 基线工作流结构合法
+    sa_wf = build_single_agent_baseline_workflow()
+    assert len(sa_wf.nodes) == 1 and sa_wf.edges == []

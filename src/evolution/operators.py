@@ -15,7 +15,7 @@ import re
 from collections import defaultdict
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Dict, List, Optional, Sequence, Set, Tuple
+from typing import Any, Dict, List, Optional, Protocol, Sequence, Set, Tuple
 
 from pydantic import ValidationError
 
@@ -424,7 +424,7 @@ FEEDBACK_MARKER = "\n\n[Structured feedback]"
 
 _FILE_PATH_RE = re.compile(r"[\w./\\-]+\.(?:py|js|ts|java|cpp|c|go|rs)(?::\d+)?")
 _TEST_IDENT_RE = re.compile(r"\b(?:Test\w+::)?test_[A-Za-z0-9_]+\b")
-_ISSUE_ID_RE = re.compile(r"\b\w+__\w+-\d+\b")
+_ISSUE_ID_RE = re.compile(r"\b\w+__(?:\w+-\d+|f2p_\w+)\b")
 
 
 def sanitize_feedback_rationale(text: str) -> str:
@@ -485,6 +485,68 @@ def derive_general_guideline(role: AgentRole, evidence: Optional[FailureEvidence
     return tiers[min(max(tier, 0), len(tiers) - 1)]
 
 
+class PromptRewriter(Protocol):
+    """可选的轻量 Meta-LLM 语义策略改写协议（计划书 5.2 节）。
+
+    输入输出均须脱敏，返回 (跨任务通用修复策略单句, 本次消耗总 Token 数)。
+    """
+
+    def rewrite(
+        self,
+        base_prompt: str,
+        role: AgentRole,
+        sanitized_rationale: str,
+        evidence: Optional[FailureEvidence],
+        existing_feedback: str,
+    ) -> Tuple[str, int]:
+        ...
+
+
+class LLMPromptRewriter:
+    """基于轻量 LLMClient.chat(...) 的跨任务防泄漏语义提示词改写器。
+
+    兼容任何提供 `chat(messages=[...], max_tokens=...) -> dict` 的客户端（含成员 B 的 LLMClient），
+    在调用前后执行双重正则脱敏，严禁泄露单题文件路径、测试函数名或 Issue 编号。
+    """
+
+    def __init__(self, llm_client: Any, max_tokens: int = 128) -> None:
+        self.llm_client = llm_client
+        self.max_tokens = max_tokens
+
+    def rewrite(
+        self,
+        base_prompt: str,
+        role: AgentRole,
+        sanitized_rationale: str,
+        evidence: Optional[FailureEvidence],
+        existing_feedback: str,
+    ) -> Tuple[str, int]:
+        stage = evidence.stage if evidence is not None else "other"
+        category = evidence.category if evidence is not None else "unknown"
+        meta_instruction = (
+            "You optimize reusable role instructions for a multi-agent software bug-repair workflow.\n"
+            f"Target agent role: {role.value}\n"
+            f"Observed failure stage/category: {stage}/{category}\n"
+            f"Sanitized failure summary: {sanitize_feedback_rationale(sanitized_rationale)}\n"
+            + (
+                f"Previously tried strategy (produce a DIFFERENT complementary angle): {existing_feedback.strip()[:240]}\n"
+                if existing_feedback.strip()
+                else ""
+            )
+            + "Write ONE concise, repository-agnostic debugging guideline sentence (<= 30 words). "
+            "Do NOT mention specific file paths, test names, function names, or numbers. Output ONLY the sentence."
+        )
+        resp = self.llm_client.chat(
+            messages=[{"role": "user", "content": meta_instruction}],
+            max_tokens=self.max_tokens,
+        )
+        raw_text = str((resp or {}).get("content") or "").strip().splitlines()
+        first_line = raw_text[0].strip(" -*\"'`") if raw_text else ""
+        cleaned = sanitize_feedback_rationale(first_line)[:220].strip()
+        used_tokens = int((resp or {}).get("input_tokens", 0) or 0) + int((resp or {}).get("output_tokens", 0) or 0)
+        return cleaned, used_tokens
+
+
 @dataclass
 class MutationRecord:
     mutation_type: MutationType
@@ -504,7 +566,7 @@ class FeedbackMutator:
 
     按 feedback.mutation_type_candidates 的顺序 × target_candidates 的顺序依次尝试，
     应用第一个合法的变异。confidence 低于 exploration_threshold 时，以一定概率
-    打乱候选顺序做探索，避免被低置信度建议锁死。
+    打乱候选顺序做探索，避免被低置信度建议锁死。支持可选的轻量 Meta-LLM 语义改写器。
     """
 
     def __init__(
@@ -515,6 +577,7 @@ class FeedbackMutator:
         max_tokens: int = 32768,
         exploration_threshold: float = 0.3,
         rng: Optional[random.Random] = None,
+        prompt_rewriter: Optional[PromptRewriter] = None,
     ) -> None:
         self.model_pool = list(model_pool)
         self.budget_factor = budget_factor
@@ -522,6 +585,8 @@ class FeedbackMutator:
         self.max_tokens = max_tokens
         self.exploration_threshold = exploration_threshold
         self.rng = rng or random.Random()
+        self.prompt_rewriter = prompt_rewriter
+        self.meta_tokens_used: int = 0
 
     # ---------------- 入口 ----------------
     def mutate(
@@ -594,26 +659,42 @@ class FeedbackMutator:
         parts = node.prompt_template.split(FEEDBACK_MARKER, 1)
         base = parts[0]  # 只保留一段反馈，防止 Prompt 无限膨胀
         existing_fb = parts[1] if len(parts) > 1 else ""
+        clean_rationale = sanitize_feedback_rationale(feedback.rationale)
 
-        # 若该节点已注入过当前失败阶段的某档策略，严格单调递进到下一档（1 -> 2 -> 3）；全部档位用尽后交由后续候选变异算子接手
-        current_max_tier = -1
-        for tier_idx in range(3):
-            if derive_general_guideline(node.role, evidence, tier=tier_idx) in existing_fb:
-                current_max_tier = tier_idx
-        next_tier_idx = current_max_tier + 1
-        if next_tier_idx >= 3:
-            raise OperatorError("该失败阶段的递进式 Prompt 策略档位已用尽")
-        chosen_guideline = derive_general_guideline(node.role, evidence, tier=next_tier_idx)
-        chosen_tier = next_tier_idx + 1
+        chosen_guideline: Optional[str] = None
+        strategy_tag = ""
+        if self.prompt_rewriter is not None:
+            try:
+                rewritten, used_tok = self.prompt_rewriter.rewrite(
+                    base, node.role, clean_rationale, evidence, existing_fb
+                )
+                self.meta_tokens_used += max(0, int(used_tok))
+                if rewritten and rewritten not in existing_fb:
+                    chosen_guideline = rewritten
+                    strategy_tag = "meta-llm"
+            except Exception:
+                chosen_guideline = None
+
+        if chosen_guideline is None:
+            # 若未启用或改写未产出新文本，严格单调递进三档通用策略（1 -> 2 -> 3）；用尽后顺延下一变异算子
+            current_max_tier = -1
+            for tier_idx in range(3):
+                if derive_general_guideline(node.role, evidence, tier=tier_idx) in existing_fb:
+                    current_max_tier = tier_idx
+            next_tier_idx = current_max_tier + 1
+            if next_tier_idx >= 3:
+                raise OperatorError("该失败阶段的递进式 Prompt 策略档位已用尽")
+            chosen_guideline = derive_general_guideline(node.role, evidence, tier=next_tier_idx)
+            strategy_tag = f"tier {next_tier_idx + 1}"
 
         lines = [
-            f"- Strategy: [tier {chosen_tier}] {chosen_guideline}",
-            f"- Focus: {sanitize_feedback_rationale(feedback.rationale)}",
+            f"- Strategy: [{strategy_tag}] {chosen_guideline}",
+            f"- Focus: {clean_rationale}",
         ]
         if evidence is not None:
             lines.append(f"- Failure pattern: {evidence.stage}/{evidence.category}")
         node.prompt_template = base + FEEDBACK_MARKER + "\n" + "\n".join(lines)
-        return _build(new, new.nodes, new.edges, new.subgraphs), f"prompt 注入第{chosen_tier}档通用策略 ({feedback.trigger_evidence_id})"
+        return _build(new, new.nodes, new.edges, new.subgraphs), f"prompt 注入 [{strategy_tag}] 通用策略 ({feedback.trigger_evidence_id})"
 
     def _change_model(self, wf, target, feedback, evidence):
         new = _copy(wf)

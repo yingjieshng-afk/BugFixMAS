@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 import sys
 import time
 from dataclasses import asdict
@@ -18,7 +19,7 @@ from src.dataset.f2p_patch_evaluator import (
     DEFAULT_F2P_TASKS,
     F2PPatchEvaluator,
 )
-from src.evaluation.dag_llm_evaluator import MultiAgentDAGEvaluator
+from src.evaluation.dag_llm_evaluator import LLMClient, MultiAgentDAGEvaluator
 from src.evaluation.feedback_provider import AttributedFeedbackProvider
 from src.evolution.engine import (
     EngineConfig,
@@ -28,9 +29,11 @@ from src.evolution.engine import (
 )
 from src.evolution.generalization import (
     analyze_operator_effectiveness,
+    build_single_agent_baseline_workflow,
     evaluate_heldout_generalization,
 )
 from src.evolution.metrics import render_pareto_front_svg, summarize_evolution_run
+from src.evolution.operators import FeedbackMutator, LLMPromptRewriter
 from src.evolution.selector import DefectFeatures, WorkflowSelector
 from src.interfaces.schema import EvaluationResult, WorkflowConfig
 
@@ -166,8 +169,9 @@ def main() -> None:
     parser.add_argument("--max-rounds-cap", type=int, default=2)
     parser.add_argument("--token-heavy-threshold", type=float, default=2400.0)
     parser.add_argument("--ref-max-tokens", type=float, default=12000.0)
-    parser.add_argument("--eval-heldout", action="store_true", help="在剩余未见任务上评估 WorkflowSelector 泛化对比（实验组 E）")
+    parser.add_argument("--eval-heldout", action="store_true", help="在剩余未见任务上评估 WorkflowSelector 与 Group A/B 泛化对比")
     parser.add_argument("--heldout-token-budget", type=float, default=None, help="未见测试集可选的统一 Token 预算约束")
+    parser.add_argument("--enable-meta-rewriter", action="store_true", help="启用可选的轻量 Meta-LLM 语义提示词改写算子")
     parser.add_argument("--no-shared-cache", action="store_true")
     parser.add_argument("--out-dir", type=str, default=None)
     args = parser.parse_args()
@@ -200,18 +204,25 @@ def main() -> None:
             seed=args.seed,
         )
         fb_provider = AttributedFeedbackProvider(token_heavy_threshold=args.token_heavy_threshold)
+        rewriter = (
+            LLMPromptRewriter(base_eval.llm_client or LLMClient())
+            if args.enable_meta_rewriter
+            else None
+        )
+        mutator = FeedbackMutator(rng=random.Random(args.seed), prompt_rewriter=rewriter)
         engine = EvolutionEngine(
             evaluator=evaluator,
             task_ids=tasks,
             config=cfg,
             feedback_provider=fb_provider,
+            mutator=mutator,
         )
         res = engine.run(seeds)
         elapsed = round(time.time() - t0, 2)
 
         audit = summarize_evolution_run(
             res,
-            meta_search_tokens=0,
+            meta_search_tokens=res.meta_search_tokens,
             ref_max_tokens=args.ref_max_tokens,
         )
         fronts_for_svg[f"Group {grp}"] = list(res.archive.members)
@@ -283,11 +294,18 @@ def main() -> None:
                         )
                         for tid in heldout_ids
                     ]
+                    extra_baselines = {
+                        "group_A_single_agent": build_single_agent_baseline_workflow(),
+                    }
+                    baseline_4_path = PROJECT_ROOT / "configs" / "baseline_4stage.yaml"
+                    if baseline_4_path.exists():
+                        extra_baselines["group_B_static_4stage"] = WorkflowConfig.load_yaml(baseline_4_path)
                     heldout_report = evaluate_heldout_generalization(
                         res.archive,
                         evaluator,
                         heldout_features,
                         train_eval_history=res.eval_cache,
+                        extra_baselines=extra_baselines,
                     )
                     group_reports[grp]["heldout_generalization"] = heldout_report
                     (out_dir / f"heldout_generalization_group_{grp}.json").write_text(
