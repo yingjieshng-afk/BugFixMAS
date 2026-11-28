@@ -1,0 +1,37 @@
+[
+  {
+    "workflow_id": "wf_minimal_2stage__g0024",
+    "resolved_rate": 0.7,
+    "progress_score": 0.78,
+    "avg_tokens": 4721.6,
+    "crowding_distance": null
+  },
+  {
+    "workflow_id": "wf_minimal_2stage__g0019",
+    "resolved_rate": 0.6,
+    "progress_score": 0.72,
+    "avg_tokens": 4097.5,
+    "crowding_distance": 0.8380790897116112
+  },
+  {
+    "workflow_id": "wf_minimal_2stage__g0013",
+    "resolved_rate": 0.5,
+    "progress_score": 0.635,
+    "avg_tokens": 3515.3,
+    "crowding_distance": 1.2734368431378043
+  },
+  {
+    "workflow_id": "wf_single_agent__g0006",
+    "resolved_rate": 0.4,
+    "progress_score": 0.44,
+    "avg_tokens": 1337.8,
+    "crowding_distance": 1.161920910288389
+  },
+  {
+    "workflow_id": "wf_single_agent__g0001",
+    "resolved_rate": 0.3,
+    "progress_score": 0.38,
+    "avg_tokens": 1153.5,
+    "crowding_distance": null
+  }
+]

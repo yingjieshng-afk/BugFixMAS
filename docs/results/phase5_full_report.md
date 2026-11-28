@@ -102,4 +102,25 @@ python scripts/run_phase5_experiments.py --step smoke_hist
 
 # 3. 复现第 2 / 3 / 4 步实验（若本地存在 outputs/phase5_eval_cache.json 则自动复用持久化缓存）
 python scripts/run_phase5_experiments.py --step all
+
+# 4. 复现第 5 步：10 道官方 SWE-bench Lite 历史真题大种群多代四组对照（C / D / H / H_meta，pop=6, gen=3）
+python scripts/run_phase5_experiments.py --step step5_scaleup
 ```
+
+---
+
+## 六、第 5 步扩充实验：官方历史真题大种群多代四组消融与 Meta-LLM 语义改写验证（`pop=6, gen=3`）
+
+在 10 道官方 SWE-bench Lite 历史 `base_commit` 真题上，将初始种子扩充为全部 5 类代表拓扑（`wf_single_agent`、`wf_minimal_2stage`、`wf_repair_baseline`、`wf_deep_5stage`、`wf_flagship_max`），放大种群与代数至 **`pop_size=6, generations=3`**，开启两阶段冒烟早停（`smoke_test_size=4, smoke_min_progress=0.42`）与三梯队异构模型池，同台对比 **`Group C`、`Group D`、`Group H`、`Group H_meta`（启用 `LLMPromptRewriter`）**：
+
+| 组别 / 基线 | 核心机制 (`sel / xover / mut`) | 部署前沿超体积 (`deployed_HV`) ↑ | 前沿解数 | **最高修复率 ↑** | 最低均耗 ↓ | 执行 Token | 元搜索 Token | 核心结论 |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| `Group A` | 单智能体静态基线 | — | 1 | `30.0%` (3/10) | `1153.5` | — | 0 | 极低成本锚点，复杂历史题封顶 30% |
+| `Group B-4 / B-5` | 手工 4 阶段 / 5 阶段静态流 | — | 1 | `30.0%` / `20.0%` | `4382.4` / `7541.2` | — | 0 | 静态重型流水线噪声累积，5 阶段反降至 20% |
+| `Seed_FlagshipMax` | `qwen-max` 旗舰静态种子 | — | 1 | `40.0%` (4/10) | `4470.9` | — | 0 | 单靠堆叠旗舰模型封顶 40% |
+| **`Group C`** | `scalar / attribute / tier` | `0.3974` | `1` | `50.0%` (5/10) | `2462.5` | `533,030` | `0` | 标量奖励强行塌缩至单点，丢失高精与极简两端 |
+| **`Group D`** | `nsga2 / attribute / tier` | **`0.4843`** *(+21.9% vs C)* | `4` | `60.0%` (6/10) | **`1145.0`** | `758,677` | `0` | 放大种群后彻底拉开 NSGA-II 相对标量基线优势 |
+| **`Group H`** | `nsga2 / subgraph / tier` | **`0.5719`** *(+43.9% vs C, +18.1% vs D)* | `3` | **`70.0%` (7/10)** | `1153.5` | **`727,872`** | `0` | **全场最高 HV！`g0023` 以纯轻量模型斩获 `70% @ 3526.2 tok`（较 4 阶段流 `+40pp` 且省 `-19.5%` Token）** |
+| **`Group H_meta`** | `nsga2 / subgraph / meta-llm` | **`0.5572`** *(+40.2% vs C)* | **`5`** | **`70.0%` (7/10)** | `1153.5` | `770,076` | **`608`** | **仅耗 `608` 元搜索 Token（占比 `<0.08%`）即演化出 `30%→40%→50%→60%→70%` 五级满阶梯前沿，`guided_mutation` 提准率升至 `40.0%`** |
+
+- **原始数据与矢量图**：[`step5_hist_scaleup_summary.json`](./phase5_step5_hist_scaleup/step5_hist_scaleup_summary.json)、[`pareto_swebench_scaleup_C_D_H_Hmeta.svg`](./phase5_step5_hist_scaleup/pareto_swebench_scaleup_C_D_H_Hmeta.svg)。

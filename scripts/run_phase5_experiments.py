@@ -28,7 +28,7 @@ from src.dataset.swebench_historical_tasks import (
     SWEBENCH_GOLD_PATCHES,
     SWEBENCH_HISTORICAL_10_IDS,
 )
-from src.evaluation.dag_llm_evaluator import MultiAgentDAGEvaluator
+from src.evaluation.dag_llm_evaluator import LLMClient, MultiAgentDAGEvaluator
 from src.evaluation.feedback_provider import AttributedFeedbackProvider
 from src.evolution.engine import (
     EngineConfig,
@@ -37,6 +37,7 @@ from src.evolution.engine import (
     scalar_reward,
     workflow_fingerprint,
 )
+from src.evolution.generalization import analyze_operator_effectiveness
 from src.evolution.metrics import (
     compute_hypervolume_2d,
     evaluate_pareto_front,
@@ -44,7 +45,7 @@ from src.evolution.metrics import (
     summarize_evolution_run,
 )
 from src.evolution.nsga2 import Individual, ObjectiveVector
-from src.evolution.operators import FeedbackMutator
+from src.evolution.operators import FeedbackMutator, LLMPromptRewriter
 from src.evolution.selector import DefectFeatures, WorkflowSelector
 from src.interfaces.schema import (
     AgentNodeSpec,
@@ -249,28 +250,36 @@ class PersistentDiskCacheEvaluator:
 
     @staticmethod
     def _is_transient_api_error(res: EvaluationResult) -> bool:
-        if res.resolved or res.token_usage.total_tokens > 0:
+        if res.resolved:
             return False
         return any(ev.category == "error" for ev in (res.failure_evidence or []))
 
     def evaluate(self, wf: WorkflowConfig, task_ids: Sequence[str]) -> list[EvaluationResult]:
         fp = workflow_fingerprint(wf)
         missing = [tid for tid in task_ids if self._key(fp, tid) not in self._store]
+        transient_map: dict[str, EvaluationResult] = {}
         if missing:
-            fresh = self.inner.evaluate(wf, missing)
-            dirty = False
-            transient_map: dict[str, EvaluationResult] = {}
-            for res in fresh:
+            for tid in missing:
+                res_one: EvaluationResult | None = None
+                for net_try in range(4):
+                    fresh = self.inner.evaluate(wf, [tid])
+                    res_one = fresh[0]
+                    if not self._is_transient_api_error(res_one):
+                        break
+                    if net_try < 3:
+                        wait_s = 6.0 * (net_try + 1)
+                        print(
+                            f"    [net-wait] 检测到瞬时网络/DNS异常 ({wf.workflow_id} on {tid})，等待 {wait_s:.0f}s 后重试 ({net_try + 1}/3)...",
+                            flush=True,
+                        )
+                        time.sleep(wait_s)
+                assert res_one is not None
                 self.misses += 1
-                if self._is_transient_api_error(res):
-                    transient_map[res.task_id] = res
+                if self._is_transient_api_error(res_one):
+                    transient_map[res_one.task_id] = res_one
                 else:
-                    self._store[self._key(fp, res.task_id)] = res.model_dump(mode="json")
-                    dirty = True
-            if dirty:
-                self._save()
-        else:
-            transient_map = {}
+                    self._store[self._key(fp, res_one.task_id)] = res_one.model_dump(mode="json")
+                    self._save()
 
         out: list[EvaluationResult] = []
         for tid in task_ids:
@@ -823,9 +832,244 @@ def run_step4_swebench_historical(
     return doc
 
 
+# =====================================================================
+# Step 5: 官方 SWE-bench 历史真题大种群多代进化 + Meta-LLM 语义改写四组对照
+# =====================================================================
+
+def run_step5_hist_scaleup(
+    f2p: F2PPatchEvaluator,
+    evaluator: PersistentDiskCacheEvaluator,
+    out_dir: Path,
+    *,
+    groups: Sequence[str] = ("C", "D", "H", "H_meta"),
+    pop_size: int = 6,
+    generations: int = 3,
+    smoke_test_size: int = 4,
+    smoke_min_progress: float = 0.42,
+    scalar_beta: float = 8e-5,
+    seed: int = 42,
+) -> dict[str, Any]:
+    print(
+        f"\n========== [STEP 5 SCALE-UP] 官方 SWE-bench 历史 10 题大种群多代进化 "
+        f"(groups={list(groups)}, pop={pop_size}, gen={generations}, smoke={smoke_test_size}@{smoke_min_progress}) ==========",
+        flush=True,
+    )
+    t0 = time.time()
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    yaml_seeds = {s.workflow_id: s for s in load_seed_workflows(PROJECT_ROOT / "configs")}
+    wf_single = build_single_agent_workflow()
+    wf_min2 = yaml_seeds["wf_minimal_2stage"]
+    wf_base4 = yaml_seeds["wf_repair_baseline"]
+    wf_deep5 = yaml_seeds["wf_deep_5stage"]
+    wf_max = build_flagship_max_workflow()
+    seeds = [wf_single, wf_min2, wf_base4, wf_deep5, wf_max]
+
+    tasks = SWEBENCH_HISTORICAL_10_IDS
+    meta_client = LLMClient(model_map=HETERO_MODEL_MAP)
+
+    baselines: dict[str, Any] = {}
+    for label, wf in [
+        ("Group_A_SingleAgent", wf_single),
+        ("Group_B_Minimal2Stage", wf_min2),
+        ("Group_B_Standard4Stage", wf_base4),
+        ("Group_B_Deep5Stage", wf_deep5),
+        ("Seed_FlagshipMax", wf_max),
+    ]:
+        baselines[label] = _summarize_results(evaluator.evaluate(wf, tasks))
+
+    groups_data: dict[str, Any] = {}
+    fronts_for_svg: dict[str, list[Individual]] = {
+        "Group A (Single-Agent)": [
+            Individual(
+                "Group_A",
+                ObjectiveVector(
+                    baselines["Group_A_SingleAgent"]["resolved_rate"],
+                    baselines["Group_A_SingleAgent"]["avg_tokens"],
+                ),
+            )
+        ],
+    }
+
+    for grp_idx, grp in enumerate(groups):
+        tg = time.time()
+        base_grp = "H" if grp == "H_meta" else grp
+        enable_meta = grp == "H_meta"
+        print(
+            f"\n--- [STEP 5 / Group {grp}] base={base_grp}, meta_rewriter={enable_meta}, "
+            f"pop={pop_size}, gen={generations} ---",
+            flush=True,
+        )
+        cfg = EngineConfig.for_experiment_group(
+            base_grp,  # type: ignore[arg-type]
+            population_size=pop_size,
+            generations=generations,
+            smoke_test_size=smoke_test_size,
+            smoke_min_progress=smoke_min_progress,
+            scalar_beta=scalar_beta,
+            seed=seed,
+        )
+        rewriter = LLMPromptRewriter(meta_client, max_tokens=200) if enable_meta else None
+        mutator = FeedbackMutator(
+            model_pool=HETERO_MODEL_POOL,
+            rng=random.Random(seed + 200 + grp_idx),
+            prompt_rewriter=rewriter,
+        )
+        engine = EvolutionEngine(
+            evaluator=evaluator,
+            task_ids=tasks,
+            config=cfg,
+            feedback_provider=AttributedFeedbackProvider(token_heavy_threshold=2800.0),
+            mutator=mutator,
+        )
+        res = engine.run(seeds)
+        audit = summarize_evolution_run(
+            res,
+            meta_search_tokens=res.meta_search_tokens,
+            ref_max_tokens=12000.0,
+        )
+        res.archive.save_json(out_dir / f"archive_hist_scaleup_{grp}.json")
+
+        pop_pf = evaluate_pareto_front(res.population, ref_max_tokens=12000.0)
+        best_scalar_ind = max(
+            list(res.population) + list(res.archive.members),
+            key=lambda i: scalar_reward(i, beta=cfg.scalar_beta),
+        )
+        deployed_front = [best_scalar_ind] if base_grp == "C" else list(res.archive.members)
+        deployed_pf = evaluate_pareto_front(deployed_front, ref_max_tokens=12000.0)
+
+        label_map = {
+            "C": "Group C (Scalar + AttrX)",
+            "D": "Group D (NSGA-II + AttrX)",
+            "H": "Group H (SubgraphX + TierMut)",
+            "H_meta": "Group H_meta (SubgraphX + MetaLLM)",
+        }
+        fronts_for_svg[label_map.get(grp, f"Group {grp}")] = deployed_front
+
+        archive_details: list[dict[str, Any]] = []
+        for ind in res.archive.members:
+            wf_m: WorkflowConfig = ind.payload
+            ev_m = evaluator.evaluate(wf_m, tasks)
+            archive_details.append(
+                {
+                    "workflow_id": ind.workflow_id,
+                    "resolved_rate": ind.objectives.resolved_rate,
+                    "progress_score": ind.objectives.progress_score,
+                    "avg_tokens": ind.objectives.avg_tokens,
+                    "lineage": res.lineage.get(ind.workflow_id, ""),
+                    "models": [
+                        f"{n.agent_id}:{n.role.value}->{HETERO_MODEL_MAP.get(n.model_id, n.model_id)}"
+                        for n in wf_m.nodes
+                    ],
+                    "summary": _summarize_results(ev_m),
+                }
+            )
+
+        groups_data[grp] = {
+            "group": grp,
+            "enable_meta_rewriter": enable_meta,
+            "elapsed_s": round(time.time() - tg, 2),
+            "engine_config": {
+                "selection_mode": cfg.selection_mode,
+                "crossover_mode": cfg.crossover_mode,
+                "mutation_mode": cfg.mutation_mode,
+                "population_size": pop_size,
+                "generations": generations,
+                "smoke_test_size": smoke_test_size,
+                "smoke_min_progress": smoke_min_progress,
+                "scalar_beta": cfg.scalar_beta,
+                "seed": seed,
+            },
+            "audit_archive": audit,
+            "operator_effectiveness": analyze_operator_effectiveness(res),
+            "final_population_front": asdict(pop_pf),
+            "deployed_front_metrics": asdict(deployed_pf),
+            "deployed_solutions": [
+                {
+                    "workflow_id": ind.workflow_id,
+                    "resolved_rate": ind.objectives.resolved_rate,
+                    "progress_score": ind.objectives.progress_score,
+                    "avg_tokens": ind.objectives.avg_tokens,
+                    "models": [
+                        f"{n.agent_id}:{n.role.value}->{HETERO_MODEL_MAP.get(n.model_id, n.model_id)}"
+                        for n in ind.payload.nodes
+                    ],
+                    "lineage": res.lineage.get(ind.workflow_id, ""),
+                }
+                for ind in deployed_front
+            ],
+            "archive_solutions": archive_details,
+            "history": [asdict(h) for h in res.history],
+            "lineage": res.lineage,
+        }
+
+        # 每跑完一组立即落盘增量检查点，防止中途断连丢失任何组别结果
+        partial_doc = {
+            "status": f"completed_{grp}",
+            "completed_groups": list(groups_data.keys()),
+            "cache_stats": {"hits": evaluator.hits, "misses": evaluator.misses},
+            "baselines": baselines,
+            "groups": groups_data,
+        }
+        (out_dir / "step5_hist_scaleup_partial.json").write_text(
+            json.dumps(partial_doc, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        print(
+            f"  [Group {grp} DONE in {groups_data[grp]['elapsed_s']}s] "
+            f"deployed_HV={deployed_pf.hypervolume:.4f} (n={deployed_pf.num_solutions}, best={deployed_pf.best_resolved_rate:.2f}, min_tok={deployed_pf.min_avg_tokens:.1f}) | "
+            f"archive_HV={audit['pareto_front']['hypervolume']:.4f} (n={audit['pareto_front']['num_solutions']}, best={audit['pareto_front']['best_resolved_rate']:.2f}) | "
+            f"exec_tok={audit['token_accounting']['task_execution_tokens']}, meta_tok={audit['token_accounting']['meta_search_tokens']} | "
+            f"ops={audit['operator_breakdown']} | cache={evaluator.hits}H/{evaluator.misses}M",
+            flush=True,
+        )
+
+    svg_path = render_pareto_front_svg(
+        fronts_for_svg,
+        out_dir / "pareto_swebench_scaleup_C_D_H_Hmeta.svg",
+        title=f"SWE-bench Historical Scale-Up (pop={pop_size}, gen={generations}): C vs D vs H vs H_meta",
+        ref_max_tokens=12000.0,
+    )
+    doc = {
+        "config": {
+            "tasks": tasks,
+            "groups": list(groups),
+            "pop_size": pop_size,
+            "generations": generations,
+            "smoke_test_size": smoke_test_size,
+            "smoke_min_progress": smoke_min_progress,
+            "scalar_beta": scalar_beta,
+            "seed": seed,
+            "model_map": HETERO_MODEL_MAP,
+            "cache_stats": {"hits": evaluator.hits, "misses": evaluator.misses},
+            "elapsed_s": round(time.time() - t0, 2),
+        },
+        "baselines": baselines,
+        "groups": groups_data,
+        "svg_path": str(svg_path.relative_to(PROJECT_ROOT)),
+    }
+    (out_dir / "step5_hist_scaleup_summary.json").write_text(
+        json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    print(
+        f"\n[STEP 5 SCALE-UP] 全部完成 ({doc['config']['elapsed_s']}s) -> "
+        f"{out_dir / 'step5_hist_scaleup_summary.json'}",
+        flush=True,
+    )
+    return doc
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="BugFixMAS 第五阶段实验（跨集泛化 + 异构多模型池 + 官方 SWE-bench 历史基准）")
-    parser.add_argument("--step", choices=["smoke_hist", "step2", "step3", "step4", "all"], default="all")
+    parser.add_argument(
+        "--step",
+        choices=["smoke_hist", "step2", "step3", "step4", "step5_scaleup", "all"],
+        default="all",
+    )
+    parser.add_argument("--groups", nargs="+", default=["C", "D", "H", "H_meta"])
+    parser.add_argument("--pop-size", type=int, default=6)
+    parser.add_argument("--generations", type=int, default=3)
+    parser.add_argument("--smoke-test-size", type=int, default=4)
+    parser.add_argument("--smoke-min-progress", type=float, default=0.42)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--max-out-tokens", type=int, default=2400)
     parser.add_argument("--max-rounds-cap", type=int, default=2)
@@ -852,6 +1096,21 @@ def main() -> None:
     if args.step in ("step4", "all"):
         eval_hist = PersistentDiskCacheEvaluator(base_eval, cache_file=cache_path, profile="hetero_hist_v2")
         run_step4_swebench_historical(f2p, eval_hist, PROJECT_ROOT / "outputs/phase5_step4_swebench_hist", seed=args.seed)
+    if args.step == "step5_scaleup":
+        eval_hist = PersistentDiskCacheEvaluator(base_eval, cache_file=cache_path, profile="hetero_hist_v2")
+        run_step5_hist_scaleup(
+            f2p,
+            eval_hist,
+            PROJECT_ROOT / "outputs/phase5_step5_hist_scaleup",
+            groups=args.groups,
+            pop_size=args.pop_size,
+            generations=args.generations,
+            smoke_test_size=args.smoke_test_size,
+            smoke_min_progress=args.smoke_min_progress,
+            seed=args.seed,
+        )
+        print(f"\n[STEP5_FINISHED] 磁盘缓存统计: hits={eval_hist.hits}, misses={eval_hist.misses}", flush=True)
+        return
 
     print(f"\n[ALL_FINISHED] 磁盘缓存统计: hits={evaluator.hits}, misses={evaluator.misses}", flush=True)
 
