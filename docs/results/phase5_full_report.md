@@ -124,3 +124,34 @@ python scripts/run_phase5_experiments.py --step step5_scaleup
 | **`Group H_meta`** | `nsga2 / subgraph / meta-llm` | **`0.5572`** *(+40.2% vs C)* | **`5`** | **`70.0%` (7/10)** | `1153.5` | `770,076` | **`608`** | **仅耗 `608` 元搜索 Token（占比 `<0.08%`）即演化出 `30%→40%→50%→60%→70%` 五级满阶梯前沿，`guided_mutation` 提准率升至 `40.0%`** |
 
 - **原始数据与矢量图**：[`step5_hist_scaleup_summary.json`](./phase5_step5_hist_scaleup/step5_hist_scaleup_summary.json)、[`pareto_swebench_scaleup_C_D_H_Hmeta.svg`](./phase5_step5_hist_scaleup/pareto_swebench_scaleup_C_D_H_Hmeta.svg)。
+
+---
+
+## 七、第 6 步收官大满贯：扩充至 20 道官方 SWE-bench Lite 历史真题（总题库 40 题）与 `Group A～H` 全八组闭卷泛化大考
+
+从本地 SymPy 完整历史库新增提取 **10 道全新的官方 SWE-bench Lite 真实历史 `base_commit` 独立盲测真题**（`sympy-24443 / 23534 / 23413 / 23191 / 23117 / 22914 / 22840 / 21379 / 21171 / 20801`，与训练 10 题严格零交集，确定性黄金补丁校验 `10/10` 全通过，使仓库总确定性验证题库达 **40/40**），补齐 `Group G_rand` 随机变异对照，并在完全未见的 `Unseen Holdout-10` 上零进化同台评测指南第 6 节全部八组（`Group A ~ H`）：
+
+### 7.1 训练期五组进化单调递增链（`Hist-Train-10`, `pop=6, gen=3`）
+- **`Group C`（标量 + 属性交叉）**：`deployed_HV = 0.3974`（单解 `50.0%`）
+- **`Group D`（NSGA-II + 属性交叉）**：`deployed_HV = 0.4843`（`+21.9% vs C`，4 解，最高 `60.0%`）
+- **`Group G_rand`（NSGA-II + 子图交叉 + 随机变异）**：`deployed_HV = 0.5019`（`+3.6% vs D`，验证子图交叉超越属性交叉）
+- **`Group H`（完整 BugFixMAS：NSGA-II + 子图交叉 + 定向变异）**：**`deployed_HV = 0.5719`**（`+13.9% vs G_rand`、`+43.9% vs C`，最高 **`70.0%`**）
+- **`Group H_meta`（完整 BugFixMAS + Meta-LLM 语义改写）**：**`deployed_HV = 0.5684`**（4 解，最高 **`70.0%`**，元搜索仅耗 `604 tok`）
+
+### 7.2 未见测试集 `Unseen Hist-Holdout-10` 全八组闭卷盲测总表
+
+| 指南组别 | 具体方法 / 选流策略 | `Train-10` 修复率 | **`Unseen Holdout-10` 闭卷修复率 ↑** | **`Unseen Holdout-10` 平均 Token ↓** | 闭卷泛化关键发现 |
+| :---: | :--- | :---: | :---: | :---: | :--- |
+| **Group A** | `wf_single_agent`（单智能体基线） | `30.0%` | `10.0%` (1/10) | **`1097.9`** | 长函数与多处耦合历史缺陷几乎全败 |
+| **Group B-2** | `wf_minimal_2stage`（手工 2 阶段流） | `20.0%` | `20.0%` (2/10) | `4689.0` | 训练/测试一致停留在 20% |
+| **Group B-4** | `wf_repair_baseline`（手工 4 阶段流） | `30.0%` | `30.0%` (3/10) | `5275.8` | 静态手工多智能体天花板封顶 30% |
+| **Group B-5** | `wf_deep_5stage`（手工 5 阶段重型流） | `20.0%` | `30.0%` (3/10) | `7800.9` | Token 开销最高（7.8k），准确率仍卡在 30% |
+| **Seed Max** | `wf_flagship_max`（`qwen-max` 旗舰种子） | `40.0%` | `30.0%` (3/10) | `5089.0` | 单靠堆叠旗舰模型在盲测集同样封顶 30% |
+| **Group C** | `Scalar EvoMAS`（标量最优工作流） | `50.0%` | `30.0%` (3/10) | `2164.0` | 标量单解未能迁移复杂结构能力 |
+| **Group D / E** | `AttrX + NSGA-II + WorkflowSelector` | `60.0%` | `30.0%` (3/10) | `5468.1` *(Adaptive: `20%@2203`)* | 属性交叉受限于固定父代拓扑，盲测封顶 30% |
+| **Group G_rand** | `SubgraphX + RandomMut + Selector` | `60.0%` | `30.0%` (3/10) | `1797.4` *(BestAcc: `20%@5438`)* | 纯随机变异缺乏故障靶向性，盲测封顶 30% |
+| **Group H** | **`Full BugFixMAS + Selector (HighRel)`** | **`70.0%`** | **`50.0%` (5/10)** | **`3665.4`** | **全场并列第一！较单智能体翻 5 倍（`+40pp`），较 B-4/B-5/C/D/E/G_rand 全面高出 `+20.0pp` 且较 4/5 阶段流省 `-30.5%`～`-53.0%` Token！** |
+| **Group H_meta** | **`Full + MetaLLM + Selector (HighRel)`** | **`70.0%`** | **`50.0%` (5/10)** | **`3996.3`** *(StaticBest: `40%@4731`)* | **动态选流（`50%@3996`）超越自身单一静态最优流（`40%@4731`，提准 `+10pp` 且省 `-15.5%` Token）！** |
+
+- **独家攻克未见历史难题实证**：在 `Unseen Holdout-10` 中，`sympy__sympy-23117`（空数组维度与一维索引耦合 Bug）、`sympy__sympy-21379`（131 行深层 `Mod.eval` `Piecewise` 多项式异常）与 `sympy__sympy-23413`（Hermite 标准型行循环截断）在全部静态基线与 `C/D/E/G_rand` 上 **0 通过**，唯独被 `Group H` / `Group H_meta` 进化流成功攻克；在全部 20 道官方 SWE-bench Lite 历史真题上，进化档案累计覆盖攻克 **16/20（80.0%）**！
+- **原始数据与矢量图**：[`step6_full_8groups_summary.json`](./phase5_step6_full_8groups/step6_full_8groups_summary.json)、[`pareto_train10_5groups_C_D_Grand_H_Hmeta.svg`](./phase5_step6_full_8groups/pareto_train10_5groups_C_D_Grand_H_Hmeta.svg)、[`generalization_holdout10_all_8groups.svg`](./phase5_step6_full_8groups/generalization_holdout10_all_8groups.svg)。

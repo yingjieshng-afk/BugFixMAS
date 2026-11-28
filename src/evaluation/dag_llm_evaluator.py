@@ -320,6 +320,15 @@ def _find_anchor_line(spec: Any, lines: list[str], loc_report: str = "") -> int:
             if 1 <= line_no <= len(lines):
                 return line_no - 1
 
+    explicit_hint = str(getattr(spec, "anchor_hint", None) or "").strip()
+    if explicit_hint:
+        for i, line in enumerate(lines):
+            if line.lstrip().startswith((f"def {explicit_hint}", f"class {explicit_hint}")):
+                return i
+        for i, line in enumerate(lines):
+            if explicit_hint in line:
+                return i
+
     cands = _anchor_candidates(spec)
     for cand in cands:
         for i, line in enumerate(lines):

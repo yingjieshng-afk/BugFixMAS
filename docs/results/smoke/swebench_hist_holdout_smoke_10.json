@@ -1,0 +1,108 @@
+{
+  "total": 10,
+  "verified": 10,
+  "all_passed": true,
+  "elapsed_s": 64.7,
+  "tasks": [
+    {
+      "task_id": "sympy__sympy-24443",
+      "base_commit": "a380cfaa7c323ae6ee20988868649ed4c0761a5a",
+      "target_relpath": "sympy/combinatorics/homomorphisms.py",
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sympy__sympy-23534",
+      "base_commit": "832c24fec1046eaa544a4cab4c69e3af3e651759",
+      "target_relpath": "sympy/core/symbol.py",
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sympy__sympy-23413",
+      "base_commit": "0b45851029a0cd587c302c63476261bd74545bfc",
+      "target_relpath": "sympy/polys/matrices/normalforms.py",
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sympy__sympy-23191",
+      "base_commit": "c5a6b08a1d05ed1716f8a8ef527d8ee4bb4fdbb7",
+      "target_relpath": "sympy/printing/pretty/pretty.py",
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sympy__sympy-23117",
+      "base_commit": "5041a867ae089c345f9c431f95b742d31d36873a",
+      "target_relpath": "sympy/tensor/array/ndim_array.py",
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sympy__sympy-22914",
+      "base_commit": "2764aedab6011891470d34d9b78899d33d8f89d7",
+      "target_relpath": "sympy/printing/pycode.py",
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sympy__sympy-22840",
+      "base_commit": "8c446f0ac22ca2649541430f0e3836082d08230b",
+      "target_relpath": "sympy/simplify/cse_main.py",
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sympy__sympy-21379",
+      "base_commit": "624217179aaf8d094e6ff75b7493ad1ee47599b0",
+      "target_relpath": "sympy/core/mod.py",
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sympy__sympy-21171",
+      "base_commit": "4875c64ff6249da145133f16e6b733a462139bff",
+      "target_relpath": "sympy/printing/latex.py",
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sympy__sympy-20801",
+      "base_commit": "0496d426f4d45300760c40e2f6a5d53971a338f2",
+      "target_relpath": "sympy/core/numbers.py",
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    }
+  ]
+}

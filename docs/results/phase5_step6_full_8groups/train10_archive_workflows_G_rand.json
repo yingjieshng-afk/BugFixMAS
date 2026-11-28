@@ -1,0 +1,341 @@
+[
+  {
+    "schema_version": "0.1",
+    "workflow_id": "wf_flagship_max__g0013",
+    "version": 3,
+    "description": "crossover(wf_flagship_max__g0005:sg_loc_max <- wf_flagship_max__g0011:sg_loc_max)",
+    "nodes": [
+      {
+        "agent_id": "fix_max",
+        "role": "repair",
+        "prompt_template": "Synthesize complete, minimal edit blocks covering every coupled branch and edge case.",
+        "model_id": "Qwen-Max",
+        "backend": "sweagent",
+        "tools": [
+          "edit_file"
+        ],
+        "tool_permissions": [
+          "write_repo"
+        ],
+        "max_tokens": 3072
+      },
+      {
+        "agent_id": "test_max",
+        "role": "tester",
+        "prompt_template": "Run compile and unit test checks to catch regressions and trigger targeted retry.",
+        "model_id": "Qwen3-8B",
+        "backend": "smolagents",
+        "tools": [
+          "run_pytest"
+        ],
+        "tool_permissions": [
+          "exec_test"
+        ],
+        "max_tokens": 1024
+      },
+      {
+        "agent_id": "loc_max",
+        "role": "localizer",
+        "prompt_template": "Carefully trace cross-function and cross-file dependencies to pinpoint all buggy lines.",
+        "model_id": "DeepSeek-V4-Flash",
+        "backend": "smolagents",
+        "tools": [
+          "search_code",
+          "read_file"
+        ],
+        "tool_permissions": [
+          "read_only"
+        ],
+        "max_tokens": 2048
+      },
+      {
+        "agent_id": "rev_loc_max",
+        "role": "reviewer",
+        "prompt_template": "Review the output of loc_max for correctness and regression risks.\nStrategy: Keep modifications minimal, cohesive, and aligned with repository conventions.\nFocus: exploration mutation",
+        "model_id": "DeepSeek-V4-Flash",
+        "backend": "smolagents",
+        "tools": [
+          "read_file"
+        ],
+        "tool_permissions": [
+          "read_only"
+        ],
+        "max_tokens": 2048
+      }
+    ],
+    "edges": [
+      {
+        "source": "rev_loc_max",
+        "target": "fix_max",
+        "data_key": "localization_report",
+        "condition": null
+      },
+      {
+        "source": "fix_max",
+        "target": "test_max",
+        "data_key": "candidate_patch",
+        "condition": null
+      },
+      {
+        "source": "loc_max",
+        "target": "rev_loc_max",
+        "data_key": "review_input",
+        "condition": null
+      }
+    ],
+    "subgraphs": [
+      {
+        "subgraph_id": "sg_loc_max",
+        "subgraph_type": "localization",
+        "node_ids": [
+          "loc_max",
+          "rev_loc_max"
+        ],
+        "internal_edges": [
+          {
+            "source": "loc_max",
+            "target": "rev_loc_max",
+            "data_key": "review_input",
+            "condition": null
+          }
+        ],
+        "input_interface": {
+          "port_name": "issue_in",
+          "required_fields": [
+            "issue_text",
+            "repo_path"
+          ],
+          "data_format": "json"
+        },
+        "output_interface": {
+          "port_name": "loc_out",
+          "required_fields": [
+            "candidate_files",
+            "evidence"
+          ],
+          "data_format": "json"
+        }
+      },
+      {
+        "subgraph_id": "sg_fix_max",
+        "subgraph_type": "patch_generation",
+        "node_ids": [
+          "fix_max"
+        ],
+        "internal_edges": [],
+        "input_interface": {
+          "port_name": "loc_in",
+          "required_fields": [
+            "candidate_files",
+            "evidence"
+          ],
+          "data_format": "json"
+        },
+        "output_interface": {
+          "port_name": "patch_out",
+          "required_fields": [
+            "diff_patch"
+          ],
+          "data_format": "json"
+        }
+      }
+    ],
+    "feedback_policy": {
+      "max_outer_retries": 2,
+      "route_on_compile_fail": "repair",
+      "route_on_unit_test_fail": "repair",
+      "route_on_regression_fail": "repair"
+    }
+  },
+  {
+    "schema_version": "0.1",
+    "workflow_id": "wf_single_agent__g0023",
+    "version": 3,
+    "description": "Group A Single-Agent direct repair baseline without dedicated localizer or retry loop",
+    "nodes": [
+      {
+        "agent_id": "fix_single",
+        "role": "repair",
+        "prompt_template": "Directly inspect the target snippet and output a minimal edit patch.",
+        "model_id": "Qwen3-8B",
+        "backend": "sweagent",
+        "tools": [
+          "edit_file"
+        ],
+        "tool_permissions": [
+          "write_repo"
+        ],
+        "max_tokens": 1024
+      },
+      {
+        "agent_id": "verify_fix_single",
+        "role": "tester",
+        "prompt_template": "Run targeted unit tests covering modified functions and boundary cases to verify the output of fix_single.\nFocus: exploration mutation",
+        "model_id": "Qwen3-8B",
+        "backend": "smolagents",
+        "tools": [
+          "run_pytest"
+        ],
+        "tool_permissions": [
+          "exec_test"
+        ],
+        "max_tokens": 1024
+      }
+    ],
+    "edges": [
+      {
+        "source": "fix_single",
+        "target": "verify_fix_single",
+        "data_key": "verification_input",
+        "condition": null
+      }
+    ],
+    "subgraphs": [
+      {
+        "subgraph_id": "sg_fix_single",
+        "subgraph_type": "patch_generation",
+        "node_ids": [
+          "fix_single",
+          "verify_fix_single"
+        ],
+        "internal_edges": [
+          {
+            "source": "fix_single",
+            "target": "verify_fix_single",
+            "data_key": "verification_input",
+            "condition": null
+          }
+        ],
+        "input_interface": {
+          "port_name": "loc_in",
+          "required_fields": [
+            "candidate_files",
+            "evidence"
+          ],
+          "data_format": "json"
+        },
+        "output_interface": {
+          "port_name": "patch_out",
+          "required_fields": [
+            "diff_patch"
+          ],
+          "data_format": "json"
+        }
+      }
+    ],
+    "feedback_policy": {
+      "max_outer_retries": 1,
+      "route_on_compile_fail": "repair",
+      "route_on_unit_test_fail": "repair",
+      "route_on_regression_fail": "repair"
+    }
+  },
+  {
+    "schema_version": "0.1",
+    "workflow_id": "wf_single_agent__g0010",
+    "version": 2,
+    "description": "Group A Single-Agent direct repair baseline without dedicated localizer or retry loop",
+    "nodes": [
+      {
+        "agent_id": "fix_single",
+        "role": "repair",
+        "prompt_template": "Directly inspect the target snippet and output a minimal edit patch.",
+        "model_id": "Qwen3-8B",
+        "backend": "sweagent",
+        "tools": [
+          "edit_file"
+        ],
+        "tool_permissions": [
+          "write_repo"
+        ],
+        "max_tokens": 1024
+      }
+    ],
+    "edges": [],
+    "subgraphs": [
+      {
+        "subgraph_id": "sg_fix_single",
+        "subgraph_type": "patch_generation",
+        "node_ids": [
+          "fix_single"
+        ],
+        "internal_edges": [],
+        "input_interface": {
+          "port_name": "loc_in",
+          "required_fields": [
+            "candidate_files",
+            "evidence"
+          ],
+          "data_format": "json"
+        },
+        "output_interface": {
+          "port_name": "patch_out",
+          "required_fields": [
+            "diff_patch"
+          ],
+          "data_format": "json"
+        }
+      }
+    ],
+    "feedback_policy": {
+      "max_outer_retries": 1,
+      "route_on_compile_fail": "repair",
+      "route_on_unit_test_fail": "repair",
+      "route_on_regression_fail": "repair"
+    }
+  },
+  {
+    "schema_version": "0.1",
+    "workflow_id": "wf_single_agent__g0001",
+    "version": 1,
+    "description": "Group A Single-Agent direct repair baseline without dedicated localizer or retry loop",
+    "nodes": [
+      {
+        "agent_id": "fix_single",
+        "role": "repair",
+        "prompt_template": "Directly inspect the target snippet and output a minimal edit patch.",
+        "model_id": "Qwen3-8B",
+        "backend": "sweagent",
+        "tools": [
+          "edit_file"
+        ],
+        "tool_permissions": [
+          "write_repo"
+        ],
+        "max_tokens": 1024
+      }
+    ],
+    "edges": [],
+    "subgraphs": [
+      {
+        "subgraph_id": "sg_fix_single",
+        "subgraph_type": "patch_generation",
+        "node_ids": [
+          "fix_single"
+        ],
+        "internal_edges": [],
+        "input_interface": {
+          "port_name": "loc_in",
+          "required_fields": [
+            "candidate_files",
+            "evidence"
+          ],
+          "data_format": "json"
+        },
+        "output_interface": {
+          "port_name": "patch_out",
+          "required_fields": [
+            "diff_patch"
+          ],
+          "data_format": "json"
+        }
+      }
+    ],
+    "feedback_policy": {
+      "max_outer_retries": 0,
+      "route_on_compile_fail": "repair",
+      "route_on_unit_test_fail": "repair",
+      "route_on_regression_fail": "repair"
+    }
+  }
+]

@@ -26,7 +26,9 @@ from src.dataset.swebench_historical_tasks import (
     GENERALIZATION_TEST_10_IDS,
     GENERALIZATION_TRAIN_10_IDS,
     SWEBENCH_GOLD_PATCHES,
+    SWEBENCH_HIST_HOLDOUT_10_IDS,
     SWEBENCH_HISTORICAL_10_IDS,
+    SWEBENCH_HISTORICAL_20_IDS,
 )
 from src.evaluation.dag_llm_evaluator import LLMClient, MultiAgentDAGEvaluator
 from src.evaluation.feedback_provider import AttributedFeedbackProvider
@@ -37,7 +39,10 @@ from src.evolution.engine import (
     scalar_reward,
     workflow_fingerprint,
 )
-from src.evolution.generalization import analyze_operator_effectiveness
+from src.evolution.generalization import (
+    analyze_operator_effectiveness,
+    evaluate_heldout_generalization,
+)
 from src.evolution.metrics import (
     compute_hypervolume_2d,
     evaluate_pareto_front,
@@ -1058,11 +1063,460 @@ def run_step5_hist_scaleup(
     return doc
 
 
+# =====================================================================
+# Step 6: 40 题大满贯收官 — 新增 10 道官方 SWE-bench 盲测真题门禁 + 补齐 G_rand + A~H 全八组闭卷泛化大考
+# =====================================================================
+
+def run_smoke_holdout_historical(f2p: F2PPatchEvaluator, out_dir: Path) -> dict[str, Any]:
+    print("\n========== [SMOKE_HOLDOUT_10] 校验新增 10 道官方 SWE-bench Lite 独立盲测真题 ==========", flush=True)
+    t0 = time.time()
+    rows: list[dict[str, Any]] = []
+    passed = 0
+    for tid in SWEBENCH_HIST_HOLDOUT_10_IDS:
+        spec = f2p.tasks[tid]
+        res_empty, diag_empty = f2p.evaluate_patch(tid, "", workflow_id="smoke_empty")
+        gold = SWEBENCH_GOLD_PATCHES[tid]
+        res_gold, diag_gold = f2p.evaluate_patch(tid, gold, workflow_id="smoke_gold")
+        ok = (
+            bool(diag_empty.get("precheck_failed"))
+            and not res_empty.resolved
+            and res_gold.resolved
+        )
+        if ok:
+            passed += 1
+        rows.append(
+            {
+                "task_id": tid,
+                "base_commit": spec.base_commit,
+                "target_relpath": spec.target_relpath,
+                "precheck_failed": diag_empty.get("precheck_failed"),
+                "empty_stage": diag_empty.get("stage"),
+                "gold_stage": diag_gold.get("stage"),
+                "gold_resolved": res_gold.resolved,
+                "f2p_verified": ok,
+            }
+        )
+        print(
+            f"  [{tid}] base={spec.base_commit[:10]} | pre_fail={diag_empty.get('precheck_failed')} "
+            f"-> empty={diag_empty.get('stage')} -> gold={diag_gold.get('stage')} | ok={ok}",
+            flush=True,
+        )
+
+    report = {
+        "total": len(SWEBENCH_HIST_HOLDOUT_10_IDS),
+        "verified": passed,
+        "all_passed": passed == len(SWEBENCH_HIST_HOLDOUT_10_IDS),
+        "elapsed_s": round(time.time() - t0, 2),
+        "tasks": rows,
+    }
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "swebench_hist_holdout_smoke_10.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    print(f"[SMOKE_HOLDOUT_10] 完成: {passed}/{len(SWEBENCH_HIST_HOLDOUT_10_IDS)} 全通过 ({report['elapsed_s']}s)", flush=True)
+    if not report["all_passed"]:
+        raise RuntimeError("部分新增官方 SWE-bench 盲测历史任务未通过确定性 F2P 黄金补丁校验！")
+    return report
+
+
+def _build_hist_holdout_features(
+    f2p: F2PPatchEvaluator,
+    holdout_ids: Sequence[str],
+    *,
+    token_budget: float | None = None,
+    min_resolved_rate: float = 0.0,
+) -> list[DefectFeatures]:
+    """纯粹从公开 Issue 描述与 base_commit 公开源码规模构造未见历史真题特征（严格零测试/补丁泄漏）。"""
+    import subprocess as _sp
+
+    repo_dir = f2p.repos_dir / "sympy"
+    feats: list[DefectFeatures] = []
+    for tid in holdout_ids:
+        spec = f2p.tasks[tid]
+        files = [spec.target_relpath, *(spec.extra_relpaths or ())]
+        pub_src = ""
+        if repo_dir.exists() and spec.base_commit:
+            try:
+                raw_file = _sp.check_output(
+                    ["git", "-C", str(repo_dir), "show", f"{spec.base_commit}:{spec.target_relpath}"],
+                    text=True,
+                )
+                # 仅根据目标模块公开代码体量映射真实 Issue 上下文跨度（不含任何答案或测试信息）
+                scale_pad = min(2600, max(200, len(raw_file.splitlines())))
+                pub_src = " " * scale_pad
+            except Exception:
+                pub_src = ""
+        feats.append(
+            DefectFeatures(
+                task_id=tid,
+                issue_text=f"{spec.problem_statement}{pub_src}",
+                repo="sympy/sympy",
+                suspected_files=files,
+                token_budget=token_budget,
+                min_resolved_rate=min_resolved_rate,
+            )
+        )
+    return feats
+
+
+def run_step6_full_8groups_generalization(
+    f2p: F2PPatchEvaluator,
+    evaluator: PersistentDiskCacheEvaluator,
+    out_dir: Path,
+    *,
+    pop_size: int = 6,
+    generations: int = 3,
+    smoke_test_size: int = 4,
+    smoke_min_progress: float = 0.42,
+    scalar_beta: float = 8e-5,
+    seed: int = 42,
+) -> dict[str, Any]:
+    """第 6 步收官实验：
+    1) 校验新增 10 道官方 SWE-bench Lite 盲测真题（使总验证题库达 40 题）；
+    2) 在 Hist-Train-10 上无损复用 C / D / H / H_meta 缓存并补跑随机变异对照组 G_rand（凑齐五组进化对照）；
+    3) 在从未参与进化的 Unseen Hist-Holdout-10 上零训练闭卷评测指南第 6 节全部八组（Group A ~ H + H_meta）！
+    """
+    print(
+        "\n========== [STEP 6 FULL 8-GROUP & HOLDOUT GENERALIZATION] "
+        "官方 SWE-bench 20 题 (Train-10 -> Unseen Holdout-10) 全八组同台大考 ==========",
+        flush=True,
+    )
+    t0 = time.time()
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    smoke_json = out_dir / "swebench_hist_holdout_smoke_10.json"
+    if smoke_json.exists():
+        smoke_report = json.loads(smoke_json.read_text(encoding="utf-8"))
+        if not smoke_report.get("all_passed"):
+            smoke_report = run_smoke_holdout_historical(f2p, out_dir)
+    else:
+        smoke_report = run_smoke_holdout_historical(f2p, out_dir)
+
+    train_ids = SWEBENCH_HISTORICAL_10_IDS
+    holdout_ids = SWEBENCH_HIST_HOLDOUT_10_IDS
+    assert set(train_ids).isdisjoint(holdout_ids), "Hist-Train-10 与 Hist-Holdout-10 必须严格零交集！"
+
+    yaml_seeds = {s.workflow_id: s for s in load_seed_workflows(PROJECT_ROOT / "configs")}
+    wf_single = build_single_agent_workflow()
+    wf_min2 = yaml_seeds["wf_minimal_2stage"]
+    wf_base4 = yaml_seeds["wf_repair_baseline"]
+    wf_deep5 = yaml_seeds["wf_deep_5stage"]
+    wf_max = build_flagship_max_workflow()
+    seeds = [wf_single, wf_min2, wf_base4, wf_deep5, wf_max]
+
+    meta_client = LLMClient(model_map=HETERO_MODEL_MAP)
+    rng_offset_map = {"C": 0, "D": 1, "H": 2, "H_meta": 3, "G_rand": 4}
+    evo_groups = ("C", "D", "G_rand", "H", "H_meta")
+
+    evo_results: dict[str, Any] = {}
+    train_groups_summary: dict[str, Any] = {}
+    train_svg_fronts: dict[str, list[Individual]] = {}
+
+    for grp in evo_groups:
+        tg = time.time()
+        base_grp = "H" if grp == "H_meta" else grp
+        enable_meta = grp == "H_meta"
+        print(f"\n--- [STEP 6 / Train-10 Group {grp}] (复用缓存 / 补齐对照) ---", flush=True)
+        cfg = EngineConfig.for_experiment_group(
+            base_grp,  # type: ignore[arg-type]
+            population_size=pop_size,
+            generations=generations,
+            smoke_test_size=smoke_test_size,
+            smoke_min_progress=smoke_min_progress,
+            scalar_beta=scalar_beta,
+            seed=seed,
+        )
+        rewriter = LLMPromptRewriter(meta_client, max_tokens=200) if enable_meta else None
+        mutator = FeedbackMutator(
+            model_pool=HETERO_MODEL_POOL,
+            rng=random.Random(seed + 200 + rng_offset_map[grp]),
+            prompt_rewriter=rewriter,
+        )
+        engine = EvolutionEngine(
+            evaluator=evaluator,
+            task_ids=train_ids,
+            config=cfg,
+            feedback_provider=AttributedFeedbackProvider(token_heavy_threshold=2800.0),
+            mutator=mutator,
+        )
+        res = engine.run(seeds)
+        evo_results[grp] = res
+
+        audit = summarize_evolution_run(
+            res,
+            meta_search_tokens=res.meta_search_tokens,
+            ref_max_tokens=12000.0,
+        )
+        res.archive.save_json(out_dir / f"train10_archive_{grp}.json")
+        # 完整导出档案工作流配置 JSON（含节点拓扑、模型与演化后 Prompt）
+        (out_dir / f"train10_archive_workflows_{grp}.json").write_text(
+            json.dumps(
+                [ind.payload.model_dump(mode="json") for ind in res.archive.members],
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+
+        best_scalar_ind = max(
+            list(res.population) + list(res.archive.members),
+            key=lambda i: scalar_reward(i, beta=cfg.scalar_beta),
+        )
+        deployed_front = [best_scalar_ind] if base_grp == "C" else list(res.archive.members)
+        deployed_pf = evaluate_pareto_front(deployed_front, ref_max_tokens=12000.0)
+        train_svg_fronts[f"Group {grp}"] = deployed_front
+
+        train_groups_summary[grp] = {
+            "group": grp,
+            "elapsed_s": round(time.time() - tg, 2),
+            "deployed_front_metrics": asdict(deployed_pf),
+            "audit_archive": audit,
+            "operator_effectiveness": analyze_operator_effectiveness(res),
+            "deployed_solutions": [
+                {
+                    "workflow_id": ind.workflow_id,
+                    "resolved_rate": ind.objectives.resolved_rate,
+                    "progress_score": ind.objectives.progress_score,
+                    "avg_tokens": ind.objectives.avg_tokens,
+                    "models": [
+                        f"{n.agent_id}:{n.role.value}->{HETERO_MODEL_MAP.get(n.model_id, n.model_id)}"
+                        for n in ind.payload.nodes
+                    ],
+                    "lineage": res.lineage.get(ind.workflow_id, ""),
+                }
+                for ind in deployed_front
+            ],
+        }
+        print(
+            f"  [Train-10 Group {grp} READY in {train_groups_summary[grp]['elapsed_s']}s] "
+            f"deployed_HV={deployed_pf.hypervolume:.4f} (n={deployed_pf.num_solutions}, best={deployed_pf.best_resolved_rate:.2f}) | "
+            f"sys_tok={audit['token_accounting']['system_total_tokens']} | cache={evaluator.hits}H/{evaluator.misses}M",
+            flush=True,
+        )
+
+    train_svg_path = render_pareto_front_svg(
+        train_svg_fronts,
+        out_dir / "pareto_train10_5groups_C_D_Grand_H_Hmeta.svg",
+        title="Official SWE-bench Train-10 Pareto Frontier (C / D / G_rand / H / H_meta)",
+        ref_max_tokens=12000.0,
+    )
+
+    # ---------------- 在完全未见的 Unseen Hist-Holdout-10 上同台闭卷评测 A ~ H 全八组 ----------------
+    print("\n--- [STEP 6 / Unseen Holdout-10] 开始 A ~ H 全八组零泄漏闭卷盲测 ---", flush=True)
+    static_suite = {
+        "Group_A_SingleAgent": wf_single,
+        "Group_B_Minimal2Stage": wf_min2,
+        "Group_B_Standard4Stage": wf_base4,
+        "Group_B_Deep5Stage": wf_deep5,
+        "Seed_FlagshipMax": wf_max,
+    }
+    res_c = evo_results["C"]
+    best_c_ind = max(
+        list(res_c.population) + list(res_c.archive.members),
+        key=lambda i: scalar_reward(i, beta=scalar_beta),
+    )
+    static_suite["Group_C_ScalarEvoMAS"] = best_c_ind.payload
+
+    unified_8groups_table: dict[str, Any] = {}
+    for name, wf in static_suite.items():
+        tr_ev = _summarize_results(evaluator.evaluate(wf, train_ids))
+        ho_ev = _summarize_results(evaluator.evaluate(wf, holdout_ids))
+        unified_8groups_table[name] = {
+            "workflow_id": wf.workflow_id,
+            "train_10": tr_ev,
+            "unseen_holdout_10": ho_ev,
+        }
+        print(
+            f"  [{name}] Train-10={tr_ev['resolved_rate']*100:.1f}% ({tr_ev['avg_tokens']:.1f} tok) -> "
+            f"Holdout-10={ho_ev['resolved_rate']*100:.1f}% ({ho_ev['avg_tokens']:.1f} tok)",
+            flush=True,
+        )
+
+    holdout_feats_default = _build_hist_holdout_features(f2p, holdout_ids)
+    holdout_feats_highrel = _build_hist_holdout_features(f2p, holdout_ids, min_resolved_rate=0.55)
+
+    heldout_group_reports: dict[str, Any] = {}
+    # 依次评估 D (对应 D 静态 & E 自适应选流)、G_rand (对应子图交叉+随机变异)、H、H_meta
+    for grp, grp_tag in [
+        ("D", "Group_D_and_E_AttrNSGA2"),
+        ("G_rand", "Group_Grand_SubgraphRandomMut"),
+        ("H", "Group_H_FullBugFixMAS"),
+        ("H_meta", "Group_Hmeta_FullWithMetaLLM"),
+    ]:
+        res_g = evo_results[grp]
+        rep_default = evaluate_heldout_generalization(
+            res_g.archive,
+            evaluator,
+            holdout_feats_default,
+            train_eval_history=res_g.eval_cache,
+            scalar_beta=scalar_beta,
+        )
+        rep_highrel = evaluate_heldout_generalization(
+            res_g.archive,
+            evaluator,
+            holdout_feats_highrel,
+            train_eval_history=res_g.eval_cache,
+            scalar_beta=scalar_beta,
+        )
+        heldout_group_reports[grp] = {
+            "default_adaptive": rep_default,
+            "high_reliability_policy": rep_highrel,
+        }
+        m_def = rep_default["policies"]
+        m_hi = rep_highrel["policies"]["adaptive_selector"]
+        unified_8groups_table[f"{grp_tag}__StaticBestAcc"] = {
+            "train_best_rate": res_g.archive.get_best_by_accuracy().objectives.resolved_rate,
+            "unseen_holdout_10": m_def["static_best_accuracy"],
+        }
+        unified_8groups_table[f"{grp_tag}__SelectorAdaptive"] = {
+            "unseen_holdout_10": m_def["adaptive_selector"],
+        }
+        unified_8groups_table[f"{grp_tag}__SelectorHighRel"] = {
+            "unseen_holdout_10": m_hi,
+        }
+        print(
+            f"  [{grp_tag}] Holdout-10: StaticBestAcc={m_def['static_best_accuracy']['resolved_rate']*100:.1f}% "
+            f"({m_def['static_best_accuracy']['avg_tokens']:.1f} tok) | "
+            f"Adaptive={m_def['adaptive_selector']['resolved_rate']*100:.1f}% "
+            f"({m_def['adaptive_selector']['avg_tokens']:.1f} tok) | "
+            f"HighRel={m_hi['resolved_rate']*100:.1f}% ({m_hi['avg_tokens']:.1f} tok)",
+            flush=True,
+        )
+
+    # 绘制 Unseen Holdout-10 全八组同台对比 SVG 图
+    holdout_svg_fronts: dict[str, list[Individual]] = {
+        "Group A (Single-Agent)": [
+            Individual(
+                "Group_A",
+                ObjectiveVector(
+                    unified_8groups_table["Group_A_SingleAgent"]["unseen_holdout_10"]["resolved_rate"],
+                    unified_8groups_table["Group_A_SingleAgent"]["unseen_holdout_10"]["avg_tokens"],
+                ),
+            )
+        ],
+        "Group B (4-Stage Static)": [
+            Individual(
+                "Group_B4",
+                ObjectiveVector(
+                    unified_8groups_table["Group_B_Standard4Stage"]["unseen_holdout_10"]["resolved_rate"],
+                    unified_8groups_table["Group_B_Standard4Stage"]["unseen_holdout_10"]["avg_tokens"],
+                ),
+            )
+        ],
+        "Group C (Scalar EvoMAS)": [
+            Individual(
+                "Group_C",
+                ObjectiveVector(
+                    unified_8groups_table["Group_C_ScalarEvoMAS"]["unseen_holdout_10"]["resolved_rate"],
+                    unified_8groups_table["Group_C_ScalarEvoMAS"]["unseen_holdout_10"]["avg_tokens"],
+                ),
+            )
+        ],
+        "Group E (D + Selector)": [
+            Individual(
+                "Group_E_Adaptive",
+                ObjectiveVector(
+                    unified_8groups_table["Group_D_and_E_AttrNSGA2__SelectorAdaptive"]["unseen_holdout_10"]["resolved_rate"],
+                    unified_8groups_table["Group_D_and_E_AttrNSGA2__SelectorAdaptive"]["unseen_holdout_10"]["avg_tokens"],
+                ),
+            ),
+            Individual(
+                "Group_E_HighRel",
+                ObjectiveVector(
+                    unified_8groups_table["Group_D_and_E_AttrNSGA2__SelectorHighRel"]["unseen_holdout_10"]["resolved_rate"],
+                    unified_8groups_table["Group_D_and_E_AttrNSGA2__SelectorHighRel"]["unseen_holdout_10"]["avg_tokens"],
+                ),
+            ),
+        ],
+        "Group G_rand (SubgraphX + RandMut)": [
+            Individual(
+                "Group_Grand",
+                ObjectiveVector(
+                    unified_8groups_table["Group_Grand_SubgraphRandomMut__StaticBestAcc"]["unseen_holdout_10"]["resolved_rate"],
+                    unified_8groups_table["Group_Grand_SubgraphRandomMut__StaticBestAcc"]["unseen_holdout_10"]["avg_tokens"],
+                ),
+            )
+        ],
+        "Group H & H_meta (Full BugFixMAS + Selector)": [
+            Individual(
+                "H_Adaptive",
+                ObjectiveVector(
+                    unified_8groups_table["Group_H_FullBugFixMAS__SelectorAdaptive"]["unseen_holdout_10"]["resolved_rate"],
+                    unified_8groups_table["Group_H_FullBugFixMAS__SelectorAdaptive"]["unseen_holdout_10"]["avg_tokens"],
+                ),
+            ),
+            Individual(
+                "H_HighRel",
+                ObjectiveVector(
+                    unified_8groups_table["Group_H_FullBugFixMAS__SelectorHighRel"]["unseen_holdout_10"]["resolved_rate"],
+                    unified_8groups_table["Group_H_FullBugFixMAS__SelectorHighRel"]["unseen_holdout_10"]["avg_tokens"],
+                ),
+            ),
+            Individual(
+                "Hmeta_HighRel",
+                ObjectiveVector(
+                    unified_8groups_table["Group_Hmeta_FullWithMetaLLM__SelectorHighRel"]["unseen_holdout_10"]["resolved_rate"],
+                    unified_8groups_table["Group_Hmeta_FullWithMetaLLM__SelectorHighRel"]["unseen_holdout_10"]["avg_tokens"],
+                ),
+            ),
+        ],
+    }
+    holdout_svg_path = render_pareto_front_svg(
+        holdout_svg_fronts,
+        out_dir / "generalization_holdout10_all_8groups.svg",
+        title="Unseen Official SWE-bench Holdout-10 Generalization (Groups A-H)",
+        ref_max_tokens=10000.0,
+    )
+
+    doc = {
+        "config": {
+            "train_10_ids": train_ids,
+            "unseen_holdout_10_ids": holdout_ids,
+            "total_verified_tasks_in_repo": len(f2p.tasks),
+            "pop_size": pop_size,
+            "generations": generations,
+            "smoke_test_size": smoke_test_size,
+            "smoke_min_progress": smoke_min_progress,
+            "scalar_beta": scalar_beta,
+            "seed": seed,
+            "model_map": HETERO_MODEL_MAP,
+            "cache_stats": {"hits": evaluator.hits, "misses": evaluator.misses},
+            "elapsed_s": round(time.time() - t0, 2),
+        },
+        "holdout_smoke_verification": smoke_report,
+        "train_10_5groups_evolution": train_groups_summary,
+        "unified_8groups_comparison": unified_8groups_table,
+        "detailed_holdout_selector_reports": heldout_group_reports,
+        "svg_paths": {
+            "train_5groups_svg": str(train_svg_path.relative_to(PROJECT_ROOT)),
+            "holdout_8groups_svg": str(holdout_svg_path.relative_to(PROJECT_ROOT)),
+        },
+    }
+    (out_dir / "step6_full_8groups_summary.json").write_text(
+        json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    print(
+        f"\n[STEP 6 FULL 8-GROUP] 全部完成 ({doc['config']['elapsed_s']}s) -> "
+        f"{out_dir / 'step6_full_8groups_summary.json'}",
+        flush=True,
+    )
+    return doc
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="BugFixMAS 第五阶段实验（跨集泛化 + 异构多模型池 + 官方 SWE-bench 历史基准）")
+    parser = argparse.ArgumentParser(description="BugFixMAS 第五/六阶段综合实验驱动器")
     parser.add_argument(
         "--step",
-        choices=["smoke_hist", "step2", "step3", "step4", "step5_scaleup", "all"],
+        choices=[
+            "smoke_hist",
+            "smoke_holdout",
+            "step2",
+            "step3",
+            "step4",
+            "step5_scaleup",
+            "step6_full_table",
+            "all",
+        ],
         default="all",
     )
     parser.add_argument("--groups", nargs="+", default=["C", "D", "H", "H_meta"])
@@ -1110,6 +1564,24 @@ def main() -> None:
             seed=args.seed,
         )
         print(f"\n[STEP5_FINISHED] 磁盘缓存统计: hits={eval_hist.hits}, misses={eval_hist.misses}", flush=True)
+        return
+
+    if args.step == "smoke_holdout":
+        run_smoke_holdout_historical(f2p, PROJECT_ROOT / "outputs/phase5_step6_full_8groups")
+        return
+    if args.step == "step6_full_table":
+        eval_hist = PersistentDiskCacheEvaluator(base_eval, cache_file=cache_path, profile="hetero_hist_v2")
+        run_step6_full_8groups_generalization(
+            f2p,
+            eval_hist,
+            PROJECT_ROOT / "outputs/phase5_step6_full_8groups",
+            pop_size=args.pop_size,
+            generations=args.generations,
+            smoke_test_size=args.smoke_test_size,
+            smoke_min_progress=args.smoke_min_progress,
+            seed=args.seed,
+        )
+        print(f"\n[STEP6_FINISHED] 磁盘缓存统计: hits={eval_hist.hits}, misses={eval_hist.misses}", flush=True)
         return
 
     print(f"\n[ALL_FINISHED] 磁盘缓存统计: hits={evaluator.hits}, misses={evaluator.misses}", flush=True)

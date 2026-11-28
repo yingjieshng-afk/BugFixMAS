@@ -20,18 +20,24 @@ from src.dataset.swebench_historical_tasks import (
     GENERALIZATION_TEST_10_IDS,
     GENERALIZATION_TRAIN_10_IDS,
     SWEBENCH_GOLD_PATCHES,
+    SWEBENCH_HIST_HOLDOUT_10_IDS,
     SWEBENCH_HISTORICAL_10_IDS,
+    SWEBENCH_HISTORICAL_20_IDS,
 )
 from src.evaluation.dag_llm_evaluator import MultiAgentDAGEvaluator
 from src.evolution.operators import find_swappable_pairs
 from src.interfaces.schema import WorkflowConfig
 
 
-def test_30_task_catalog_and_disjoint_stratified_generalization_splits() -> None:
+def test_40_task_catalog_and_disjoint_stratified_generalization_splits() -> None:
     f2p = F2PPatchEvaluator()
     assert len(DEFAULT_F2P_TASKS) == 20
-    assert len(SWEBENCH_HISTORICAL_TASKS) == 10
-    assert len(f2p.tasks) == 30
+    assert len(SWEBENCH_HISTORICAL_TASKS) == 20
+    assert len(f2p.tasks) == 40
+    assert len(SWEBENCH_HISTORICAL_10_IDS) == 10
+    assert len(SWEBENCH_HIST_HOLDOUT_10_IDS) == 10
+    assert len(SWEBENCH_HISTORICAL_20_IDS) == 20
+    assert set(SWEBENCH_HISTORICAL_10_IDS).isdisjoint(SWEBENCH_HIST_HOLDOUT_10_IDS)
 
     assert len(GENERALIZATION_TRAIN_10_IDS) == 10
     assert len(GENERALIZATION_TEST_10_IDS) == 10
@@ -46,8 +52,8 @@ def test_30_task_catalog_and_disjoint_stratified_generalization_splits() -> None
 
 
 def test_historical_swebench_specs_have_valid_40char_base_commits_and_gold_patches() -> None:
-    assert len(SWEBENCH_HISTORICAL_10_IDS) == 10
-    for tid in SWEBENCH_HISTORICAL_10_IDS:
+    assert len(SWEBENCH_HISTORICAL_20_IDS) == 20
+    for tid in SWEBENCH_HISTORICAL_20_IDS:
         spec = SWEBENCH_HISTORICAL_TASKS[tid]
         assert len(spec.base_commit) == 40
         assert spec.bug_patch == ""
