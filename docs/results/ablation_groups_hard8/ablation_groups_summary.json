@@ -1,0 +1,789 @@
+{
+  "config": {
+    "suite": "hard8",
+    "tasks": [
+      "requests__f2p_basic_auth_native_chain",
+      "requests__f2p_dict_header_unquote",
+      "sympy__f2p_digits_palindromic_chain",
+      "sympy__f2p_iproduct_coupled",
+      "sqlfluff__f2p_ini_nested_config",
+      "sqlfluff__f2p_file_helpers_coupled",
+      "astropy__f2p_shapes_deprecated_chain",
+      "astropy__f2p_state_context_coupled"
+    ],
+    "groups": [
+      "C",
+      "D",
+      "G_rand",
+      "H"
+    ],
+    "pop_size": 3,
+    "generations": 2,
+    "seed": 42,
+    "max_out_tokens": 2200,
+    "max_rounds_cap": 2,
+    "token_heavy_threshold": 2400.0,
+    "ref_max_tokens": 12000.0,
+    "shared_cache": true,
+    "cache_stats": {
+      "hits": 152,
+      "misses": 136
+    },
+    "total_elapsed_s": 2553.42
+  },
+  "groups": {
+    "C": {
+      "group": "C",
+      "elapsed_s": 1402.24,
+      "engine_config": {
+        "selection_mode": "scalar",
+        "crossover_mode": "attribute",
+        "mutation_mode": "guided",
+        "population_size": 3,
+        "generations": 2,
+        "seed": 42
+      },
+      "audit": {
+        "unique_workflows_evaluated": 9,
+        "total_task_evaluations": 72,
+        "token_accounting": {
+          "task_execution_tokens": 307513,
+          "meta_search_tokens": 0,
+          "system_total_tokens": 307513
+        },
+        "operator_breakdown": {
+          "seed": 3,
+          "subgraph_crossover": 0,
+          "attribute_crossover": 4,
+          "guided_mutation": 4,
+          "random_exploration": 0,
+          "smoke_aborted": 0
+        },
+        "pareto_front": {
+          "num_solutions": 1,
+          "hypervolume": 0.72025,
+          "best_resolved_rate": 1.0,
+          "min_avg_tokens": 3357.0,
+          "rate_span": 0.0,
+          "token_span": 0.0,
+          "ref_point": [
+            0.0,
+            12000.0
+          ]
+        }
+      },
+      "history": [
+        {
+          "generation": 0,
+          "evaluated": 3,
+          "archive_size": 1,
+          "archive_new": 3,
+          "best_resolved_rate": 1.0,
+          "min_avg_tokens": 3357.0
+        },
+        {
+          "generation": 1,
+          "evaluated": 3,
+          "archive_size": 1,
+          "archive_new": 0,
+          "best_resolved_rate": 1.0,
+          "min_avg_tokens": 3357.0
+        },
+        {
+          "generation": 2,
+          "evaluated": 3,
+          "archive_size": 1,
+          "archive_new": 0,
+          "best_resolved_rate": 1.0,
+          "min_avg_tokens": 3357.0
+        }
+      ],
+      "lineage": {
+        "wf_repair_baseline__g0001": "seed:wf_repair_baseline",
+        "wf_deep_5stage__g0002": "seed:wf_deep_5stage",
+        "wf_minimal_2stage__g0003": "seed:wf_minimal_2stage",
+        "wf_minimal_2stage__g0004": "crossover('attr', 'localizer') <- wf_minimal_2stage__g0003 x wf_repair_baseline__g0001",
+        "wf_repair_baseline__g0005": "crossover('attr', 'localizer') <- wf_minimal_2stage__g0003 x wf_repair_baseline__g0001",
+        "wf_minimal_2stage__g0006": "mutate[adjust_budget@loc_min] <- wf_minimal_2stage__g0003",
+        "wf_minimal_2stage__g0007": "mutate[adjust_budget@loc_min] + mutate[adjust_budget@loc_min] <- wf_minimal_2stage__g0003",
+        "wf_minimal_2stage__g0008": "mutate[modify_prompt@fix_min] + crossover('attr', 'localizer,repair') <- wf_minimal_2stage__g0004 x wf_minimal_2stage__g0003",
+        "wf_minimal_2stage__g0009": "mutate[adjust_budget@loc_min] + crossover('attr', 'localizer,repair') <- wf_minimal_2stage__g0004 x wf_minimal_2stage__g0003"
+      },
+      "pareto_front": [
+        {
+          "workflow_id": "wf_minimal_2stage__g0003",
+          "resolved_rate": 1.0,
+          "progress_score": 1.0,
+          "avg_tokens": 3357.0,
+          "node_roles": [
+            "loc_min:localizer",
+            "fix_min:repair"
+          ],
+          "lineage": "seed:wf_minimal_2stage",
+          "per_task": [
+            {
+              "task_id": "requests__f2p_basic_auth_native_chain",
+              "resolved": true,
+              "total_tokens": 3776,
+              "evidence": []
+            },
+            {
+              "task_id": "requests__f2p_dict_header_unquote",
+              "resolved": true,
+              "total_tokens": 3374,
+              "evidence": []
+            },
+            {
+              "task_id": "sympy__f2p_digits_palindromic_chain",
+              "resolved": true,
+              "total_tokens": 3945,
+              "evidence": []
+            },
+            {
+              "task_id": "sympy__f2p_iproduct_coupled",
+              "resolved": true,
+              "total_tokens": 3061,
+              "evidence": []
+            },
+            {
+              "task_id": "sqlfluff__f2p_ini_nested_config",
+              "resolved": true,
+              "total_tokens": 3928,
+              "evidence": []
+            },
+            {
+              "task_id": "sqlfluff__f2p_file_helpers_coupled",
+              "resolved": true,
+              "total_tokens": 2745,
+              "evidence": []
+            },
+            {
+              "task_id": "astropy__f2p_shapes_deprecated_chain",
+              "resolved": true,
+              "total_tokens": 3838,
+              "evidence": []
+            },
+            {
+              "task_id": "astropy__f2p_state_context_coupled",
+              "resolved": true,
+              "total_tokens": 2189,
+              "evidence": []
+            }
+          ]
+        }
+      ]
+    },
+    "D": {
+      "group": "D",
+      "elapsed_s": 0.0,
+      "engine_config": {
+        "selection_mode": "nsga2",
+        "crossover_mode": "attribute",
+        "mutation_mode": "guided",
+        "population_size": 3,
+        "generations": 2,
+        "seed": 42
+      },
+      "audit": {
+        "unique_workflows_evaluated": 9,
+        "total_task_evaluations": 72,
+        "token_accounting": {
+          "task_execution_tokens": 307513,
+          "meta_search_tokens": 0,
+          "system_total_tokens": 307513
+        },
+        "operator_breakdown": {
+          "seed": 3,
+          "subgraph_crossover": 0,
+          "attribute_crossover": 4,
+          "guided_mutation": 4,
+          "random_exploration": 0,
+          "smoke_aborted": 0
+        },
+        "pareto_front": {
+          "num_solutions": 1,
+          "hypervolume": 0.72025,
+          "best_resolved_rate": 1.0,
+          "min_avg_tokens": 3357.0,
+          "rate_span": 0.0,
+          "token_span": 0.0,
+          "ref_point": [
+            0.0,
+            12000.0
+          ]
+        }
+      },
+      "history": [
+        {
+          "generation": 0,
+          "evaluated": 3,
+          "archive_size": 1,
+          "archive_new": 3,
+          "best_resolved_rate": 1.0,
+          "min_avg_tokens": 3357.0
+        },
+        {
+          "generation": 1,
+          "evaluated": 3,
+          "archive_size": 1,
+          "archive_new": 0,
+          "best_resolved_rate": 1.0,
+          "min_avg_tokens": 3357.0
+        },
+        {
+          "generation": 2,
+          "evaluated": 3,
+          "archive_size": 1,
+          "archive_new": 0,
+          "best_resolved_rate": 1.0,
+          "min_avg_tokens": 3357.0
+        }
+      ],
+      "lineage": {
+        "wf_repair_baseline__g0001": "seed:wf_repair_baseline",
+        "wf_deep_5stage__g0002": "seed:wf_deep_5stage",
+        "wf_minimal_2stage__g0003": "seed:wf_minimal_2stage",
+        "wf_minimal_2stage__g0004": "crossover('attr', 'localizer') <- wf_minimal_2stage__g0003 x wf_repair_baseline__g0001",
+        "wf_repair_baseline__g0005": "crossover('attr', 'localizer') <- wf_minimal_2stage__g0003 x wf_repair_baseline__g0001",
+        "wf_minimal_2stage__g0006": "mutate[adjust_budget@loc_min] <- wf_minimal_2stage__g0003",
+        "wf_minimal_2stage__g0007": "mutate[adjust_budget@loc_min] + mutate[adjust_budget@loc_min] <- wf_minimal_2stage__g0003",
+        "wf_minimal_2stage__g0008": "mutate[modify_prompt@fix_min] + crossover('attr', 'localizer,repair') <- wf_minimal_2stage__g0004 x wf_minimal_2stage__g0003",
+        "wf_minimal_2stage__g0009": "mutate[adjust_budget@loc_min] + crossover('attr', 'localizer,repair') <- wf_minimal_2stage__g0004 x wf_minimal_2stage__g0003"
+      },
+      "pareto_front": [
+        {
+          "workflow_id": "wf_minimal_2stage__g0003",
+          "resolved_rate": 1.0,
+          "progress_score": 1.0,
+          "avg_tokens": 3357.0,
+          "node_roles": [
+            "loc_min:localizer",
+            "fix_min:repair"
+          ],
+          "lineage": "seed:wf_minimal_2stage",
+          "per_task": [
+            {
+              "task_id": "requests__f2p_basic_auth_native_chain",
+              "resolved": true,
+              "total_tokens": 3776,
+              "evidence": []
+            },
+            {
+              "task_id": "requests__f2p_dict_header_unquote",
+              "resolved": true,
+              "total_tokens": 3374,
+              "evidence": []
+            },
+            {
+              "task_id": "sympy__f2p_digits_palindromic_chain",
+              "resolved": true,
+              "total_tokens": 3945,
+              "evidence": []
+            },
+            {
+              "task_id": "sympy__f2p_iproduct_coupled",
+              "resolved": true,
+              "total_tokens": 3061,
+              "evidence": []
+            },
+            {
+              "task_id": "sqlfluff__f2p_ini_nested_config",
+              "resolved": true,
+              "total_tokens": 3928,
+              "evidence": []
+            },
+            {
+              "task_id": "sqlfluff__f2p_file_helpers_coupled",
+              "resolved": true,
+              "total_tokens": 2745,
+              "evidence": []
+            },
+            {
+              "task_id": "astropy__f2p_shapes_deprecated_chain",
+              "resolved": true,
+              "total_tokens": 3838,
+              "evidence": []
+            },
+            {
+              "task_id": "astropy__f2p_state_context_coupled",
+              "resolved": true,
+              "total_tokens": 2189,
+              "evidence": []
+            }
+          ]
+        }
+      ]
+    },
+    "G_rand": {
+      "group": "G_rand",
+      "elapsed_s": 785.75,
+      "engine_config": {
+        "selection_mode": "nsga2",
+        "crossover_mode": "subgraph",
+        "mutation_mode": "random",
+        "population_size": 3,
+        "generations": 2,
+        "seed": 42
+      },
+      "audit": {
+        "unique_workflows_evaluated": 9,
+        "total_task_evaluations": 72,
+        "token_accounting": {
+          "task_execution_tokens": 320928,
+          "meta_search_tokens": 0,
+          "system_total_tokens": 320928
+        },
+        "operator_breakdown": {
+          "seed": 3,
+          "subgraph_crossover": 4,
+          "attribute_crossover": 0,
+          "guided_mutation": 0,
+          "random_exploration": 3,
+          "smoke_aborted": 0
+        },
+        "pareto_front": {
+          "num_solutions": 2,
+          "hypervolume": 0.75535,
+          "best_resolved_rate": 1.0,
+          "min_avg_tokens": 2875.625,
+          "rate_span": 0.125,
+          "token_span": 481.38,
+          "ref_point": [
+            0.0,
+            12000.0
+          ]
+        }
+      },
+      "history": [
+        {
+          "generation": 0,
+          "evaluated": 3,
+          "archive_size": 1,
+          "archive_new": 3,
+          "best_resolved_rate": 1.0,
+          "min_avg_tokens": 3357.0
+        },
+        {
+          "generation": 1,
+          "evaluated": 3,
+          "archive_size": 2,
+          "archive_new": 1,
+          "best_resolved_rate": 1.0,
+          "min_avg_tokens": 2875.625
+        },
+        {
+          "generation": 2,
+          "evaluated": 3,
+          "archive_size": 2,
+          "archive_new": 0,
+          "best_resolved_rate": 1.0,
+          "min_avg_tokens": 2875.625
+        }
+      ],
+      "lineage": {
+        "wf_repair_baseline__g0001": "seed:wf_repair_baseline",
+        "wf_deep_5stage__g0002": "seed:wf_deep_5stage",
+        "wf_minimal_2stage__g0003": "seed:wf_minimal_2stage",
+        "wf_minimal_2stage__g0004": "crossover('sg_loc_min', 'sg_loc') <- wf_minimal_2stage__g0003 x wf_repair_baseline__g0001",
+        "wf_repair_baseline__g0005": "crossover('sg_loc_min', 'sg_loc') <- wf_minimal_2stage__g0003 x wf_repair_baseline__g0001",
+        "wf_minimal_2stage__g0006": "explore[add_reviewer@fix_min] <- wf_minimal_2stage__g0003",
+        "wf_minimal_2stage__g0007": "explore[add_tester@loc_min] + crossover('sg_fix_min', 'sg_fix_min') <- wf_minimal_2stage__g0003 x wf_minimal_2stage__g0004",
+        "wf_minimal_2stage__g0008": "crossover('sg_fix_min', 'sg_fix_min') <- wf_minimal_2stage__g0003 x wf_minimal_2stage__g0004",
+        "wf_minimal_2stage__g0009": "explore[add_tester@rev_fix_min] + explore[add_reviewer@fix_min] <- wf_minimal_2stage__g0003"
+      },
+      "pareto_front": [
+        {
+          "workflow_id": "wf_minimal_2stage__g0003",
+          "resolved_rate": 1.0,
+          "progress_score": 1.0,
+          "avg_tokens": 3357.0,
+          "node_roles": [
+            "loc_min:localizer",
+            "fix_min:repair"
+          ],
+          "lineage": "seed:wf_minimal_2stage",
+          "per_task": [
+            {
+              "task_id": "requests__f2p_basic_auth_native_chain",
+              "resolved": true,
+              "total_tokens": 3776,
+              "evidence": []
+            },
+            {
+              "task_id": "requests__f2p_dict_header_unquote",
+              "resolved": true,
+              "total_tokens": 3374,
+              "evidence": []
+            },
+            {
+              "task_id": "sympy__f2p_digits_palindromic_chain",
+              "resolved": true,
+              "total_tokens": 3945,
+              "evidence": []
+            },
+            {
+              "task_id": "sympy__f2p_iproduct_coupled",
+              "resolved": true,
+              "total_tokens": 3061,
+              "evidence": []
+            },
+            {
+              "task_id": "sqlfluff__f2p_ini_nested_config",
+              "resolved": true,
+              "total_tokens": 3928,
+              "evidence": []
+            },
+            {
+              "task_id": "sqlfluff__f2p_file_helpers_coupled",
+              "resolved": true,
+              "total_tokens": 2745,
+              "evidence": []
+            },
+            {
+              "task_id": "astropy__f2p_shapes_deprecated_chain",
+              "resolved": true,
+              "total_tokens": 3838,
+              "evidence": []
+            },
+            {
+              "task_id": "astropy__f2p_state_context_coupled",
+              "resolved": true,
+              "total_tokens": 2189,
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "workflow_id": "wf_minimal_2stage__g0004",
+          "resolved_rate": 0.875,
+          "progress_score": 0.8938,
+          "avg_tokens": 2875.625,
+          "node_roles": [
+            "fix_min:repair",
+            "loc_1:localizer"
+          ],
+          "lineage": "crossover('sg_loc_min', 'sg_loc') <- wf_minimal_2stage__g0003 x wf_repair_baseline__g0001",
+          "per_task": [
+            {
+              "task_id": "requests__f2p_basic_auth_native_chain",
+              "resolved": true,
+              "total_tokens": 3820,
+              "evidence": []
+            },
+            {
+              "task_id": "requests__f2p_dict_header_unquote",
+              "resolved": true,
+              "total_tokens": 3358,
+              "evidence": []
+            },
+            {
+              "task_id": "sympy__f2p_digits_palindromic_chain",
+              "resolved": true,
+              "total_tokens": 3945,
+              "evidence": []
+            },
+            {
+              "task_id": "sympy__f2p_iproduct_coupled",
+              "resolved": true,
+              "total_tokens": 3059,
+              "evidence": []
+            },
+            {
+              "task_id": "sqlfluff__f2p_ini_nested_config",
+              "resolved": true,
+              "total_tokens": 3820,
+              "evidence": []
+            },
+            {
+              "task_id": "sqlfluff__f2p_file_helpers_coupled",
+              "resolved": true,
+              "total_tokens": 2711,
+              "evidence": []
+            },
+            {
+              "task_id": "astropy__f2p_shapes_deprecated_chain",
+              "resolved": false,
+              "total_tokens": 0,
+              "evidence": [
+                "error"
+              ]
+            },
+            {
+              "task_id": "astropy__f2p_state_context_coupled",
+              "resolved": true,
+              "total_tokens": 2292,
+              "evidence": []
+            }
+          ]
+        }
+      ]
+    },
+    "H": {
+      "group": "H",
+      "elapsed_s": 365.41,
+      "engine_config": {
+        "selection_mode": "nsga2",
+        "crossover_mode": "subgraph",
+        "mutation_mode": "guided",
+        "population_size": 3,
+        "generations": 2,
+        "seed": 42
+      },
+      "audit": {
+        "unique_workflows_evaluated": 9,
+        "total_task_evaluations": 72,
+        "token_accounting": {
+          "task_execution_tokens": 296602,
+          "meta_search_tokens": 0,
+          "system_total_tokens": 296602
+        },
+        "operator_breakdown": {
+          "seed": 3,
+          "subgraph_crossover": 4,
+          "attribute_crossover": 0,
+          "guided_mutation": 3,
+          "random_exploration": 0,
+          "smoke_aborted": 0
+        },
+        "pareto_front": {
+          "num_solutions": 2,
+          "hypervolume": 0.75535,
+          "best_resolved_rate": 1.0,
+          "min_avg_tokens": 2875.625,
+          "rate_span": 0.125,
+          "token_span": 481.38,
+          "ref_point": [
+            0.0,
+            12000.0
+          ]
+        }
+      },
+      "history": [
+        {
+          "generation": 0,
+          "evaluated": 3,
+          "archive_size": 1,
+          "archive_new": 3,
+          "best_resolved_rate": 1.0,
+          "min_avg_tokens": 3357.0
+        },
+        {
+          "generation": 1,
+          "evaluated": 3,
+          "archive_size": 2,
+          "archive_new": 1,
+          "best_resolved_rate": 1.0,
+          "min_avg_tokens": 2875.625
+        },
+        {
+          "generation": 2,
+          "evaluated": 3,
+          "archive_size": 2,
+          "archive_new": 0,
+          "best_resolved_rate": 1.0,
+          "min_avg_tokens": 2875.625
+        }
+      ],
+      "lineage": {
+        "wf_repair_baseline__g0001": "seed:wf_repair_baseline",
+        "wf_deep_5stage__g0002": "seed:wf_deep_5stage",
+        "wf_minimal_2stage__g0003": "seed:wf_minimal_2stage",
+        "wf_minimal_2stage__g0004": "crossover('sg_loc_min', 'sg_loc') <- wf_minimal_2stage__g0003 x wf_repair_baseline__g0001",
+        "wf_repair_baseline__g0005": "crossover('sg_loc_min', 'sg_loc') <- wf_minimal_2stage__g0003 x wf_repair_baseline__g0001",
+        "wf_minimal_2stage__g0006": "mutate[adjust_budget@loc_min] <- wf_minimal_2stage__g0003",
+        "wf_minimal_2stage__g0007": "crossover('sg_loc_min', 'sg_loc_min') <- wf_minimal_2stage__g0004 x wf_minimal_2stage__g0003",
+        "wf_minimal_2stage__g0008": "mutate[adjust_budget@fix_min] + crossover('sg_loc_min', 'sg_loc_min') <- wf_minimal_2stage__g0004 x wf_minimal_2stage__g0003",
+        "wf_minimal_2stage__g0009": "mutate[adjust_budget@loc_min] + mutate[adjust_budget@loc_min] <- wf_minimal_2stage__g0003"
+      },
+      "pareto_front": [
+        {
+          "workflow_id": "wf_minimal_2stage__g0003",
+          "resolved_rate": 1.0,
+          "progress_score": 1.0,
+          "avg_tokens": 3357.0,
+          "node_roles": [
+            "loc_min:localizer",
+            "fix_min:repair"
+          ],
+          "lineage": "seed:wf_minimal_2stage",
+          "per_task": [
+            {
+              "task_id": "requests__f2p_basic_auth_native_chain",
+              "resolved": true,
+              "total_tokens": 3776,
+              "evidence": []
+            },
+            {
+              "task_id": "requests__f2p_dict_header_unquote",
+              "resolved": true,
+              "total_tokens": 3374,
+              "evidence": []
+            },
+            {
+              "task_id": "sympy__f2p_digits_palindromic_chain",
+              "resolved": true,
+              "total_tokens": 3945,
+              "evidence": []
+            },
+            {
+              "task_id": "sympy__f2p_iproduct_coupled",
+              "resolved": true,
+              "total_tokens": 3061,
+              "evidence": []
+            },
+            {
+              "task_id": "sqlfluff__f2p_ini_nested_config",
+              "resolved": true,
+              "total_tokens": 3928,
+              "evidence": []
+            },
+            {
+              "task_id": "sqlfluff__f2p_file_helpers_coupled",
+              "resolved": true,
+              "total_tokens": 2745,
+              "evidence": []
+            },
+            {
+              "task_id": "astropy__f2p_shapes_deprecated_chain",
+              "resolved": true,
+              "total_tokens": 3838,
+              "evidence": []
+            },
+            {
+              "task_id": "astropy__f2p_state_context_coupled",
+              "resolved": true,
+              "total_tokens": 2189,
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "workflow_id": "wf_minimal_2stage__g0004",
+          "resolved_rate": 0.875,
+          "progress_score": 0.8938,
+          "avg_tokens": 2875.625,
+          "node_roles": [
+            "fix_min:repair",
+            "loc_1:localizer"
+          ],
+          "lineage": "crossover('sg_loc_min', 'sg_loc') <- wf_minimal_2stage__g0003 x wf_repair_baseline__g0001",
+          "per_task": [
+            {
+              "task_id": "requests__f2p_basic_auth_native_chain",
+              "resolved": true,
+              "total_tokens": 3820,
+              "evidence": []
+            },
+            {
+              "task_id": "requests__f2p_dict_header_unquote",
+              "resolved": true,
+              "total_tokens": 3358,
+              "evidence": []
+            },
+            {
+              "task_id": "sympy__f2p_digits_palindromic_chain",
+              "resolved": true,
+              "total_tokens": 3945,
+              "evidence": []
+            },
+            {
+              "task_id": "sympy__f2p_iproduct_coupled",
+              "resolved": true,
+              "total_tokens": 3059,
+              "evidence": []
+            },
+            {
+              "task_id": "sqlfluff__f2p_ini_nested_config",
+              "resolved": true,
+              "total_tokens": 3820,
+              "evidence": []
+            },
+            {
+              "task_id": "sqlfluff__f2p_file_helpers_coupled",
+              "resolved": true,
+              "total_tokens": 2711,
+              "evidence": []
+            },
+            {
+              "task_id": "astropy__f2p_shapes_deprecated_chain",
+              "resolved": false,
+              "total_tokens": 0,
+              "evidence": [
+                "error"
+              ]
+            },
+            {
+              "task_id": "astropy__f2p_state_context_coupled",
+              "resolved": true,
+              "total_tokens": 2292,
+              "evidence": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "selector_demo": [
+    {
+      "scenario": "low_budget_single_file",
+      "task_id": "requests__f2p_super_len",
+      "selected_workflow_id": "wf_minimal_2stage__g0004",
+      "selected_resolved_rate": 0.875,
+      "selected_avg_tokens": 2875.625,
+      "alpha": 0.0099,
+      "score": 0.0,
+      "reason": "difficulty α=0.01; rate=0.88, tokens=2876",
+      "ranking": [
+        [
+          "wf_minimal_2stage__g0004",
+          0.0
+        ],
+        [
+          "wf_minimal_2stage__g0003",
+          -0.9802
+        ]
+      ]
+    },
+    {
+      "scenario": "hard_multifile_no_trace",
+      "task_id": "sqlfluff__f2p_ini_nested_config",
+      "selected_workflow_id": "wf_minimal_2stage__g0003",
+      "selected_resolved_rate": 1.0,
+      "selected_avg_tokens": 3357.0,
+      "alpha": 0.5245,
+      "score": 0.199,
+      "reason": "difficulty α=0.52; rate=1.00, tokens=3357",
+      "ranking": [
+        [
+          "wf_minimal_2stage__g0003",
+          0.199
+        ],
+        [
+          "wf_minimal_2stage__g0004",
+          0.15
+        ]
+      ]
+    },
+    {
+      "scenario": "high_difficulty_coupled_sympy",
+      "task_id": "sympy__f2p_iproduct_coupled",
+      "selected_workflow_id": "wf_minimal_2stage__g0003",
+      "selected_resolved_rate": 1.0,
+      "selected_avg_tokens": 3357.0,
+      "alpha": 0.95,
+      "score": 1.05,
+      "reason": "difficulty α=0.95; rate=1.00, tokens=3357",
+      "ranking": [
+        [
+          "wf_minimal_2stage__g0003",
+          1.05
+        ],
+        [
+          "wf_minimal_2stage__g0004",
+          0.15
+        ]
+      ]
+    }
+  ],
+  "svg_path": "outputs/ablation_groups_hard8/pareto_groups_comparison.svg"
+}

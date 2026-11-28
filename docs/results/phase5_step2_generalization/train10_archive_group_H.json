@@ -1,0 +1,23 @@
+[
+  {
+    "workflow_id": "wf_deep_5stage__g0005",
+    "resolved_rate": 0.9,
+    "progress_score": 0.9,
+    "avg_tokens": 4577.0,
+    "crowding_distance": null
+  },
+  {
+    "workflow_id": "wf_single_agent__g0012",
+    "resolved_rate": 0.8,
+    "progress_score": 0.8,
+    "avg_tokens": 1252.9,
+    "crowding_distance": 2.0
+  },
+  {
+    "workflow_id": "wf_single_agent__g0001",
+    "resolved_rate": 0.7,
+    "progress_score": 0.7,
+    "avg_tokens": 1203.9,
+    "crowding_distance": null
+  }
+]

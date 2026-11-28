@@ -1,0 +1,38 @@
+# BugFixMAS 真机实验结果与帕累托图表归档索引（`docs/results/`）
+
+> **说明**：由于仓库 `.gitignore` 默认忽略运行态输出与大体量日志缓存目录 `outputs/`，为便于团队成员同步审阅、核对实测指标以及直接引用矢量图撰写立项申报书与论文，本目录集中归档了全部经真机验证的核心实验汇总（`.json`）、分析报告（`.md`）、进化最优工作流配置（`.yaml`）及帕累托前沿对比矢量图（`.svg`），总计约 `400 KB`（不含任何 API Key 或运行缓存）。
+
+---
+
+## 一、目录结构与《研究与实施指南（1.1）》映射总表
+
+| 归档子目录 / 文件 | 对应指南实验组与验收标准 | 核心真机指标摘要 | 关键文件入口 |
+| :--- | :--- | :--- | :--- |
+| [`smoke/`](./smoke/) | **第 3–4 月**：隔离沙箱与确定性黄金补丁门禁 | 4 仓库 20 题 (`20/20`) + 官方 SWE-bench Lite 历史 10 题 (`10/10`) 黄金补丁确定性闭环 100% 通过 | [`f2p_smoke_20tasks.json`](./smoke/f2p_smoke_20tasks.json)<br>[`swebench_hist_smoke_10.json`](./smoke/swebench_hist_smoke_10.json) |
+| [`pareto_front_12tasks/`](./pareto_front_12tasks/) | **第 6–8 月**：12 题跨 4 仓库多目标进化验证 | 演化出 `wf_minimal_2stage__g0004` 达 **`100%` (12/12) @ `2959.2 tok`**，较 4 阶段基线省 `-22.4%` Token | [`report_12tasks.md`](./pareto_front_12tasks/report_12tasks.md)<br>[`evolution_summary.json`](./pareto_front_12tasks/evolution_summary.json) |
+| [`pareto_front_20tasks/`](./pareto_front_20tasks/) | **Group B vs H**：4 仓库 20 题全量进化实测（含多文件/跨函数题） | 演化出 `wf_minimal_2stage__g0003` 达 **`95.0%` (19/20) @ `2922.1 tok`**（较 4/5 阶段流 **`+5.0pp`**，省 **`-24.2%` / `-48.7%`** Token），120 次评测 0 补丁崩溃 | [`report_20tasks.md`](./pareto_front_20tasks/report_20tasks.md)<br>[`evolution_summary.json`](./pareto_front_20tasks/evolution_summary.json)<br>[`wf_minimal_2stage__g0003.yaml`](./pareto_front_20tasks/wf_minimal_2stage__g0003.yaml) |
+| [`ablation_groups_hard8/`](./ablation_groups_hard8/) | **Group C / D / G_rand / H**：8 道高难耦合题正式四组消融（验收标准 2/3/4/6） | **Group H** 取得最高 **`HV = 0.75535`**（较属性交叉 C/D `+4.9%`）、最高修复率 **`100%` (8/8)**，系统总 Token 全场最低 **`296,602`**（较随机变异省 `-7.6%`） | [`report_ablation_groups.md`](./ablation_groups_hard8/report_ablation_groups.md)<br>[`ablation_groups_summary.json`](./ablation_groups_hard8/ablation_groups_summary.json)<br>[`pareto_groups_comparison.svg`](./ablation_groups_hard8/pareto_groups_comparison.svg) |
+| [`ablation_groups_train12_balanced/`](./ablation_groups_train12_balanced/) | **Group A / B / E / H**：主干标准泛化命令 `train12_balanced --eval-heldout`（验收标准 5） | 12 题训练集 **`100%` @ `2962.3 tok` (`HV = 0.7531`)**，`guided_mutation` 支配父代率 `50.0%`；同步完成跨分布 8 高难题与 Group A/B 对照评估 | [`heldout_generalization_group_H.json`](./ablation_groups_train12_balanced/heldout_generalization_group_H.json)<br>[`ablation_groups_summary.json`](./ablation_groups_train12_balanced/ablation_groups_summary.json)<br>[`pareto_groups_comparison.svg`](./ablation_groups_train12_balanced/pareto_groups_comparison.svg) |
+| [`phase5_step2_generalization/`](./phase5_step2_generalization/) | **Group A / B / C / E / H**：同分布分层零交集 `Train 10 → Unseen Test 10` 严格泛化盲测（验收标准 2/3/5） | 训练期 Group H `HV=0.7574 > C 0.7388`；未见测试集上自适应档 **`80%` @ `1408.8 tok`**（较 2 阶段同分省 **`-57.3%`**），高可靠档选中子图交叉混合流 `g0005` 斩获全场唯一 **`10/10 (100%)`** | [`step2_generalization_summary.json`](./phase5_step2_generalization/step2_generalization_summary.json)<br>[`generalization_test10_comparison.svg`](./phase5_step2_generalization/generalization_test10_comparison.svg)<br>[`train10_archive_group_H.json`](./phase5_step2_generalization/train10_archive_group_H.json) |
+| [`phase5_step3_hetero_models/`](./phase5_step3_hetero_models/) | **异构三模型池消融**：真实三梯队 API 模型路由 + 两阶段早停验证 | 两代内将挑战集从 `62.5%` 提升至 **`75.0%` @ `1252.1 tok` (`HV = 0.6717`)**，实证触发 `smoke_aborted` 早停止损 | [`step3_hetero_models_summary.json`](./phase5_step3_hetero_models/step3_hetero_models_summary.json)<br>[`pareto_hetero_C_vs_D_vs_H.svg`](./phase5_step3_hetero_models/pareto_hetero_C_vs_D_vs_H.svg) |
+| [`phase5_step4_swebench_hist/`](./phase5_step4_swebench_hist/) | **官方 SWE-bench Lite 历史真题盲测**：10 道真实 `base_commit` + 隐藏 `test_patch` 进化 | 演化出 3 点阶梯前沿（`30%@1154 → 50%@4418 → 60%@5097, HV=0.4550`），最高修复率较单智能体/4阶段基线（`30%`）**直接翻倍至 `60.0%`**，并涌现攻克 4 种子全败的 `sympy-21612` | [`step4_swebench_hist_summary.json`](./phase5_step4_swebench_hist/step4_swebench_hist_summary.json)<br>[`pareto_swebench_historical_10.svg`](./phase5_step4_swebench_hist/pareto_swebench_historical_10.svg) |
+| [`phase5_full_report.md`](./phase5_full_report.md) | **第五阶段全景实验报告** | 完整记录分层跨集泛化、异构模型路由与 10 道官方 SWE-bench Lite 历史基准逐题攻克矩阵 | [`phase5_full_report.md`](./phase5_full_report.md) |
+
+---
+
+## 二、一键复现实验命令速查
+
+```bash
+# 1. 运行全库 55 项离线单元测试（零外部网络依赖）
+python -m pytest -q tests/
+
+# 2. 复现主干标准泛化对比实验（12 题训练 + 8 题未见新题考试，含 Group A/B 对照）
+python scripts/run_experiment_groups.py --suite train12_balanced --groups H --eval-heldout
+
+# 3. 复现 hard8 高难集四组正式消融实验（Group C / D / G_rand / H）
+python scripts/run_experiment_groups.py --suite hard8 --groups C D G_rand H
+
+# 4. 复现第五阶段：分层 Train10->Test10 泛化、异构三模型池与 10 道官方 SWE-bench Lite 历史真题进化
+python scripts/run_phase5_experiments.py --step smoke_hist
+python scripts/run_phase5_experiments.py --step all
+```

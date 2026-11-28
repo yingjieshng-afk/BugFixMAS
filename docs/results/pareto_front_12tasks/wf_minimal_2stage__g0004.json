@@ -1,0 +1,240 @@
+{
+  "workflow_id": "wf_minimal_2stage__g0004",
+  "resolved_rate": 1.0,
+  "progress_score": 1.0,
+  "avg_tokens": 2506.0,
+  "crowding_distance": null,
+  "node_roles": [
+    "fix_min:repair",
+    "loc_1:localizer"
+  ],
+  "lineage": "crossover('sg_loc_min', 'sg_loc') <- wf_minimal_2stage__g0003 x wf_repair_baseline__g0001",
+  "per_repo": {
+    "requests": {
+      "resolved": 3,
+      "total": 3
+    },
+    "sympy": {
+      "resolved": 3,
+      "total": 3
+    },
+    "sqlfluff": {
+      "resolved": 3,
+      "total": 3
+    },
+    "astropy": {
+      "resolved": 3,
+      "total": 3
+    }
+  },
+  "per_task": [
+    {
+      "task_id": "requests__f2p_super_len",
+      "repo": "requests",
+      "resolved": true,
+      "input_tokens": 2709,
+      "output_tokens": 107,
+      "total_tokens": 2816,
+      "evidence": []
+    },
+    {
+      "task_id": "requests__f2p_encoding_headers",
+      "repo": "requests",
+      "resolved": true,
+      "input_tokens": 2612,
+      "output_tokens": 93,
+      "total_tokens": 2705,
+      "evidence": []
+    },
+    {
+      "task_id": "requests__f2p_case_insensitive_dict",
+      "repo": "requests",
+      "resolved": true,
+      "input_tokens": 2288,
+      "output_tokens": 187,
+      "total_tokens": 2475,
+      "evidence": []
+    },
+    {
+      "task_id": "sympy__f2p_is_palindromic",
+      "repo": "sympy",
+      "resolved": true,
+      "input_tokens": 2466,
+      "output_tokens": 133,
+      "total_tokens": 2599,
+      "evidence": []
+    },
+    {
+      "task_id": "sympy__f2p_flatten_levels",
+      "repo": "sympy",
+      "resolved": true,
+      "input_tokens": 2726,
+      "output_tokens": 175,
+      "total_tokens": 2901,
+      "evidence": []
+    },
+    {
+      "task_id": "sympy__f2p_ordinal_teens",
+      "repo": "sympy",
+      "resolved": true,
+      "input_tokens": 2731,
+      "output_tokens": 137,
+      "total_tokens": 2868,
+      "evidence": []
+    },
+    {
+      "task_id": "sqlfluff__f2p_findall",
+      "repo": "sqlfluff",
+      "resolved": true,
+      "input_tokens": 2182,
+      "output_tokens": 119,
+      "total_tokens": 2301,
+      "evidence": []
+    },
+    {
+      "task_id": "sqlfluff__f2p_dict_diff",
+      "repo": "sqlfluff",
+      "resolved": true,
+      "input_tokens": 2911,
+      "output_tokens": 172,
+      "total_tokens": 3083,
+      "evidence": []
+    },
+    {
+      "task_id": "sqlfluff__f2p_slice_overlaps",
+      "repo": "sqlfluff",
+      "resolved": true,
+      "input_tokens": 1534,
+      "output_tokens": 126,
+      "total_tokens": 1660,
+      "evidence": []
+    },
+    {
+      "task_id": "astropy__f2p_minversion",
+      "repo": "astropy",
+      "resolved": true,
+      "input_tokens": 2701,
+      "output_tokens": 96,
+      "total_tokens": 2797,
+      "evidence": []
+    },
+    {
+      "task_id": "astropy__f2p_homogeneous_list",
+      "repo": "astropy",
+      "resolved": true,
+      "input_tokens": 1370,
+      "output_tokens": 168,
+      "total_tokens": 1538,
+      "evidence": []
+    },
+    {
+      "task_id": "astropy__f2p_isinstancemethod",
+      "repo": "astropy",
+      "resolved": true,
+      "input_tokens": 2231,
+      "output_tokens": 98,
+      "total_tokens": 2329,
+      "evidence": []
+    }
+  ],
+  "workflow": {
+    "schema_version": "0.1",
+    "workflow_id": "wf_minimal_2stage__g0004",
+    "version": 2,
+    "description": "crossover(wf_minimal_2stage__g0003:sg_loc_min <- wf_repair_baseline__g0001:sg_loc)",
+    "nodes": [
+      {
+        "agent_id": "fix_min",
+        "role": "repair",
+        "prompt_template": "Produce a minimal, clean unified diff patch directly from the localized snippet.",
+        "model_id": "DeepSeek-V4-Flash",
+        "backend": "sweagent",
+        "tools": [
+          "edit_file"
+        ],
+        "tool_permissions": [
+          "write_repo"
+        ],
+        "max_tokens": 2048
+      },
+      {
+        "agent_id": "loc_1",
+        "role": "localizer",
+        "prompt_template": "Locate buggy files and functions for the issue.",
+        "model_id": "Qwen3-8B",
+        "backend": "smolagents",
+        "tools": [
+          "search_code",
+          "read_file"
+        ],
+        "tool_permissions": [
+          "read_only"
+        ],
+        "max_tokens": 4096
+      }
+    ],
+    "edges": [
+      {
+        "source": "loc_1",
+        "target": "fix_min",
+        "data_key": "localization_report",
+        "condition": null
+      }
+    ],
+    "subgraphs": [
+      {
+        "subgraph_id": "sg_loc_min",
+        "subgraph_type": "localization",
+        "node_ids": [
+          "loc_1"
+        ],
+        "internal_edges": [],
+        "input_interface": {
+          "port_name": "issue_in",
+          "required_fields": [
+            "issue_text",
+            "repo_path"
+          ],
+          "data_format": "json"
+        },
+        "output_interface": {
+          "port_name": "loc_out",
+          "required_fields": [
+            "candidate_files",
+            "evidence"
+          ],
+          "data_format": "json"
+        }
+      },
+      {
+        "subgraph_id": "sg_fix_min",
+        "subgraph_type": "patch_generation",
+        "node_ids": [
+          "fix_min"
+        ],
+        "internal_edges": [],
+        "input_interface": {
+          "port_name": "loc_in",
+          "required_fields": [
+            "candidate_files",
+            "evidence"
+          ],
+          "data_format": "json"
+        },
+        "output_interface": {
+          "port_name": "patch_out",
+          "required_fields": [
+            "diff_patch"
+          ],
+          "data_format": "json"
+        }
+      }
+    ],
+    "feedback_policy": {
+      "max_outer_retries": 1,
+      "route_on_compile_fail": "repair",
+      "route_on_unit_test_fail": "repair",
+      "route_on_regression_fail": "repair"
+    }
+  }
+}

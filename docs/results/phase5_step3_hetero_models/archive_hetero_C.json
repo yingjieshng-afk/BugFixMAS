@@ -1,0 +1,9 @@
+[
+  {
+    "workflow_id": "wf_single_agent__g0010",
+    "resolved_rate": 0.75,
+    "progress_score": 0.8,
+    "avg_tokens": 1252.125,
+    "crowding_distance": null
+  }
+]

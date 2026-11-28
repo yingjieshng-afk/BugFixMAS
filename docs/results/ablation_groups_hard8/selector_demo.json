@@ -1,0 +1,62 @@
+[
+  {
+    "scenario": "low_budget_single_file",
+    "task_id": "requests__f2p_super_len",
+    "selected_workflow_id": "wf_minimal_2stage__g0004",
+    "selected_resolved_rate": 0.875,
+    "selected_avg_tokens": 2875.625,
+    "alpha": 0.0099,
+    "score": 0.0,
+    "reason": "difficulty α=0.01; rate=0.88, tokens=2876",
+    "ranking": [
+      [
+        "wf_minimal_2stage__g0004",
+        0.0
+      ],
+      [
+        "wf_minimal_2stage__g0003",
+        -0.9802
+      ]
+    ]
+  },
+  {
+    "scenario": "hard_multifile_no_trace",
+    "task_id": "sqlfluff__f2p_ini_nested_config",
+    "selected_workflow_id": "wf_minimal_2stage__g0003",
+    "selected_resolved_rate": 1.0,
+    "selected_avg_tokens": 3357.0,
+    "alpha": 0.5245,
+    "score": 0.199,
+    "reason": "difficulty α=0.52; rate=1.00, tokens=3357",
+    "ranking": [
+      [
+        "wf_minimal_2stage__g0003",
+        0.199
+      ],
+      [
+        "wf_minimal_2stage__g0004",
+        0.15
+      ]
+    ]
+  },
+  {
+    "scenario": "high_difficulty_coupled_sympy",
+    "task_id": "sympy__f2p_iproduct_coupled",
+    "selected_workflow_id": "wf_minimal_2stage__g0003",
+    "selected_resolved_rate": 1.0,
+    "selected_avg_tokens": 3357.0,
+    "alpha": 0.95,
+    "score": 1.05,
+    "reason": "difficulty α=0.95; rate=1.00, tokens=3357",
+    "ranking": [
+      [
+        "wf_minimal_2stage__g0003",
+        1.05
+      ],
+      [
+        "wf_minimal_2stage__g0004",
+        0.15
+      ]
+    ]
+  }
+]

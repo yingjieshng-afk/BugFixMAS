@@ -1,0 +1,9 @@
+[
+  {
+    "workflow_id": "wf_minimal_2stage__g0006",
+    "resolved_rate": 1.0,
+    "progress_score": 1.0,
+    "avg_tokens": 2962.3333333333335,
+    "crowding_distance": null
+  }
+]

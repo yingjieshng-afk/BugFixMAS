@@ -1,0 +1,108 @@
+{
+  "total": 10,
+  "verified": 10,
+  "all_passed": true,
+  "elapsed_s": 52.5,
+  "tasks": [
+    {
+      "task_id": "sympy__sympy-24909",
+      "base_commit": "3dedb84c081b6f72e5ef2570d193022530f8eb6c",
+      "target_relpath": "sympy/physics/units/prefixes.py",
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sympy__sympy-24213",
+      "base_commit": "e5643bff2380307190217b8e59142fb3e1b5fd2a",
+      "target_relpath": "sympy/physics/units/unitsystem.py",
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sympy__sympy-24152",
+      "base_commit": "7a4b4125593edb0a34de7b83dca1effffae792b6",
+      "target_relpath": "sympy/physics/quantum/tensorproduct.py",
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sympy__sympy-24066",
+      "base_commit": "f9d0844c43d18d1e719d2b6f4b3e47f1767a54e2",
+      "target_relpath": "sympy/physics/units/unitsystem.py",
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sympy__sympy-23262",
+      "base_commit": "fdc707f73a65a429935c01532cd3970d3355eab6",
+      "target_relpath": "sympy/utilities/lambdify.py",
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sympy__sympy-22714",
+      "base_commit": "7741bb16667a5b263bef53e42322e797ec4e2b17",
+      "target_relpath": "sympy/geometry/point.py",
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sympy__sympy-22005",
+      "base_commit": "2c83657ff1c62fc2761b639469fdac7f7561a72a",
+      "target_relpath": "sympy/solvers/polysys.py",
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sympy__sympy-21847",
+      "base_commit": "782b80f3a6001cbb318096df5f13840b221be6ea",
+      "target_relpath": "sympy/polys/monomials.py",
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sympy__sympy-21614",
+      "base_commit": "b4777fdcef467b7132c055f8ac2c9a5059e6a145",
+      "target_relpath": "sympy/core/function.py",
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sympy__sympy-21612",
+      "base_commit": "11621060da137632230b411cf34e491d3845bc98",
+      "target_relpath": "sympy/printing/str.py",
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    }
+  ]
+}

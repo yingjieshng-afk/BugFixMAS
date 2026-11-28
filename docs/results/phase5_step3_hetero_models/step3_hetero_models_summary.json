@@ -1,0 +1,390 @@
+{
+  "config": {
+    "tasks": [
+      "requests__f2p_dict_header_unquote",
+      "sympy__f2p_iproduct_coupled",
+      "sqlfluff__f2p_file_helpers_coupled",
+      "astropy__f2p_state_context_coupled",
+      "sympy__sympy-24909",
+      "sympy__sympy-24152",
+      "sympy__sympy-24066",
+      "sympy__sympy-21847"
+    ],
+    "model_map": {
+      "Qwen3-8B": "deepseek-v4.1-flash",
+      "DeepSeek-V4-Flash": "qwen-plus",
+      "Qwen-Max": "qwen-max"
+    },
+    "pop_size": 4,
+    "generations": 2,
+    "smoke_test_size": 4,
+    "seed": 42,
+    "elapsed_s": 934.06
+  },
+  "groups": {
+    "C": {
+      "group": "C",
+      "elapsed_s": 712.88,
+      "engine_config": {
+        "selection_mode": "scalar",
+        "crossover_mode": "attribute",
+        "mutation_mode": "guided",
+        "population_size": 4,
+        "generations": 2,
+        "smoke_test_size": 4,
+        "scalar_beta": 0.00012
+      },
+      "audit_archive": {
+        "unique_workflows_evaluated": 12,
+        "total_task_evaluations": 92,
+        "token_accounting": {
+          "task_execution_tokens": 199129,
+          "meta_search_tokens": 0,
+          "system_total_tokens": 199129
+        },
+        "operator_breakdown": {
+          "seed": 4,
+          "subgraph_crossover": 0,
+          "attribute_crossover": 1,
+          "guided_mutation": 7,
+          "random_exploration": 0,
+          "smoke_aborted": 1
+        },
+        "pareto_front": {
+          "num_solutions": 1,
+          "hypervolume": 0.671742,
+          "best_resolved_rate": 0.75,
+          "min_avg_tokens": 1252.125,
+          "rate_span": 0.0,
+          "token_span": 0.0,
+          "ref_point": [
+            0.0,
+            12000.0
+          ]
+        }
+      },
+      "final_population_front": {
+        "num_solutions": 1,
+        "hypervolume": 0.671742,
+        "best_resolved_rate": 0.75,
+        "min_avg_tokens": 1252.125,
+        "rate_span": 0.0,
+        "token_span": 0.0
+      },
+      "deployed_front_metrics": {
+        "num_solutions": 1,
+        "hypervolume": 0.671742,
+        "best_resolved_rate": 0.75,
+        "min_avg_tokens": 1252.125,
+        "rate_span": 0.0,
+        "token_span": 0.0
+      },
+      "deployed_solutions": [
+        {
+          "workflow_id": "wf_single_agent__g0010",
+          "resolved_rate": 0.75,
+          "progress_score": 0.8,
+          "avg_tokens": 1252.125,
+          "models": [
+            "fix_single:repair->deepseek-v4.1-flash"
+          ],
+          "lineage": "mutate[modify_prompt@fix_single] <- wf_single_agent__g0001"
+        }
+      ],
+      "archive_solutions": [
+        {
+          "workflow_id": "wf_single_agent__g0010",
+          "resolved_rate": 0.75,
+          "avg_tokens": 1252.125,
+          "models": [
+            "fix_single:repair->deepseek-v4.1-flash"
+          ],
+          "lineage": "mutate[modify_prompt@fix_single] <- wf_single_agent__g0001"
+        }
+      ],
+      "history": [
+        {
+          "generation": 0,
+          "evaluated": 4,
+          "archive_size": 1,
+          "archive_new": 4,
+          "best_resolved_rate": 0.625,
+          "min_avg_tokens": 1284.125
+        },
+        {
+          "generation": 1,
+          "evaluated": 4,
+          "archive_size": 1,
+          "archive_new": 0,
+          "best_resolved_rate": 0.625,
+          "min_avg_tokens": 1284.125
+        },
+        {
+          "generation": 2,
+          "evaluated": 4,
+          "archive_size": 1,
+          "archive_new": 1,
+          "best_resolved_rate": 0.75,
+          "min_avg_tokens": 1252.125
+        }
+      ],
+      "lineage": {
+        "wf_single_agent__g0001": "seed:wf_single_agent",
+        "wf_minimal_2stage__g0002": "seed:wf_minimal_2stage",
+        "wf_repair_baseline__g0003": "seed:wf_repair_baseline",
+        "wf_flagship_max__g0004": "seed:wf_flagship_max",
+        "wf_single_agent__g0005": "mutate[modify_prompt@fix_single] <- wf_single_agent__g0001",
+        "wf_single_agent__g0006": "mutate[add_reviewer@fix_single] <- wf_single_agent__g0001",
+        "wf_single_agent__g0007": "mutate[add_reviewer@fix_single] + mutate[modify_prompt@fix_single] <- wf_single_agent__g0001",
+        "wf_single_agent__g0008": "crossover('attr', 'repair') <- wf_single_agent__g0001 x wf_flagship_max__g0004 [smoke-aborted]",
+        "wf_single_agent__g0009": "mutate[change_model@fix_single] <- wf_single_agent__g0005",
+        "wf_single_agent__g0010": "mutate[modify_prompt@fix_single] <- wf_single_agent__g0001",
+        "wf_single_agent__g0011": "mutate[add_tester@fix_single] + mutate[modify_prompt@fix_single] <- wf_single_agent__g0001",
+        "wf_single_agent__g0012": "mutate[add_tester@fix_single] + mutate[add_reviewer@fix_single] <- wf_single_agent__g0005"
+      }
+    },
+    "D": {
+      "group": "D",
+      "elapsed_s": 45.73,
+      "engine_config": {
+        "selection_mode": "nsga2",
+        "crossover_mode": "attribute",
+        "mutation_mode": "guided",
+        "population_size": 4,
+        "generations": 2,
+        "smoke_test_size": 4,
+        "scalar_beta": 0.00012
+      },
+      "audit_archive": {
+        "unique_workflows_evaluated": 12,
+        "total_task_evaluations": 96,
+        "token_accounting": {
+          "task_execution_tokens": 203011,
+          "meta_search_tokens": 0,
+          "system_total_tokens": 203011
+        },
+        "operator_breakdown": {
+          "seed": 4,
+          "subgraph_crossover": 0,
+          "attribute_crossover": 1,
+          "guided_mutation": 7,
+          "random_exploration": 0,
+          "smoke_aborted": 0
+        },
+        "pareto_front": {
+          "num_solutions": 1,
+          "hypervolume": 0.671742,
+          "best_resolved_rate": 0.75,
+          "min_avg_tokens": 1252.125,
+          "rate_span": 0.0,
+          "token_span": 0.0,
+          "ref_point": [
+            0.0,
+            12000.0
+          ]
+        }
+      },
+      "final_population_front": {
+        "num_solutions": 1,
+        "hypervolume": 0.671742,
+        "best_resolved_rate": 0.75,
+        "min_avg_tokens": 1252.125,
+        "rate_span": 0.0,
+        "token_span": 0.0
+      },
+      "deployed_front_metrics": {
+        "num_solutions": 1,
+        "hypervolume": 0.671742,
+        "best_resolved_rate": 0.75,
+        "min_avg_tokens": 1252.125,
+        "rate_span": 0.0,
+        "token_span": 0.0
+      },
+      "deployed_solutions": [
+        {
+          "workflow_id": "wf_single_agent__g0010",
+          "resolved_rate": 0.75,
+          "progress_score": 0.8,
+          "avg_tokens": 1252.125,
+          "models": [
+            "fix_single:repair->deepseek-v4.1-flash"
+          ],
+          "lineage": "mutate[modify_prompt@fix_single] <- wf_single_agent__g0001"
+        }
+      ],
+      "archive_solutions": [
+        {
+          "workflow_id": "wf_single_agent__g0010",
+          "resolved_rate": 0.75,
+          "avg_tokens": 1252.125,
+          "models": [
+            "fix_single:repair->deepseek-v4.1-flash"
+          ],
+          "lineage": "mutate[modify_prompt@fix_single] <- wf_single_agent__g0001"
+        }
+      ],
+      "history": [
+        {
+          "generation": 0,
+          "evaluated": 4,
+          "archive_size": 1,
+          "archive_new": 4,
+          "best_resolved_rate": 0.625,
+          "min_avg_tokens": 1284.125
+        },
+        {
+          "generation": 1,
+          "evaluated": 4,
+          "archive_size": 1,
+          "archive_new": 0,
+          "best_resolved_rate": 0.625,
+          "min_avg_tokens": 1284.125
+        },
+        {
+          "generation": 2,
+          "evaluated": 4,
+          "archive_size": 1,
+          "archive_new": 1,
+          "best_resolved_rate": 0.75,
+          "min_avg_tokens": 1252.125
+        }
+      ],
+      "lineage": {
+        "wf_single_agent__g0001": "seed:wf_single_agent",
+        "wf_minimal_2stage__g0002": "seed:wf_minimal_2stage",
+        "wf_repair_baseline__g0003": "seed:wf_repair_baseline",
+        "wf_flagship_max__g0004": "seed:wf_flagship_max",
+        "wf_single_agent__g0005": "mutate[modify_prompt@fix_single] <- wf_single_agent__g0001",
+        "wf_single_agent__g0006": "mutate[add_reviewer@fix_single] <- wf_single_agent__g0001",
+        "wf_single_agent__g0007": "mutate[add_reviewer@fix_single] + mutate[modify_prompt@fix_single] <- wf_single_agent__g0001",
+        "wf_single_agent__g0008": "crossover('attr', 'repair') <- wf_single_agent__g0001 x wf_repair_baseline__g0003",
+        "wf_single_agent__g0009": "mutate[change_model@fix_single] <- wf_single_agent__g0005",
+        "wf_single_agent__g0010": "mutate[modify_prompt@fix_single] <- wf_single_agent__g0001",
+        "wf_single_agent__g0011": "mutate[add_tester@fix_single] + mutate[modify_prompt@fix_single] <- wf_single_agent__g0001",
+        "wf_single_agent__g0012": "mutate[add_tester@fix_single] + mutate[add_reviewer@fix_single] <- wf_single_agent__g0005"
+      }
+    },
+    "H": {
+      "group": "H",
+      "elapsed_s": 175.43,
+      "engine_config": {
+        "selection_mode": "nsga2",
+        "crossover_mode": "subgraph",
+        "mutation_mode": "guided",
+        "population_size": 4,
+        "generations": 2,
+        "smoke_test_size": 4,
+        "scalar_beta": 0.00012
+      },
+      "audit_archive": {
+        "unique_workflows_evaluated": 12,
+        "total_task_evaluations": 96,
+        "token_accounting": {
+          "task_execution_tokens": 205455,
+          "meta_search_tokens": 0,
+          "system_total_tokens": 205455
+        },
+        "operator_breakdown": {
+          "seed": 4,
+          "subgraph_crossover": 3,
+          "attribute_crossover": 0,
+          "guided_mutation": 7,
+          "random_exploration": 0,
+          "smoke_aborted": 0
+        },
+        "pareto_front": {
+          "num_solutions": 1,
+          "hypervolume": 0.671742,
+          "best_resolved_rate": 0.75,
+          "min_avg_tokens": 1252.125,
+          "rate_span": 0.0,
+          "token_span": 0.0,
+          "ref_point": [
+            0.0,
+            12000.0
+          ]
+        }
+      },
+      "final_population_front": {
+        "num_solutions": 1,
+        "hypervolume": 0.671742,
+        "best_resolved_rate": 0.75,
+        "min_avg_tokens": 1252.125,
+        "rate_span": 0.0,
+        "token_span": 0.0
+      },
+      "deployed_front_metrics": {
+        "num_solutions": 1,
+        "hypervolume": 0.671742,
+        "best_resolved_rate": 0.75,
+        "min_avg_tokens": 1252.125,
+        "rate_span": 0.0,
+        "token_span": 0.0
+      },
+      "deployed_solutions": [
+        {
+          "workflow_id": "wf_single_agent__g0010",
+          "resolved_rate": 0.75,
+          "progress_score": 0.8,
+          "avg_tokens": 1252.125,
+          "models": [
+            "fix_single:repair->deepseek-v4.1-flash"
+          ],
+          "lineage": "mutate[modify_prompt@fix_single] + crossover('sg_fix_single', 'sg_fix_single') <- wf_single_agent__g0005 x wf_single_agent__g0001"
+        }
+      ],
+      "archive_solutions": [
+        {
+          "workflow_id": "wf_single_agent__g0010",
+          "resolved_rate": 0.75,
+          "avg_tokens": 1252.125,
+          "models": [
+            "fix_single:repair->deepseek-v4.1-flash"
+          ],
+          "lineage": "mutate[modify_prompt@fix_single] + crossover('sg_fix_single', 'sg_fix_single') <- wf_single_agent__g0005 x wf_single_agent__g0001"
+        }
+      ],
+      "history": [
+        {
+          "generation": 0,
+          "evaluated": 4,
+          "archive_size": 1,
+          "archive_new": 4,
+          "best_resolved_rate": 0.625,
+          "min_avg_tokens": 1284.125
+        },
+        {
+          "generation": 1,
+          "evaluated": 4,
+          "archive_size": 1,
+          "archive_new": 0,
+          "best_resolved_rate": 0.625,
+          "min_avg_tokens": 1284.125
+        },
+        {
+          "generation": 2,
+          "evaluated": 4,
+          "archive_size": 1,
+          "archive_new": 1,
+          "best_resolved_rate": 0.75,
+          "min_avg_tokens": 1252.125
+        }
+      ],
+      "lineage": {
+        "wf_single_agent__g0001": "seed:wf_single_agent",
+        "wf_minimal_2stage__g0002": "seed:wf_minimal_2stage",
+        "wf_repair_baseline__g0003": "seed:wf_repair_baseline",
+        "wf_flagship_max__g0004": "seed:wf_flagship_max",
+        "wf_single_agent__g0005": "mutate[modify_prompt@fix_single] <- wf_single_agent__g0001",
+        "wf_single_agent__g0006": "mutate[add_reviewer@fix_single] <- wf_single_agent__g0001",
+        "wf_single_agent__g0007": "mutate[add_reviewer@fix_single] + mutate[modify_prompt@fix_single] <- wf_single_agent__g0001",
+        "wf_single_agent__g0008": "crossover('sg_fix_single', 'sg_fix') <- wf_single_agent__g0001 x wf_repair_baseline__g0003",
+        "wf_single_agent__g0009": "mutate[change_model@fix_single] <- wf_single_agent__g0005",
+        "wf_single_agent__g0010": "mutate[modify_prompt@fix_single] + crossover('sg_fix_single', 'sg_fix_single') <- wf_single_agent__g0005 x wf_single_agent__g0001",
+        "wf_single_agent__g0011": "mutate[change_model@fix_single] + crossover('sg_fix_single', 'sg_fix_single') <- wf_single_agent__g0005 x wf_single_agent__g0001",
+        "wf_single_agent__g0012": "mutate[add_reviewer@fix_single] + mutate[modify_prompt@fix_single] <- wf_single_agent__g0001"
+      }
+    }
+  },
+  "svg_path": "outputs/phase5_step3_hetero_models/pareto_hetero_C_vs_D_vs_H.svg"
+}

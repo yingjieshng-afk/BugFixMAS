@@ -1,0 +1,182 @@
+{
+  "requests__f2p_super_len": {
+    "repo": "requests",
+    "target": "src/requests/utils.py",
+    "anchor": "super_len",
+    "precheck_failed": true,
+    "empty_stage": "empty_patch",
+    "fix_stage": "resolved",
+    "ok": true
+  },
+  "requests__f2p_encoding_headers": {
+    "repo": "requests",
+    "target": "src/requests/utils.py",
+    "anchor": "get_encoding_from_headers",
+    "precheck_failed": true,
+    "empty_stage": "empty_patch",
+    "fix_stage": "resolved",
+    "ok": true
+  },
+  "requests__f2p_case_insensitive_dict": {
+    "repo": "requests",
+    "target": "src/requests/structures.py",
+    "anchor": "CaseInsensitiveDict",
+    "precheck_failed": true,
+    "empty_stage": "empty_patch",
+    "fix_stage": "resolved",
+    "ok": true
+  },
+  "sympy__f2p_is_palindromic": {
+    "repo": "sympy",
+    "target": "sympy/utilities/iterables.py",
+    "anchor": "is_palindromic",
+    "precheck_failed": true,
+    "empty_stage": "empty_patch",
+    "fix_stage": "resolved",
+    "ok": true
+  },
+  "sympy__f2p_flatten_levels": {
+    "repo": "sympy",
+    "target": "sympy/utilities/iterables.py",
+    "anchor": "flatten",
+    "precheck_failed": true,
+    "empty_stage": "empty_patch",
+    "fix_stage": "resolved",
+    "ok": true
+  },
+  "sympy__f2p_ordinal_teens": {
+    "repo": "sympy",
+    "target": "sympy/utilities/misc.py",
+    "anchor": "ordinal",
+    "precheck_failed": true,
+    "empty_stage": "empty_patch",
+    "fix_stage": "resolved",
+    "ok": true
+  },
+  "sqlfluff__f2p_findall": {
+    "repo": "sqlfluff",
+    "target": "src/sqlfluff/core/helpers/string.py",
+    "anchor": "findall",
+    "precheck_failed": true,
+    "empty_stage": "empty_patch",
+    "fix_stage": "resolved",
+    "ok": true
+  },
+  "sqlfluff__f2p_dict_diff": {
+    "repo": "sqlfluff",
+    "target": "src/sqlfluff/core/helpers/dict.py",
+    "anchor": "dict_diff",
+    "precheck_failed": true,
+    "empty_stage": "empty_patch",
+    "fix_stage": "resolved",
+    "ok": true
+  },
+  "sqlfluff__f2p_slice_overlaps": {
+    "repo": "sqlfluff",
+    "target": "src/sqlfluff/core/helpers/slice.py",
+    "anchor": "slice_overlaps",
+    "precheck_failed": true,
+    "empty_stage": "empty_patch",
+    "fix_stage": "resolved",
+    "ok": true
+  },
+  "astropy__f2p_minversion": {
+    "repo": "astropy",
+    "target": "astropy/utils/introspection.py",
+    "anchor": "minversion",
+    "precheck_failed": true,
+    "empty_stage": "empty_patch",
+    "fix_stage": "resolved",
+    "ok": true
+  },
+  "astropy__f2p_homogeneous_list": {
+    "repo": "astropy",
+    "target": "astropy/utils/collections.py",
+    "anchor": "HomogeneousList",
+    "precheck_failed": true,
+    "empty_stage": "empty_patch",
+    "fix_stage": "resolved",
+    "ok": true
+  },
+  "astropy__f2p_isinstancemethod": {
+    "repo": "astropy",
+    "target": "astropy/utils/introspection.py",
+    "anchor": "isinstancemethod",
+    "precheck_failed": true,
+    "empty_stage": "empty_patch",
+    "fix_stage": "resolved",
+    "ok": true
+  },
+  "requests__f2p_basic_auth_native_chain": {
+    "repo": "requests",
+    "target": "src/requests/auth.py",
+    "anchor": "authstr",
+    "precheck_failed": true,
+    "empty_stage": "empty_patch",
+    "fix_stage": "resolved",
+    "ok": true
+  },
+  "requests__f2p_dict_header_unquote": {
+    "repo": "requests",
+    "target": "src/requests/utils.py",
+    "anchor": "unquote_header_value",
+    "precheck_failed": true,
+    "empty_stage": "empty_patch",
+    "fix_stage": "resolved",
+    "ok": true
+  },
+  "sympy__f2p_digits_palindromic_chain": {
+    "repo": "sympy",
+    "target": "sympy/ntheory/digits.py",
+    "anchor": "is_palindromic",
+    "precheck_failed": true,
+    "empty_stage": "empty_patch",
+    "fix_stage": "resolved",
+    "ok": true
+  },
+  "sympy__f2p_iproduct_coupled": {
+    "repo": "sympy",
+    "target": "sympy/utilities/iterables.py",
+    "anchor": "iproduct",
+    "precheck_failed": true,
+    "empty_stage": "empty_patch",
+    "fix_stage": "resolved",
+    "ok": true
+  },
+  "sqlfluff__f2p_ini_nested_config": {
+    "repo": "sqlfluff",
+    "target": "src/sqlfluff/core/config/ini.py",
+    "anchor": "config_buffer",
+    "precheck_failed": true,
+    "empty_stage": "empty_patch",
+    "fix_stage": "resolved",
+    "ok": true
+  },
+  "sqlfluff__f2p_file_helpers_coupled": {
+    "repo": "sqlfluff",
+    "target": "src/sqlfluff/core/helpers/file.py",
+    "anchor": "iter_intermediate_paths",
+    "precheck_failed": true,
+    "empty_stage": "empty_patch",
+    "fix_stage": "resolved",
+    "ok": true
+  },
+  "astropy__f2p_shapes_deprecated_chain": {
+    "repo": "astropy",
+    "target": "astropy/utils/shapes.py",
+    "anchor": "check_broadcast",
+    "precheck_failed": true,
+    "empty_stage": "empty_patch",
+    "fix_stage": "resolved",
+    "ok": true
+  },
+  "astropy__f2p_state_context_coupled": {
+    "repo": "astropy",
+    "target": "astropy/utils/state.py",
+    "anchor": "singleton",
+    "precheck_failed": true,
+    "empty_stage": "empty_patch",
+    "fix_stage": "resolved",
+    "ok": true
+  }
+}
