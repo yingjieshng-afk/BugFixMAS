@@ -1,0 +1,309 @@
+{
+  "total_extended": 24,
+  "verified": 24,
+  "total_benchmark_tasks": 64,
+  "all_passed": true,
+  "elapsed_s": 63.31,
+  "tasks": [
+    {
+      "task_id": "requests__f2p_dotted_netmask",
+      "repo": "requests",
+      "layer": "L1_single",
+      "target_relpath": "src/requests/utils.py",
+      "extra_relpaths": [],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "requests__f2p_guess_json_utf",
+      "repo": "requests",
+      "layer": "L1_single",
+      "target_relpath": "src/requests/utils.py",
+      "extra_relpaths": [],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "requests__f2p_dispatch_hook",
+      "repo": "requests",
+      "layer": "L1_single",
+      "target_relpath": "src/requests/hooks.py",
+      "extra_relpaths": [],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "requests__f2p_uri_requote_coupled",
+      "repo": "requests",
+      "layer": "L2_coupled",
+      "target_relpath": "src/requests/utils.py",
+      "extra_relpaths": [],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "requests__f2p_cidr_network_coupled",
+      "repo": "requests",
+      "layer": "L2_coupled",
+      "target_relpath": "src/requests/utils.py",
+      "extra_relpaths": [],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "requests__f2p_morsel_cookie_coupled",
+      "repo": "requests",
+      "layer": "L2_coupled",
+      "target_relpath": "src/requests/cookies.py",
+      "extra_relpaths": [],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "requests__f2p_status_lookup_chain",
+      "repo": "requests",
+      "layer": "L3_multifile",
+      "target_relpath": "src/requests/status_codes.py",
+      "extra_relpaths": [
+        "src/requests/structures.py"
+      ],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "requests__f2p_prepare_url_ascii_chain",
+      "repo": "requests",
+      "layer": "L3_multifile",
+      "target_relpath": "src/requests/models.py",
+      "extra_relpaths": [
+        "src/requests/_internal_utils.py"
+      ],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sqlfluff__f2p_split_comma_string",
+      "repo": "sqlfluff",
+      "layer": "L1_single",
+      "target_relpath": "src/sqlfluff/core/helpers/string.py",
+      "extra_relpaths": [],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sqlfluff__f2p_nested_combine",
+      "repo": "sqlfluff",
+      "layer": "L1_single",
+      "target_relpath": "src/sqlfluff/core/helpers/dict.py",
+      "extra_relpaths": [],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sqlfluff__f2p_toml_bom_error",
+      "repo": "sqlfluff",
+      "layer": "L1_single",
+      "target_relpath": "src/sqlfluff/core/config/toml.py",
+      "extra_relpaths": [],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sqlfluff__f2p_noqa_parse_filter_coupled",
+      "repo": "sqlfluff",
+      "layer": "L2_coupled",
+      "target_relpath": "src/sqlfluff/core/rules/noqa.py",
+      "extra_relpaths": [],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sqlfluff__f2p_toml_context_coupled",
+      "repo": "sqlfluff",
+      "layer": "L2_coupled",
+      "target_relpath": "src/sqlfluff/core/config/toml.py",
+      "extra_relpaths": [],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sqlfluff__f2p_markers_position_coupled",
+      "repo": "sqlfluff",
+      "layer": "L2_coupled",
+      "target_relpath": "src/sqlfluff/core/parser/markers.py",
+      "extra_relpaths": [],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sqlfluff__f2p_toml_records_chain",
+      "repo": "sqlfluff",
+      "layer": "L3_multifile",
+      "target_relpath": "src/sqlfluff/core/config/toml.py",
+      "extra_relpaths": [
+        "src/sqlfluff/core/helpers/dict.py"
+      ],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "sqlfluff__f2p_markers_slice_chain",
+      "repo": "sqlfluff",
+      "layer": "L3_multifile",
+      "target_relpath": "src/sqlfluff/core/errors.py",
+      "extra_relpaths": [
+        "src/sqlfluff/core/helpers/slice.py"
+      ],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "astropy__f2p_diff_values_tol",
+      "repo": "astropy",
+      "layer": "L1_single",
+      "target_relpath": "astropy/utils/shapes.py",
+      "extra_relpaths": [],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "astropy__f2p_unescape_all",
+      "repo": "astropy",
+      "layer": "L1_single",
+      "target_relpath": "astropy/utils/decorators.py",
+      "extra_relpaths": [],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "astropy__f2p_dtype_bytes_or_chars",
+      "repo": "astropy",
+      "layer": "L1_single",
+      "target_relpath": "astropy/utils/decorators.py",
+      "extra_relpaths": [],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "astropy__f2p_xml_check_id_coupled",
+      "repo": "astropy",
+      "layer": "L2_coupled",
+      "target_relpath": "astropy/utils/shapes.py",
+      "extra_relpaths": [],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "astropy__f2p_where_not_allclose_coupled",
+      "repo": "astropy",
+      "layer": "L2_coupled",
+      "target_relpath": "astropy/utils/decorators.py",
+      "extra_relpaths": [],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "astropy__f2p_find_current_module_coupled",
+      "repo": "astropy",
+      "layer": "L2_coupled",
+      "target_relpath": "astropy/utils/introspection.py",
+      "extra_relpaths": [],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "astropy__f2p_metadata_merge_dtype_chain",
+      "repo": "astropy",
+      "layer": "L3_multifile",
+      "target_relpath": "astropy/utils/decorators.py",
+      "extra_relpaths": [
+        "astropy/utils/codegen.py"
+      ],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    },
+    {
+      "task_id": "astropy__f2p_xml_unescape_check_chain",
+      "repo": "astropy",
+      "layer": "L3_multifile",
+      "target_relpath": "astropy/utils/collections.py",
+      "extra_relpaths": [
+        "astropy/utils/introspection.py"
+      ],
+      "precheck_failed": true,
+      "empty_stage": "empty_patch",
+      "gold_stage": "resolved",
+      "gold_resolved": true,
+      "f2p_verified": true
+    }
+  ]
+}

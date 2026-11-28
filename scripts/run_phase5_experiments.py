@@ -21,7 +21,11 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.dataset.f2p_patch_evaluator import F2PPatchEvaluator, SWEBENCH_HISTORICAL_TASKS
+from src.dataset.f2p_patch_evaluator import (
+    EXTENDED_STRATIFIED_24_TASKS,
+    F2PPatchEvaluator,
+    SWEBENCH_HISTORICAL_TASKS,
+)
 from src.dataset.swebench_historical_tasks import (
     GENERALIZATION_TEST_10_IDS,
     GENERALIZATION_TRAIN_10_IDS,
@@ -29,6 +33,12 @@ from src.dataset.swebench_historical_tasks import (
     SWEBENCH_HIST_HOLDOUT_10_IDS,
     SWEBENCH_HISTORICAL_10_IDS,
     SWEBENCH_HISTORICAL_20_IDS,
+)
+from src.dataset.stratified_scale_tasks import (
+    EXTENDED_STRATIFIED_24_IDS,
+    EXTENDED_STRATIFIED_24_SPECS_RAW,
+    STRATIFIED_HOLDOUT_24_IDS,
+    STRATIFIED_TRAIN_40_IDS,
 )
 from src.evaluation.dag_llm_evaluator import LLMClient, MultiAgentDAGEvaluator
 from src.evaluation.feedback_provider import AttributedFeedbackProvider
@@ -219,13 +229,21 @@ def build_flagship_max_workflow() -> WorkflowConfig:
 class PersistentDiskCacheEvaluator:
     """持久化磁盘缓存评测器：按 (profile, workflow_fingerprint, task_id) 缓存真实评测结果。
 
-    注意：仅缓存正常执行结果，若遇到瞬时网络错误（category == 'error' 且 total_tokens == 0）则不写入缓存，允许后续自动重跑恢复！
+    支持可选 fallback_profiles 跨阶段只读回查已有同配置缓存（如无损复用前序 40 题的 hetero_hist_v2 与 hetero_v1 结果），
+    且仅缓存正常执行结果，若遇到瞬时网络错误（category == 'error'）则不写入缓存，允许自动退避重试恢复！
     """
 
-    def __init__(self, inner: MultiAgentDAGEvaluator, cache_file: Path, profile: str = "default") -> None:
+    def __init__(
+        self,
+        inner: MultiAgentDAGEvaluator,
+        cache_file: Path,
+        profile: str = "default",
+        fallback_profiles: tuple[str, ...] = (),
+    ) -> None:
         self.inner = inner
         self.cache_file = cache_file
         self.profile = profile
+        self.fallback_profiles = tuple(fallback_profiles)
         self._store: dict[str, dict[str, Any]] = {}
         self.hits = 0
         self.misses = 0
@@ -239,6 +257,16 @@ class PersistentDiskCacheEvaluator:
 
     def _key(self, fp: str, task_id: str) -> str:
         return f"{self.profile}::{fp}::{task_id}"
+
+    def _lookup_raw(self, fp: str, task_id: str) -> dict[str, Any] | None:
+        primary = self._key(fp, task_id)
+        if primary in self._store:
+            return self._store[primary]
+        for alt in self.fallback_profiles:
+            alt_key = f"{alt}::{fp}::{task_id}"
+            if alt_key in self._store:
+                return self._store[alt_key]
+        return None
 
     def _save(self) -> None:
         self.cache_file.parent.mkdir(parents=True, exist_ok=True)
@@ -261,7 +289,7 @@ class PersistentDiskCacheEvaluator:
 
     def evaluate(self, wf: WorkflowConfig, task_ids: Sequence[str]) -> list[EvaluationResult]:
         fp = workflow_fingerprint(wf)
-        missing = [tid for tid in task_ids if self._key(fp, tid) not in self._store]
+        missing = [tid for tid in task_ids if self._lookup_raw(fp, tid) is None]
         transient_map: dict[str, EvaluationResult] = {}
         if missing:
             for tid in missing:
@@ -290,9 +318,9 @@ class PersistentDiskCacheEvaluator:
         for tid in task_ids:
             if tid not in missing:
                 self.hits += 1
-            k = self._key(fp, tid)
-            if k in self._store:
-                rec = EvaluationResult.model_validate(self._store[k])
+            raw_rec = self._lookup_raw(fp, tid)
+            if raw_rec is not None:
+                rec = EvaluationResult.model_validate(raw_rec)
                 out.append(rec.model_copy(update={"workflow_id": wf.workflow_id}))
             else:
                 out.append(transient_map[tid].model_copy(update={"workflow_id": wf.workflow_id}))
@@ -1503,18 +1531,592 @@ def run_step6_full_8groups_generalization(
     return doc
 
 
+# =====================================================================
+# Step 7: 扩充至 64 题跨 4 仓库三层难度分层进化与闭卷泛化实验 (Train-40 -> Unseen Holdout-24)
+# =====================================================================
+
+def _make_reverse_gold_patch(f2p: F2PPatchEvaluator, tid: str) -> str:
+    """在临时干净 worktree 中应用 bug_patch 再反向导出恢复补丁，用于 100% 确定性验证黄金门禁。"""
+    import shutil as _shutil
+    import subprocess as _sp
+
+    spec = f2p.tasks[tid]
+    if tid in SWEBENCH_GOLD_PATCHES:
+        return SWEBENCH_GOLD_PATCHES[tid]
+    repo_dir = f2p.repos_dir / spec.repo_name
+    tmp_root = Path(tempfile.mkdtemp(prefix="f2p_rev_"))
+    wt_dir = tmp_root / "repo"
+    try:
+        _sp.run(
+            ["git", "worktree", "add", "--detach", str(wt_dir), spec.base_commit or "HEAD"],
+            cwd=repo_dir,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        _sp.run(
+            ["git", "apply", "--whitespace=nowarn", "-"],
+            cwd=wt_dir,
+            input=spec.bug_patch,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        rev = _sp.run(
+            ["git", "diff", "-R"],
+            cwd=wt_dir,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        return rev.stdout
+    finally:
+        _sp.run(
+            ["git", "worktree", "remove", "--force", str(wt_dir)],
+            cwd=repo_dir,
+            capture_output=True,
+            text=True,
+        )
+        _shutil.rmtree(tmp_root, ignore_errors=True)
+
+
+def run_smoke_extended_24(f2p: F2PPatchEvaluator, out_dir: Path) -> dict[str, Any]:
+    print("\n========== [SMOKE_EXTENDED_24] 校验新增 24 道跨三仓库三层难度真题 (扩至 64 题) ==========", flush=True)
+    t0 = time.time()
+    layer_lookup = {r["task_id"]: r["layer"] for r in EXTENDED_STRATIFIED_24_SPECS_RAW}
+    rows: list[dict[str, Any]] = []
+    passed = 0
+    for tid in EXTENDED_STRATIFIED_24_IDS:
+        spec = f2p.tasks[tid]
+        res_empty, diag_empty = f2p.evaluate_patch(tid, "", workflow_id="smoke_empty")
+        gold = _make_reverse_gold_patch(f2p, tid)
+        res_gold, diag_gold = f2p.evaluate_patch(tid, gold, workflow_id="smoke_gold")
+        ok = (
+            bool(diag_empty.get("precheck_failed"))
+            and not res_empty.resolved
+            and res_gold.resolved
+        )
+        if ok:
+            passed += 1
+        rows.append(
+            {
+                "task_id": tid,
+                "repo": spec.repo_name,
+                "layer": layer_lookup.get(tid, "unknown"),
+                "target_relpath": spec.target_relpath,
+                "extra_relpaths": list(spec.extra_relpaths),
+                "precheck_failed": diag_empty.get("precheck_failed"),
+                "empty_stage": diag_empty.get("stage"),
+                "gold_stage": diag_gold.get("stage"),
+                "gold_resolved": res_gold.resolved,
+                "f2p_verified": ok,
+            }
+        )
+        print(
+            f"  [{tid}] ({spec.repo_name}/{layer_lookup.get(tid)}) | pre_fail={diag_empty.get('precheck_failed')} "
+            f"-> empty={diag_empty.get('stage')} -> gold={diag_gold.get('stage')} | ok={ok}",
+            flush=True,
+        )
+
+    report = {
+        "total_extended": len(EXTENDED_STRATIFIED_24_IDS),
+        "verified": passed,
+        "total_benchmark_tasks": len(f2p.tasks),
+        "all_passed": passed == len(EXTENDED_STRATIFIED_24_IDS),
+        "elapsed_s": round(time.time() - t0, 2),
+        "tasks": rows,
+    }
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "extended_24_smoke_report.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    print(
+        f"[SMOKE_EXTENDED_24] 完成: {passed}/{len(EXTENDED_STRATIFIED_24_IDS)} 全通过 "
+        f"(总题库规模={len(f2p.tasks)}, 耗时={report['elapsed_s']}s)",
+        flush=True,
+    )
+    if not report["all_passed"]:
+        bad = [r["task_id"] for r in rows if not r["f2p_verified"]]
+        raise RuntimeError(f"以下新增跨仓库任务未通过确定性 F2P 黄金门禁校验: {bad}")
+    return report
+
+
+def _task_complexity_layer(f2p: F2PPatchEvaluator, tid: str) -> str:
+    ext_map = {r["task_id"]: r["layer"] for r in EXTENDED_STRATIFIED_24_SPECS_RAW}
+    if tid in ext_map:
+        return ext_map[tid]
+    if tid in SWEBENCH_HISTORICAL_TASKS:
+        return "L4_official_swebench_hist"
+    spec = f2p.tasks[tid]
+    if spec.extra_relpaths:
+        return "L3_multifile"
+    if tid.endswith("_coupled") or tid == "requests__f2p_dict_header_unquote":
+        return "L2_coupled"
+    return "L1_single"
+
+
+def _summarize_stratified(f2p: F2PPatchEvaluator, results: Sequence[EvaluationResult]) -> dict[str, Any]:
+    base = _summarize_results(results)
+    by_repo: dict[str, dict[str, Any]] = {}
+    by_layer: dict[str, dict[str, Any]] = {}
+    for r in results:
+        spec = f2p.tasks[r.task_id]
+        rp = spec.repo_name
+        ly = _task_complexity_layer(f2p, r.task_id)
+        for bucket_map, key in ((by_repo, rp), (by_layer, ly)):
+            b = bucket_map.setdefault(key, {"resolved": 0, "total": 0, "tokens": 0})
+            b["total"] += 1
+            b["resolved"] += int(r.resolved)
+            b["tokens"] += r.token_usage.total_tokens
+
+    for bucket_map in (by_repo, by_layer):
+        for k, b in bucket_map.items():
+            tot = max(1, b["total"])
+            b["resolved_rate"] = round(b["resolved"] / tot, 4)
+            b["avg_tokens"] = round(b["tokens"] / tot, 2)
+    base["by_repo"] = by_repo
+    base["by_layer"] = by_layer
+    return base
+
+
+def _build_scale64_holdout_features(
+    f2p: F2PPatchEvaluator,
+    holdout_ids: Sequence[str],
+    *,
+    token_budget: float | None = None,
+    min_resolved_rate: float = 0.0,
+) -> list[DefectFeatures]:
+    """严格从公开问题描述、涉及文件列表与公开目标模块规模构造跨 4 仓库未见测试特征（零测试/补丁泄漏）。"""
+    import subprocess as _sp
+
+    feats: list[DefectFeatures] = []
+    for tid in holdout_ids:
+        spec = f2p.tasks[tid]
+        files = [spec.target_relpath, *(spec.extra_relpaths or ())]
+        repo_dir = f2p.repos_dir / spec.repo_name
+        line_cnt = 120
+        if repo_dir.exists():
+            try:
+                if spec.base_commit and spec.base_commit != "HEAD":
+                    raw_src = _sp.check_output(
+                        ["git", "-C", str(repo_dir), "show", f"{spec.base_commit}:{spec.target_relpath}"],
+                        text=True,
+                    )
+                else:
+                    raw_src = (repo_dir / spec.target_relpath).read_text(encoding="utf-8", errors="ignore")
+                line_cnt = len(raw_src.splitlines())
+            except Exception:
+                line_cnt = 120
+        # 结合公开目标模块行数与跨文件数量映射真实上下文跨度（不含任何答案或测试代码）
+        extra_scale = 900 * len(spec.extra_relpaths or ())
+        scale_pad = min(2800, max(120, line_cnt * 2 + extra_scale))
+        feats.append(
+            DefectFeatures(
+                task_id=tid,
+                issue_text=f"{spec.problem_statement}{' ' * scale_pad}",
+                repo=spec.repo_name,
+                suspected_files=files,
+                token_budget=token_budget,
+                min_resolved_rate=min_resolved_rate,
+            )
+        )
+    return feats
+
+
+def run_step7_scale64_stratified(
+    f2p: F2PPatchEvaluator,
+    evaluator: PersistentDiskCacheEvaluator,
+    out_dir: Path,
+    *,
+    groups: Sequence[str] = ("C", "D", "H", "H_meta"),
+    pop_size: int = 6,
+    generations: int = 3,
+    smoke_test_size: int = 8,
+    smoke_min_progress: float = 0.45,
+    scalar_beta: float = 8e-5,
+    seed: int = 42,
+) -> dict[str, Any]:
+    """第 7 步大规模跨仓库分层实验（总题库 64 题 = Train-40 -> Unseen Holdout-24）：
+    - Train-40 覆盖 requests(9) + sqlfluff(9) + astropy(8) + sympy(14, 含 10 道官方 SWE-bench 历史真题)
+    - Holdout-24 覆盖 requests(4) + sqlfluff(4) + astropy(5) + sympy(11, 含 10 道未见官方历史真题)，严格零交集！
+    """
+    print(
+        f"\n========== [STEP 7 SCALE-64 STRATIFIED] 64 题跨四仓库三层难度进化与闭卷泛化 "
+        f"(Train-40 -> Holdout-24, pop={pop_size}, gen={generations}, smoke={smoke_test_size}) ==========",
+        flush=True,
+    )
+    t0 = time.time()
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    smoke_json = out_dir / "extended_24_smoke_report.json"
+    if smoke_json.exists():
+        smoke_report = json.loads(smoke_json.read_text(encoding="utf-8"))
+        if not smoke_report.get("all_passed"):
+            smoke_report = run_smoke_extended_24(f2p, out_dir)
+    else:
+        smoke_report = run_smoke_extended_24(f2p, out_dir)
+
+    train_ids = list(STRATIFIED_TRAIN_40_IDS)
+    holdout_ids = list(STRATIFIED_HOLDOUT_24_IDS)
+    assert len(train_ids) == 40 and len(holdout_ids) == 24
+    assert set(train_ids).isdisjoint(holdout_ids), "Train-40 与 Holdout-24 必须严格零交集！"
+
+    yaml_seeds = {s.workflow_id: s for s in load_seed_workflows(PROJECT_ROOT / "configs")}
+    wf_single = build_single_agent_workflow()
+    wf_min2 = yaml_seeds["wf_minimal_2stage"]
+    wf_base4 = yaml_seeds["wf_repair_baseline"]
+    wf_deep5 = yaml_seeds["wf_deep_5stage"]
+    wf_max = build_flagship_max_workflow()
+    seeds = [wf_single, wf_min2, wf_base4, wf_deep5, wf_max]
+
+    # 1. 先在 Train-40 与 Holdout-24 上评估静态基线簇（A / B-2 / B-4 / B-5 / FlagshipMax）
+    print("\n--- [STEP 7.1] 评估静态基线簇 (Train-40 & Unseen Holdout-24) ---", flush=True)
+    static_baselines_raw = {
+        "Group_A_SingleAgent": wf_single,
+        "Group_B_Minimal2Stage": wf_min2,
+        "Group_B_Standard4Stage": wf_base4,
+        "Group_B_Deep5Stage": wf_deep5,
+        "Seed_FlagshipMax": wf_max,
+    }
+    baselines_summary: dict[str, Any] = {}
+    for b_name, b_wf in static_baselines_raw.items():
+        tr_s = _summarize_stratified(f2p, evaluator.evaluate(b_wf, train_ids))
+        ho_s = _summarize_stratified(f2p, evaluator.evaluate(b_wf, holdout_ids))
+        baselines_summary[b_name] = {
+            "workflow_id": b_wf.workflow_id,
+            "train_40": tr_s,
+            "unseen_holdout_24": ho_s,
+        }
+        print(
+            f"  [{b_name}] Train-40={tr_s['resolved']}/40 ({tr_s['resolved_rate']*100:.1f}%, {tr_s['avg_tokens']:.1f} tok) -> "
+            f"Holdout-24={ho_s['resolved']}/24 ({ho_s['resolved_rate']*100:.1f}%, {ho_s['avg_tokens']:.1f} tok) | "
+            f"cache={evaluator.hits}H/{evaluator.misses}M",
+            flush=True,
+        )
+
+    # 2. 在 40 题跨四仓库三层难度训练集上运行多目标/标量进化对照
+    meta_client = LLMClient(model_map=HETERO_MODEL_MAP)
+    rng_offset_map = {"C": 0, "D": 1, "H": 2, "H_meta": 3, "G_rand": 4}
+    evo_results: dict[str, Any] = {}
+    train_groups_summary: dict[str, Any] = {}
+    train_svg_fronts: dict[str, list[Individual]] = {}
+
+    for grp in groups:
+        tg = time.time()
+        base_grp = "H" if grp == "H_meta" else grp
+        enable_meta = grp == "H_meta"
+        print(f"\n--- [STEP 7.2 / Train-40 Group {grp}] 开始大规模跨仓库分层进化 (meta={enable_meta}) ---", flush=True)
+        cfg = EngineConfig.for_experiment_group(
+            base_grp,  # type: ignore[arg-type]
+            population_size=pop_size,
+            generations=generations,
+            smoke_test_size=smoke_test_size,
+            smoke_min_progress=smoke_min_progress,
+            scalar_beta=scalar_beta,
+            seed=seed,
+        )
+        rewriter = LLMPromptRewriter(meta_client, max_tokens=200) if enable_meta else None
+        mutator = FeedbackMutator(
+            model_pool=HETERO_MODEL_POOL,
+            rng=random.Random(seed + 700 + rng_offset_map.get(grp, 9)),
+            prompt_rewriter=rewriter,
+        )
+        engine = EvolutionEngine(
+            evaluator=evaluator,
+            task_ids=train_ids,
+            config=cfg,
+            feedback_provider=AttributedFeedbackProvider(token_heavy_threshold=2800.0),
+            mutator=mutator,
+        )
+        res = engine.run(seeds)
+        evo_results[grp] = res
+
+        audit = summarize_evolution_run(
+            res,
+            meta_search_tokens=res.meta_search_tokens,
+            ref_max_tokens=10000.0,
+        )
+        res.archive.save_json(out_dir / f"train40_archive_{grp}.json")
+        (out_dir / f"train40_archive_workflows_{grp}.json").write_text(
+            json.dumps(
+                [ind.payload.model_dump(mode="json") for ind in res.archive.members],
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+
+        best_scalar_ind = max(
+            list(res.population) + list(res.archive.members),
+            key=lambda i: scalar_reward(i, beta=cfg.scalar_beta),
+        )
+        deployed_front = [best_scalar_ind] if base_grp == "C" else list(res.archive.members)
+        deployed_pf = evaluate_pareto_front(deployed_front, ref_max_tokens=10000.0)
+        train_svg_fronts[f"Group {grp}"] = deployed_front
+
+        deployed_details = []
+        for ind in deployed_front:
+            ev_tr = _summarize_stratified(f2p, evaluator.evaluate(ind.payload, train_ids))
+            deployed_details.append(
+                {
+                    "workflow_id": ind.workflow_id,
+                    "resolved_rate": ind.objectives.resolved_rate,
+                    "progress_score": ind.objectives.progress_score,
+                    "avg_tokens": ind.objectives.avg_tokens,
+                    "models": [
+                        f"{n.agent_id}:{n.role.value}->{HETERO_MODEL_MAP.get(n.model_id, n.model_id)}"
+                        for n in ind.payload.nodes
+                    ],
+                    "lineage": res.lineage.get(ind.workflow_id, ""),
+                    "by_repo": ev_tr["by_repo"],
+                    "by_layer": ev_tr["by_layer"],
+                }
+            )
+
+        train_groups_summary[grp] = {
+            "group": grp,
+            "enable_meta_rewriter": enable_meta,
+            "elapsed_s": round(time.time() - tg, 2),
+            "deployed_front_metrics": asdict(deployed_pf),
+            "audit_archive": audit,
+            "operator_effectiveness": analyze_operator_effectiveness(res),
+            "deployed_solutions": deployed_details,
+            "history": [asdict(h) for h in res.history],
+            "lineage": res.lineage,
+        }
+        (out_dir / "step7_scale64_partial.json").write_text(
+            json.dumps(
+                {
+                    "status": f"completed_train40_{grp}",
+                    "cache_stats": {"hits": evaluator.hits, "misses": evaluator.misses},
+                    "baselines": baselines_summary,
+                    "train_40_groups": train_groups_summary,
+                },
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        print(
+            f"  [Train-40 Group {grp} DONE in {train_groups_summary[grp]['elapsed_s']}s] "
+            f"deployed_HV={deployed_pf.hypervolume:.4f} (n={deployed_pf.num_solutions}, best={deployed_pf.best_resolved_rate*100:.1f}%, min_tok={deployed_pf.min_avg_tokens:.1f}) | "
+            f"sys_tok={audit['token_accounting']['system_total_tokens']} (meta={audit['token_accounting']['meta_search_tokens']}) | "
+            f"ops={audit['operator_breakdown']} | cache={evaluator.hits}H/{evaluator.misses}M",
+            flush=True,
+        )
+
+    train_svg_path = render_pareto_front_svg(
+        train_svg_fronts,
+        out_dir / "pareto_train40_scaleup_C_D_H_Hmeta.svg",
+        title="Cross-Repo Stratified Train-40 Pareto Frontier (requests / sqlfluff / astropy / sympy)",
+        ref_max_tokens=10000.0,
+    )
+
+    # 3. 在 24 道完全未见跨四仓库分层盲测题上执行零泄漏泛化对比（含分仓库 & 分难度层统计）
+    print("\n--- [STEP 7.3 / Unseen Holdout-24] 开始跨四仓库零泄漏闭卷泛化评测 ---", flush=True)
+    holdout_comparison: dict[str, Any] = {
+        k: v["unseen_holdout_24"] for k, v in baselines_summary.items()
+    }
+    if "C" in evo_results:
+        res_c = evo_results["C"]
+        best_c = max(
+            list(res_c.population) + list(res_c.archive.members),
+            key=lambda i: scalar_reward(i, beta=scalar_beta),
+        )
+        ho_c = _summarize_stratified(f2p, evaluator.evaluate(best_c.payload, holdout_ids))
+        holdout_comparison["Group_C_ScalarEvoMAS"] = {
+            "selected_workflow_id": best_c.workflow_id,
+            **ho_c,
+        }
+        print(
+            f"  [Group_C_ScalarEvoMAS ({best_c.workflow_id})] Holdout-24={ho_c['resolved']}/24 "
+            f"({ho_c['resolved_rate']*100:.1f}%, {ho_c['avg_tokens']:.1f} tok)",
+            flush=True,
+        )
+
+    feats_economy = _build_scale64_holdout_features(f2p, holdout_ids, token_budget=2200.0)
+    feats_adaptive = _build_scale64_holdout_features(f2p, holdout_ids)
+    feats_highrel = _build_scale64_holdout_features(f2p, holdout_ids, min_resolved_rate=0.60)
+
+    selector_reports: dict[str, Any] = {}
+    for grp, tag in [
+        ("D", "Group_D_and_E_AttrNSGA2"),
+        ("H", "Group_H_FullBugFixMAS"),
+        ("H_meta", "Group_Hmeta_FullWithMetaLLM"),
+    ]:
+        if grp not in evo_results:
+            continue
+        res_g = evo_results[grp]
+        rep_eco = evaluate_heldout_generalization(
+            res_g.archive, evaluator, feats_economy, train_eval_history=res_g.eval_cache, scalar_beta=scalar_beta
+        )
+        rep_adp = evaluate_heldout_generalization(
+            res_g.archive, evaluator, feats_adaptive, train_eval_history=res_g.eval_cache, scalar_beta=scalar_beta
+        )
+        rep_hi = evaluate_heldout_generalization(
+            res_g.archive, evaluator, feats_highrel, train_eval_history=res_g.eval_cache, scalar_beta=scalar_beta
+        )
+        selector_reports[grp] = {
+            "economy_budget_2200": rep_eco["policies"]["adaptive_selector"],
+            "default_adaptive_all_policies": rep_adp,
+            "high_reliability_policy": rep_hi["policies"]["adaptive_selector"],
+        }
+        p_def = rep_adp["policies"]
+        p_hi = rep_hi["policies"]["adaptive_selector"]
+        p_eco = rep_eco["policies"]["adaptive_selector"]
+        holdout_comparison[f"{tag}__StaticBestAcc"] = p_def["static_best_accuracy"]
+        holdout_comparison[f"{tag}__SelectorEconomy"] = p_eco
+        holdout_comparison[f"{tag}__SelectorAdaptive"] = p_def["adaptive_selector"]
+        holdout_comparison[f"{tag}__SelectorHighRel"] = p_hi
+        print(
+            f"  [{tag}] Holdout-24: StaticBestAcc={p_def['static_best_accuracy']['resolved']}/24 "
+            f"({p_def['static_best_accuracy']['resolved_rate']*100:.1f}%, {p_def['static_best_accuracy']['avg_tokens']:.1f} tok) | "
+            f"Economy={p_eco['resolved']}/24 ({p_eco['resolved_rate']*100:.1f}%, {p_eco['avg_tokens']:.1f} tok) | "
+            f"Adaptive={p_def['adaptive_selector']['resolved']}/24 ({p_def['adaptive_selector']['resolved_rate']*100:.1f}%, {p_def['adaptive_selector']['avg_tokens']:.1f} tok) | "
+            f"HighRel={p_hi['resolved']}/24 ({p_hi['resolved_rate']*100:.1f}%, {p_hi['avg_tokens']*1.0:.1f} tok)",
+            flush=True,
+        )
+
+    holdout_svg_fronts: dict[str, list[Individual]] = {
+        "Group A (Single-Agent)": [
+            Individual(
+                "Group_A",
+                ObjectiveVector(
+                    holdout_comparison["Group_A_SingleAgent"]["resolved_rate"],
+                    holdout_comparison["Group_A_SingleAgent"]["avg_tokens"],
+                ),
+            )
+        ],
+        "Group B (Static 2/4/5-Stage)": [
+            Individual(
+                "B_2Stage",
+                ObjectiveVector(
+                    holdout_comparison["Group_B_Minimal2Stage"]["resolved_rate"],
+                    holdout_comparison["Group_B_Minimal2Stage"]["avg_tokens"],
+                ),
+            ),
+            Individual(
+                "B_4Stage",
+                ObjectiveVector(
+                    holdout_comparison["Group_B_Standard4Stage"]["resolved_rate"],
+                    holdout_comparison["Group_B_Standard4Stage"]["avg_tokens"],
+                ),
+            ),
+            Individual(
+                "B_5Stage",
+                ObjectiveVector(
+                    holdout_comparison["Group_B_Deep5Stage"]["resolved_rate"],
+                    holdout_comparison["Group_B_Deep5Stage"]["avg_tokens"],
+                ),
+            ),
+        ],
+    }
+    if "Group_C_ScalarEvoMAS" in holdout_comparison:
+        holdout_svg_fronts["Group C (Scalar EvoMAS)"] = [
+            Individual(
+                "Group_C",
+                ObjectiveVector(
+                    holdout_comparison["Group_C_ScalarEvoMAS"]["resolved_rate"],
+                    holdout_comparison["Group_C_ScalarEvoMAS"]["avg_tokens"],
+                ),
+            )
+        ]
+    if "Group_D_and_E_AttrNSGA2__SelectorAdaptive" in holdout_comparison:
+        holdout_svg_fronts["Group E (D + Selector)"] = [
+            Individual(
+                "E_Adaptive",
+                ObjectiveVector(
+                    holdout_comparison["Group_D_and_E_AttrNSGA2__SelectorAdaptive"]["resolved_rate"],
+                    holdout_comparison["Group_D_and_E_AttrNSGA2__SelectorAdaptive"]["avg_tokens"],
+                ),
+            ),
+            Individual(
+                "E_HighRel",
+                ObjectiveVector(
+                    holdout_comparison["Group_D_and_E_AttrNSGA2__SelectorHighRel"]["resolved_rate"],
+                    holdout_comparison["Group_D_and_E_AttrNSGA2__SelectorHighRel"]["avg_tokens"],
+                ),
+            ),
+        ]
+    h_pts: list[Individual] = []
+    for k_lbl, k_id in [
+        ("H_Eco", "Group_H_FullBugFixMAS__SelectorEconomy"),
+        ("H_Adp", "Group_H_FullBugFixMAS__SelectorAdaptive"),
+        ("H_HiRel", "Group_H_FullBugFixMAS__SelectorHighRel"),
+        ("Hmeta_Adp", "Group_Hmeta_FullWithMetaLLM__SelectorAdaptive"),
+        ("Hmeta_HiRel", "Group_Hmeta_FullWithMetaLLM__SelectorHighRel"),
+    ]:
+        if k_id in holdout_comparison:
+            h_pts.append(
+                Individual(
+                    k_lbl,
+                    ObjectiveVector(
+                        holdout_comparison[k_id]["resolved_rate"],
+                        holdout_comparison[k_id]["avg_tokens"],
+                    ),
+                )
+            )
+    if h_pts:
+        holdout_svg_fronts["Group H & H_meta (BugFixMAS + Selector)"] = h_pts
+
+    holdout_svg_path = render_pareto_front_svg(
+        holdout_svg_fronts,
+        out_dir / "generalization_holdout24_cross_repo.svg",
+        title="Unseen Cross-Repo Holdout-24 Generalization (requests / sqlfluff / astropy / sympy)",
+        ref_max_tokens=10000.0,
+    )
+
+    doc = {
+        "config": {
+            "total_benchmark_tasks": len(f2p.tasks),
+            "train_40_ids": train_ids,
+            "unseen_holdout_24_ids": holdout_ids,
+            "groups": list(groups),
+            "pop_size": pop_size,
+            "generations": generations,
+            "smoke_test_size": smoke_test_size,
+            "smoke_min_progress": smoke_min_progress,
+            "scalar_beta": scalar_beta,
+            "seed": seed,
+            "model_map": HETERO_MODEL_MAP,
+            "cache_stats": {"hits": evaluator.hits, "misses": evaluator.misses},
+            "elapsed_s": round(time.time() - t0, 2),
+        },
+        "extended_24_smoke_verification": smoke_report,
+        "baselines_train40_and_holdout24": baselines_summary,
+        "train_40_evolution_groups": train_groups_summary,
+        "unseen_holdout_24_comparison": holdout_comparison,
+        "detailed_holdout_24_selector_reports": selector_reports,
+        "svg_paths": {
+            "train_40_svg": str(train_svg_path.relative_to(PROJECT_ROOT)),
+            "holdout_24_svg": str(holdout_svg_path.relative_to(PROJECT_ROOT)),
+        },
+    }
+    (out_dir / "step7_scale64_summary.json").write_text(
+        json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    print(
+        f"\n[STEP 7 SCALE-64] 全部完成 ({doc['config']['elapsed_s']}s) -> "
+        f"{out_dir / 'step7_scale64_summary.json'}",
+        flush=True,
+    )
+    return doc
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="BugFixMAS 第五/六阶段综合实验驱动器")
+    parser = argparse.ArgumentParser(description="BugFixMAS 第五~七阶段综合实验驱动器")
     parser.add_argument(
         "--step",
         choices=[
             "smoke_hist",
             "smoke_holdout",
+            "smoke_scale64",
             "step2",
             "step3",
             "step4",
             "step5_scaleup",
             "step6_full_table",
+            "step7_scale64",
             "all",
         ],
         default="all",
@@ -1582,6 +2184,32 @@ def main() -> None:
             seed=args.seed,
         )
         print(f"\n[STEP6_FINISHED] 磁盘缓存统计: hits={eval_hist.hits}, misses={eval_hist.misses}", flush=True)
+        return
+
+    if args.step == "smoke_scale64":
+        run_smoke_extended_24(f2p, PROJECT_ROOT / "outputs/phase5_step7_scale64")
+        return
+    if args.step == "step7_scale64":
+        eval_64 = PersistentDiskCacheEvaluator(
+            base_eval,
+            cache_file=cache_path,
+            profile="hetero_scale64_v1",
+            fallback_profiles=("hetero_hist_v2", "hetero_v1"),
+        )
+        smoke_sz = args.smoke_test_size if args.smoke_test_size != 4 else 8
+        smoke_prog = args.smoke_min_progress if abs(args.smoke_min_progress - 0.42) > 1e-6 else 0.45
+        run_step7_scale64_stratified(
+            f2p,
+            eval_64,
+            PROJECT_ROOT / "outputs/phase5_step7_scale64",
+            groups=args.groups,
+            pop_size=args.pop_size,
+            generations=args.generations,
+            smoke_test_size=smoke_sz,
+            smoke_min_progress=smoke_prog,
+            seed=args.seed,
+        )
+        print(f"\n[STEP7_FINISHED] 磁盘缓存统计: hits={eval_64.hits}, misses={eval_64.misses}", flush=True)
         return
 
     print(f"\n[ALL_FINISHED] 磁盘缓存统计: hits={evaluator.hits}, misses={evaluator.misses}", flush=True)

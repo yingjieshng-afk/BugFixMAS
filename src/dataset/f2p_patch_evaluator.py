@@ -626,8 +626,29 @@ from src.dataset.swebench_historical_tasks import (
     SWEBENCH_HISTORICAL_20_IDS,
     SWEBENCH_HISTORICAL_SPECS_RAW,
 )
+from src.dataset.stratified_scale_tasks import (
+    EXTENDED_STRATIFIED_24_IDS,
+    EXTENDED_STRATIFIED_24_SPECS_RAW,
+    STRATIFIED_HOLDOUT_24_IDS,
+    STRATIFIED_TRAIN_40_IDS,
+)
 
 CROSS_REPO_F2P_TASK_IDS: list[str] = list(DEFAULT_F2P_TASKS.keys())
+
+EXTENDED_STRATIFIED_24_TASKS: dict[str, F2PTaskSpec] = {
+    item["task_id"]: F2PTaskSpec(
+        task_id=item["task_id"],
+        repo_name=item["repo_name"],
+        target_relpath=item["target_relpath"],
+        pytest_args=list(item["pytest_args"]),
+        bug_patch=item["bug_patch"],
+        anchor_hint=item.get("anchor_hint"),
+        problem_statement=item.get("problem_statement", ""),
+        python_executable=item.get("python_executable"),
+        extra_relpaths=tuple(item.get("extra_relpaths", ())),
+    )
+    for item in EXTENDED_STRATIFIED_24_SPECS_RAW
+}
 
 SWEBENCH_HISTORICAL_TASKS: dict[str, F2PTaskSpec] = {
     item["task_id"]: F2PTaskSpec(
@@ -657,7 +678,11 @@ class F2PPatchEvaluator:
         timeout_sec: int = 30,
     ) -> None:
         self.repos_dir = Path(repos_dir).resolve()
-        self.tasks = tasks or {**DEFAULT_F2P_TASKS, **SWEBENCH_HISTORICAL_TASKS}
+        self.tasks = tasks or {
+            **DEFAULT_F2P_TASKS,
+            **EXTENDED_STRATIFIED_24_TASKS,
+            **SWEBENCH_HISTORICAL_TASKS,
+        }
         self.timeout_sec = timeout_sec
 
     def _worktree_env(self, wt_dir: Path) -> dict[str, str]:

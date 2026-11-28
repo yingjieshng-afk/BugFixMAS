@@ -13,6 +13,7 @@ from scripts.run_phase5_experiments import (
 from src.dataset.f2p_patch_evaluator import (
     CROSS_REPO_F2P_TASK_IDS,
     DEFAULT_F2P_TASKS,
+    EXTENDED_STRATIFIED_24_TASKS,
     F2PPatchEvaluator,
     SWEBENCH_HISTORICAL_TASKS,
 )
@@ -24,20 +25,36 @@ from src.dataset.swebench_historical_tasks import (
     SWEBENCH_HISTORICAL_10_IDS,
     SWEBENCH_HISTORICAL_20_IDS,
 )
+from src.dataset.stratified_scale_tasks import (
+    EXTENDED_STRATIFIED_24_IDS,
+    STRATIFIED_HOLDOUT_24_IDS,
+    STRATIFIED_TRAIN_40_IDS,
+)
 from src.evaluation.dag_llm_evaluator import MultiAgentDAGEvaluator
 from src.evolution.operators import find_swappable_pairs
 from src.interfaces.schema import WorkflowConfig
 
 
-def test_40_task_catalog_and_disjoint_stratified_generalization_splits() -> None:
+def test_64_task_catalog_and_disjoint_stratified_generalization_splits() -> None:
     f2p = F2PPatchEvaluator()
     assert len(DEFAULT_F2P_TASKS) == 20
+    assert len(EXTENDED_STRATIFIED_24_TASKS) == 24
     assert len(SWEBENCH_HISTORICAL_TASKS) == 20
-    assert len(f2p.tasks) == 40
+    assert len(f2p.tasks) == 64
     assert len(SWEBENCH_HISTORICAL_10_IDS) == 10
     assert len(SWEBENCH_HIST_HOLDOUT_10_IDS) == 10
     assert len(SWEBENCH_HISTORICAL_20_IDS) == 20
     assert set(SWEBENCH_HISTORICAL_10_IDS).isdisjoint(SWEBENCH_HIST_HOLDOUT_10_IDS)
+
+    # 验证 64 题大规模分层切分 (Train-40 vs Unseen Holdout-24) 严格零交集且全覆盖 4 仓库
+    assert len(STRATIFIED_TRAIN_40_IDS) == 40
+    assert len(STRATIFIED_HOLDOUT_24_IDS) == 24
+    assert set(STRATIFIED_TRAIN_40_IDS).isdisjoint(STRATIFIED_HOLDOUT_24_IDS)
+    assert set(STRATIFIED_TRAIN_40_IDS) | set(STRATIFIED_HOLDOUT_24_IDS) == set(f2p.tasks.keys())
+    assert set(SWEBENCH_HIST_HOLDOUT_10_IDS).issubset(STRATIFIED_HOLDOUT_24_IDS)
+    for big_split in (STRATIFIED_TRAIN_40_IDS, STRATIFIED_HOLDOUT_24_IDS):
+        assert {f2p.tasks[tid].repo_name for tid in big_split} == {"requests", "sympy", "sqlfluff", "astropy"}
+        assert sum(1 for tid in big_split if f2p.tasks[tid].extra_relpaths) >= 3
 
     assert len(GENERALIZATION_TRAIN_10_IDS) == 10
     assert len(GENERALIZATION_TEST_10_IDS) == 10
