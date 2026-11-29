@@ -1,18 +1,936 @@
 {
-  "seeds": [
-    42,
-    100,
-    2025
-  ],
-  "groups": [
-    "C",
-    "D",
-    "G_rand",
-    "H"
-  ],
-  "cache_stats": {
-    "hits": 1421,
-    "misses": 1060
+  "config": {
+    "seeds": [
+      42,
+      100,
+      2025
+    ],
+    "groups": [
+      "C",
+      "D",
+      "G_rand",
+      "H"
+    ],
+    "pop_size": 6,
+    "generations": 3,
+    "smoke_test_size": 4,
+    "smoke_min_progress": 0.42,
+    "scalar_beta": 8e-05,
+    "elapsed_s": 17438.75,
+    "cache_stats": {
+      "hits": 1647,
+      "misses": 1304
+    }
+  },
+  "static_baselines_holdout10": {
+    "Group_A_SingleAgent": {
+      "resolved": 1,
+      "total": 10,
+      "resolved_rate": 0.1,
+      "avg_tokens": 1097.9,
+      "total_tokens": 10979,
+      "per_task": [
+        {
+          "task_id": "sympy__sympy-24443",
+          "workflow_id": "wf_single_agent",
+          "resolved": true,
+          "total_tokens": 1335,
+          "evidence": []
+        },
+        {
+          "task_id": "sympy__sympy-23534",
+          "workflow_id": "wf_single_agent",
+          "resolved": false,
+          "total_tokens": 959,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23413",
+          "workflow_id": "wf_single_agent",
+          "resolved": false,
+          "total_tokens": 1095,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23191",
+          "workflow_id": "wf_single_agent",
+          "resolved": false,
+          "total_tokens": 1211,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23117",
+          "workflow_id": "wf_single_agent",
+          "resolved": false,
+          "total_tokens": 1185,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-22914",
+          "workflow_id": "wf_single_agent",
+          "resolved": false,
+          "total_tokens": 835,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-22840",
+          "workflow_id": "wf_single_agent",
+          "resolved": false,
+          "total_tokens": 1007,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-21379",
+          "workflow_id": "wf_single_agent",
+          "resolved": false,
+          "total_tokens": 844,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-21171",
+          "workflow_id": "wf_single_agent",
+          "resolved": false,
+          "total_tokens": 1342,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-20801",
+          "workflow_id": "wf_single_agent",
+          "resolved": false,
+          "total_tokens": 1166,
+          "evidence": [
+            "empty_patch"
+          ]
+        }
+      ],
+      "by_repo": {
+        "sympy": {
+          "resolved": 1,
+          "total": 10,
+          "tokens": 10979,
+          "resolved_rate": 0.1,
+          "avg_tokens": 1097.9
+        }
+      },
+      "by_layer": {
+        "L4_official_swebench_hist": {
+          "resolved": 1,
+          "total": 10,
+          "tokens": 10979,
+          "resolved_rate": 0.1,
+          "avg_tokens": 1097.9
+        }
+      }
+    },
+    "Group_B_Standard4Stage": {
+      "resolved": 3,
+      "total": 10,
+      "resolved_rate": 0.3,
+      "avg_tokens": 5275.8,
+      "total_tokens": 52758,
+      "per_task": [
+        {
+          "task_id": "sympy__sympy-24443",
+          "workflow_id": "wf_repair_baseline",
+          "resolved": true,
+          "total_tokens": 4085,
+          "evidence": []
+        },
+        {
+          "task_id": "sympy__sympy-23534",
+          "workflow_id": "wf_repair_baseline",
+          "resolved": true,
+          "total_tokens": 3270,
+          "evidence": []
+        },
+        {
+          "task_id": "sympy__sympy-23413",
+          "workflow_id": "wf_repair_baseline",
+          "resolved": false,
+          "total_tokens": 6445,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23191",
+          "workflow_id": "wf_repair_baseline",
+          "resolved": false,
+          "total_tokens": 7984,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23117",
+          "workflow_id": "wf_repair_baseline",
+          "resolved": false,
+          "total_tokens": 5339,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-22914",
+          "workflow_id": "wf_repair_baseline",
+          "resolved": false,
+          "total_tokens": 3938,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-22840",
+          "workflow_id": "wf_repair_baseline",
+          "resolved": true,
+          "total_tokens": 5067,
+          "evidence": []
+        },
+        {
+          "task_id": "sympy__sympy-21379",
+          "workflow_id": "wf_repair_baseline",
+          "resolved": false,
+          "total_tokens": 4716,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-21171",
+          "workflow_id": "wf_repair_baseline",
+          "resolved": false,
+          "total_tokens": 6661,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-20801",
+          "workflow_id": "wf_repair_baseline",
+          "resolved": false,
+          "total_tokens": 5253,
+          "evidence": [
+            "empty_patch"
+          ]
+        }
+      ],
+      "by_repo": {
+        "sympy": {
+          "resolved": 3,
+          "total": 10,
+          "tokens": 52758,
+          "resolved_rate": 0.3,
+          "avg_tokens": 5275.8
+        }
+      },
+      "by_layer": {
+        "L4_official_swebench_hist": {
+          "resolved": 3,
+          "total": 10,
+          "tokens": 52758,
+          "resolved_rate": 0.3,
+          "avg_tokens": 5275.8
+        }
+      }
+    },
+    "Group_B_Deep5Stage": {
+      "resolved": 3,
+      "total": 10,
+      "resolved_rate": 0.3,
+      "avg_tokens": 7800.9,
+      "total_tokens": 78009,
+      "per_task": [
+        {
+          "task_id": "sympy__sympy-24443",
+          "workflow_id": "wf_deep_5stage",
+          "resolved": false,
+          "total_tokens": 7618,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23534",
+          "workflow_id": "wf_deep_5stage",
+          "resolved": true,
+          "total_tokens": 5627,
+          "evidence": []
+        },
+        {
+          "task_id": "sympy__sympy-23413",
+          "workflow_id": "wf_deep_5stage",
+          "resolved": false,
+          "total_tokens": 9079,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23191",
+          "workflow_id": "wf_deep_5stage",
+          "resolved": false,
+          "total_tokens": 11774,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23117",
+          "workflow_id": "wf_deep_5stage",
+          "resolved": false,
+          "total_tokens": 7674,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-22914",
+          "workflow_id": "wf_deep_5stage",
+          "resolved": true,
+          "total_tokens": 5630,
+          "evidence": []
+        },
+        {
+          "task_id": "sympy__sympy-22840",
+          "workflow_id": "wf_deep_5stage",
+          "resolved": true,
+          "total_tokens": 7556,
+          "evidence": []
+        },
+        {
+          "task_id": "sympy__sympy-21379",
+          "workflow_id": "wf_deep_5stage",
+          "resolved": false,
+          "total_tokens": 6704,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-21171",
+          "workflow_id": "wf_deep_5stage",
+          "resolved": false,
+          "total_tokens": 8605,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-20801",
+          "workflow_id": "wf_deep_5stage",
+          "resolved": false,
+          "total_tokens": 7742,
+          "evidence": [
+            "empty_patch"
+          ]
+        }
+      ],
+      "by_repo": {
+        "sympy": {
+          "resolved": 3,
+          "total": 10,
+          "tokens": 78009,
+          "resolved_rate": 0.3,
+          "avg_tokens": 7800.9
+        }
+      },
+      "by_layer": {
+        "L4_official_swebench_hist": {
+          "resolved": 3,
+          "total": 10,
+          "tokens": 78009,
+          "resolved_rate": 0.3,
+          "avg_tokens": 7800.9
+        }
+      }
+    }
+  },
+  "aggregate_stats_by_group": {
+    "C": {
+      "seeds": [
+        42,
+        100,
+        2025
+      ],
+      "train_deployed_hv": {
+        "n": 3,
+        "mean": 0.430506,
+        "std": 0.024425,
+        "median": 0.437731,
+        "min": 0.403284,
+        "max": 0.450504,
+        "iqr": 0.02361
+      },
+      "train_best_rate": {
+        "n": 3,
+        "mean": 0.733333,
+        "std": 0.057735,
+        "median": 0.7,
+        "min": 0.7,
+        "max": 0.8,
+        "iqr": 0.05
+      },
+      "holdout_static_best_rate": {
+        "n": 3,
+        "mean": 0.266667,
+        "std": 0.152753,
+        "median": 0.3,
+        "min": 0.1,
+        "max": 0.4,
+        "iqr": 0.15
+      },
+      "holdout_static_best_tokens": {
+        "n": 3,
+        "mean": 4690.233333,
+        "std": 818.607442,
+        "median": 4994.8,
+        "min": 3763.0,
+        "max": 5312.9,
+        "iqr": 774.95
+      },
+      "holdout_learned_adp_rate": {
+        "n": 3,
+        "mean": 0.266667,
+        "std": 0.152753,
+        "median": 0.3,
+        "min": 0.1,
+        "max": 0.4,
+        "iqr": 0.15
+      },
+      "holdout_learned_adp_tokens": {
+        "n": 3,
+        "mean": 4690.233333,
+        "std": 818.607442,
+        "median": 4994.8,
+        "min": 3763.0,
+        "max": 5312.9,
+        "iqr": 774.95
+      },
+      "holdout_learned_highrel_rate": {
+        "n": 3,
+        "mean": 0.266667,
+        "std": 0.152753,
+        "median": 0.3,
+        "min": 0.1,
+        "max": 0.4,
+        "iqr": 0.15
+      },
+      "holdout_learned_highrel_tokens": {
+        "n": 3,
+        "mean": 4690.233333,
+        "std": 818.607442,
+        "median": 4994.8,
+        "min": 3763.0,
+        "max": 5312.9,
+        "iqr": 774.95
+      },
+      "system_total_tokens": {
+        "n": 3,
+        "mean": 757928.333333,
+        "std": 64333.212669,
+        "median": 744438.0,
+        "min": 701410.0,
+        "max": 827937.0,
+        "iqr": 63263.5
+      }
+    },
+    "D": {
+      "seeds": [
+        42,
+        100,
+        2025
+      ],
+      "train_deployed_hv": {
+        "n": 3,
+        "mean": 0.490632,
+        "std": 0.061942,
+        "median": 0.526394,
+        "min": 0.419108,
+        "max": 0.526394,
+        "iqr": 0.053643
+      },
+      "train_best_rate": {
+        "n": 3,
+        "mean": 0.633333,
+        "std": 0.11547,
+        "median": 0.7,
+        "min": 0.5,
+        "max": 0.7,
+        "iqr": 0.1
+      },
+      "holdout_static_best_rate": {
+        "n": 3,
+        "mean": 0.166667,
+        "std": 0.11547,
+        "median": 0.1,
+        "min": 0.1,
+        "max": 0.3,
+        "iqr": 0.1
+      },
+      "holdout_static_best_tokens": {
+        "n": 3,
+        "mean": 4918.366667,
+        "std": 683.351779,
+        "median": 5312.9,
+        "min": 4129.3,
+        "max": 5312.9,
+        "iqr": 591.8
+      },
+      "holdout_learned_adp_rate": {
+        "n": 3,
+        "mean": 0.166667,
+        "std": 0.11547,
+        "median": 0.1,
+        "min": 0.1,
+        "max": 0.3,
+        "iqr": 0.1
+      },
+      "holdout_learned_adp_tokens": {
+        "n": 3,
+        "mean": 4009.433333,
+        "std": 2257.670493,
+        "median": 5312.9,
+        "min": 1402.5,
+        "max": 5312.9,
+        "iqr": 1955.2
+      },
+      "holdout_learned_highrel_rate": {
+        "n": 3,
+        "mean": 0.166667,
+        "std": 0.11547,
+        "median": 0.1,
+        "min": 0.1,
+        "max": 0.3,
+        "iqr": 0.1
+      },
+      "holdout_learned_highrel_tokens": {
+        "n": 3,
+        "mean": 4210.166667,
+        "std": 1909.990161,
+        "median": 5312.9,
+        "min": 2004.7,
+        "max": 5312.9,
+        "iqr": 1654.1
+      },
+      "system_total_tokens": {
+        "n": 3,
+        "mean": 782201.333333,
+        "std": 79638.728206,
+        "median": 801407.0,
+        "min": 694716.0,
+        "max": 850481.0,
+        "iqr": 77882.5
+      }
+    },
+    "G_rand": {
+      "seeds": [
+        42,
+        100,
+        2025
+      ],
+      "train_deployed_hv": {
+        "n": 3,
+        "mean": 0.531519,
+        "std": 0.090794,
+        "median": 0.531744,
+        "min": 0.440613,
+        "max": 0.622201,
+        "iqr": 0.090794
+      },
+      "train_best_rate": {
+        "n": 3,
+        "mean": 0.666667,
+        "std": 0.11547,
+        "median": 0.6,
+        "min": 0.6,
+        "max": 0.8,
+        "iqr": 0.1
+      },
+      "holdout_static_best_rate": {
+        "n": 3,
+        "mean": 0.366667,
+        "std": 0.208167,
+        "median": 0.3,
+        "min": 0.2,
+        "max": 0.6,
+        "iqr": 0.2
+      },
+      "holdout_static_best_tokens": {
+        "n": 3,
+        "mean": 3325.266667,
+        "std": 2039.60281,
+        "median": 3672.6,
+        "min": 1134.3,
+        "max": 5168.9,
+        "iqr": 2017.3
+      },
+      "holdout_learned_adp_rate": {
+        "n": 3,
+        "mean": 0.366667,
+        "std": 0.208167,
+        "median": 0.3,
+        "min": 0.2,
+        "max": 0.6,
+        "iqr": 0.2
+      },
+      "holdout_learned_adp_tokens": {
+        "n": 3,
+        "mean": 3325.266667,
+        "std": 2039.60281,
+        "median": 3672.6,
+        "min": 1134.3,
+        "max": 5168.9,
+        "iqr": 2017.3
+      },
+      "holdout_learned_highrel_rate": {
+        "n": 3,
+        "mean": 0.366667,
+        "std": 0.208167,
+        "median": 0.3,
+        "min": 0.2,
+        "max": 0.6,
+        "iqr": 0.2
+      },
+      "holdout_learned_highrel_tokens": {
+        "n": 3,
+        "mean": 3325.266667,
+        "std": 2039.60281,
+        "median": 3672.6,
+        "min": 1134.3,
+        "max": 5168.9,
+        "iqr": 2017.3
+      },
+      "system_total_tokens": {
+        "n": 3,
+        "mean": 717513.0,
+        "std": 60194.051425,
+        "median": 749431.0,
+        "min": 648082.0,
+        "max": 755026.0,
+        "iqr": 53472.0
+      }
+    },
+    "H": {
+      "seeds": [
+        42,
+        100,
+        2025
+      ],
+      "train_deployed_hv": {
+        "n": 3,
+        "mean": 0.488452,
+        "std": 0.083891,
+        "median": 0.525113,
+        "min": 0.39247,
+        "max": 0.547772,
+        "iqr": 0.077651
+      },
+      "train_best_rate": {
+        "n": 3,
+        "mean": 0.633333,
+        "std": 0.11547,
+        "median": 0.7,
+        "min": 0.5,
+        "max": 0.7,
+        "iqr": 0.1
+      },
+      "holdout_static_best_rate": {
+        "n": 3,
+        "mean": 0.433333,
+        "std": 0.11547,
+        "median": 0.5,
+        "min": 0.3,
+        "max": 0.5,
+        "iqr": 0.1
+      },
+      "holdout_static_best_tokens": {
+        "n": 3,
+        "mean": 4193.633333,
+        "std": 817.441951,
+        "median": 3780.3,
+        "min": 3665.4,
+        "max": 5135.2,
+        "iqr": 734.9
+      },
+      "holdout_learned_adp_rate": {
+        "n": 3,
+        "mean": 0.4,
+        "std": 0.1,
+        "median": 0.4,
+        "min": 0.3,
+        "max": 0.5,
+        "iqr": 0.1
+      },
+      "holdout_learned_adp_tokens": {
+        "n": 3,
+        "mean": 3795.233333,
+        "std": 425.047107,
+        "median": 3778.5,
+        "min": 3378.8,
+        "max": 4228.4,
+        "iqr": 424.8
+      },
+      "holdout_learned_highrel_rate": {
+        "n": 3,
+        "mean": 0.4,
+        "std": 0.1,
+        "median": 0.4,
+        "min": 0.3,
+        "max": 0.5,
+        "iqr": 0.1
+      },
+      "holdout_learned_highrel_tokens": {
+        "n": 3,
+        "mean": 4097.5,
+        "std": 920.628041,
+        "median": 3778.5,
+        "min": 3378.8,
+        "max": 5135.2,
+        "iqr": 878.2
+      },
+      "system_total_tokens": {
+        "n": 3,
+        "mean": 704333.666667,
+        "std": 108190.913169,
+        "median": 649510.0,
+        "min": 634529.0,
+        "max": 828962.0,
+        "iqr": 97216.5
+      }
+    }
+  },
+  "pairwise_nonparametric_tests": {
+    "H_vs_C": {
+      "train_hv_cliffs_delta": {
+        "delta": 0.333333,
+        "magnitude": "medium",
+        "n_a": 3,
+        "n_b": 3
+      },
+      "train_hv_wilcoxon": {
+        "n_nonzero": 3,
+        "w_plus": 5.0,
+        "w_minus": 1.0,
+        "p_value": 0.5,
+        "method": "exact"
+      },
+      "holdout_highrel_cliffs_delta": {
+        "delta": 0.555556,
+        "magnitude": "large",
+        "n_a": 3,
+        "n_b": 3
+      },
+      "holdout_pooled_mcnemar_highrel": {
+        "n_tasks": 30,
+        "n11": 6,
+        "n10_a_only": 6,
+        "n01_b_only": 2,
+        "n00": 16,
+        "p_value": 0.289062
+      },
+      "holdout_pooled_mcnemar_static_best": {
+        "n_tasks": 30,
+        "n11": 6,
+        "n10_a_only": 7,
+        "n01_b_only": 2,
+        "n00": 15,
+        "p_value": 0.179688
+      }
+    },
+    "H_vs_D": {
+      "train_hv_cliffs_delta": {
+        "delta": -0.111111,
+        "magnitude": "negligible",
+        "n_a": 3,
+        "n_b": 3
+      },
+      "train_hv_wilcoxon": {
+        "n_nonzero": 3,
+        "w_plus": 2.0,
+        "w_minus": 4.0,
+        "p_value": 0.75,
+        "method": "exact"
+      },
+      "holdout_highrel_cliffs_delta": {
+        "delta": 0.888889,
+        "magnitude": "large",
+        "n_a": 3,
+        "n_b": 3
+      },
+      "holdout_pooled_mcnemar_highrel": {
+        "n_tasks": 30,
+        "n11": 4,
+        "n10_a_only": 8,
+        "n01_b_only": 1,
+        "n00": 17,
+        "p_value": 0.039062
+      },
+      "holdout_pooled_mcnemar_static_best": {
+        "n_tasks": 30,
+        "n11": 4,
+        "n10_a_only": 9,
+        "n01_b_only": 1,
+        "n00": 16,
+        "p_value": 0.021484
+      }
+    },
+    "H_vs_G_rand": {
+      "train_hv_cliffs_delta": {
+        "delta": -0.333333,
+        "magnitude": "medium",
+        "n_a": 3,
+        "n_b": 3
+      },
+      "train_hv_wilcoxon": {
+        "n_nonzero": 3,
+        "w_plus": 3.0,
+        "w_minus": 3.0,
+        "p_value": 1.0,
+        "method": "exact"
+      },
+      "holdout_highrel_cliffs_delta": {
+        "delta": 0.222222,
+        "magnitude": "small",
+        "n_a": 3,
+        "n_b": 3
+      },
+      "holdout_pooled_mcnemar_highrel": {
+        "n_tasks": 30,
+        "n11": 7,
+        "n10_a_only": 5,
+        "n01_b_only": 4,
+        "n00": 14,
+        "p_value": 1.0
+      },
+      "holdout_pooled_mcnemar_static_best": {
+        "n_tasks": 30,
+        "n11": 8,
+        "n10_a_only": 5,
+        "n01_b_only": 3,
+        "n00": 14,
+        "p_value": 0.726562
+      }
+    },
+    "D_vs_C": {
+      "train_hv_cliffs_delta": {
+        "delta": 0.555556,
+        "magnitude": "large",
+        "n_a": 3,
+        "n_b": 3
+      },
+      "train_hv_wilcoxon": {
+        "n_nonzero": 3,
+        "w_plus": 5.0,
+        "w_minus": 1.0,
+        "p_value": 0.5,
+        "method": "exact"
+      },
+      "holdout_highrel_cliffs_delta": {
+        "delta": -0.444444,
+        "magnitude": "medium",
+        "n_a": 3,
+        "n_b": 3
+      },
+      "holdout_pooled_mcnemar_highrel": {
+        "n_tasks": 30,
+        "n11": 5,
+        "n10_a_only": 0,
+        "n01_b_only": 3,
+        "n00": 22,
+        "p_value": 0.25
+      },
+      "holdout_pooled_mcnemar_static_best": {
+        "n_tasks": 30,
+        "n11": 5,
+        "n10_a_only": 0,
+        "n01_b_only": 3,
+        "n00": 22,
+        "p_value": 0.25
+      }
+    },
+    "G_rand_vs_D": {
+      "train_hv_cliffs_delta": {
+        "delta": 0.555556,
+        "magnitude": "large",
+        "n_a": 3,
+        "n_b": 3
+      },
+      "train_hv_wilcoxon": {
+        "n_nonzero": 3,
+        "w_plus": 4.0,
+        "w_minus": 2.0,
+        "p_value": 0.75,
+        "method": "exact"
+      },
+      "holdout_highrel_cliffs_delta": {
+        "delta": 0.666667,
+        "magnitude": "large",
+        "n_a": 3,
+        "n_b": 3
+      },
+      "holdout_pooled_mcnemar_highrel": {
+        "n_tasks": 30,
+        "n11": 5,
+        "n10_a_only": 6,
+        "n01_b_only": 0,
+        "n00": 19,
+        "p_value": 0.03125
+      },
+      "holdout_pooled_mcnemar_static_best": {
+        "n_tasks": 30,
+        "n11": 5,
+        "n10_a_only": 6,
+        "n01_b_only": 0,
+        "n00": 19,
+        "p_value": 0.03125
+      }
+    },
+    "H_vs_Group_A_SingleAgent": {
+      "holdout_pooled_mcnemar_highrel": {
+        "n_tasks": 30,
+        "n11": 1,
+        "n10_a_only": 11,
+        "n01_b_only": 2,
+        "n00": 16,
+        "p_value": 0.022461
+      }
+    },
+    "H_vs_Group_B_Standard4Stage": {
+      "holdout_pooled_mcnemar_highrel": {
+        "n_tasks": 30,
+        "n11": 2,
+        "n10_a_only": 10,
+        "n01_b_only": 7,
+        "n00": 11,
+        "p_value": 0.629059
+      }
+    },
+    "H_vs_Group_B_Deep5Stage": {
+      "holdout_pooled_mcnemar_highrel": {
+        "n_tasks": 30,
+        "n11": 4,
+        "n10_a_only": 8,
+        "n01_b_only": 5,
+        "n00": 13,
+        "p_value": 0.581055
+      }
+    }
   },
   "runs_by_group": {
     "C": [
@@ -3903,6 +4821,468 @@
             "lineage": "explore[add_tester@fix_single] <- wf_single_agent__g0001"
           }
         ]
+      },
+      {
+        "seed": 2025,
+        "group": "G_rand",
+        "elapsed_s": 2275.78,
+        "deployed_front_metrics": {
+          "num_solutions": 2,
+          "hypervolume": 0.440613,
+          "best_resolved_rate": 0.6,
+          "min_avg_tokens": 1153.5,
+          "rate_span": 0.3,
+          "token_span": 3005.9
+        },
+        "audit_archive": {
+          "unique_workflows_evaluated": 24,
+          "total_task_evaluations": 204,
+          "token_accounting": {
+            "task_execution_tokens": 755026,
+            "meta_search_tokens": 0,
+            "system_total_tokens": 755026
+          },
+          "operator_breakdown": {
+            "seed": 5,
+            "subgraph_crossover": 10,
+            "attribute_crossover": 0,
+            "guided_mutation": 0,
+            "random_exploration": 13,
+            "smoke_aborted": 6
+          },
+          "pareto_front": {
+            "num_solutions": 2,
+            "hypervolume": 0.440613,
+            "best_resolved_rate": 0.6,
+            "min_avg_tokens": 1153.5,
+            "rate_span": 0.3,
+            "token_span": 3005.9,
+            "ref_point": [
+              0.0,
+              10000.0
+            ]
+          }
+        },
+        "operator_effectiveness": {
+          "random_exploration": {
+            "count": 9,
+            "dominates_parent_rate": 0.0,
+            "accuracy_improvement_rate": 0.0,
+            "efficiency_improvement_rate": 0.0,
+            "archive_survival_rate": 0.0
+          },
+          "subgraph_crossover": {
+            "count": 10,
+            "dominates_parent_rate": 0.3,
+            "accuracy_improvement_rate": 0.3,
+            "efficiency_improvement_rate": 0.0,
+            "archive_survival_rate": 0.1
+          }
+        },
+        "holdout_10": {
+          "static_best_accuracy": {
+            "resolved_count": 2,
+            "total_tasks": 10,
+            "resolved_rate": 0.2,
+            "avg_tokens": 5168.9,
+            "by_repo": {
+              "sympy": {
+                "total": 10,
+                "resolved": 2,
+                "resolved_rate": 0.2,
+                "avg_tokens": 5168.9
+              }
+            },
+            "per_task": [
+              {
+                "task_id": "sympy__sympy-24443",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 6176
+              },
+              {
+                "task_id": "sympy__sympy-23534",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 4452
+              },
+              {
+                "task_id": "sympy__sympy-23413",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 6854
+              },
+              {
+                "task_id": "sympy__sympy-23191",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 6464
+              },
+              {
+                "task_id": "sympy__sympy-23117",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 3932
+              },
+              {
+                "task_id": "sympy__sympy-22914",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": true,
+                "total_tokens": 3138
+              },
+              {
+                "task_id": "sympy__sympy-22840",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 4398
+              },
+              {
+                "task_id": "sympy__sympy-21379",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 4627
+              },
+              {
+                "task_id": "sympy__sympy-21171",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 6103
+              },
+              {
+                "task_id": "sympy__sympy-20801",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": true,
+                "total_tokens": 5545
+              }
+            ],
+            "resolved": 2,
+            "total": 10,
+            "by_layer": {
+              "L4_official_swebench_hist": {
+                "resolved": 2,
+                "total": 10,
+                "tokens": 51689,
+                "resolved_rate": 0.2,
+                "avg_tokens": 5168.9
+              }
+            }
+          },
+          "learned_adaptive": {
+            "resolved_count": 2,
+            "total_tasks": 10,
+            "resolved_rate": 0.2,
+            "avg_tokens": 5168.9,
+            "by_repo": {
+              "sympy": {
+                "total": 10,
+                "resolved": 2,
+                "resolved_rate": 0.2,
+                "avg_tokens": 5168.9
+              }
+            },
+            "per_task": [
+              {
+                "task_id": "sympy__sympy-24443",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 6176
+              },
+              {
+                "task_id": "sympy__sympy-23534",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 4452
+              },
+              {
+                "task_id": "sympy__sympy-23413",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 6854
+              },
+              {
+                "task_id": "sympy__sympy-23191",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 6464
+              },
+              {
+                "task_id": "sympy__sympy-23117",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 3932
+              },
+              {
+                "task_id": "sympy__sympy-22914",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": true,
+                "total_tokens": 3138
+              },
+              {
+                "task_id": "sympy__sympy-22840",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 4398
+              },
+              {
+                "task_id": "sympy__sympy-21379",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 4627
+              },
+              {
+                "task_id": "sympy__sympy-21171",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 6103
+              },
+              {
+                "task_id": "sympy__sympy-20801",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": true,
+                "total_tokens": 5545
+              }
+            ],
+            "resolved": 2,
+            "total": 10,
+            "by_layer": {
+              "L4_official_swebench_hist": {
+                "resolved": 2,
+                "total": 10,
+                "tokens": 51689,
+                "resolved_rate": 0.2,
+                "avg_tokens": 5168.9
+              }
+            }
+          },
+          "learned_highrel": {
+            "resolved_count": 2,
+            "total_tasks": 10,
+            "resolved_rate": 0.2,
+            "avg_tokens": 5168.9,
+            "by_repo": {
+              "sympy": {
+                "total": 10,
+                "resolved": 2,
+                "resolved_rate": 0.2,
+                "avg_tokens": 5168.9
+              }
+            },
+            "per_task": [
+              {
+                "task_id": "sympy__sympy-24443",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 6176
+              },
+              {
+                "task_id": "sympy__sympy-23534",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 4452
+              },
+              {
+                "task_id": "sympy__sympy-23413",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 6854
+              },
+              {
+                "task_id": "sympy__sympy-23191",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 6464
+              },
+              {
+                "task_id": "sympy__sympy-23117",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 3932
+              },
+              {
+                "task_id": "sympy__sympy-22914",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": true,
+                "total_tokens": 3138
+              },
+              {
+                "task_id": "sympy__sympy-22840",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 4398
+              },
+              {
+                "task_id": "sympy__sympy-21379",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 4627
+              },
+              {
+                "task_id": "sympy__sympy-21171",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": false,
+                "total_tokens": 6103
+              },
+              {
+                "task_id": "sympy__sympy-20801",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_flagship_max__g0022",
+                "resolved": true,
+                "total_tokens": 5545
+              }
+            ],
+            "resolved": 2,
+            "total": 10,
+            "by_layer": {
+              "L4_official_swebench_hist": {
+                "resolved": 2,
+                "total": 10,
+                "tokens": 51689,
+                "resolved_rate": 0.2,
+                "avg_tokens": 5168.9
+              }
+            }
+          },
+          "heuristic_v1": {
+            "resolved_count": 1,
+            "total_tasks": 10,
+            "resolved_rate": 0.1,
+            "avg_tokens": 1097.9,
+            "by_repo": {
+              "sympy": {
+                "total": 10,
+                "resolved": 1,
+                "resolved_rate": 0.1,
+                "avg_tokens": 1097.9
+              }
+            },
+            "per_task": [
+              {
+                "task_id": "sympy__sympy-24443",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_single_agent__g0001",
+                "resolved": true,
+                "total_tokens": 1335
+              },
+              {
+                "task_id": "sympy__sympy-23534",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_single_agent__g0001",
+                "resolved": false,
+                "total_tokens": 959
+              },
+              {
+                "task_id": "sympy__sympy-23413",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_single_agent__g0001",
+                "resolved": false,
+                "total_tokens": 1095
+              },
+              {
+                "task_id": "sympy__sympy-23191",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_single_agent__g0001",
+                "resolved": false,
+                "total_tokens": 1211
+              },
+              {
+                "task_id": "sympy__sympy-23117",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_single_agent__g0001",
+                "resolved": false,
+                "total_tokens": 1185
+              },
+              {
+                "task_id": "sympy__sympy-22914",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_single_agent__g0001",
+                "resolved": false,
+                "total_tokens": 835
+              },
+              {
+                "task_id": "sympy__sympy-22840",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_single_agent__g0001",
+                "resolved": false,
+                "total_tokens": 1007
+              },
+              {
+                "task_id": "sympy__sympy-21379",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_single_agent__g0001",
+                "resolved": false,
+                "total_tokens": 844
+              },
+              {
+                "task_id": "sympy__sympy-21171",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_single_agent__g0001",
+                "resolved": false,
+                "total_tokens": 1342
+              },
+              {
+                "task_id": "sympy__sympy-20801",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_single_agent__g0001",
+                "resolved": false,
+                "total_tokens": 1166
+              }
+            ],
+            "resolved": 1,
+            "total": 10,
+            "by_layer": {
+              "L4_official_swebench_hist": {
+                "resolved": 1,
+                "total": 10,
+                "tokens": 10979,
+                "resolved_rate": 0.1,
+                "avg_tokens": 1097.9
+              }
+            }
+          }
+        },
+        "archive_points": [
+          {
+            "workflow_id": "wf_flagship_max__g0022",
+            "resolved_rate": 0.6,
+            "avg_tokens": 4159.4,
+            "lineage": "crossover('sg_fix_single', 'sg_fix_max') <- wf_single_agent__g0001 x wf_flagship_max__g0016"
+          },
+          {
+            "workflow_id": "wf_single_agent__g0001",
+            "resolved_rate": 0.3,
+            "avg_tokens": 1153.5,
+            "lineage": "seed:wf_single_agent"
+          }
+        ]
       }
     ],
     "H": [
@@ -4847,7 +6227,476 @@
             "lineage": "seed:wf_single_agent"
           }
         ]
+      },
+      {
+        "seed": 2025,
+        "group": "H",
+        "elapsed_s": 1533.12,
+        "deployed_front_metrics": {
+          "num_solutions": 3,
+          "hypervolume": 0.525113,
+          "best_resolved_rate": 0.7,
+          "min_avg_tokens": 1153.5,
+          "rate_span": 0.4,
+          "token_span": 3128.0
+        },
+        "audit_archive": {
+          "unique_workflows_evaluated": 24,
+          "total_task_evaluations": 216,
+          "token_accounting": {
+            "task_execution_tokens": 828962,
+            "meta_search_tokens": 0,
+            "system_total_tokens": 828962
+          },
+          "operator_breakdown": {
+            "seed": 5,
+            "subgraph_crossover": 11,
+            "attribute_crossover": 0,
+            "guided_mutation": 13,
+            "random_exploration": 0,
+            "smoke_aborted": 4
+          },
+          "pareto_front": {
+            "num_solutions": 3,
+            "hypervolume": 0.525113,
+            "best_resolved_rate": 0.7,
+            "min_avg_tokens": 1153.5,
+            "rate_span": 0.4,
+            "token_span": 3128.0,
+            "ref_point": [
+              0.0,
+              10000.0
+            ]
+          }
+        },
+        "operator_effectiveness": {
+          "guided_mutation": {
+            "count": 8,
+            "dominates_parent_rate": 0.125,
+            "accuracy_improvement_rate": 0.25,
+            "efficiency_improvement_rate": 0.125,
+            "archive_survival_rate": 0.0
+          },
+          "subgraph_crossover": {
+            "count": 11,
+            "dominates_parent_rate": 0.0909,
+            "accuracy_improvement_rate": 0.1818,
+            "efficiency_improvement_rate": 0.0,
+            "archive_survival_rate": 0.1818
+          }
+        },
+        "holdout_10": {
+          "static_best_accuracy": {
+            "resolved_count": 3,
+            "total_tasks": 10,
+            "resolved_rate": 0.3,
+            "avg_tokens": 5135.2,
+            "by_repo": {
+              "sympy": {
+                "total": 10,
+                "resolved": 3,
+                "resolved_rate": 0.3,
+                "avg_tokens": 5135.2
+              }
+            },
+            "per_task": [
+              {
+                "task_id": "sympy__sympy-24443",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": true,
+                "total_tokens": 4454
+              },
+              {
+                "task_id": "sympy__sympy-23534",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": false,
+                "total_tokens": 4042
+              },
+              {
+                "task_id": "sympy__sympy-23413",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": false,
+                "total_tokens": 6313
+              },
+              {
+                "task_id": "sympy__sympy-23191",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": false,
+                "total_tokens": 4595
+              },
+              {
+                "task_id": "sympy__sympy-23117",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": false,
+                "total_tokens": 4935
+              },
+              {
+                "task_id": "sympy__sympy-22914",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": true,
+                "total_tokens": 4153
+              },
+              {
+                "task_id": "sympy__sympy-22840",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": false,
+                "total_tokens": 6422
+              },
+              {
+                "task_id": "sympy__sympy-21379",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": false,
+                "total_tokens": 4735
+              },
+              {
+                "task_id": "sympy__sympy-21171",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": false,
+                "total_tokens": 6092
+              },
+              {
+                "task_id": "sympy__sympy-20801",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": true,
+                "total_tokens": 5611
+              }
+            ],
+            "resolved": 3,
+            "total": 10,
+            "by_layer": {
+              "L4_official_swebench_hist": {
+                "resolved": 3,
+                "total": 10,
+                "tokens": 51352,
+                "resolved_rate": 0.3,
+                "avg_tokens": 5135.2
+              }
+            }
+          },
+          "learned_adaptive": {
+            "resolved_count": 3,
+            "total_tasks": 10,
+            "resolved_rate": 0.3,
+            "avg_tokens": 4228.4,
+            "by_repo": {
+              "sympy": {
+                "total": 10,
+                "resolved": 3,
+                "resolved_rate": 0.3,
+                "avg_tokens": 4228.4
+              }
+            },
+            "per_task": [
+              {
+                "task_id": "sympy__sympy-24443",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": true,
+                "total_tokens": 4454
+              },
+              {
+                "task_id": "sympy__sympy-23534",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": false,
+                "total_tokens": 4042
+              },
+              {
+                "task_id": "sympy__sympy-23413",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": false,
+                "total_tokens": 6313
+              },
+              {
+                "task_id": "sympy__sympy-23191",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": false,
+                "total_tokens": 4595
+              },
+              {
+                "task_id": "sympy__sympy-23117",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": false,
+                "total_tokens": 4935
+              },
+              {
+                "task_id": "sympy__sympy-22914",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": true,
+                "total_tokens": 4153
+              },
+              {
+                "task_id": "sympy__sympy-22840",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": false,
+                "total_tokens": 6422
+              },
+              {
+                "task_id": "sympy__sympy-21379",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": false,
+                "total_tokens": 4735
+              },
+              {
+                "task_id": "sympy__sympy-21171",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_single_agent__g0019",
+                "resolved": false,
+                "total_tokens": 1406
+              },
+              {
+                "task_id": "sympy__sympy-20801",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_single_agent__g0019",
+                "resolved": true,
+                "total_tokens": 1229
+              }
+            ],
+            "resolved": 3,
+            "total": 10,
+            "by_layer": {
+              "L4_official_swebench_hist": {
+                "resolved": 3,
+                "total": 10,
+                "tokens": 42284,
+                "resolved_rate": 0.3,
+                "avg_tokens": 4228.4
+              }
+            }
+          },
+          "learned_highrel": {
+            "resolved_count": 3,
+            "total_tasks": 10,
+            "resolved_rate": 0.3,
+            "avg_tokens": 5135.2,
+            "by_repo": {
+              "sympy": {
+                "total": 10,
+                "resolved": 3,
+                "resolved_rate": 0.3,
+                "avg_tokens": 5135.2
+              }
+            },
+            "per_task": [
+              {
+                "task_id": "sympy__sympy-24443",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": true,
+                "total_tokens": 4454
+              },
+              {
+                "task_id": "sympy__sympy-23534",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": false,
+                "total_tokens": 4042
+              },
+              {
+                "task_id": "sympy__sympy-23413",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": false,
+                "total_tokens": 6313
+              },
+              {
+                "task_id": "sympy__sympy-23191",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": false,
+                "total_tokens": 4595
+              },
+              {
+                "task_id": "sympy__sympy-23117",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": false,
+                "total_tokens": 4935
+              },
+              {
+                "task_id": "sympy__sympy-22914",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": true,
+                "total_tokens": 4153
+              },
+              {
+                "task_id": "sympy__sympy-22840",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": false,
+                "total_tokens": 6422
+              },
+              {
+                "task_id": "sympy__sympy-21379",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": false,
+                "total_tokens": 4735
+              },
+              {
+                "task_id": "sympy__sympy-21171",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": false,
+                "total_tokens": 6092
+              },
+              {
+                "task_id": "sympy__sympy-20801",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_repair_baseline__g0014",
+                "resolved": true,
+                "total_tokens": 5611
+              }
+            ],
+            "resolved": 3,
+            "total": 10,
+            "by_layer": {
+              "L4_official_swebench_hist": {
+                "resolved": 3,
+                "total": 10,
+                "tokens": 51352,
+                "resolved_rate": 0.3,
+                "avg_tokens": 5135.2
+              }
+            }
+          },
+          "heuristic_v1": {
+            "resolved_count": 2,
+            "total_tasks": 10,
+            "resolved_rate": 0.2,
+            "avg_tokens": 1195.0,
+            "by_repo": {
+              "sympy": {
+                "total": 10,
+                "resolved": 2,
+                "resolved_rate": 0.2,
+                "avg_tokens": 1195.0
+              }
+            },
+            "per_task": [
+              {
+                "task_id": "sympy__sympy-24443",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_single_agent__g0019",
+                "resolved": false,
+                "total_tokens": 1420
+              },
+              {
+                "task_id": "sympy__sympy-23534",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_single_agent__g0019",
+                "resolved": true,
+                "total_tokens": 1036
+              },
+              {
+                "task_id": "sympy__sympy-23413",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_single_agent__g0019",
+                "resolved": false,
+                "total_tokens": 1159
+              },
+              {
+                "task_id": "sympy__sympy-23191",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_single_agent__g0019",
+                "resolved": false,
+                "total_tokens": 1285
+              },
+              {
+                "task_id": "sympy__sympy-23117",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_single_agent__g0019",
+                "resolved": false,
+                "total_tokens": 1453
+              },
+              {
+                "task_id": "sympy__sympy-22914",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_single_agent__g0019",
+                "resolved": false,
+                "total_tokens": 899
+              },
+              {
+                "task_id": "sympy__sympy-22840",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_single_agent__g0019",
+                "resolved": false,
+                "total_tokens": 1071
+              },
+              {
+                "task_id": "sympy__sympy-21379",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_single_agent__g0019",
+                "resolved": false,
+                "total_tokens": 992
+              },
+              {
+                "task_id": "sympy__sympy-21171",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_single_agent__g0019",
+                "resolved": false,
+                "total_tokens": 1406
+              },
+              {
+                "task_id": "sympy__sympy-20801",
+                "repo": "sympy",
+                "selected_workflow_id": "wf_single_agent__g0019",
+                "resolved": true,
+                "total_tokens": 1229
+              }
+            ],
+            "resolved": 2,
+            "total": 10,
+            "by_layer": {
+              "L4_official_swebench_hist": {
+                "resolved": 2,
+                "total": 10,
+                "tokens": 11950,
+                "resolved_rate": 0.2,
+                "avg_tokens": 1195.0
+              }
+            }
+          }
+        },
+        "archive_points": [
+          {
+            "workflow_id": "wf_repair_baseline__g0014",
+            "resolved_rate": 0.7,
+            "avg_tokens": 4281.5,
+            "lineage": "crossover('sg_fix_single', 'sg_fix') <- wf_single_agent__g0001 x wf_repair_baseline__g0007"
+          },
+          {
+            "workflow_id": "wf_single_agent__g0019",
+            "resolved_rate": 0.4,
+            "avg_tokens": 1183.7,
+            "lineage": "mutate[modify_prompt@fix_single] + crossover('sg_fix_single', 'sg_fix') <- wf_single_agent__g0009 x wf_repair_baseline__g0014"
+          },
+          {
+            "workflow_id": "wf_single_agent__g0001",
+            "resolved_rate": 0.3,
+            "avg_tokens": 1153.5,
+            "lineage": "seed:wf_single_agent"
+          }
+        ]
       }
     ]
-  }
+  },
+  "svg_path": "outputs/phase5_step8_rigor/exp8b_multiseed_hist10_pareto.svg"
 }

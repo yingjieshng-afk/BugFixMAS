@@ -216,3 +216,78 @@ python scripts/run_phase5_experiments.py --step step7_scale64 --pop-size 6 --gen
 - 汇总：[`step7_scale64_summary.json`](./phase5_step7_scale64/step7_scale64_summary.json)
 - 图表：[`pareto_train40_scaleup_C_D_H_Hmeta.svg`](./phase5_step7_scale64/pareto_train40_scaleup_C_D_H_Hmeta.svg)、[`generalization_holdout24_cross_repo.svg`](./phase5_step7_scale64/generalization_holdout24_cross_repo.svg)
 - 运行说明：首次运行在 Holdout 阶段打印汇总时因字段名不一致（`resolved_count` vs `resolved`）报错退出；修复后以 `--resume-train` 从已落盘的 4 组档案重建并完成评测，训练阶段 0 次额外 API 调用，Holdout 结果与首次运行已缓存的评测完全一致。
+
+
+---
+
+## 九、第 8 步诊断驱动机制升级：学习型期望效用路由（8A）与三随机种子统计显著性验证（8B）
+
+针对第 7 步暴露的两项负面发现与路线图短板（B-3 / B-4 / B-7），完成四项定向升级并通过全库 **`57/57`** 单元测试：
+1. **零泄漏学习型路由器 `LearnedWorkflowSelector`（`src/evolution/selector.py`）**：严格仅在训练集历史评测记录与公开静态特征（仓库、文件数、描述密度、代码/报错栈特征、基线 commit 目标文件行数 `target_loc`）上拟合特征条件核加权经验贝叶斯预测器 $(\hat{p}(w\mid x), \hat{t}(w\mid x))$，最大化成本感知期望效用 $U_\lambda(w\mid x)=\hat{p}-\lambda\cdot\hat{t}/T_{\text{ref}}$；
+2. **去泄漏反馈与动作空间补齐（`src/evolution/operators.py`, `src/evaluation/feedback_provider.py`）**：清除单题 pytest/stderr 原文向工作流 Prompt 的泄漏，为 `unit_test` / `regression_test` 补齐 `change_model`，并为 `max_tokens <= 1024` 节点自动优先扩容；
+3. **非参数统计检验工具箱（`src/evolution/metrics.py`）**：纯标准库实现 `summarize_multiseed_metric`、`cliffs_delta`、`wilcoxon_signed_rank_test` 与精确双侧 `mcnemar_exact_test`；
+4. **跨机路径平滑回退（`src/dataset/f2p_patch_evaluator.py`，彻底关闭 B-7）**：不存在的 `python_executable` 自动平滑回退至 `BUGFIXMAS_REPO_PYTHON` / `sys.executable` / `.lazy_envs`。
+
+### 9.1 实验 8A：学习型路由器 v2 vs 原规则启发式 v1（冻结档案零泄漏同台消融）
+
+| 基准与冻结档案 | `StaticBest` | 旧启发式 `Heuristic_v1` | **`Learned_v2 (Adaptive, λ=0.15)`** | **`Learned_v2 (HighRel, λ=0.03)`** | 关键结论 |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Holdout-24 · Group D** | `18/24 (75.0%) @ 3443` | `13/24 (54.2%) @ 2162` | **`16/24 (66.7%) @ 3086`** *(+12.5pp vs v1)* | `16/24 (66.7%) @ 3202` | 较 `StaticBest` 省 `-10.4%` Token |
+| **Holdout-24 · Group H** | `13/24 (54.2%) @ 3992` | `9/24 (37.5%) @ 2476` | `11/24 (45.8%) @ 3190` *(+8.3pp vs v1)* | **`14/24 (58.3%) @ 3787`** | **严格帕累托支配 `StaticBest`（`+4.1pp` 且省 `-5.1%`）；较 v1 `+20.8pp`** |
+| **Holdout-24 · Group H_meta** | `13/24 (54.2%) @ 3488` | `8/24 (33.3%) @ 2139` | `11/24 (45.8%) @ 2826` *(+12.5pp vs v1)* | `12/24 (50.0%) @ 3283` *(+16.7pp vs v1)* | 较 `StaticBest` 省 `-5.9%` Token |
+| **Hist-Holdout-10 · Group D** | `3/10 @ 5468` | `1/10 @ 1198` | **`3/10 (30.0%) @ 4901`** *(同准省 -10.4%)* | `3/10 @ 5468` | 0 新 API 调用 |
+| **Hist-Holdout-10 · Group H** | `5/10 @ 3665` | `1/10 @ 1198` | **`5/10 (50.0%) @ 3665`** *(Eco: `5/10@3418`)* | `5/10 @ 3665` | 较 v1 `+40.0pp` |
+| **Hist-Holdout-10 · Group H_meta** | `4/10 @ 4731` | `1/10 @ 1198` | **`6/10 (60.0%) @ 4248`** | `5/10 (50.0%) @ 4443` | **全场新高！超 `StaticBest +20.0pp` 且省 `-10.2%` Token（较 B-5 省 `-45.5%`）** |
+
+- **合并配对 McNemar 精确检验**：
+  - `Holdout-24` 三档案合并 72 题次：`Learned_v2 (HighRel)` vs `Heuristic_v1` → **`n10=16 vs n01=4, p = 0.0118 (*)`**（显著）；
+  - `Hist-Holdout-10` 三档案合并 30 题次：`Learned_v2 (Adaptive)` vs `Heuristic_v1` → **`n10=14 vs n01=3, p = 0.0127 (*)`**（显著）。
+
+### 9.2 实验 8B：官方 SWE-bench Lite 历史真题 3 独立随机种子统计严谨性大考（`seeds = 42, 100, 2025`, `pop=6, gen=3`）
+
+| 实验组（3 种子均值 ± 标准差） | `Train-10` `deployed_HV` | `Train-10` 最高修复率 | **`Unseen Holdout-10` `StaticBest` ↑** | **`Unseen Holdout-10` `LearnedAdp` ↑** | `Unseen Holdout-10` 均耗 Token ↓ |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Group C**（标量 + 属性交叉） | `0.4305 ± 0.0244` | `73.3 ± 5.8%` | `26.7 ± 15.3%` *(8/30)* | `26.7 ± 15.3%` | `4690` |
+| **Group D**（NSGA-II + 属性交叉） | `0.4906 ± 0.0619` | `63.3 ± 11.5%` | `16.7 ± 11.5%` *(5/30)* | `16.7 ± 11.5%` | `4009` *(Static: 4918)* |
+| **Group G_rand**（NSGA-II + 子图交叉 + 随机变异） | **`0.5315 ± 0.0908`** | `66.7 ± 11.5%` | `36.7 ± 20.8%` *(11/30)* | `36.7 ± 20.8%` | **`3325`** *(方差极大: 2/10, 3/10, 6/10)* |
+| **Group H**（完整 BugFixMAS v2） | `0.4885 ± 0.0839` *(中位 `0.5251`)* | `63.3 ± 11.5%` | **`43.3 ± 11.5%` *(13/30)*** | **`40.0 ± 10.0%` *(12/30)*** | `3795` *(Static: 4194；较 B-5 省 `-51.4%`)* |
+
+- **3 种子 30 题次合并非参数显著性检验（严格诚实披露显著与非显著项）**：
+  - **`Group H vs Group D`（功能子图交叉 vs 属性交叉）**：闭卷 **Cliff's $\delta = +0.889$（Large）**，合并 McNemar 精确检验 **`StaticBest`: `n10=9 vs n01=1, p = 0.0215 (*)`**、**`LearnedHighRel`: `n10=8 vs n01=1, p = 0.0391 (*)`** —— **在多种子下统计学显著证实功能子图交叉大幅抑制过拟合并提升闭卷泛化！**
+  - **`Group G_rand vs Group D`（纯子图交叉隔离）**：**Cliff's $\delta = +0.667$（Large）**，合并 McNemar **`n10=6 vs n01=0, p = 0.0313 (*)`**（显著）；
+  - **`Group H vs Group A（单智能体）`**：合并 McNemar **`n10=11 vs n01=2, p = 0.0225 (*)`**（显著）；
+  - **`Group H vs Group G_rand`（定向变异 vs 随机变异）**：`H` 闭卷均值更高（`43.3%` vs `36.7%`, Cliff's $\delta=+0.222$）且 **跨种子标准差压缩近一半（`11.5% / 10.0%` vs `20.8%`）**；但 3 种子样本量下 McNemar `p = 0.7266` 尚未达显著阈值，提示定向变异在小样本历史集上的核心贡献是**稳健性与低方差**，而非单靠变异压倒随机搜索。
+- **原始数据与矢量图**：[`exp8a_learned_router_summary.json`](./phase5_step8_rigor/exp8a_learned_router_summary.json)、[`exp8b_multiseed_hist10_summary.json`](./phase5_step8_rigor/exp8b_multiseed_hist10_summary.json)、[`exp8a_learned_router_vs_heuristic_holdout24.svg`](./phase5_step8_rigor/exp8a_learned_router_vs_heuristic_holdout24.svg)、[`exp8b_multiseed_hist10_pareto.svg`](./phase5_step8_rigor/exp8b_multiseed_hist10_pareto.svg)。
+
+---
+
+## 十、全离线（零网络、零 API）五项严谨深化实证套件（O-1 ～ O-5）
+
+依托本地持久化的 **4,513 条真实大模型评测记录**（累计 `13,614,904` Token）与 **2,456 份补丁诊断轨迹**，在 10.36 秒内完成 5 项零网络离线实验（归档于 [`phase5_offline_rigor/offline_rigor_suite_summary.json`](./phase5_offline_rigor/offline_rigor_suite_summary.json)）：
+
+### 10.1 O-1：真实异构 API 货币计费建模（解决路线图 B-6）
+采用公开云端三梯队输入/输出单价（`deepseek-v4.1-flash`: \$0.14/\$0.28、`qwen-plus`: \$0.40/\$1.20、`qwen-max`: \$1.60/\$6.40 per 1M tokens）：
+- **`Holdout-24`**：`Seed_FlagshipMax` 单题均价 `\$5.433 mUSD`（每修好一题 `\$10.866 mUSD`），`Group B-5` 单题 `\$2.567 mUSD`（每修一题 `\$5.133 mUSD`）；而进化解 **`Group D` 单题仅 `\$0.523 mUSD`（较 B-5 省 `-79.6%`、较 `FlagshipMax` 省 `-90.4%`，每修一题 `\$0.698 mUSD` 便宜 `15.6` 倍！）**，**`Group H` 单题仅 `\$0.606 mUSD`（较 B-5 省 `-76.4%`、较 `FlagshipMax` 省 `-88.8%`）**。
+- **`Hist-Holdout-10`**：`Seed_FlagshipMax` `3/10 @ \$6.064 mUSD`（`\$20.21 mUSD/fix`），`Group D` `3/10 @ \$3.539 mUSD`，而 **`Group H` 斩获 `5/10 @ \$0.560 mUSD`（较 `FlagshipMax` 省 `-90.8%`、较 B-5 省 `-78.6%`、较 D 省 `-84.2%`，单缺陷修复成本便宜 `18.0` 倍！）**。矢量图：[`o1_monetary_cost_pareto_holdout24.svg`](./phase5_offline_rigor/o1_monetary_cost_pareto_holdout24.svg)。
+
+### 10.2 O-2：路由器 11 档 λ 曲线、Oracle 上界、特征消融与 LORO-64 未见新仓零样本路由（解决路线图 B-4）
+- **Leave-One-Repo-Out (LORO-64) 完全未见第 4 仓库零样本路由**（仅用 3 个仓库拟合路由器，测试在从未见过的第 4 个仓库上）：
+  - `Group D` 档案：`Learned_v2` **`52/64 (81.2%)`** vs `Heuristic_v1` `36/64 (56.2%)` → **`+25.0pp`, 精确 McNemar `p = 0.0001 (***)`**；
+  - `Group H` 档案：`Learned_v2` **`47/64 (73.4%)`** vs `Heuristic_v1` `33/64 (51.6%)` → **`+21.8pp`, `p = 0.0026 (**)`**；
+  - `Group H_meta` 档案：`Learned_v2` **`44/64 (68.8%)`** vs `Heuristic_v1` `30/64 (46.9%)` → **`+21.9pp`, `p = 0.0026 (**)`**。
+- **理论 Oracle 上界**：`Holdout-24` 档案 Oracle 为 `18/24@1890`（D）/ `16/24@1885`（H），表明学习型路由虽已显著领先启发式规则，距离理论 Oracle 仍有约 `1.3k～2.0k tok` 压缩空间（直接支撑后续语义 Embedding 路由研究）。矢量图：[`o2_router_operating_curve_and_ablation.svg`](./phase5_offline_rigor/o2_router_operating_curve_and_ablation.svg)。
+
+### 10.3 O-3：4,513 次真实评测故障谱系取证
+- **全局 4,513 次真实评测分布**：`resolved = 2,275 (50.4%)`、`empty_patch = 1,195 (26.5%)`、`test_failed = 951 (21.1%)`、`compile_failed = 85 (1.9%)`、`timeout = 7 (0.2%)`；按复杂度层，`L4_official_swebench_hist`（`n=2,772`）通过率 `35.8%`、`empty_patch` 占比高达 `32.8%`，远难于 `L1–L3`（`69.3%～79.9%`）。
+- **进化提准的核心机理证据（`Holdout-24`）**：`Group A`（`12/24 = 50.0% empty_patch`）与 `Group B-5`（`9/24 = 37.5% empty_patch`）大量栽在空补丁/截断崩塌；而多目标进化冠军将 **`empty_patch` 骤降至 `0/24 (0.0%)`（Group D）与 `1/24 (4.2%)`（Group H）**（降幅 `-89%～-100%`），清晰揭示了进化增益的结构性机理。
+
+### 10.4 O-4：30 随机种子 × 10 代离线校准代理长周期收敛验证（明确标注为离线代理）
+> 说明：本项采用基于真机规律校准的确定性离线代理评测器（零网络），专门检验长周期 30 种子动力学（区别于 9.2 节的真机大模型 3 种子实测）。
+- `Group C`：`HV = 0.4586 ± 0.0160`（`n=1.0`）；`Group G_rand`：`HV = 0.6498 ± 0.0455`；`Group H`：**`HV = 0.6720 ± 0.0196`**（`BestRate = 99.2 ± 1.7%` 最高，`n = 6.4` 最丰富，**较 C Wilcoxon `p = 0.000002`, Cliff's `δ = +1.000`**，较 `G_rand` 标准差压缩 **`-56.9%`**）；`Group D`：`HV = 0.6785 ± 0.0158`（`H vs D` `p = 0.118`，印证种子拓扑齐备时二者训练 HV 接近，而 `H` 的核心优势体现在 9.2 节的未见泛化 `p = 0.0215`）。矢量图：[`o4_offline_30seed_convergence_pareto.svg`](./phase5_offline_rigor/o4_offline_30seed_convergence_pareto.svg)。
+
+### 10.5 O-5：64 题完整性审计（7/7 全过）与全项目真机 McNemar 显著性总表
+- **已达统计学显著（$p < 0.05$）的真机配对检验汇总**：
+  - `Holdout-24`: `D_BestAcc vs A_Single` (`p = 0.000244 ***`), `D_BestAcc vs C_Scalar` (`p = 0.000977 ***`), `H_LearnedHiRel vs A_Single` (`p = 0.0225 *`)；
+  - `Exp 8A 路由消融`: `Holdout-24 合并 72 题次 v2 vs v1` (`p = 0.0118 *`), `Hist-10 合并 30 题次 v2 vs v1` (`p = 0.0127 *`)；
+  - `O-2 LORO-64 未见新仓`: `v2 vs v1` (`D: p = 0.0001 ***`, `H: p = 0.0026 **`, `H_meta: p = 0.0026 **`)；
+  - `Exp 8B 3 种子官方历史集 30 题次`: `H vs D (StaticBest)` (`p = 0.0215 *`), `H vs D (HighRel)` (`p = 0.0391 *`), `G_rand vs D` (`p = 0.0313 *`), `H vs A` (`p = 0.0225 *`)。
