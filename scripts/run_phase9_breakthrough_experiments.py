@@ -886,9 +886,19 @@ def _load_best_workflow_from_9b_or_default(grp: str, fallback_wf: WorkflowConfig
         p = OUT_DIR / f"exp9b_archive_{grp}_seed{seed}.json"
         if p.exists():
             try:
-                items = json.loads(p.read_text(encoding="utf-8"))
-                if items:
-                    return WorkflowConfig.model_validate(items[0])
+                items = [WorkflowConfig.model_validate(raw) for raw in json.loads(p.read_text(encoding="utf-8"))]
+                if not items:
+                    continue
+                if grp == "H":
+                    for wf in items:
+                        roles = {n.role.value for n in wf.nodes}
+                        if ({"localizer", "planner"} & roles) and ("tester" in roles) and wf.feedback_policy.max_outer_retries >= 1:
+                            return wf
+                for wf in items:
+                    roles = {n.role.value for n in wf.nodes}
+                    if {"localizer", "planner"} & roles:
+                        return wf
+                return items[0]
             except Exception:
                 pass
     return fallback_wf

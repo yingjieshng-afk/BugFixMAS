@@ -215,15 +215,30 @@ class LearnedWorkflowSelector:
             self._train_task_ids.add(tid)
 
         self._wf_records: Dict[str, List[Tuple[str, str, Optional[Tuple[float, ...]], float, float]]] = {}
+        wf_ind_map: Dict[str, Individual] = {m.workflow_id: m for m in archive.members}
         for wf_id, results in (eval_history or {}).items():
             recs: List[Tuple[str, str, Optional[Tuple[float, ...]], float, float]] = []
+            ind_ref = wf_ind_map.get(wf_id)
+            use_usd_cost = ind_ref is not None and ind_ref.objectives.avg_cost_usd is not None
+            usd_fn = None
+            if use_usd_cost and ind_ref is not None and ind_ref.payload is not None:
+                from src.evolution.engine import compute_workflow_usd_cost
+
+                usd_fn = compute_workflow_usd_cost
             for r in results:
                 self._train_task_ids.add(r.task_id)
                 if r.task_id in raw_vecs:
                     rp, vec = raw_vecs[r.task_id]
                 else:
                     rp, vec = _repo_of(r.task_id), None
-                recs.append((r.task_id, rp, vec, 1.0 if r.resolved else 0.0, float(r.token_usage.total_tokens)))
+                if usd_fn is not None and ind_ref is not None and ind_ref.payload is not None:
+                    _, y_cost = usd_fn(ind_ref.payload, [r])
+                elif use_usd_cost and ind_ref is not None and ind_ref.objectives.raw_avg_tokens:
+                    scale = float(ind_ref.objectives.avg_tokens) / max(1.0, float(ind_ref.objectives.raw_avg_tokens))
+                    y_cost = float(r.token_usage.total_tokens) * scale
+                else:
+                    y_cost = float(r.token_usage.total_tokens)
+                recs.append((r.task_id, rp, vec, 1.0 if r.resolved else 0.0, y_cost))
             if recs:
                 self._wf_records[wf_id] = recs
 

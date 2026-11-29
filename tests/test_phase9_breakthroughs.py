@@ -702,3 +702,50 @@ def test_i5_cross_repo_35_native_historical_catalog_and_disjoint_splits() -> Non
         hold_repos[f2p.tasks[tid].repo_name] += 1
         assert tid in NATIVE_HISTORICAL_35_GOLD_PATCHES
     assert hold_repos == {"sympy": 10, "requests": 2, "sqlfluff": 2, "astropy": 1}
+
+
+def test_parse_edit_blocks_handles_model_delimiter_variants(tmp_path: Path) -> None:
+    from src.evaluation.dag_llm_evaluator import _apply_multi_edit_blocks
+
+    f = tmp_path / "m.py"
+    f.write_text("def a():\n    return 1\n\ndef b():\n    return 2\n", encoding="utf-8")
+    raw_variant1 = "<<<OLD\n    return 1\n>>>NEW\n    return 10\n>>>NEW"
+    ok1, _ = _apply_multi_edit_blocks(tmp_path, ["m.py"], raw_variant1)
+    assert ok1 is True and "return 10" in f.read_text(encoding="utf-8")
+
+    raw_variant2 = "<<<OLD\n    return 2\n>>>NEW\n    return 20\n>>>"
+    ok2, _ = _apply_multi_edit_blocks(tmp_path, ["m.py"], raw_variant2)
+    assert ok2 is True and "return 20" in f.read_text(encoding="utf-8")
+
+
+def test_learned_workflow_selector_aligns_with_usd_cost_metric() -> None:
+    from src.evolution.archive import ParetoArchive
+    from src.evolution.nsga2 import Individual, ObjectiveVector
+    from src.evolution.selector import DefectFeatures, LearnedWorkflowSelector
+    from src.interfaces.schema import EvaluationResult, TestSummary, TokenUsage
+
+    ts_ok = TestSummary(compile_passed=True, unit_tests_passed=1, unit_tests_failed=0, regression_passed=True)
+    arch = ParetoArchive(max_size=10)
+    cheap = Individual(
+        "wf_cheap_8b",
+        ObjectiveVector(resolved_rate=0.70, avg_tokens=200.0, cost_value=200.0, raw_avg_tokens=4000.0, avg_cost_usd=0.0002),
+    )
+    expensive = Individual(
+        "wf_exp_max",
+        ObjectiveVector(resolved_rate=0.72, avg_tokens=8000.0, cost_value=8000.0, raw_avg_tokens=4000.0, avg_cost_usd=0.0080),
+    )
+    arch.update([cheap, expensive])
+    hist = {
+        "wf_cheap_8b": [
+            EvaluationResult(workflow_id="wf_cheap_8b", task_id="sympy__sympy-1", resolved=True, test_summary=ts_ok, token_usage=TokenUsage(input_tokens=3000, output_tokens=1000)),
+        ],
+        "wf_exp_max": [
+            EvaluationResult(workflow_id="wf_exp_max", task_id="sympy__sympy-1", resolved=True, test_summary=ts_ok, token_usage=TokenUsage(input_tokens=3000, output_tokens=1000)),
+        ],
+    }
+    feats = {"sympy__sympy-1": DefectFeatures(task_id="sympy__sympy-1", issue_text="simple bug", repo="sympy")}
+    sel = LearnedWorkflowSelector(arch, eval_history=hist, train_features=feats, cost_lambda=0.06, ref_tokens=4000.0)
+    _, t_cheap = sel.predict(cheap, feats["sympy__sympy-1"])
+    _, t_exp = sel.predict(expensive, feats["sympy__sympy-1"])
+    assert t_cheap < 500.0 and t_exp > 5000.0
+    assert sel.select(feats["sympy__sympy-1"]).individual.workflow_id == "wf_cheap_8b"
