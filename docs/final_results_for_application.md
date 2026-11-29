@@ -62,6 +62,15 @@
     - **`Group H` 与 `Group H_meta + WorkflowSelector` 双双斩获 `50.0%`（5/10）全场最高闭卷通过率（均耗仅 `3665.4` / `3996.3 tok`）**——较单智能体翻 **5 倍（`+40.0pp`）**，较全部多智能体基线及 `C/D/E/G_rand` 高出 **`+20.0pp`**，且比 4/5 阶段流节省 **`-30.5%`～`-53.0%` Token**！尤其在 `Group H_meta` 中，动态选流器（`50.0% @ 3996.3 tok`）直接超越了其单一静态最优流（`40.0% @ 4731.1 tok`，提准 `+10.0pp` 且省 `-15.5%` Token）！
     - 独家攻克全部基线与对照组 0 通过的 `sympy-23117 / 21379 / 23413` 等未见历史难题，20 道官方历史真题累计覆盖攻克 **16/20（80.0%）**！
 
+### 实测成果 5：64 题跨四仓库三层复杂度规模扩展与 `Holdout-24` 闭卷泛化（第 7 步）
+- **归档文件**：[`phase5_full_report.md` 第八节](./results/phase5_full_report.md)、[`step7_scale64_summary.json`](./results/phase5_step7_scale64/step7_scale64_summary.json)、[`pareto_train40_scaleup_C_D_H_Hmeta.svg`](./results/phase5_step7_scale64/pareto_train40_scaleup_C_D_H_Hmeta.svg)、[`generalization_holdout24_cross_repo.svg`](./results/phase5_step7_scale64/generalization_holdout24_cross_repo.svg)
+- 新增 24 道 requests / sqlfluff / astropy 分层 F2P 真题（L1 单文件 / L2 同文件耦合 / L3 跨文件），总题库 **64 题**（黄金门禁全通过），零交集切分 `Train-40 → Unseen Holdout-24`（`pop=6, gen=2`，单种子）。
+- **训练期**：`C 0.5614（单解 65%）< H_meta 0.6651 < H 0.6974（6 解，85%）≈ D 0.7110（3 解，87.5%）`。
+- **闭卷 Holdout-24**：多目标进化静态最优解全部超过最强静态基线 B-5（`50.0% @ 7324 tok`）——**D `75.0% @ 3443 tok`（+25pp，省 53% Token）**、H `54.2% @ 3992`、H_meta `54.2% @ 3488`；标量组 C 仅 `29.2%`；单智能体 `20.8%`。官方历史层 L4 上 D 最优 `6/10`，静态基线封顶 `3/10`。
+- **需如实说明的负面发现**：① 该规模单种子下完整方法 H 未优于 D（与第 5/6 步结论不一致，需多种子统计检验确认）；② 规则型自适应选择器在跨仓库混合分布上比静态最优解低 `17–21pp`（省 `37–39%` Token），提示路由过度偏向低成本解。
+
+> **申报书引用口径提示**：第 6 步「Group H 闭卷全场第一」的结论仅适用于 10 道 SymPy 官方历史盲测集；第 7 步 64 题规模下应表述为「多目标进化（D/H）均显著优于静态基线与标量进化」，不宜宣称 H 全面领先。上述两项负面发现可直接作为立项后研究任务一（多种子统计检验）与任务二（学习型路由）的问题来源。
+
 ---
 
 ## 三、申报书一句话高光摘要（可直接贴入“项目前期基础”）

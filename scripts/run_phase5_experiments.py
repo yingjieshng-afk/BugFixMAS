@@ -1679,6 +1679,28 @@ def _summarize_stratified(f2p: F2PPatchEvaluator, results: Sequence[EvaluationRe
     return base
 
 
+def _normalize_policy_summary(f2p: F2PPatchEvaluator, pol: dict[str, Any]) -> dict[str, Any]:
+    """将 evaluate_heldout_generalization 的策略汇总（resolved_count/total_tasks）对齐为与
+    _summarize_stratified 一致的字段（resolved/total/by_layer），便于统一制表。"""
+    out = dict(pol)
+    out.setdefault("resolved", int(pol.get("resolved_count", 0)))
+    out.setdefault("total", int(pol.get("total_tasks", len(pol.get("per_task", [])))))
+    if "by_layer" not in out:
+        by_layer: dict[str, dict[str, Any]] = {}
+        for row in pol.get("per_task", []):
+            ly = _task_complexity_layer(f2p, row["task_id"])
+            b = by_layer.setdefault(ly, {"resolved": 0, "total": 0, "tokens": 0})
+            b["total"] += 1
+            b["resolved"] += int(bool(row["resolved"]))
+            b["tokens"] += int(row["total_tokens"])
+        for b in by_layer.values():
+            tot = max(1, b["total"])
+            b["resolved_rate"] = round(b["resolved"] / tot, 4)
+            b["avg_tokens"] = round(b["tokens"] / tot, 2)
+        out["by_layer"] = by_layer
+    return out
+
+
 def _build_scale64_holdout_features(
     f2p: F2PPatchEvaluator,
     holdout_ids: Sequence[str],
@@ -1735,6 +1757,7 @@ def run_step7_scale64_stratified(
     smoke_min_progress: float = 0.45,
     scalar_beta: float = 8e-5,
     seed: int = 42,
+    resume_train: bool = False,
 ) -> dict[str, Any]:
     """第 7 步大规模跨仓库分层实验（总题库 64 题 = Train-40 -> Unseen Holdout-24）：
     - Train-40 覆盖 requests(9) + sqlfluff(9) + astropy(8) + sympy(14, 含 10 道官方 SWE-bench 历史真题)
@@ -1800,11 +1823,57 @@ def run_step7_scale64_stratified(
     evo_results: dict[str, Any] = {}
     train_groups_summary: dict[str, Any] = {}
     train_svg_fronts: dict[str, list[Individual]] = {}
+    resumed_groups_summary: dict[str, Any] = {}
+    if resume_train and (out_dir / "step7_scale64_partial.json").exists():
+        _partial = json.loads((out_dir / "step7_scale64_partial.json").read_text(encoding="utf-8"))
+        resumed_groups_summary = dict(_partial.get("train_40_groups", {}))
+        print(f"  [RESUME] 已加载 Train-40 进化组: {sorted(resumed_groups_summary)}", flush=True)
 
     for grp in groups:
         tg = time.time()
         base_grp = "H" if grp == "H_meta" else grp
         enable_meta = grp == "H_meta"
+        if resume_train and grp in resumed_groups_summary:
+            # 断点续跑：从已落盘的 Pareto 档案工作流重建 archive 与训练评测历史（全部命中磁盘缓存，零 API 开销）
+            from types import SimpleNamespace
+
+            from src.evolution.archive import ParetoArchive
+            from src.evolution.engine import compute_progress_score
+
+            wf_json = json.loads((out_dir / f"train40_archive_workflows_{grp}.json").read_text(encoding="utf-8"))
+            arc = ParetoArchive()
+            hist: dict[str, list[EvaluationResult]] = {}
+            inds: list[Individual] = []
+            for raw in wf_json:
+                wf_r = WorkflowConfig.model_validate(raw)
+                rs = evaluator.evaluate(wf_r, train_ids)
+                hist[wf_r.workflow_id] = rs
+                n_r = max(1, len(rs))
+                inds.append(
+                    Individual(
+                        wf_r.workflow_id,
+                        ObjectiveVector(
+                            sum(int(r.resolved) for r in rs) / n_r,
+                            sum(r.token_usage.total_tokens for r in rs) / n_r,
+                            progress_score=compute_progress_score(rs),
+                        ),
+                        payload=wf_r,
+                    )
+                )
+            arc.update(inds)
+            evo_results[grp] = SimpleNamespace(population=[], archive=arc, eval_cache=hist)
+            train_groups_summary[grp] = resumed_groups_summary[grp]
+            if base_grp == "C":
+                train_svg_fronts[f"Group {grp}"] = [
+                    max(arc.members, key=lambda i: scalar_reward(i, beta=scalar_beta))
+                ]
+            else:
+                train_svg_fronts[f"Group {grp}"] = list(arc.members)
+            print(
+                f"  [RESUME Train-40 Group {grp}] 从档案重建 {len(arc)} 个非支配解 | cache={evaluator.hits}H/{evaluator.misses}M",
+                flush=True,
+            )
+            continue
         print(f"\n--- [STEP 7.2 / Train-40 Group {grp}] 开始大规模跨仓库分层进化 (meta={enable_meta}) ---", flush=True)
         cfg = EngineConfig.for_experiment_group(
             base_grp,  # type: ignore[arg-type]
@@ -1961,9 +2030,9 @@ def run_step7_scale64_stratified(
             "default_adaptive_all_policies": rep_adp,
             "high_reliability_policy": rep_hi["policies"]["adaptive_selector"],
         }
-        p_def = rep_adp["policies"]
-        p_hi = rep_hi["policies"]["adaptive_selector"]
-        p_eco = rep_eco["policies"]["adaptive_selector"]
+        p_def = {k: _normalize_policy_summary(f2p, v) for k, v in rep_adp["policies"].items()}
+        p_hi = _normalize_policy_summary(f2p, rep_hi["policies"]["adaptive_selector"])
+        p_eco = _normalize_policy_summary(f2p, rep_eco["policies"]["adaptive_selector"])
         holdout_comparison[f"{tag}__StaticBestAcc"] = p_def["static_best_accuracy"]
         holdout_comparison[f"{tag}__SelectorEconomy"] = p_eco
         holdout_comparison[f"{tag}__SelectorAdaptive"] = p_def["adaptive_selector"]
@@ -2130,6 +2199,7 @@ def main() -> None:
     parser.add_argument("--max-out-tokens", type=int, default=2400)
     parser.add_argument("--max-rounds-cap", type=int, default=2)
     parser.add_argument("--cache-file", type=str, default=None)
+    parser.add_argument("--resume-train", action="store_true", help="step7: 从已落盘 Train-40 档案断点续跑 Holdout-24")
     args = parser.parse_args()
 
     f2p = F2PPatchEvaluator()
@@ -2208,6 +2278,7 @@ def main() -> None:
             smoke_test_size=smoke_sz,
             smoke_min_progress=smoke_prog,
             seed=args.seed,
+            resume_train=args.resume_train,
         )
         print(f"\n[STEP7_FINISHED] 磁盘缓存统计: hits={eval_64.hits}, misses={eval_64.misses}", flush=True)
         return

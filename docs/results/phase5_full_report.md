@@ -155,3 +155,64 @@ python scripts/run_phase5_experiments.py --step step5_scaleup
 
 - **独家攻克未见历史难题实证**：在 `Unseen Holdout-10` 中，`sympy__sympy-23117`（空数组维度与一维索引耦合 Bug）、`sympy__sympy-21379`（131 行深层 `Mod.eval` `Piecewise` 多项式异常）与 `sympy__sympy-23413`（Hermite 标准型行循环截断）在全部静态基线与 `C/D/E/G_rand` 上 **0 通过**，唯独被 `Group H` / `Group H_meta` 进化流成功攻克；在全部 20 道官方 SWE-bench Lite 历史真题上，进化档案累计覆盖攻克 **16/20（80.0%）**！
 - **原始数据与矢量图**：[`step6_full_8groups_summary.json`](./phase5_step6_full_8groups/step6_full_8groups_summary.json)、[`pareto_train10_5groups_C_D_Grand_H_Hmeta.svg`](./phase5_step6_full_8groups/pareto_train10_5groups_C_D_Grand_H_Hmeta.svg)、[`generalization_holdout10_all_8groups.svg`](./phase5_step6_full_8groups/generalization_holdout10_all_8groups.svg)。
+
+
+---
+
+## 八、第 7 步规模扩展：64 题跨四仓库三层复杂度分层进化与 `Holdout-24` 闭卷泛化
+
+### 8.1 基准设计
+
+- 在原 40 题基础上，为 `requests` / `sqlfluff` / `astropy` 各新增 8 道确定性 F2P 真题（每仓库 3 道 `L1_single` 单文件 + 3 道 `L2_coupled` 同文件双 hunk 耦合 + 2 道 `L3_multifile` 双文件跨模块），共 +24 题，黄金补丁门禁 `24/24` 通过（[`extended_24_smoke_report.json`](./phase5_step7_scale64/extended_24_smoke_report.json)）。
+- 总题库 **64 题** = requests 13 + sqlfluff 13 + astropy 13 + sympy 25；复杂度四层 = `L1_single` / `L2_coupled` / `L3_multifile` / `L4_official_swebench_hist`（官方 SWE-bench Lite 历史真题）。
+- 零交集切分：`Train-40`（requests 9 + sqlfluff 9 + astropy 8 + sympy 14）→ `Unseen Holdout-24`（requests 4 + sqlfluff 4 + astropy 5 + sympy 11，含全部 10 道第 6 步未见官方历史真题）。
+- 进化配置：`pop=6, gen=2, smoke_test_size=8, smoke_min_progress=0.48, seed=42`，异构三模型池，单随机种子。
+
+### 8.2 `Train-40` 四组进化对照
+
+| 组 | deployed_HV | 前沿解数 | 最高修复率 | 最低 Token | 系统 Token | 算子分布 |
+|---|---|---|---|---|---|---|
+| Group C 标量 + 属性交叉 | 0.5614 | 1 | 65.0% | 1363.0 | 2,021,135 | attr×3, guided×11 |
+| **Group D NSGA-II + 属性交叉** | **0.7110** | 3 | **87.5%** | 1313.7 | 2,403,115 | attr×7, guided×8 |
+| Group H 完整 BugFixMAS | 0.6974 | **6** | 85.0% | 1313.7 | 2,157,524 | subgraph×5, guided×11 |
+| Group H_meta + Meta-LLM 改写 | 0.6651 | 5 | 80.0% | 1313.7 | 2,074,852（meta 522） | subgraph×7, guided×10 |
+
+- **标量坍缩再次复现**：Group C 搜索中曾出现 `80.0%–82.5%` 的 4 阶段子代，但标量奖励最终部署的是 `65.0% @ 1363 tok` 的单节点解。
+- **D 与 H 在该规模下未拉开差距**：D 的 HV 略高（0.7110 vs 0.6974），H 前沿更稠密（6 解 vs 3 解）且系统 Token 少约 24.6 万。与第 5/6 步（10 题官方历史集上 `H 0.5719 > D 0.4843`）的结论不一致。
+
+### 8.3 `Unseen Holdout-24` 闭卷泛化（分仓库 / 分复杂度层）
+
+| 组 / 策略 | 总体 | 平均 Token | requests | sqlfluff | astropy | sympy | L1 | L2 | L3 | L4 官方历史 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A 单智能体 | 5/24 (20.8%) | 1253 | 1/4 | 1/4 | 1/5 | 2/11 | 3/8 | 1/3 | 0/3 | 1/10 |
+| B-2 两阶段 | 9/24 (37.5%) | 3986 | 2/4 | 2/4 | 2/5 | 3/11 | 6/8 | 1/3 | 0/3 | 2/10 |
+| B-4 四阶段 | 11/24 (45.8%) | 4904 | 2/4 | 1/4 | 4/5 | 4/11 | 7/8 | 0/3 | 1/3 | 3/10 |
+| B-5 五阶段 | 12/24 (50.0%) | 7324 | 3/4 | 1/4 | 4/5 | 4/11 | 6/8 | 2/3 | 1/3 | 3/10 |
+| Seed FlagshipMax | 12/24 (50.0%) | 4551 | 3/4 | 1/4 | 5/5 | 3/11 | 6/8 | 2/3 | 1/3 | 3/10 |
+| C 标量最优 | 7/24 (29.2%) | 1308 | 1/4 | 1/4 | 2/5 | 3/11 | 4/8 | 1/3 | 0/3 | 2/10 |
+| **D 静态最优精度** (`wf_minimal_2stage__g0014`) | **18/24 (75.0%)** | **3443** | **4/4** | 2/4 | **5/5** | **7/11** | **8/8** | 2/3 | 2/3 | **6/10** |
+| D/E 自适应选择器 | 13/24 (54.2%) | 2162 | 3/4 | 1/4 | 5/5 | 4/11 | 6/8 | 2/3 | 2/3 | 3/10 |
+| H 静态最优精度 (`wf_minimal_2stage__g0018`) | 13/24 (54.2%) | 3992 | 4/4 | 2/4 | 4/5 | 3/11 | 6/8 | 2/3 | 2/3 | 3/10 |
+| H 自适应选择器 | 9/24 (37.5%) | 2476 | 2/4 | 1/4 | 4/5 | 2/11 | 5/8 | 1/3 | 2/3 | 1/10 |
+| H_meta 静态最优精度 | 13/24 (54.2%) | 3488 | 3/4 | 2/4 | 5/5 | 3/11 | 8/8 | 2/3 | 1/3 | 2/10 |
+| H_meta 自适应选择器 | 8/24 (33.3%) | 2139 | 1/4 | 1/4 | 4/5 | 2/11 | 6/8 | 1/3 | 0/3 | 1/10 |
+
+### 8.4 结论（含负面发现）
+
+1. **多目标进化的泛化收益在 64 题规模上成立**：D / H / H_meta 的静态最优精度解（`54.2%–75.0%`）全部超过最强静态基线 B-5（`50.0% @ 7324 tok`），Token 降低 `45.5%–53.0%`；D 的最优解以 `75.0% @ 3443 tok` 领先 B-5 **+25.0pp**，并在官方历史层 L4 达 `6/10`（静态基线封顶 `3/10`）。
+2. **标量进化泛化最差**：Group C 在 Holdout-24 仅 `29.2%`，低于全部多阶段静态基线，复现了「标量坍缩 → 结构能力丢失」。
+3. **负面发现①：本规模下 H 未优于 D**。训练 HV 与闭卷精度均为 D 领先（`75.0%` vs `54.2%`）。由于仅单随机种子、`gen=2`，无法判断这是子图交叉在大规模异质训练集上的真实劣势还是种子方差；需多种子重复与显著性检验（已列入立项后研究任务一）。
+4. **负面发现②：自适应选择器在跨仓库分层盲测上全面低于各自的静态最优解**（D `-20.8pp`、H `-16.7pp`、H_meta `-20.8pp`），换来的是 `37%–39%` 的 Token 节省。说明当前基于规则特征的 `WorkflowSelector` 在多仓库、多复杂度层混合的分布下路由偏向低成本解过度；这与第 6 步单仓库历史集上「H_meta 选流器 > 静态最优」的结论不同，直接支撑立项后「学习型缺陷路由」研究任务的必要性。
+5. **复杂度分层**：L1 单文件题上进化解与强基线均接近满分；差距主要出现在 L4 官方历史层（D 最优 `6/10` vs 基线 `1–3/10`）。
+
+### 8.5 复现与原始数据
+
+```bash
+python scripts/run_phase5_experiments.py --step smoke_scale64
+python scripts/run_phase5_experiments.py --step step7_scale64 --pop-size 6 --generations 2 --smoke-test-size 8 --smoke-min-progress 0.48
+# 若 Train-40 已完成而 Holdout 阶段中断：追加 --resume-train，从已落盘 Pareto 档案重建（全部命中缓存）
+```
+
+- 汇总：[`step7_scale64_summary.json`](./phase5_step7_scale64/step7_scale64_summary.json)
+- 图表：[`pareto_train40_scaleup_C_D_H_Hmeta.svg`](./phase5_step7_scale64/pareto_train40_scaleup_C_D_H_Hmeta.svg)、[`generalization_holdout24_cross_repo.svg`](./phase5_step7_scale64/generalization_holdout24_cross_repo.svg)
+- 运行说明：首次运行在 Holdout 阶段打印汇总时因字段名不一致（`resolved_count` vs `resolved`）报错退出；修复后以 `--resume-train` 从已落盘的 4 组档案重建并完成评测，训练阶段 0 次额外 API 调用，Holdout 结果与首次运行已缓存的评测完全一致。

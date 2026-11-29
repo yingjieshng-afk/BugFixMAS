@@ -18,7 +18,8 @@
 | [`phase5_step4_swebench_hist/`](./phase5_step4_swebench_hist/) | **官方 SWE-bench Lite 历史真题先导进化**：10 道真实 `base_commit` (`pop=4, gen=2`) | 演化出 3 点阶梯前沿（`30%@1154 → 50%@4418 → 60%@5097, HV=0.4550`），最高修复率较基线翻倍至 `60.0%`，涌现攻克 `sympy-21612` | [`step4_swebench_hist_summary.json`](./phase5_step4_swebench_hist/step4_swebench_hist_summary.json)<br>[`pareto_swebench_historical_10.svg`](./phase5_step4_swebench_hist/pareto_swebench_historical_10.svg) |
 | [`phase5_step5_hist_scaleup/`](./phase5_step5_hist_scaleup/) | **官方 SWE-bench Lite 历史真题大种群四组对照 (`C / D / H / H_meta`)**：`pop=6, gen=3` + 异构三模型池 + `LLMPromptRewriter` | **彻底拉开四组阶梯差距**：`Group C` (`HV=0.3974, 50%`) → `Group D` (`HV=0.4843, +21.9%, 60%`) → **`Group H` (`HV=0.5719, +43.9%, 70.0% @ 3526 tok`)**；`Group H_meta` 仅耗 **`608` 元搜索 Token** 即演化出 `30%→40%→50%→60%→70%` **五级满阶梯前沿** | [`step5_hist_scaleup_summary.json`](./phase5_step5_hist_scaleup/step5_hist_scaleup_summary.json)<br>[`pareto_swebench_scaleup_C_D_H_Hmeta.svg`](./phase5_step5_hist_scaleup/pareto_swebench_scaleup_C_D_H_Hmeta.svg) |
 | [`phase5_step6_full_8groups/`](./phase5_step6_full_8groups/) | **40 题收官大满贯：官方历史真题 `Train-10 → Unseen Holdout-10` 闭卷泛化与 `Group A～H` 全八组统一对比** | 训练期五组严格单调递增：`C (0.3974) < D (0.4843) < G_rand (0.5019) < H (0.5719)`；**在 10 道全新未见官方历史真题上，`Group H` (`50.0% @ 3665 tok`) 与 `H_meta + Selector` (`50.0% @ 3996 tok`) 大幅击败全部静态基线与属性交叉组（封顶 `10%–30%`），并独家攻克 `sympy-23117 / 21379 / 23413`** | [`step6_full_8groups_summary.json`](./phase5_step6_full_8groups/step6_full_8groups_summary.json)<br>[`pareto_train10_5groups_C_D_Grand_H_Hmeta.svg`](./phase5_step6_full_8groups/pareto_train10_5groups_C_D_Grand_H_Hmeta.svg)<br>[`generalization_holdout10_all_8groups.svg`](./phase5_step6_full_8groups/generalization_holdout10_all_8groups.svg) |
-| [`phase5_full_report.md`](./phase5_full_report.md) | **第五/六阶段全景实验报告** | 完整记录 40 题基准、分层跨集泛化、异构模型路由与 20 道官方 SWE-bench Lite 历史真题全八组对照 | [`phase5_full_report.md`](./phase5_full_report.md) |
+| [`phase5_step7_scale64/`](./phase5_step7_scale64/) | **64 题跨四仓库三层复杂度规模扩展：`Train-40 → Unseen Holdout-24`**（C / D / H / H_meta + 静态基线簇，含分仓库 / 分难度层统计） | 训练期 `C 0.5614 < H_meta 0.6651 < H 0.6974 ≈ D 0.7110`；闭卷 Holdout-24 上 **D 静态最优 `75.0% @ 3443 tok`**（较最强静态基线 B-5 `50.0% @ 7324 tok` 高 `+25pp` 且省 `-53%` Token），H / H_meta 静态最优 `54.2%`，C 仅 `29.2%`。**负面发现**：本规模单种子下 H 未优于 D；自适应选择器低于静态最优 `17–21pp` | [`step7_scale64_summary.json`](./phase5_step7_scale64/step7_scale64_summary.json)<br>[`pareto_train40_scaleup_C_D_H_Hmeta.svg`](./phase5_step7_scale64/pareto_train40_scaleup_C_D_H_Hmeta.svg)<br>[`generalization_holdout24_cross_repo.svg`](./phase5_step7_scale64/generalization_holdout24_cross_repo.svg) |
+| [`phase5_full_report.md`](./phase5_full_report.md) | **第五～七阶段全景实验报告** | 完整记录 64 题基准、分层跨集泛化、异构模型路由、20 道官方 SWE-bench Lite 历史真题全八组对照与第 7 步规模扩展 | [`phase5_full_report.md`](./phase5_full_report.md) |
 
 ---
 
@@ -37,4 +38,8 @@ python scripts/run_experiment_groups.py --suite hard8 --groups C D G_rand H
 # 4. 复现第五阶段：分层 Train10->Test10 泛化、异构三模型池与 10 道官方 SWE-bench Lite 历史真题进化
 python scripts/run_phase5_experiments.py --step smoke_hist
 python scripts/run_phase5_experiments.py --step all
+
+# 5. 复现第 7 步：64 题跨四仓库三层复杂度分层进化与 Holdout-24 闭卷泛化
+python scripts/run_phase5_experiments.py --step smoke_scale64
+python scripts/run_phase5_experiments.py --step step7_scale64 --pop-size 6 --generations 2 --smoke-test-size 8 --smoke-min-progress 0.48
 ```
