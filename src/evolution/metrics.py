@@ -10,8 +10,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from html import escape
+import math
 from pathlib import Path
-from typing import Dict, List, Mapping, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from src.evolution.engine import EvolutionResult
 from src.evolution.nsga2 import Individual, dominates
@@ -275,3 +276,144 @@ def render_pareto_front_svg(
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text("\n".join(svg), encoding="utf-8")
     return target
+
+
+# =====================================================================
+# 5. 非参数统计显著性检验与多种子统计汇总（零外部依赖，支撑论文与大创严谨评测）
+# =====================================================================
+
+def summarize_multiseed_metric(values: Sequence[float]) -> Dict[str, float]:
+    """汇总多种子指标的均值、样本标准差、中位数、极值与四分位距（IQR）。"""
+    xs = sorted(float(v) for v in values)
+    n = len(xs)
+    if n == 0:
+        return {"n": 0, "mean": 0.0, "std": 0.0, "median": 0.0, "min": 0.0, "max": 0.0, "iqr": 0.0}
+    mean = sum(xs) / n
+    var = sum((x - mean) ** 2 for x in xs) / max(1, n - 1) if n > 1 else 0.0
+    std = math.sqrt(var)
+
+    def _quantile(q: float) -> float:
+        pos = q * (n - 1)
+        lo = int(math.floor(pos))
+        hi = int(math.ceil(pos))
+        if lo == hi:
+            return xs[lo]
+        return xs[lo] + (pos - lo) * (xs[hi] - xs[lo])
+
+    med = _quantile(0.5)
+    iqr = _quantile(0.75) - _quantile(0.25)
+    return {
+        "n": n,
+        "mean": round(mean, 6),
+        "std": round(std, 6),
+        "median": round(med, 6),
+        "min": round(xs[0], 6),
+        "max": round(xs[-1], 6),
+        "iqr": round(iqr, 6),
+    }
+
+
+def cliffs_delta(xs: Sequence[float], ys: Sequence[float]) -> Dict[str, Any]:
+    """计算 Cliff's δ 非参数效应量（Romano et al., 2006 阈值：0.147 / 0.33 / 0.474）。
+
+    正值表示 xs 倾向于大于 ys。
+    """
+    a = [float(v) for v in xs]
+    b = [float(v) for v in ys]
+    if not a or not b:
+        return {"delta": 0.0, "magnitude": "negligible", "n_a": len(a), "n_b": len(b)}
+    gt = sum(1 for x in a for y in b if x > y)
+    lt = sum(1 for x in a for y in b if x < y)
+    delta = (gt - lt) / (len(a) * len(b))
+    ad = abs(delta)
+    if ad < 0.147:
+        mag = "negligible"
+    elif ad < 0.33:
+        mag = "small"
+    elif ad < 0.474:
+        mag = "medium"
+    else:
+        mag = "large"
+    return {"delta": round(delta, 6), "magnitude": mag, "n_a": len(a), "n_b": len(b)}
+
+
+def wilcoxon_signed_rank_test(xs: Sequence[float], ys: Sequence[float]) -> Dict[str, Any]:
+    """配对 Wilcoxon signed-rank 非参数双侧检验（n_nonzero <= 16 使用精确置换分布，否则使用连续性修正正态近似）。"""
+    if len(xs) != len(ys):
+        raise ValueError(f"配对长度不一致: {len(xs)} vs {len(ys)}")
+    diffs = [float(a) - float(b) for a, b in zip(xs, ys) if abs(float(a) - float(b)) > 1e-12]
+    n = len(diffs)
+    if n == 0:
+        return {"n_nonzero": 0, "w_plus": 0.0, "w_minus": 0.0, "p_value": 1.0, "method": "degenerate"}
+
+    # 按绝对差值排序并分配平均秩（处理并列）
+    indexed = sorted(enumerate(diffs), key=lambda kv: abs(kv[1]))
+    ranks = [0.0] * n
+    i = 0
+    while i < n:
+        j = i
+        while j + 1 < n and abs(abs(indexed[j + 1][1]) - abs(indexed[i][1])) <= 1e-12:
+            j += 1
+        avg_rank = (i + 1 + j + 1) / 2.0
+        for k in range(i, j + 1):
+            ranks[indexed[k][0]] = avg_rank
+        i = j + 1
+
+    w_plus = sum(r for d, r in zip(diffs, ranks) if d > 0)
+    w_minus = sum(r for d, r in zip(diffs, ranks) if d < 0)
+    w_stat = min(w_plus, w_minus)
+
+    if n <= 16:
+        total_states = 1 << n
+        extreme = 0
+        for mask in range(total_states):
+            s = 0.0
+            for bit in range(n):
+                if (mask >> bit) & 1:
+                    s += ranks[bit]
+            if s <= w_stat + 1e-12:
+                extreme += 1
+        p_val = min(1.0, 2.0 * extreme / total_states)
+        method = "exact"
+    else:
+        mean_w = n * (n + 1) / 4.0
+        std_w = math.sqrt(n * (n + 1) * (2 * n + 1) / 24.0)
+        z = (abs(w_plus - mean_w) - 0.5) / max(std_w, 1e-12)
+        p_val = min(1.0, max(0.0, math.erfc(z / math.sqrt(2.0))))
+        method = "normal_approx"
+
+    return {
+        "n_nonzero": n,
+        "w_plus": round(w_plus, 4),
+        "w_minus": round(w_minus, 4),
+        "p_value": round(p_val, 6),
+        "method": method,
+    }
+
+
+def mcnemar_exact_test(a_outcomes: Sequence[bool], b_outcomes: Sequence[bool]) -> Dict[str, Any]:
+    """针对同题集逐题二元通过/失败结果的配对 McNemar 精确双侧二项检验。
+
+    n10: A 通过且 B 失败的题数；n01: A 失败且 B 通过的题数。
+    """
+    if len(a_outcomes) != len(b_outcomes):
+        raise ValueError(f"配对长度不一致: {len(a_outcomes)} vs {len(b_outcomes)}")
+    n11 = sum(1 for a, b in zip(a_outcomes, b_outcomes) if a and b)
+    n10 = sum(1 for a, b in zip(a_outcomes, b_outcomes) if a and not b)
+    n01 = sum(1 for a, b in zip(a_outcomes, b_outcomes) if (not a) and b)
+    n00 = sum(1 for a, b in zip(a_outcomes, b_outcomes) if (not a) and (not b))
+    discordant = n10 + n01
+    if discordant == 0:
+        p_val = 1.0
+    else:
+        k = min(n10, n01)
+        tail = sum(math.comb(discordant, i) for i in range(k + 1)) / (2 ** discordant)
+        p_val = min(1.0, 2.0 * tail)
+    return {
+        "n_tasks": len(a_outcomes),
+        "n11": n11,
+        "n10_a_only": n10,
+        "n01_b_only": n01,
+        "n00": n00,
+        "p_value": round(p_val, 6),
+    }

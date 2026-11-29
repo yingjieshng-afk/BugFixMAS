@@ -704,16 +704,19 @@ class F2PPatchEvaluator:
             "assert p.is_relative_to(pathlib.Path.cwd().resolve()), f'wrong import: {p}'"
         )
         candidates: list[str] = []
-        if python_executable:
+        if python_executable and Path(python_executable).exists():
             candidates.append(python_executable)
-        else:
+        env_py = os.environ.get("BUGFIXMAS_REPO_PYTHON", "").strip()
+        for fallback in (
+            env_py,
+            sys.executable,
+            str(Path(f".lazy_envs/{repo_name}/bin/python").resolve()),
+            "/home/eternity/miniconda3/bin/python",
+        ):
+            if fallback and fallback not in candidates and Path(fallback).exists():
+                candidates.append(fallback)
+        if not candidates:
             candidates.append(sys.executable)
-            for fallback in (
-                str(Path(f".lazy_envs/{repo_name}/bin/python").resolve()),
-                "/home/eternity/miniconda3/bin/python",
-            ):
-                if fallback not in candidates and Path(fallback).exists():
-                    candidates.append(fallback)
 
         py_exec = candidates[0]
         last_err = ""

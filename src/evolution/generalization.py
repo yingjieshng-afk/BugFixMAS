@@ -16,7 +16,12 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Set
 from src.evolution.archive import ParetoArchive
 from src.evolution.engine import Evaluator, EvolutionResult, scalar_reward
 from src.evolution.nsga2 import Individual, ObjectiveVector, dominates
-from src.evolution.selector import DefectFeatures, WorkflowSelector, normalize_repo_name
+from src.evolution.selector import (
+    DefectFeatures,
+    LearnedWorkflowSelector,
+    WorkflowSelector,
+    normalize_repo_name,
+)
 from src.interfaces.schema import (
     AgentNodeSpec,
     AgentRole,
@@ -156,12 +161,16 @@ def evaluate_heldout_generalization(
     scalar_beta: float = 1e-5,
     extra_baselines: Optional[Mapping[str, WorkflowConfig]] = None,
     include_single_agent_baseline: bool = False,
+    train_features: Optional[Mapping[str, DefectFeatures]] = None,
+    include_learned_selector: bool = False,
+    learned_cost_lambdas: Optional[Mapping[str, float]] = None,
 ) -> Dict[str, Any]:
     """在未参与进化的独立验证/测试集上评估自适应工作流选择器的泛化效果（对应实验组 A / B / E / H）。
 
     严格隔离原则：
-    - WorkflowSelector 仅读取 train_eval_history 中的训练集历史统计，绝不读取 heldout_features 的评测结果；
-    - 自动缓存各候选工作流在未见测试题上的评测结果，公平对比自适应选流、静态最优解及外部基线（如 Group A/B）。
+    - WorkflowSelector / LearnedWorkflowSelector 仅读取 train_eval_history 与 train_features 中的训练集信息，
+      绝不读取 heldout_features 的评测结果；
+    - 自动缓存各候选工作流在未见测试题上的评测结果，公平对比规则自适应选流、学习型期望效用选流、静态最优解及外部基线。
     """
     members = archive.members
     if not members:
@@ -169,12 +178,13 @@ def evaluate_heldout_generalization(
     if not heldout_features:
         raise ValueError("独立测试任务列表不能为空")
 
+    heldout_id_set = {f.task_id for f in heldout_features}
     train_task_ids = {
         r.task_id
         for seq in (train_eval_history or {}).values()
         for r in seq
-    }
-    overlap = train_task_ids & {f.task_id for f in heldout_features}
+    } | set((train_features or {}).keys())
+    overlap = train_task_ids & heldout_id_set
     if overlap:
         raise ValueError(f"检测到训练/测试集数据泄漏，重叠任务: {sorted(overlap)}")
 
@@ -188,6 +198,25 @@ def evaluate_heldout_generalization(
     )
 
     adaptive_picks = {f.task_id: selector.select(f) for f in heldout_features}
+
+    learned_picks_by_policy: Dict[str, Dict[str, Any]] = {}
+    if include_learned_selector:
+        lambdas = dict(
+            learned_cost_lambdas
+            or {
+                "learned_economy": 0.45,
+                "learned_adaptive": 0.15,
+                "learned_highrel": 0.03,
+            }
+        )
+        for pol_name, lam in lambdas.items():
+            lsel = LearnedWorkflowSelector(
+                archive=archive,
+                eval_history=train_eval_history,
+                train_features=train_features,
+                cost_lambda=lam,
+            )
+            learned_picks_by_policy[pol_name] = {f.task_id: lsel.select(f) for f in heldout_features}
 
     external_wfs: Dict[str, WorkflowConfig] = dict(extra_baselines or {})
     if include_single_agent_baseline and "group_A_single_agent" not in external_wfs:
@@ -210,6 +239,8 @@ def evaluate_heldout_generalization(
             best_eff_ind.workflow_id,
             best_scalar_ind.workflow_id,
         }
+        for l_picks in learned_picks_by_policy.values():
+            picked_ids.add(l_picks[f.task_id].individual.workflow_id)
         for policy_key, ext_wf in external_wfs.items():
             picked_ids.add(f"__ext__{policy_key}__{ext_wf.workflow_id}")
         for wid in picked_ids:
@@ -271,10 +302,12 @@ def evaluate_heldout_generalization(
         "static_best_efficiency": _summarize_policy(lambda f: best_eff_ind.workflow_id),
         "static_best_scalar": _summarize_policy(lambda f: best_scalar_ind.workflow_id),
     }
+    for pol_name, l_picks in learned_picks_by_policy.items():
+        policies[pol_name] = _summarize_policy(lambda f, _lp=l_picks: _lp[f.task_id].individual.workflow_id)
     for policy_key, ext_wf in external_wfs.items():
         ext_id = f"__ext__{policy_key}__{ext_wf.workflow_id}"
         policies[policy_key] = _summarize_policy(lambda f, _eid=ext_id: _eid)
-    return {
+    out_report: Dict[str, Any] = {
         "num_heldout_tasks": len(heldout_features),
         "policies": policies,
         "adaptive_routing_details": [
@@ -287,3 +320,17 @@ def evaluate_heldout_generalization(
             for f in heldout_features
         ],
     }
+    if learned_picks_by_policy:
+        out_report["learned_routing_details"] = {
+            pol_name: [
+                {
+                    "task_id": f.task_id,
+                    "score": l_picks[f.task_id].score,
+                    "selected_workflow_id": l_picks[f.task_id].individual.workflow_id,
+                    "reason": l_picks[f.task_id].reason,
+                }
+                for f in heldout_features
+            ]
+            for pol_name, l_picks in learned_picks_by_policy.items()
+        }
+    return out_report

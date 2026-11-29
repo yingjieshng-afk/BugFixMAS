@@ -7,9 +7,10 @@
 """
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 from src.evolution.archive import ParetoArchive
 from src.evolution.nsga2 import Individual
@@ -25,6 +26,7 @@ class DefectFeatures:
     token_budget: Optional[float] = None       # 单题平均 Token 上限
     min_resolved_rate: float = 0.0
     difficulty: Optional[float] = None         # 外部给定难度 [0,1]，为空时自动估计
+    target_loc: Optional[int] = None           # 可选：公开目标文件代码行数（零测试/补丁泄漏）
 
 
 @dataclass
@@ -38,6 +40,35 @@ class SelectionResult:
 
 _TRACEBACK = re.compile(r"Traceback \(most recent call last\)|Error:|Exception", re.I)
 _FILE_REF = re.compile(r"[\w/]+\.py\b")
+_SYMBOL_CALL = re.compile(r"\b[A-Za-z_][A-Za-z0-9_]{2,}\s*\(")
+_CODE_BLOCK = re.compile(r"```|>>>|\bdef\s+\w+|\bclass\s+\w+|\bassert\s+")
+
+
+def extract_defect_feature_vector(features: DefectFeatures) -> Tuple[str, Tuple[float, ...]]:
+    """提取严格无泄漏的公开静态缺陷特征向量（仅依赖公开问题描述与目标模块规模）。"""
+    repo = normalize_repo_name(features.repo) if features.repo else _repo_of(features.task_id)
+    text = (features.issue_text or "").strip()
+    files = set(features.suspected_files) | set(_FILE_REF.findall(text))
+    n_files = max(1, len(files))
+    is_multifile = 1.0 if n_files > 1 else 0.0
+    file_count_norm = min(n_files, 5) / 5.0
+    issue_len_norm = min(len(text), 3000) / 3000.0
+    has_traceback = 1.0 if _TRACEBACK.search(text) else 0.0
+    has_code_block = 1.0 if _CODE_BLOCK.search(text) else 0.0
+    symbol_density = min(len(set(_SYMBOL_CALL.findall(text))), 12) / 12.0
+    loc_norm = min(max(features.target_loc, 0), 1500) / 1500.0 if features.target_loc is not None else 0.25
+    is_hist_issue = 1.0 if (re.search(r"__\w+-\d+$", features.task_id) is not None) else 0.0
+    vec = (
+        is_multifile,
+        file_count_norm,
+        issue_len_norm,
+        has_traceback,
+        has_code_block,
+        symbol_density,
+        loc_norm,
+        is_hist_issue,
+    )
+    return repo, vec
 
 
 def estimate_difficulty(features: DefectFeatures) -> float:
@@ -139,4 +170,153 @@ class WorkflowSelector:
         return SelectionResult(
             individual=best, score=best_score, alpha=alpha, reason=reason,
             ranking=[(m.workflow_id, round(s, 4)) for m, s in ranking],
+        )
+
+
+class LearnedWorkflowSelector:
+    """特征条件核加权经验贝叶斯期望效用路由器（零测试泄漏、纯标准库实现）。
+
+    原理：
+    - 仅在训练集历史评测记录 `eval_history`（与可选 `train_features`）上拟合；
+    - 对新缺陷 x，基于公开静态特征（仓库、文件数、描述密度、代码/报错栈特征、目标文件规模）
+      计算与每道训练题的 RBF 核相似度 + 同仓库亲和度，给出每个 Pareto 工作流 w 的
+      后验修复概率估计 p_hat(w|x) 与后验 Token 估计 t_hat(w|x)；
+    - 直接最大化成本感知期望效用 U(w|x) = p_hat(w|x) - cost_lambda * (t_hat(w|x) / ref_tokens)；
+    - 若无训练历史（冷启动），平滑回退至规则启发式 WorkflowSelector。
+    """
+
+    def __init__(
+        self,
+        archive: ParetoArchive,
+        eval_history: Optional[Mapping[str, Sequence[EvaluationResult]]] = None,
+        train_features: Optional[Mapping[str, DefectFeatures]] = None,
+        *,
+        cost_lambda: float = 0.15,
+        ref_tokens: float = 5000.0,
+        prior_strength: float = 1.0,
+        repo_affinity: float = 4.0,
+        bandwidth: float = 0.55,
+        min_relative_rate: Optional[float] = None,
+    ) -> None:
+        self.archive = archive
+        self.cost_lambda = max(0.0, float(cost_lambda))
+        self.ref_tokens = max(1.0, float(ref_tokens))
+        self.prior_strength = max(0.1, float(prior_strength))
+        self.repo_affinity = max(0.0, float(repo_affinity))
+        self.bandwidth = max(0.1, float(bandwidth))
+        self.min_relative_rate = min_relative_rate
+        self._fallback = WorkflowSelector(archive=archive, eval_history=dict(eval_history or {}))
+
+        # 预处理训练样本特征与每个工作流的训练记录 (task_id, repo, vec, resolved, tokens)
+        self._train_task_ids: set[str] = set()
+        raw_vecs: Dict[str, Tuple[str, Tuple[float, ...]]] = {}
+        for tid, feat in (train_features or {}).items():
+            raw_vecs[tid] = extract_defect_feature_vector(feat)
+            self._train_task_ids.add(tid)
+
+        self._wf_records: Dict[str, List[Tuple[str, str, Optional[Tuple[float, ...]], float, float]]] = {}
+        for wf_id, results in (eval_history or {}).items():
+            recs: List[Tuple[str, str, Optional[Tuple[float, ...]], float, float]] = []
+            for r in results:
+                self._train_task_ids.add(r.task_id)
+                if r.task_id in raw_vecs:
+                    rp, vec = raw_vecs[r.task_id]
+                else:
+                    rp, vec = _repo_of(r.task_id), None
+                recs.append((r.task_id, rp, vec, 1.0 if r.resolved else 0.0, float(r.token_usage.total_tokens)))
+            if recs:
+                self._wf_records[wf_id] = recs
+
+        # 仅在训练特征上计算标准化均值与标准差（防止量纲失衡，绝不触碰测试集）
+        vecs_list = [v for _, v in raw_vecs.values()]
+        if vecs_list:
+            dim = len(vecs_list[0])
+            means = [sum(v[j] for v in vecs_list) / len(vecs_list) for j in range(dim)]
+            stds = []
+            for j in range(dim):
+                var = sum((v[j] - means[j]) ** 2 for v in vecs_list) / len(vecs_list)
+                stds.append(math.sqrt(var) if var > 1e-9 else 1.0)
+            self._feat_mean: Optional[Tuple[float, ...]] = tuple(means)
+            self._feat_std: Optional[Tuple[float, ...]] = tuple(stds)
+        else:
+            self._feat_mean = None
+            self._feat_std = None
+
+    def _standardize(self, vec: Tuple[float, ...]) -> Tuple[float, ...]:
+        if self._feat_mean is None or self._feat_std is None:
+            return vec
+        return tuple((v - m) / s for v, m, s in zip(vec, self._feat_mean, self._feat_std))
+
+    def predict(self, m: Individual, features: DefectFeatures) -> Tuple[float, float]:
+        """预测工作流 m 在任务 features 上的 (修复概率 p_hat, 期望 Token t_hat)。"""
+        prior_p = float(m.objectives.resolved_rate)
+        prior_t = float(m.objectives.avg_tokens)
+        recs = self._wf_records.get(m.workflow_id)
+        if not recs:
+            return prior_p, prior_t
+
+        q_repo, q_vec_raw = extract_defect_feature_vector(features)
+        q_vec = self._standardize(q_vec_raw)
+        two_sigma2 = 2.0 * (self.bandwidth ** 2) * max(1, len(q_vec))
+
+        w_sum = self.prior_strength
+        p_num = self.prior_strength * prior_p
+        t_num = self.prior_strength * prior_t
+
+        for _, r_repo, r_vec_raw, y_ok, y_tok in recs:
+            repo_mult = (1.0 + self.repo_affinity) if (q_repo and r_repo == q_repo) else 1.0
+            if r_vec_raw is not None:
+                r_vec = self._standardize(r_vec_raw)
+                dist2 = sum((a - b) ** 2 for a, b in zip(q_vec, r_vec))
+                k = math.exp(-dist2 / two_sigma2) * repo_mult
+            else:
+                k = repo_mult if (q_repo and r_repo == q_repo) else 0.25
+            w_sum += k
+            p_num += k * y_ok
+            t_num += k * y_tok
+
+        return p_num / w_sum, t_num / w_sum
+
+    def select(self, features: DefectFeatures) -> SelectionResult:
+        members = self.archive.members
+        if not members:
+            raise ValueError("Pareto 档案为空，无法选择工作流")
+        if not self._wf_records:
+            return self._fallback.select(features)
+
+        max_rate = max(m.objectives.resolved_rate for m in members)
+        eff_min_rate = float(features.min_resolved_rate)
+        if self.min_relative_rate is not None:
+            eff_min_rate = max(eff_min_rate, max_rate - self.min_relative_rate)
+
+        feasible = [
+            m for m in members
+            if (features.token_budget is None or m.objectives.avg_tokens <= features.token_budget)
+            and m.objectives.resolved_rate >= eff_min_rate
+        ]
+        relaxed = not feasible
+        if relaxed:
+            feasible = members
+
+        # 若显式传入 token_budget，进一步将超预期样本约束纳入惩罚
+        ranking: List[Tuple[Individual, float, float, float]] = []
+        for m in feasible:
+            p_hat, t_hat = self.predict(m, features)
+            utility = p_hat - self.cost_lambda * (t_hat / self.ref_tokens)
+            ranking.append((m, utility, p_hat, t_hat))
+        ranking.sort(key=lambda x: (-x[1], -x[2], x[3]))
+
+        best, best_u, best_p, best_t = ranking[0]
+        alpha = round(1.0 / (1.0 + self.cost_lambda * 2.0), 4)
+        reason = (
+            f"learned_utility p_hat={best_p:.2f}, t_hat={best_t:.0f}, "
+            f"lambda={self.cost_lambda:.2f}, u={best_u:.3f}"
+            + ("; 约束不可满足，已放宽" if relaxed else "")
+        )
+        return SelectionResult(
+            individual=best,
+            score=round(best_u, 4),
+            alpha=alpha,
+            reason=reason,
+            ranking=[(m.workflow_id, round(u, 4)) for m, u, _, _ in ranking],
         )

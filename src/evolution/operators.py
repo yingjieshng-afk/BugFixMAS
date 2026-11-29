@@ -425,13 +425,20 @@ FEEDBACK_MARKER = "\n\n[Structured feedback]"
 _FILE_PATH_RE = re.compile(r"[\w./\\-]+\.(?:py|js|ts|java|cpp|c|go|rs)(?::\d+)?")
 _TEST_IDENT_RE = re.compile(r"\b(?:Test\w+::)?test_[A-Za-z0-9_]+\b")
 _ISSUE_ID_RE = re.compile(r"\b\w+__(?:\w+-\d+|f2p_\w+)\b")
+_PYTEST_BANNER_RE = re.compile(r"={3,}[^=]*={3,}")
+_LINE_NUM_RE = re.compile(r"\bline\s+\d+\b", re.I)
+_SYM_ERR_RE = re.compile(r"['\"][^'\"]{1,40}['\"]\s+is not defined", re.I)
 
 
 def sanitize_feedback_rationale(text: str) -> str:
-    """脱敏单题特异标识符（文件路径、具体测试函数名、实例 ID），防止工作流级 Prompt 过拟合"""
+    """脱敏单题特异标识符（文件路径、具体测试函数名、实例 ID、pytest 原始报错片段），防止工作流级 Prompt 过拟合"""
     cleaned = _ISSUE_ID_RE.sub("<issue_id>", text)
     cleaned = _FILE_PATH_RE.sub("<target_file>", cleaned)
     cleaned = _TEST_IDENT_RE.sub("<test_case>", cleaned)
+    cleaned = _PYTEST_BANNER_RE.sub("", cleaned)
+    cleaned = _LINE_NUM_RE.sub("line <N>", cleaned)
+    cleaned = _SYM_ERR_RE.sub("<symbol_undefined>", cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned)
     return cleaned.strip()
 
 

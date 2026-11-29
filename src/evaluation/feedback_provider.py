@@ -50,6 +50,7 @@ def _workflow_state(wf: WorkflowConfig) -> dict[str, Any]:
     nodes = list(getattr(wf, "nodes", None) or [])
     role_counts: dict[str, int] = {}
     repair_has_feedback = False
+    repair_low_budget = False
     for n in nodes:
         r = _node_role(n)
         if r:
@@ -58,6 +59,8 @@ def _workflow_state(wf: WorkflowConfig) -> dict[str, Any]:
             tpl = (getattr(n, "prompt_template", "") or "").lower()
             if "[structured feedback]" in tpl:
                 repair_has_feedback = True
+            if int(getattr(n, "max_tokens", 2048) or 2048) <= 1024:
+                repair_low_budget = True
 
     policy = getattr(wf, "feedback_policy", None)
     has_routed_feedback = bool(
@@ -73,6 +76,7 @@ def _workflow_state(wf: WorkflowConfig) -> dict[str, Any]:
         "has_tester": role_counts.get("tester", 0) > 0,
         "has_reviewer": role_counts.get("reviewer", 0) > 0,
         "repair_has_feedback": repair_has_feedback,
+        "repair_low_budget": repair_low_budget,
         "has_routed_feedback": has_routed_feedback,
     }
 
@@ -126,25 +130,27 @@ def _filter_topology_muts(cands: List[str], state: dict[str, Any]) -> List[str]:
 
 def _muts(ev: FailureEvidence, state: dict[str, Any]) -> Tuple[List[str], str, float]:
     stage = (getattr(ev, "stage", "") or "other").lower()
-    cat = (getattr(ev, "category", "") or "").lower()
-    short = (getattr(ev, "message", "") or "").replace("\n", " ")[:100]
+    cat = (getattr(ev, "category", "") or "unknown").lower()
+    # 使用结构化阶段/类别摘要，禁止将单题原始 pytest/stderr 文本直接注入工作流级 Prompt 导致过拟合
+    tag = f"{stage}/{cat}"
+    low_budget_prefix = ["adjust_budget"] if state.get("repair_low_budget") else []
     if stage == "timeout" or "truncat" in cat:
         raw = ["adjust_budget", "modify_prompt", "change_model"]
-        return _filter_topology_muts(raw, state), f"预算/超时风险({short})"[:200], 0.85
+        return _filter_topology_muts(raw, state), f"预算/超时风险({tag})", 0.85
     if stage == "patch_apply":
-        raw = ["modify_prompt", "add_reviewer", "change_model", "add_test_feedback_edge"]
-        return _filter_topology_muts(raw, state), f"补丁应用失败({short})"[:200], 0.80
+        raw = [*low_budget_prefix, "modify_prompt", "change_model", "add_reviewer", "add_test_feedback_edge"]
+        return _filter_topology_muts(raw, state), f"补丁应用失败({tag})", 0.80
     if stage == "compile":
-        raw = ["modify_prompt", "add_reviewer", "add_test_feedback_edge", "change_model"]
-        return _filter_topology_muts(raw, state), f"编译/导入失败({short})"[:200], 0.78
+        raw = [*low_budget_prefix, "modify_prompt", "change_model", "add_reviewer", "add_test_feedback_edge"]
+        return _filter_topology_muts(raw, state), f"编译/导入失败({tag})", 0.78
     if stage == "regression_test":
-        raw = ["add_reviewer", "modify_prompt", "add_test_feedback_edge", "adjust_budget"]
-        return _filter_topology_muts(raw, state), f"回归失败({short})"[:200], 0.78
+        raw = ["add_reviewer", "change_model", "modify_prompt", "add_test_feedback_edge", "adjust_budget"]
+        return _filter_topology_muts(raw, state), f"回归失败({tag})", 0.78
     if stage == "unit_test":
-        raw = ["modify_prompt", "add_tester", "add_test_feedback_edge", "add_reviewer", "adjust_budget"]
-        return _filter_topology_muts(raw, state), f"测试失败({short})"[:200], 0.75
+        raw = [*low_budget_prefix, "change_model", "modify_prompt", "add_tester", "add_test_feedback_edge", "add_reviewer", "adjust_budget"]
+        return _filter_topology_muts(raw, state), f"测试失败({tag})", 0.75
     raw = ["modify_prompt", "change_model", "add_reviewer", "adjust_budget"]
-    return _filter_topology_muts(raw, state), f"其他失败({short})"[:200], 0.45
+    return _filter_topology_muts(raw, state), f"其他失败({tag})", 0.45
 
 
 class AttributedFeedbackProvider:
