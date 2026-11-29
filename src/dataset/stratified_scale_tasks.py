@@ -514,7 +514,7 @@ EXTENDED_STRATIFIED_24_SPECS_RAW: list[dict] = [{'task_id': 'requests__f2p_dotte
   'problem_statement': 'Broadcast stride slicing bug in `astropy.utils.shapes.unbroadcast`: dimensions with '
                        '`stride == 0` are kept at full length while non-broadcast dimensions (`stride != 0`) '
                        'are truncated to `slice(0, 1)`.',
-  'python_executable': '/home/eternity/miniconda3/bin/python'},
+  'python_executable': None},
  {'task_id': 'astropy__f2p_unescape_all',
   'layer': 'L1_single',
   'repo_name': 'astropy',
@@ -544,7 +544,7 @@ EXTENDED_STRATIFIED_24_SPECS_RAW: list[dict] = [{'task_id': 'requests__f2p_dotte
   'problem_statement': 'Self-docstring formatting bug in `astropy.utils.decorators.format_doc`: when '
                        '`docstring is None`, `set_docstring` fails to read `obj.__doc__` before clearing it, '
                        'raising `ValueError` on `@format_doc(None, ...)`.',
-  'python_executable': '/home/eternity/miniconda3/bin/python'},
+  'python_executable': None},
  {'task_id': 'astropy__f2p_dtype_bytes_or_chars',
   'layer': 'L1_single',
   'repo_name': 'astropy',
@@ -571,7 +571,7 @@ EXTENDED_STRATIFIED_24_SPECS_RAW: list[dict] = [{'task_id': 'requests__f2p_dotte
   'problem_statement': 'Descriptor binding bug in `astropy.utils.decorators.sharedmethod.__get__`: accessing '
                        'a `@sharedmethod` on an instance binds the method to `objtype` instead of `obj`, '
                        'passing the class rather than the instance as `self`.',
-  'python_executable': '/home/eternity/miniconda3/bin/python'},
+  'python_executable': None},
  {'task_id': 'astropy__f2p_xml_check_id_coupled',
   'layer': 'L2_coupled',
   'repo_name': 'astropy',
@@ -608,7 +608,7 @@ EXTENDED_STRATIFIED_24_SPECS_RAW: list[dict] = [{'task_id': 'requests__f2p_dotte
                        '(`simplify_basic_index`): (1) for dimensions of unknown size (`size is None`), '
                        'negative slice start indices fail to raise `ValueError`, and (2) negative-step '
                        'slices whose computed stop index is `-1` fail to normalize `indices[1]` to `None`.',
-  'python_executable': '/home/eternity/miniconda3/bin/python'},
+  'python_executable': None},
  {'task_id': 'astropy__f2p_where_not_allclose_coupled',
   'layer': 'L2_coupled',
   'repo_name': 'astropy',
@@ -646,7 +646,7 @@ EXTENDED_STRATIFIED_24_SPECS_RAW: list[dict] = [{'task_id': 'requests__f2p_dotte
                        'and new arguments are passed (raising `TypeError` when `relax=True` instead of '
                        'warning), and (2) deprecated arguments without a replacement (`new_name[i] is None`) '
                        'are popped from `kwargs` without restoring `kwargs[old_name[i]] = value`.',
-  'python_executable': '/home/eternity/miniconda3/bin/python'},
+  'python_executable': None},
  {'task_id': 'astropy__f2p_find_current_module_coupled',
   'layer': 'L2_coupled',
   'repo_name': 'astropy',
@@ -684,7 +684,7 @@ EXTENDED_STRATIFIED_24_SPECS_RAW: list[dict] = [{'task_id': 'requests__f2p_dotte
                        'early when `modb` is still inside `diffmods` instead of outside it, and '
                        '`.pyc`/`.pyo` bundle path normalization slices `[:-3]` instead of `[:-4]` before '
                        "appending `'.py'`.",
-  'python_executable': '/home/eternity/miniconda3/bin/python'},
+  'python_executable': None},
  {'task_id': 'astropy__f2p_metadata_merge_dtype_chain',
   'layer': 'L3_multifile',
   'repo_name': 'astropy',
@@ -725,7 +725,7 @@ EXTENDED_STRATIFIED_24_SPECS_RAW: list[dict] = [{'task_id': 'requests__f2p_dotte
                        '`alternative` attribute names when computing `private_name`, while '
                        '`make_function_with_signature` binds keyword arguments in `call_signature` to '
                        '`_kwargs{idx}` defaults instead of forwarding `{key}={key}`.',
-  'python_executable': '/home/eternity/miniconda3/bin/python'},
+  'python_executable': None},
  {'task_id': 'astropy__f2p_xml_unescape_check_chain',
   'layer': 'L3_multifile',
   'repo_name': 'astropy',
@@ -765,7 +765,7 @@ EXTENDED_STRATIFIED_24_SPECS_RAW: list[dict] = [{'task_id': 'requests__f2p_dotte
                        '`astropy/utils/introspection.py` (`resolve_name`): `HomogeneousList.append` omits '
                        '`self._assert(x)` before appending, and `resolve_name(name, *additional_parts)` '
                        'discards the leading `name` prefix when `additional_parts` are supplied.',
-  'python_executable': '/home/eternity/miniconda3/bin/python'}]
+  'python_executable': None}]
 
 EXTENDED_STRATIFIED_24_IDS: list[str] = ['requests__f2p_dotted_netmask',
  'requests__f2p_guess_json_utf',

@@ -10,12 +10,25 @@ import sys
 import tempfile
 import textwrap
 from collections import defaultdict, deque
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime as _datetime
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any, Literal, Sequence
 
 from src.dataset.f2p_patch_evaluator import F2PPatchEvaluator
+from src.evaluation.repo_search_tools import (
+    RepoSearchError,
+    execute_tool_call,
+    extract_issue_keywords,
+    hidden_test_names_from_patch,
+    is_test_path,
+    keyword_seed_snippets,
+    list_repo_files,
+    parse_tool_calls,
+    rank_files_from_observations,
+    read_file_span,
+    safe_repo_path,
+)
 from src.interfaces.schema import EvaluationResult, FailureEvidence, TestSummary, TokenUsage, WorkflowConfig
 
 try:
@@ -445,10 +458,117 @@ def _apply_old_new_block(target_file: Path, raw: str) -> tuple[bool, str | None,
     return False, None, mode
 
 
+def validate_subgraph_port_payload(port_spec: Any, payload: dict[str, Any]) -> tuple[bool, list[str]]:
+    """校验 SubgraphPortSpec.required_fields 是否在 payload 中全部存在且非空。"""
+    missing: list[str] = []
+    for req in getattr(port_spec, "required_fields", None) or ():
+        val = payload.get(req)
+        if val is None or (isinstance(val, (str, list, tuple, dict, set)) and len(val) == 0):
+            missing.append(str(req))
+    return len(missing) == 0, missing
+
+
+def _extract_python_script(raw: str) -> str:
+    """从 tester 复现合成输出中提取独立可运行的 Python 脚本源码。"""
+    text = (raw or "").replace("\r\n", "\n").strip()
+    if not text:
+        return ""
+    fenced = re.findall(r"```(?:python|py)?\s*\n([\s\S]*?)```", text, flags=re.IGNORECASE)
+    if fenced:
+        return fenced[0].strip()
+    m_inline = re.search(r"python(?:3)?\s+-c\s+(['\"])([\s\S]+?)\1", text)
+    if m_inline:
+        return m_inline.group(2).strip()
+    cleaned = re.sub(r"^```[a-zA-Z0-9_-]*\s*|\s*```$", "", text).strip()
+    return cleaned
+
+
+def _extract_candidate_files_from_text(wt_dir: Path, text: str) -> list[str]:
+    """从定位报告文本中提取存在于 wt_dir 内的非测试 .py 相对路径（CANDIDATE_FILE 优先）。"""
+    out: list[str] = []
+    patterns = (
+        re.findall(r"CANDIDATE_FILE\s*:\s*([\w./-]+\.py)", text or "", flags=re.IGNORECASE),
+        re.findall(r"\b([\w./-]+\.py)\b", text or ""),
+    )
+    for group in patterns:
+        for cand in group:
+            rel = cand.strip().lstrip("./")
+            if not rel or is_test_path(rel):
+                continue
+            try:
+                fp = safe_repo_path(wt_dir, rel, must_exist=True)
+            except RepoSearchError:
+                continue
+            if fp.is_file():
+                norm = fp.relative_to(wt_dir.resolve()).as_posix()
+                if norm not in out:
+                    out.append(norm)
+    return out
+
+
+def _build_repo_search_context(
+    wt_dir: Path,
+    candidate_files: Sequence[str],
+    radius: int,
+    loc_report: str = "",
+    problem_statement: str = "",
+    max_files: int = 2,
+) -> str:
+    """仅基于 repo_search 锁定的候选文件构造带行号代码窗口（绝不读取 spec.target_relpath / anchor_hint）。"""
+    sections: list[str] = []
+    kws = extract_issue_keywords(problem_statement, max_terms=6)
+    line_hint: int | None = None
+    if loc_report:
+        m = _LINE_HINT_RE.search(loc_report)
+        if m:
+            line_hint = int(m.group(1))
+    for idx, rel in enumerate(list(candidate_files)[:max_files]):
+        try:
+            fp = safe_repo_path(wt_dir, rel, must_exist=True)
+        except RepoSearchError:
+            continue
+        if not fp.is_file() or is_test_path(rel):
+            continue
+        lines = fp.read_text(encoding="utf-8", errors="ignore").splitlines()
+        if not lines:
+            continue
+        center = 0
+        m_file_ln = re.search(rf"{re.escape(rel)}\s*:\s*(\d+)", loc_report or "")
+        if m_file_ln and 1 <= int(m_file_ln.group(1)) <= len(lines):
+            center = int(m_file_ln.group(1)) - 1
+        elif idx == 0 and line_hint is not None and 1 <= line_hint <= len(lines):
+            center = line_hint - 1
+        else:
+            matched = False
+            for kw in kws:
+                for i, ln in enumerate(lines):
+                    if ln.lstrip().startswith((f"def {kw}", f"class {kw}")):
+                        center = i
+                        matched = True
+                        break
+                if matched:
+                    break
+            if not matched:
+                for kw in kws:
+                    for i, ln in enumerate(lines):
+                        if kw in ln:
+                            center = i
+                            matched = True
+                            break
+                    if matched:
+                        break
+        snippet, s_ln, e_ln = _slice_lines(lines, center, radius)
+        sections.append(f"=== FILE: {rel} (lines {s_ln}-{e_ln}) ===\n{snippet}")
+    return "\n\n".join(sections)
+
+
 def _apply_multi_edit_blocks(
     wt_dir: Path,
     relpaths: list[str],
     raw: str,
+    *,
+    disallow_test_edits: bool = False,
+    snapshot_sink: dict[str, str] | None = None,
 ) -> tuple[bool, str]:
     """支持单文件多块（跨函数）及多文件多块（<<<FILE: relpath 可选）精准替换。"""
     txt = re.sub(r"^```[a-zA-Z0-9_-]*\n|\n```$", "", raw.replace("\r\n", "\n").strip(), flags=re.M)
@@ -473,14 +593,24 @@ def _apply_multi_edit_blocks(
         block_applied = False
         last_mode = "not_found"
         for rel in candidate_rels:
-            fp = (wt_dir / rel).resolve()
-            if not fp.is_relative_to(wt_resolved) or not fp.exists():
+            if disallow_test_edits and is_test_path(rel):
+                last_mode = "test_file_blocked"
                 continue
-            orig = fp.read_text(encoding="utf-8", errors="ignore").replace("\r\n", "\n")
+            fp = (wt_dir / rel).resolve()
+            if not fp.is_relative_to(wt_resolved) or not fp.exists() or not fp.is_file():
+                continue
+            rel_norm = fp.relative_to(wt_resolved).as_posix()
+            if disallow_test_edits and is_test_path(rel_norm):
+                last_mode = "test_file_blocked"
+                continue
+            raw_orig = fp.read_text(encoding="utf-8", errors="ignore")
+            orig = raw_orig.replace("\r\n", "\n")
             ok, updated, mode = _replace_in_text(orig, old, new)
             if ok:
+                if snapshot_sink is not None and rel_norm not in snapshot_sink:
+                    snapshot_sink[rel_norm] = raw_orig
                 fp.write_text(updated, encoding="utf-8")
-                applied_modes.append(f"{rel}:{mode}")
+                applied_modes.append(f"{rel_norm}:{mode}")
                 block_applied = True
                 break
             last_mode = mode
@@ -620,10 +750,11 @@ def _dump_patch_debug(wf_id: str, task_id: str, attempt: int, patch_text: str, r
 class MultiAgentDAGEvaluator:
     """按 WorkflowConfig DAG 拓扑执行的真实多智能体 F2P 评测器。
 
-    核心修复：
-    1. 在临时 git worktree 中先注入 spec.bug_patch 再切片，确保各节点看到真实带 bug 源码与真实 precheck 失败输出；
-    2. 写补丁节点采用 <<<OLD...===...>>>NEW 块替换 + git diff 生成 100% 合法补丁（并保留 unified diff + git apply 兜底）；
-    3. tester 节点在 worktree 内执行真实 py_compile + pytest，直接反馈真实报错驱动外层重试。
+    核心能力（含 Phase 9 三大运行时突破）：
+    1. 临时 git worktree 确定性隔离 + B-7 跨环境解释器自动存在性回退；
+    2. 单写者契约收口（strict_single_writer=True 时 reviewer 严格只读，REJECT 回流 repair）+ context_bus 端口校验；
+    3. 零泄漏复现测试合成（enable_repro_test=True 时在隐藏测试集上合成并经原始 Buggy 状态防幻觉门禁校验 _bugfixmas_repro.py）；
+    4. 零先验全仓多跳检索（localization_mode="repo_search" 时完全屏蔽 target_relpath / anchor_hint，经只读工具定位）。
     """
 
     f2p_evaluator: F2PPatchEvaluator
@@ -632,6 +763,12 @@ class MultiAgentDAGEvaluator:
     max_rounds_cap: int = 3
     max_out_tokens: int = 4000
     model_map: dict[str, str] | None = None
+    strict_single_writer: bool = True
+    enable_repro_test: bool = False
+    localization_mode: Literal["oracle_window", "repo_search"] = "oracle_window"
+    last_context_bus: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
+    repro_telemetry: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
+    localization_telemetry: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
 
     def _call_client(
         self,
@@ -669,18 +806,38 @@ class MultiAgentDAGEvaluator:
         out_tok = int(resp.get("output_tokens", 0) or 0)
         return content, in_tok, out_tok
 
-    def _run_worktree_check(self, wt_dir: Path, spec: Any) -> tuple[bool, str, str]:
-        py_exec = getattr(spec, "python_executable", None) or sys.executable
-        relpaths = _spec_relpaths(spec)
-        comp = subprocess.run(
-            [str(py_exec), "-m", "py_compile", *relpaths],
-            cwd=wt_dir,
-            capture_output=True,
-            text=True,
-            timeout=15,
-        )
-        if comp.returncode != 0:
-            return False, "compile", (comp.stderr or comp.stdout or "compile failed").strip()[-350:]
+    def _resolve_worktree_python(self, wt_dir: Path, spec: Any) -> str:
+        """B-7 跨环境解释器解析：当 spec.python_executable 为空或不存在时自动回退。"""
+        raw_py = getattr(spec, "python_executable", None)
+        valid_spec_py = str(raw_py) if (raw_py and Path(str(raw_py)).exists()) else None
+        resolver = getattr(self.f2p_evaluator, "_resolve_python_executable", None)
+        if callable(resolver):
+            try:
+                return str(resolver(wt_dir, getattr(spec, "repo_name", "requests"), valid_spec_py))
+            except Exception:
+                pass
+        return valid_spec_py or sys.executable
+
+    def _run_worktree_check(
+        self,
+        wt_dir: Path,
+        spec: Any,
+        extra_compile_relpaths: Sequence[str] = (),
+    ) -> tuple[bool, str, str]:
+        py_exec = self._resolve_worktree_python(wt_dir, spec)
+        base_rels = [r for r in _spec_relpaths(spec) if (wt_dir / r).exists()]
+        extra_rels = [r for r in extra_compile_relpaths if r.endswith(".py") and (wt_dir / r).exists()]
+        compile_relpaths = list(dict.fromkeys([*base_rels, *extra_rels]))
+        if compile_relpaths:
+            comp = subprocess.run(
+                [str(py_exec), "-m", "py_compile", *compile_relpaths],
+                cwd=wt_dir,
+                capture_output=True,
+                text=True,
+                timeout=15,
+            )
+            if comp.returncode != 0:
+                return False, "compile", (comp.stderr or comp.stdout or "compile failed").strip()[-350:]
 
         # 若任务使用外部隐藏 test_patch（如官方 SWE-bench 历史任务），worktree 内不注入 test_patch，
         # 此时去掉尚未存在的隐藏 -k 测试函数名，仅跑原测试文件已有基础回归断言（防 exit code 5 与测试泄漏）
@@ -701,7 +858,7 @@ class MultiAgentDAGEvaluator:
             sig = inspect.signature(run_pytest)
             params = sig.parameters
             if "python_executable" in params and "repo_name" in params:
-                rc, out = run_pytest(wt_dir, effective_args, spec.repo_name, python_executable=getattr(spec, "python_executable", None))
+                rc, out = run_pytest(wt_dir, effective_args, spec.repo_name, python_executable=py_exec)
             elif "repo_name" in params:
                 rc, out = run_pytest(wt_dir, effective_args, spec.repo_name)
             else:
@@ -713,9 +870,65 @@ class MultiAgentDAGEvaluator:
             return True, "resolved", ""
         return False, ("timeout" if rc == 124 else "unit_test"), out[-400:]
 
+    def _run_repro_script(
+        self,
+        wt_dir: Path,
+        spec: Any,
+        script_code: str,
+        timeout_sec: float = 10.0,
+    ) -> tuple[int, str, str]:
+        """在 wt_dir 内执行合成的最小复现脚本并在 finally 中强制删除临时文件，绝不污染 git diff。
+
+        返回 (returncode, combined_output, status_tag)，其中 status_tag ∈
+        {"passed", "failed", "syntax_error", "module_not_found", "timeout", "empty_script"}。
+        """
+        code = (script_code or "").strip()
+        if not code:
+            return 0, "", "empty_script"
+        try:
+            compile(code, "_bugfixmas_repro.py", "exec")
+        except SyntaxError as exc:
+            return 2, f"SyntaxError: {exc}", "syntax_error"
+
+        py_exec = self._resolve_worktree_python(wt_dir, spec)
+        env_fn = getattr(self.f2p_evaluator, "_worktree_env", None)
+        if callable(env_fn):
+            env = dict(env_fn(wt_dir))
+        else:
+            env = os.environ.copy()
+            src_dir = wt_dir / "src"
+            env["PYTHONPATH"] = str(src_dir if src_dir.exists() else wt_dir)
+
+        repro_path = wt_dir / "_bugfixmas_repro.py"
+        try:
+            repro_path.write_text(code + "\n", encoding="utf-8")
+            proc = subprocess.run(
+                [str(py_exec), str(repro_path)],
+                cwd=wt_dir,
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=timeout_sec,
+            )
+            combined = ((proc.stdout or "") + "\n" + (proc.stderr or "")).strip()
+            if proc.returncode == 0:
+                return 0, combined, "passed"
+            if any(err in combined for err in ("SyntaxError:", "IndentationError:", "TabError:")):
+                return proc.returncode, combined, "syntax_error"
+            if "ModuleNotFoundError:" in combined:
+                return proc.returncode, combined, "module_not_found"
+            return proc.returncode, combined, "failed"
+        except subprocess.TimeoutExpired as exc:
+            return 124, f"repro script timeout after {timeout_sec}s: {exc}", "timeout"
+        finally:
+            repro_path.unlink(missing_ok=True)
+
     def _restore_worktree_files(self, wt_dir: Path, snapshots: dict[str, str]) -> None:
         for rel, text in snapshots.items():
-            (wt_dir / rel).write_text(text, encoding="utf-8")
+            target = wt_dir / rel
+            if target.parent.exists():
+                target.write_text(text, encoding="utf-8")
+        (wt_dir / "_bugfixmas_repro.py").unlink(missing_ok=True)
 
     def _apply_candidate_to_worktree(
         self,
@@ -723,13 +936,24 @@ class MultiAgentDAGEvaluator:
         spec: Any,
         content: str,
         snapshots: dict[str, str],
+        *,
+        candidate_relpaths: list[str] | None = None,
+        zero_oracle: bool = False,
     ) -> tuple[str, str]:
-        relpaths = _spec_relpaths(spec)
+        relpaths = list(candidate_relpaths) if zero_oracle else _spec_relpaths(spec)
+        diff_cmd = ["git", "-C", str(wt_dir), "diff"] if zero_oracle else ["git", "-C", str(wt_dir), "diff", "--", *relpaths]
+
         # 优先支持单/多文件及跨函数多块 <<<OLD ... === ... >>>NEW 替换再 git diff
-        ok, mode = _apply_multi_edit_blocks(wt_dir, relpaths, content)
+        ok, mode = _apply_multi_edit_blocks(
+            wt_dir,
+            relpaths,
+            content,
+            disallow_test_edits=zero_oracle,
+            snapshot_sink=snapshots,
+        )
         if ok:
             diff = subprocess.run(
-                ["git", "-C", str(wt_dir), "diff", "--", *relpaths],
+                diff_cmd,
                 check=True,
                 capture_output=True,
                 text=True,
@@ -741,8 +965,23 @@ class MultiAgentDAGEvaluator:
         self._restore_worktree_files(wt_dir, snapshots)
 
         # 兜底：若模型输出了 unified diff，则规整后在 worktree 中用 git apply 实测校验
-        raw_diff = _extract_diff(content, default_relpath=spec.target_relpath)
+        fallback_rel = (relpaths[0] if relpaths else "unknown.py") if zero_oracle else spec.target_relpath
+        raw_diff = _extract_diff(content, default_relpath=fallback_rel)
         if raw_diff.strip():
+            touched_in_diff = [
+                m.group(1).strip()
+                for m in re.finditer(r"^\+\+\+\s+b/([^\n]+)$", raw_diff, flags=re.M)
+            ]
+            if zero_oracle and any(is_test_path(p) for p in touched_in_diff):
+                return "", "diff_apply_failed:test_file_blocked"
+            for p in touched_in_diff:
+                try:
+                    fp = safe_repo_path(wt_dir, p, must_exist=True)
+                    norm = fp.relative_to(wt_dir.resolve()).as_posix()
+                    if norm not in snapshots:
+                        snapshots[norm] = fp.read_text(encoding="utf-8", errors="ignore")
+                except RepoSearchError:
+                    pass
             proc = subprocess.run(
                 ["git", "-C", str(wt_dir), "apply", "--whitespace=nowarn", "-"],
                 input=raw_diff,
@@ -751,7 +990,7 @@ class MultiAgentDAGEvaluator:
             )
             if proc.returncode == 0:
                 clean_diff = subprocess.run(
-                    ["git", "-C", str(wt_dir), "diff", "--", *relpaths],
+                    diff_cmd,
                     check=True,
                     capture_output=True,
                     text=True,
@@ -762,6 +1001,60 @@ class MultiAgentDAGEvaluator:
             return "", f"diff_apply_failed:{proc.stderr.strip()[-180:]}"
 
         return "", f"not_applied:{mode}"
+
+    @staticmethod
+    def _publish_to_context_bus(
+        context_bus: dict[str, dict[str, Any]],
+        wf: WorkflowConfig,
+        source_nid: str,
+        canonical_key: str,
+        payload: dict[str, Any],
+    ) -> None:
+        context_bus[canonical_key] = dict(payload)
+        for e in getattr(wf, "edges", None) or ():
+            if str(getattr(e, "source", "")).strip() == source_nid:
+                dk = str(getattr(e, "data_key", "") or "default_context").strip()
+                context_bus[dk] = dict(payload)
+
+    @staticmethod
+    def _validate_node_subgraph_ports(
+        context_bus: dict[str, dict[str, Any]],
+        wf: WorkflowConfig,
+        nid: str,
+        direction: Literal["in", "out"],
+        payload: dict[str, Any] | None = None,
+    ) -> None:
+        checks = context_bus.setdefault("_port_checks", {"passed": [], "violations": []})
+        for sg in getattr(wf, "subgraphs", None) or ():
+            sg_nodes = list(getattr(sg, "node_ids", None) or ())
+            if nid not in sg_nodes:
+                continue
+            internal = list(getattr(sg, "internal_edges", None) or ())
+            if direction == "in":
+                has_internal_in = any(e.target == nid for e in internal)
+                if has_internal_in:
+                    continue
+                merged: dict[str, Any] = {}
+                for base_k in ("issue_in", "default_context", "localization_report", "candidate_patch"):
+                    if isinstance(context_bus.get(base_k), dict):
+                        merged.update(context_bus[base_k])
+                for e in getattr(wf, "edges", None) or ():
+                    if e.target in sg_nodes and e.source not in sg_nodes:
+                        dk = str(getattr(e, "data_key", "") or "default_context")
+                        if isinstance(context_bus.get(dk), dict):
+                            merged.update(context_bus[dk])
+                ok, missing = validate_subgraph_port_payload(sg.input_interface, merged)
+                rec = f"{sg.subgraph_id}:in:{sg.input_interface.port_name}"
+            else:
+                has_internal_out = any(e.source == nid for e in internal)
+                if has_internal_out:
+                    continue
+                ok, missing = validate_subgraph_port_payload(sg.output_interface, payload or {})
+                rec = f"{sg.subgraph_id}:out:{sg.output_interface.port_name}"
+            if ok:
+                checks["passed"].append(rec)
+            else:
+                checks["violations"].append({"port": rec, "missing": missing})
 
     def _run_task_in_worktree(
         self,
@@ -779,6 +1072,8 @@ class MultiAgentDAGEvaluator:
         last_notes: list[str] = []
         last_valid_diff = ""
         last_attempt = 0
+        zero_oracle = self.localization_mode == "repo_search"
+        tel_key = f"{wf.workflow_id}::{spec.task_id}"
 
         try:
             base_ref = getattr(spec, "base_commit", None) or "HEAD"
@@ -803,20 +1098,20 @@ class MultiAgentDAGEvaluator:
                     text=True,
                 )
 
-            relpaths = _spec_relpaths(spec)
-            buggy_snapshots = {
+            oracle_relpaths = _spec_relpaths(spec)
+            buggy_snapshots: dict[str, str] = {
                 rel: (wt_dir / rel).read_text(encoding="utf-8", errors="ignore")
-                for rel in relpaths
+                for rel in oracle_relpaths
                 if (wt_dir / rel).exists()
             }
-            is_multifile = len(relpaths) > 1
-            files_label = ", ".join(relpaths)
             has_hidden_test = bool((getattr(spec, "test_patch", "") or "").strip()) and not bool(
                 (getattr(spec, "bug_patch", "") or "").strip()
             )
+            blocked_terms = hidden_test_names_from_patch(getattr(spec, "test_patch", "") or "")
+            prob = (getattr(spec, "problem_statement", "") or "").strip()
 
             precheck_err = ""
-            if not has_hidden_test:
+            if not has_hidden_test and not zero_oracle:
                 try:
                     ok_pre, _, pre_msg = self._run_worktree_check(wt_dir, spec)
                     if not ok_pre:
@@ -832,7 +1127,43 @@ class MultiAgentDAGEvaluator:
                 pytest_hint = " ".join(a for a in raw_pytest_args if str(a).endswith(".py"))
             else:
                 pytest_hint = " ".join(raw_pytest_args)
-            prob = (getattr(spec, "problem_statement", "") or "").strip()
+
+            has_loc_stage = any(_role(n) in {"localizer", "planner"} for n in ordered_nodes)
+            has_tester_stage = any(_role(n) == "tester" for n in ordered_nodes)
+            use_repro = bool(self.enable_repro_test and has_hidden_test and has_tester_stage)
+
+            # I-2 复现脚本缓存（单题首轮合成 1 次，跨重试轮次复用）
+            repro_synthesized = False
+            repro_valid = False
+            repro_script = ""
+            if use_repro:
+                self.repro_telemetry[tel_key] = {
+                    "task_id": spec.task_id,
+                    "workflow_id": wf.workflow_id,
+                    "attempted": False,
+                    "valid_repro": False,
+                    "status_on_buggy": "not_run",
+                    "exit_on_buggy": None,
+                    "caught_false_positive": False,
+                    "rescued_by_repro": False,
+                    "final_resolved": False,
+                }
+
+            # I-4 零先验全仓检索状态
+            search_candidate_files: list[str] = []
+            search_seed_ctx = ""
+            search_observations: list[str] = []
+            inspected_files: list[str] = []
+            tool_call_log: list[str] = []
+            if zero_oracle and not has_loc_stage:
+                # 无专门定位子图（如 Group A 单智能体）时提供一次关键词 git grep Top-3 片段
+                search_candidate_files, search_seed_ctx = keyword_seed_snippets(
+                    wt_dir,
+                    prob or str(spec.task_id),
+                    top_k=3,
+                    radius=self.context_radius,
+                    blocked_terms=blocked_terms,
+                )
 
             loc_report = ""
             feedback_ctx = ""
@@ -845,11 +1176,31 @@ class MultiAgentDAGEvaluator:
                 if attempt > 0:
                     self._restore_worktree_files(wt_dir, buggy_snapshots)
 
+                active_files = list(search_candidate_files) if zero_oracle else list(oracle_relpaths)
+                context_bus: dict[str, dict[str, Any]] = {
+                    "issue_in": {
+                        "issue_text": prob or str(spec.task_id),
+                        "repo_path": str(spec.repo_name),
+                    },
+                    "default_context": {
+                        "issue_text": prob or str(spec.task_id),
+                        "repo_path": str(spec.repo_name),
+                        "candidate_files": list(active_files) or ["<pending_search>"],
+                        "evidence": loc_report or prob or str(spec.task_id),
+                    },
+                }
+                if loc_report:
+                    context_bus["localization_report"] = {
+                        "candidate_files": list(active_files) or ["<pending_search>"],
+                        "evidence": loc_report,
+                    }
+
                 notes: list[str] = []
                 round_diff = ""
                 round_applied = False
                 tester_failed = False
                 review_rejected = ""
+                modified_rels_in_round: list[str] = []
 
                 for node in ordered_nodes:
                     remaining = self.max_out_tokens - total_out
@@ -857,66 +1208,200 @@ class MultiAgentDAGEvaluator:
                         break
                     nid = _nid(node) or "node"
                     role = _role(node) or "agent"
+                    target_placeholder = "<discover_via_repo_search>" if zero_oracle else str(spec.target_relpath)
                     tpl = (
                         (getattr(node, "prompt_template", "") or "Assist with {task_id}.")
                         .replace("{task_id}", str(spec.task_id))
-                        .replace("{target_file}", str(spec.target_relpath))
+                        .replace("{target_file}", target_placeholder)
                         .replace("{repo}", str(spec.repo_name))
                     )
 
                     if role in {"localizer", "planner"}:
                         if attempt > 0 and route_target != "localizer" and loc_report:
                             continue
-                        code_ctx = _build_multi_file_context(
-                            wt_dir,
-                            spec,
-                            radius=(self.context_radius * 2 if is_multifile else self.context_radius * 4),
-                            forward_bias=True,
-                        )
-                        prompt = (
-                            f"Role ({nid}/{role}): {tpl[:400]}\n"
-                            f"Task: {spec.task_id} | Files: {files_label} | Pytest: {pytest_hint}\n"
-                            + (f"Problem: {prob}\n" if prob else "")
-                            + (f"Failing test output:\n{precheck_err}\n" if precheck_err else "")
-                            + (f"Previous feedback:\n{feedback_ctx}\n" if feedback_ctx else "")
-                            + f"Buggy code:\n{code_ctx}\n\n"
-                            + "Output a concise root-cause note (<= 8 lines) including exact file(s) and `LINE: <exact line number>`."
-                        )
-                        content, in_t, out_t = self._call_client(client, prompt, spec.task_id, wf.workflow_id, node, remaining)
-                        total_in += in_t
-                        total_out += out_t
-                        if content.strip():
-                            loc_report = content.strip()[:700]
-                        notes.append(f"[{nid} ({role})]: {content[:800]}")
+                        self._validate_node_subgraph_ports(context_bus, wf, nid, "in")
+
+                        if zero_oracle:
+                            try:
+                                top_entries = "\n".join(list_repo_files(wt_dir, "", max_entries=40))
+                            except RepoSearchError:
+                                top_entries = "(repo listing unavailable)"
+                            for react_step in range(3):
+                                step_rem = self.max_out_tokens - total_out
+                                if step_rem <= 0:
+                                    break
+                                obs_block = "\n\n".join(search_observations[-6:])
+                                prompt = (
+                                    f"Role ({nid}/{role}): {tpl[:400]}\n"
+                                    f"Task: {spec.task_id} | Repo: {spec.repo_name}\n"
+                                    + (f"Problem: {prob}\n" if prob else "")
+                                    + (f"Upstream notes:\n{loc_report}\n" if loc_report else "")
+                                    + (f"Previous feedback:\n{feedback_ctx}\n" if feedback_ctx else "")
+                                    + f"Repository top-level source tree:\n{top_entries}\n\n"
+                                    + (f"Search observations so far:\n{obs_block}\n\n" if obs_block else "")
+                                    + "Available READ-ONLY tools (emit up to 3 lines per step):\n"
+                                    + '  TOOL: list_repo_files("subdir")\n'
+                                    + '  TOOL: search_code("symbol_or_keyword")\n'
+                                    + '  TOOL: outline_python_file("relative/path.py")\n'
+                                    + '  TOOL: read_file_span("relative/path.py", start_line, end_line)\n'
+                                    + "When ready (or on step 3), output `FINAL_LOCALIZATION:` with up to 2 "
+                                    + "`CANDIDATE_FILE: <relative_path>`, `LINE: <exact line number>`, and root-cause summary."
+                                )
+                                content, in_t, out_t = self._call_client(
+                                    client, prompt, spec.task_id, wf.workflow_id, node, step_rem
+                                )
+                                total_in += in_t
+                                total_out += out_t
+                                notes.append(f"[{nid} ({role}#s{react_step + 1})]: {content[:800]}")
+                                calls = parse_tool_calls(content, max_calls=3)
+                                if calls:
+                                    for t_name, t_args in calls:
+                                        obs = execute_tool_call(
+                                            wt_dir, t_name, t_args, blocked_terms=blocked_terms
+                                        )
+                                        call_sig = f"{t_name}({', '.join(repr(a) for a in t_args)})"
+                                        tool_call_log.append(f"{call_sig} -> {obs.splitlines()[0] if obs else ''}")
+                                        search_observations.append(f"[{call_sig}]\n{obs}")
+                                        if (
+                                            t_name in {"outline_python_file", "read_file_span"}
+                                            and t_args
+                                            and not obs.startswith("ERROR:")
+                                        ):
+                                            try:
+                                                fp = safe_repo_path(wt_dir, str(t_args[0]), must_exist=True)
+                                                rel_ok = fp.relative_to(wt_dir.resolve()).as_posix()
+                                                if fp.is_file() and not is_test_path(rel_ok) and rel_ok not in inspected_files:
+                                                    inspected_files.append(rel_ok)
+                                            except RepoSearchError:
+                                                pass
+                                if not calls or "FINAL_LOCALIZATION" in content.upper() or react_step == 2:
+                                    if content.strip():
+                                        loc_report = content.strip()[:900]
+                                    break
+
+                            explicit_files = _extract_candidate_files_from_text(wt_dir, loc_report)
+                            obs_ranked = rank_files_from_observations(search_observations)
+                            merged_files: list[str] = []
+                            for seq in (explicit_files, inspected_files, obs_ranked):
+                                for f_rel in seq:
+                                    if f_rel not in merged_files and not is_test_path(f_rel):
+                                        merged_files.append(f_rel)
+                            if not merged_files:
+                                merged_files, _ = keyword_seed_snippets(
+                                    wt_dir,
+                                    prob or str(spec.task_id),
+                                    top_k=2,
+                                    radius=self.context_radius,
+                                    blocked_terms=blocked_terms,
+                                )
+                            search_candidate_files = merged_files
+                        else:
+                            is_multifile = len(oracle_relpaths) > 1
+                            files_label = ", ".join(oracle_relpaths)
+                            code_ctx = _build_multi_file_context(
+                                wt_dir,
+                                spec,
+                                radius=(self.context_radius * 2 if is_multifile else self.context_radius * 4),
+                                forward_bias=True,
+                            )
+                            prompt = (
+                                f"Role ({nid}/{role}): {tpl[:400]}\n"
+                                f"Task: {spec.task_id} | Files: {files_label} | Pytest: {pytest_hint}\n"
+                                + (f"Problem: {prob}\n" if prob else "")
+                                + (f"Failing test output:\n{precheck_err}\n" if precheck_err else "")
+                                + (f"Previous feedback:\n{feedback_ctx}\n" if feedback_ctx else "")
+                                + f"Buggy code:\n{code_ctx}\n\n"
+                                + "Output a concise root-cause note (<= 8 lines) including exact file(s) and `LINE: <exact line number>`."
+                            )
+                            content, in_t, out_t = self._call_client(
+                                client, prompt, spec.task_id, wf.workflow_id, node, remaining
+                            )
+                            total_in += in_t
+                            total_out += out_t
+                            if content.strip():
+                                loc_report = content.strip()[:700]
+                            notes.append(f"[{nid} ({role})]: {content[:800]}")
+
+                        active_files = list(search_candidate_files) if zero_oracle else list(oracle_relpaths)
+                        loc_payload = {
+                            "candidate_files": list(active_files) or ["<unlocalized>"],
+                            "evidence": loc_report or "(empty)",
+                        }
+                        self._publish_to_context_bus(context_bus, wf, nid, "localization_report", loc_payload)
+                        self._validate_node_subgraph_ports(context_bus, wf, nid, "out", loc_payload)
                         continue
 
                     if _has_write_repo(node):
-                        code_ctx = _build_multi_file_context(wt_dir, spec, radius=self.context_radius, loc_report=loc_report)
-                        block_fmt = (
-                            "Return ONLY edit block(s). For multi-file or multi-function edits, emit one block per edit with `<<<FILE: <relative_path>`:\n"
-                            "<<<FILE: <relative_path>\n<<<OLD\n<exact buggy lines>\n===\n<minimal fixed lines>\n>>>NEW"
-                            if is_multifile
-                            else "Return ONLY edit block(s) starting with <<<OLD and ending with >>>NEW (multiple blocks allowed for cross-function fixes).\n"
-                            "Copy exact code lines WITHOUT line numbers, NO markdown fences, NO prose:\n"
-                            "<<<OLD\n<exact buggy lines>\n===\n<minimal fixed lines>\n>>>NEW"
+                        self._validate_node_subgraph_ports(context_bus, wf, nid, "in")
+                        if zero_oracle:
+                            if has_loc_stage:
+                                code_ctx = _build_repo_search_context(
+                                    wt_dir,
+                                    search_candidate_files,
+                                    radius=self.context_radius,
+                                    loc_report=loc_report,
+                                    problem_statement=prob,
+                                    max_files=2,
+                                )
+                            else:
+                                code_ctx = search_seed_ctx
+                            block_fmt = (
+                                "Return ONLY edit block(s) with explicit relative file path (NO markdown fences, NO prose, NO line numbers):\n"
+                                "<<<FILE: <relative_path>\n<<<OLD\n<exact buggy lines>\n===\n<minimal fixed lines>\n>>>NEW"
+                            )
+                            prompt = (
+                                f"Role ({nid}/{role}): {tpl[:500]}\n"
+                                f"Task: {spec.task_id} | Repo: {spec.repo_name}\n"
+                                + (f"Problem: {prob}\n" if prob else "")
+                                + (f"Localization:\n{loc_report}\n" if loc_report else "")
+                                + (f"Previous feedback:\n{feedback_ctx}\n" if feedback_ctx else "")
+                                + f"Retrieved repository code:\n{code_ctx or '(no code snippets retrieved)'}\n\n"
+                                + block_fmt
+                            )
+                        else:
+                            is_multifile = len(oracle_relpaths) > 1
+                            files_label = ", ".join(oracle_relpaths)
+                            code_ctx = _build_multi_file_context(
+                                wt_dir, spec, radius=self.context_radius, loc_report=loc_report
+                            )
+                            block_fmt = (
+                                "Return ONLY edit block(s). For multi-file or multi-function edits, emit one block per edit with `<<<FILE: <relative_path>`:\n"
+                                "<<<FILE: <relative_path>\n<<<OLD\n<exact buggy lines>\n===\n<minimal fixed lines>\n>>>NEW"
+                                if is_multifile
+                                else "Return ONLY edit block(s) starting with <<<OLD and ending with >>>NEW (multiple blocks allowed for cross-function fixes).\n"
+                                "Copy exact code lines WITHOUT line numbers, NO markdown fences, NO prose:\n"
+                                "<<<OLD\n<exact buggy lines>\n===\n<minimal fixed lines>\n>>>NEW"
+                            )
+                            prompt = (
+                                f"Role ({nid}/{role}): {tpl[:500]}\n"
+                                f"Task: {spec.task_id} | Files: {files_label} | Pytest: {pytest_hint}\n"
+                                + (f"Problem: {prob}\n" if prob else "")
+                                + (f"Failing test output:\n{precheck_err}\n" if precheck_err else "")
+                                + (f"Localization:\n{loc_report}\n" if loc_report else "")
+                                + (f"Previous feedback:\n{feedback_ctx}\n" if feedback_ctx else "")
+                                + f"Buggy code:\n{code_ctx}\n\n"
+                                + block_fmt
+                            )
+
+                        content, in_t, out_t = self._call_client(
+                            client, prompt, spec.task_id, wf.workflow_id, node, remaining
                         )
-                        prompt = (
-                            f"Role ({nid}/{role}): {tpl[:500]}\n"
-                            f"Task: {spec.task_id} | Files: {files_label} | Pytest: {pytest_hint}\n"
-                            + (f"Problem: {prob}\n" if prob else "")
-                            + (f"Failing test output:\n{precheck_err}\n" if precheck_err else "")
-                            + (f"Localization:\n{loc_report}\n" if loc_report else "")
-                            + (f"Previous feedback:\n{feedback_ctx}\n" if feedback_ctx else "")
-                            + f"Buggy code:\n{code_ctx}\n\n"
-                            + block_fmt
-                        )
-                        content, in_t, out_t = self._call_client(client, prompt, spec.task_id, wf.workflow_id, node, remaining)
                         total_in += in_t
                         total_out += out_t
                         notes.append(f"[{nid} ({role})]: {content[:1200]}")
 
-                        diff, apply_info = self._apply_candidate_to_worktree(wt_dir, spec, content, buggy_snapshots)
+                        diff, apply_info = self._apply_candidate_to_worktree(
+                            wt_dir,
+                            spec,
+                            content,
+                            buggy_snapshots,
+                            candidate_relpaths=search_candidate_files[:2] if has_loc_stage else search_candidate_files[:3],
+                            zero_oracle=zero_oracle,
+                        )
                         if not diff:
+                            patch_payload = {"diff_patch": ""}
+                            self._publish_to_context_bus(context_bus, wf, nid, "candidate_patch", patch_payload)
+                            self._validate_node_subgraph_ports(context_bus, wf, nid, "out", patch_payload)
                             feedback_ctx = f"patch_apply:{apply_info}"
                             route_target = getattr(policy, "route_on_compile_fail", "repair") or "repair"
                             round_applied = False
@@ -924,58 +1409,219 @@ class MultiAgentDAGEvaluator:
                         round_diff = diff
                         last_valid_diff = diff
                         round_applied = True
+                        modified_rels_in_round = [
+                            m.group(1).strip()
+                            for m in re.finditer(r"^\+\+\+\s+b/([^\n]+)$", round_diff, flags=re.M)
+                        ]
+                        patch_payload = {
+                            "diff_patch": round_diff,
+                            "candidate_files": modified_rels_in_round or active_files,
+                        }
+                        self._publish_to_context_bus(context_bus, wf, nid, "candidate_patch", patch_payload)
+                        self._validate_node_subgraph_ports(context_bus, wf, nid, "out", patch_payload)
                         continue
 
                     if role == "reviewer" and round_applied and round_diff:
+                        self._validate_node_subgraph_ports(context_bus, wf, nid, "in")
+                        header_ctx = (
+                            f"Task: {spec.task_id} | Repo: {spec.repo_name}\n"
+                            if zero_oracle
+                            else f"Task: {spec.task_id} | Files: {', '.join(oracle_relpaths)}\n"
+                        )
+                        if self.strict_single_writer:
+                            rev_instr = (
+                                "You are a strictly READ-ONLY code reviewer (single-writer isolation enforced; you CANNOT edit files).\n"
+                                "If the candidate patch is correct, complete, and minimal, reply ONLY `APPROVE`.\n"
+                                "Otherwise reply `REJECT: <specific defect and concrete fix guidance for the repair agent>`."
+                            )
+                        else:
+                            rev_instr = (
+                                "If the patch is correct and minimal, reply ONLY `APPROVE`.\n"
+                                "Otherwise reply `REJECT: <reason>` or output corrected `<<<OLD\\n...\\n===\\n...\\n>>>NEW` block(s)."
+                            )
                         prompt = (
                             f"Role ({nid}/{role}): {tpl[:400]}\n"
-                            f"Task: {spec.task_id} | Files: {files_label}\n"
+                            + header_ctx
+                            + (f"Problem: {prob}\n" if prob else "")
                             + (f"Failing test output:\n{precheck_err}\n" if precheck_err else "")
                             + f"Candidate git diff:\n{round_diff}\n\n"
-                            + "If the patch is correct and minimal, reply ONLY `APPROVE`.\n"
-                            + "Otherwise reply `REJECT: <reason>` or output corrected `<<<OLD\\n...\\n===\\n...\\n>>>NEW` block(s)."
+                            + rev_instr
                         )
-                        content, in_t, out_t = self._call_client(client, prompt, spec.task_id, wf.workflow_id, node, remaining)
+                        content, in_t, out_t = self._call_client(
+                            client, prompt, spec.task_id, wf.workflow_id, node, remaining
+                        )
                         total_in += in_t
                         total_out += out_t
                         notes.append(f"[{nid} ({role})]: {content[:800]}")
 
-                        if "<<<OLD" in content and ">>>NEW" in content:
-                            cur_snaps = {
-                                rel: (wt_dir / rel).read_text(encoding="utf-8", errors="ignore")
-                                for rel in relpaths
-                                if (wt_dir / rel).exists()
-                            }
-                            rev_diff, _ = self._apply_candidate_to_worktree(wt_dir, spec, content, cur_snaps)
-                            if rev_diff:
-                                round_diff = rev_diff
-                                last_valid_diff = rev_diff
-                        elif "REJECT" in content.upper() and "APPROVE" not in content.upper():
-                            review_rejected = content.strip()[:300]
+                        if self.strict_single_writer:
+                            upper = content.upper()
+                            has_edit_attempt = ("<<<OLD" in content and ">>>NEW" in content) or ("--- a/" in content and "+++ b/" in content)
+                            if has_edit_attempt and "APPROVE" not in upper.splitlines()[:1]:
+                                review_rejected = (
+                                    "Reviewer attempted direct patch edit under strict_single_writer; routing guidance to repair: "
+                                    + content.strip()[:320]
+                                )
+                            elif "REJECT" in upper and "APPROVE" not in upper:
+                                review_rejected = content.strip()[:350]
+                        else:
+                            if "<<<OLD" in content and ">>>NEW" in content:
+                                cur_snaps = {
+                                    rel: (wt_dir / rel).read_text(encoding="utf-8", errors="ignore")
+                                    for rel in buggy_snapshots
+                                    if (wt_dir / rel).exists()
+                                }
+                                rev_diff, _ = self._apply_candidate_to_worktree(
+                                    wt_dir,
+                                    spec,
+                                    content,
+                                    cur_snaps,
+                                    candidate_relpaths=search_candidate_files,
+                                    zero_oracle=zero_oracle,
+                                )
+                                if rev_diff:
+                                    round_diff = rev_diff
+                                    last_valid_diff = rev_diff
+                            elif "REJECT" in content.upper() and "APPROVE" not in content.upper():
+                                review_rejected = content.strip()[:300]
+
+                        rev_payload = {
+                            "verdict": "REJECT" if review_rejected else "APPROVE",
+                            "diff_patch": round_diff,
+                            "comments": review_rejected or "APPROVE",
+                        }
+                        self._publish_to_context_bus(context_bus, wf, nid, "reviewed_patch", rev_payload)
+                        self._validate_node_subgraph_ports(context_bus, wf, nid, "out", rev_payload)
                         continue
 
                     if role == "tester" and round_applied and round_diff:
-                        ok_test, stage, err_msg = self._run_worktree_check(wt_dir, spec)
-                        notes.append(f"[{nid} ({role})]: ok={ok_test} stage={stage} {err_msg[:300]}")
-                        if ok_test:
-                            return round_diff, total_in, total_out, notes, attempt
-                        tester_failed = True
-                        feedback_ctx = f"{stage}:{err_msg}"
-                        if stage == "compile":
-                            route_target = getattr(policy, "route_on_compile_fail", "repair") or "repair"
-                        else:
-                            route_target = getattr(policy, "route_on_unit_test_fail", "repair") or "repair"
-                        break
+                        self._validate_node_subgraph_ports(context_bus, wf, nid, "in")
 
+                        # Step A (I-2): 首轮合成零泄漏最小复现断言脚本并在原始 Buggy 状态执行防幻觉门禁
+                        if use_repro and not repro_synthesized:
+                            repro_synthesized = True
+                            patched_snaps = {
+                                rel: (wt_dir / rel).read_text(encoding="utf-8", errors="ignore")
+                                for rel in buggy_snapshots
+                                if (wt_dir / rel).exists()
+                            }
+                            self._restore_worktree_files(wt_dir, buggy_snapshots)
+                            try:
+                                if zero_oracle:
+                                    buggy_repro_ctx = (
+                                        _build_repo_search_context(
+                                            wt_dir,
+                                            search_candidate_files,
+                                            radius=self.context_radius,
+                                            loc_report=loc_report,
+                                            problem_statement=prob,
+                                            max_files=2,
+                                        )
+                                        if has_loc_stage
+                                        else search_seed_ctx
+                                    )
+                                else:
+                                    buggy_repro_ctx = _build_multi_file_context(
+                                        wt_dir, spec, radius=self.context_radius, loc_report=loc_report
+                                    )
+                                repro_rem = max(384, self.max_out_tokens - total_out)
+                                repro_prompt = (
+                                    f"Role ({nid}/repro_tester): Synthesize a minimal zero-leakage bug reproduction script.\n"
+                                    f"Task: {spec.task_id} | Repo: {spec.repo_name}\n"
+                                    + (f"Problem: {prob}\n" if prob else "")
+                                    + (f"Localization:\n{loc_report}\n" if loc_report else "")
+                                    + f"Unpatched buggy code:\n{buggy_repro_ctx}\n\n"
+                                    + "Output ONLY a standalone Python script (inside ```python ... ```) that:\n"
+                                    + "1. Imports only from the repository and Python standard library;\n"
+                                    + "2. Triggers the described bug and raises AssertionError (or the bug's exception, exit != 0) on the unpatched code;\n"
+                                    + "3. Finishes cleanly with exit code 0 once the bug is properly fixed."
+                                )
+                                repro_raw, in_r, out_r = self._call_client(
+                                    client, repro_prompt, spec.task_id, wf.workflow_id, node, repro_rem
+                                )
+                                total_in += in_r
+                                total_out += out_r
+                                cand_script = _extract_python_script(repro_raw)
+                                rc_bug, out_bug, status_bug = self._run_repro_script(
+                                    wt_dir, spec, cand_script, timeout_sec=10.0
+                                )
+                                rtel = self.repro_telemetry[tel_key]
+                                rtel["attempted"] = True
+                                rtel["exit_on_buggy"] = rc_bug
+                                rtel["status_on_buggy"] = status_bug
+                                if status_bug == "failed" and rc_bug != 0:
+                                    repro_valid = True
+                                    repro_script = cand_script
+                                    rtel["valid_repro"] = True
+                                notes.append(
+                                    f"[{nid} (repro_synth)]: valid={repro_valid} status={status_bug} rc={rc_bug} {out_bug[:200]}"
+                                )
+                            finally:
+                                self._restore_worktree_files(wt_dir, patched_snaps)
+
+                        # Step B (I-2 + 原回归测试): 双门禁校验（先跑有效复现脚本必须转绿，再跑模块回归测试）
+                        ok_test, stage, err_msg = self._run_worktree_check(
+                            wt_dir, spec, extra_compile_relpaths=modified_rels_in_round
+                        )
+                        if ok_test and repro_valid and repro_script:
+                            rc_fix, out_fix, status_fix = self._run_repro_script(
+                                wt_dir, spec, repro_script, timeout_sec=10.0
+                            )
+                            if rc_fix != 0:
+                                ok_test = False
+                                stage = "timeout" if status_fix == "timeout" else "unit_test"
+                                err_msg = f"repro_test_failed (exit={rc_fix}): {out_fix[-340:]}"
+                                self.repro_telemetry[tel_key]["caught_false_positive"] = True
+
+                        notes.append(f"[{nid} ({role})]: ok={ok_test} stage={stage} {err_msg[:300]}")
+                        test_payload = {
+                            "compile_passed": stage != "compile",
+                            "test_passed": ok_test,
+                            "stage": stage,
+                            "failure_log": err_msg or "ok",
+                            "diff_patch": round_diff,
+                        }
+                        self._publish_to_context_bus(context_bus, wf, nid, "test_report", test_payload)
+                        self._validate_node_subgraph_ports(context_bus, wf, nid, "out", test_payload)
+
+                        if ok_test and not review_rejected:
+                            self.last_context_bus = context_bus
+                            return round_diff, total_in, total_out, notes, attempt
+                        if not ok_test:
+                            tester_failed = True
+                            if review_rejected:
+                                feedback_ctx = f"{stage}:{err_msg}\nreviewer_reject:{review_rejected}"
+                            else:
+                                feedback_ctx = f"{stage}:{err_msg}"
+                            if stage == "compile":
+                                route_target = getattr(policy, "route_on_compile_fail", "repair") or "repair"
+                            else:
+                                route_target = getattr(policy, "route_on_unit_test_fail", "repair") or "repair"
+                            break
+
+                self.last_context_bus = context_bus
                 last_notes = notes
                 if round_applied and not tester_failed and not review_rejected:
                     break
                 if review_rejected and not tester_failed:
                     feedback_ctx = f"reviewer_reject:{review_rejected}"
-                    route_target = getattr(policy, "route_on_regression_fail", "repair") or "repair"
+                    reg_route = getattr(policy, "route_on_regression_fail", "repair") or "repair"
+                    route_target = "localizer" if reg_route == "localizer" else "repair"
 
             return last_valid_diff, total_in, total_out, last_notes, last_attempt
         finally:
+            if zero_oracle:
+                preds = list(search_candidate_files)
+                self.localization_telemetry[tel_key] = {
+                    "task_id": spec.task_id,
+                    "workflow_id": wf.workflow_id,
+                    "predicted_files": preds[:5],
+                    "oracle_files": list(oracle_relpaths),
+                    "top1_hit": bool(preds and preds[0] in oracle_relpaths),
+                    "top2_hit": bool(set(preds[:2]) & set(oracle_relpaths)),
+                    "tool_calls": list(tool_call_log),
+                    "final_resolved": False,
+                }
             subprocess.run(
                 ["git", "-C", str(repo_dir), "worktree", "remove", "--force", str(wt_dir)],
                 capture_output=True,
@@ -996,6 +1642,7 @@ class MultiAgentDAGEvaluator:
 
         for tid in task_ids:
             spec = self.f2p_evaluator.tasks[tid]
+            tel_key = f"{wf.workflow_id}::{tid}"
             try:
                 patch_text, total_in, total_out, notes, attempt = self._run_task_in_worktree(
                     wf, ordered_nodes, spec, client
@@ -1008,6 +1655,12 @@ class MultiAgentDAGEvaluator:
                     output_tokens=total_out,
                 )
                 res.token_usage = TokenUsage(input_tokens=total_in, output_tokens=total_out)
+                if tel_key in self.repro_telemetry:
+                    rtel = self.repro_telemetry[tel_key]
+                    rtel["final_resolved"] = bool(res.resolved)
+                    rtel["rescued_by_repro"] = bool(rtel.get("caught_false_positive") and res.resolved)
+                if tel_key in self.localization_telemetry:
+                    self.localization_telemetry[tel_key]["final_resolved"] = bool(res.resolved)
                 logger.info(
                     f"[EVAL] wf={wf.workflow_id} task={tid} att={attempt} resolved={res.resolved} "
                     f"tokens={total_in}+{total_out} patch_lines={len(patch_text.splitlines())} "

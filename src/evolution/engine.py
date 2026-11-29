@@ -16,7 +16,7 @@ import logging
 import random
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Literal, Optional, Protocol, Sequence, Set, Tuple
+from typing import Dict, List, Literal, Mapping, Optional, Protocol, Sequence, Set, Tuple
 
 from src.evolution.archive import ParetoArchive
 from src.evolution.nsga2 import (
@@ -184,6 +184,46 @@ class HeuristicFeedbackProvider:
 # 引擎
 # =====================================================================
 
+DEFAULT_MODEL_PRICING_USD_PER_1M: Dict[str, Tuple[float, float]] = {
+    "deepseek-v4.1-flash": (0.14, 0.28),
+    "qwen-plus": (0.40, 1.20),
+    "qwen-max": (1.60, 6.40),
+    "Qwen3-8B": (0.14, 0.28),
+    "DeepSeek-V4-Flash": (0.40, 1.20),
+    "Qwen-Max": (1.60, 6.40),
+}
+
+
+def compute_workflow_usd_cost(
+    wf: WorkflowConfig,
+    results: Sequence[EvaluationResult],
+    model_pricing: Optional[Mapping[str, Tuple[float, float]]] = None,
+) -> Tuple[float, float]:
+    """按工作流各节点模型梯队（repair 权重 2.0、其他节点 1.0）计算单题平均 USD 与 micro-USD (USD * 1e6)。"""
+    if not results:
+        return 0.0, 0.0
+    pricing = dict(DEFAULT_MODEL_PRICING_USD_PER_1M)
+    if model_pricing:
+        pricing.update({str(k): (float(v[0]), float(v[1])) for k, v in model_pricing.items()})
+
+    w_in = 0.0
+    w_out = 0.0
+    w_tot = 0.0
+    for n in wf.nodes:
+        p_in, p_out = pricing.get(n.model_id, (0.40, 1.20))
+        weight = 2.0 if n.role == AgentRole.REPAIR else 1.0
+        w_in += weight * p_in
+        w_out += weight * p_out
+        w_tot += weight
+    eff_in, eff_out = ((w_in / w_tot), (w_out / w_tot)) if w_tot > 0 else (0.40, 1.20)
+
+    total_usd = 0.0
+    for r in results:
+        total_usd += (r.token_usage.input_tokens * eff_in + r.token_usage.output_tokens * eff_out) / 1_000_000.0
+    avg_usd = total_usd / len(results)
+    return avg_usd, round(avg_usd * 1_000_000.0, 4)
+
+
 @dataclass
 class EngineConfig:
     population_size: int = 8
@@ -198,6 +238,10 @@ class EngineConfig:
     crossover_mode: Literal["subgraph", "attribute", "none"] = "subgraph"  # 消融：功能子图交叉 vs 节点属性交叉
     mutation_mode: Literal["guided", "random", "none"] = "guided"     # 消融：测试证据定向变异 vs 随机探索变异
     seed: Optional[int] = None
+    cost_metric: Literal["tokens", "usd"] = "tokens"                  # Phase 9 I-3：原生 USD (micro-USD) 或 Token 成本轴
+    model_pricing: Optional[Mapping[str, Tuple[float, float]]] = None # 可选自定义各模型 (in_usd_1m, out_usd_1m)
+    niche_slots: int = 0                                              # Phase 9 I-3：高难子集 MAP-Elites 专才保底槽位数
+    hard_task_ids: Optional[Tuple[str, ...]] = None                   # 可选显式指定高难子集任务 ID 列表
 
     @classmethod
     def for_experiment_group(
@@ -229,7 +273,7 @@ class EngineConfig:
 
 def scalar_reward(ind: Individual, beta: float = 1e-5) -> float:
     """EvoMAS 标量奖励基线 R(C) = Metrics(C) - beta * Cost(C)"""
-    return ind.objectives.resolved_rate - beta * ind.objectives.avg_tokens
+    return ind.objectives.resolved_rate - beta * ind.objectives.effective_cost()
 
 
 def load_seed_workflows(config_dir: str | Path = "configs") -> List[WorkflowConfig]:
@@ -283,13 +327,68 @@ class EvolutionEngine:
         self.rng = random.Random(self.cfg.seed)
         self.feedback_provider = feedback_provider or HeuristicFeedbackProvider()
         self.mutator = mutator or FeedbackMutator(rng=self.rng)
-        self.archive = archive or ParetoArchive(max_size=self.cfg.archive_size)
+        self.archive = archive or ParetoArchive(
+            max_size=self.cfg.archive_size,
+            niche_slots=self.cfg.niche_slots,
+        )
+        self._hard_task_ids: Set[str] = self._resolve_hard_task_ids()
 
         self._counter = 0
         self._fp_to_ind: Dict[str, Individual] = {}
         self._results: Dict[str, List[EvaluationResult]] = {}
         self._aborted_ids: Set[str] = set()  # 冒烟阶段提前淘汰的个体 ID（不进入外部档案）
         self.lineage: Dict[str, str] = {}
+
+    def _resolve_hard_task_ids(self) -> Set[str]:
+        """自动解析高难任务子集（供 Niche 精英保底计算），优先使用显式 hard_task_ids。"""
+        if self.cfg.hard_task_ids is not None:
+            return set(self.cfg.hard_task_ids) & set(self.task_ids)
+
+        cur: object = self.evaluator
+        tasks_map = None
+        for _ in range(4):
+            f2p = getattr(cur, "f2p_evaluator", None)
+            if f2p is not None and hasattr(f2p, "tasks"):
+                tasks_map = f2p.tasks
+                break
+            if hasattr(cur, "tasks") and isinstance(getattr(cur, "tasks"), Mapping):
+                tasks_map = getattr(cur, "tasks")
+                break
+            cur = getattr(cur, "inner", None)
+            if cur is None:
+                break
+
+        if isinstance(tasks_map, Mapping):
+            specs = [(tid, tasks_map.get(tid)) for tid in self.task_ids if tasks_map.get(tid) is not None]
+            if specs:
+                hist_count = sum(
+                    1 for _, sp in specs if (getattr(sp, "base_commit", "HEAD") or "HEAD") != "HEAD"
+                )
+                mixed_hist = 0 < hist_count < int(0.75 * len(specs))
+                hard: Set[str] = set()
+                for tid, sp in specs:
+                    if getattr(sp, "extra_relpaths", ()):
+                        hard.add(tid)
+                    elif any(tag in tid.lower() for tag in ("coupled", "chain", "multi")):
+                        hard.add(tid)
+                    elif mixed_hist and (getattr(sp, "base_commit", "HEAD") or "HEAD") != "HEAD":
+                        hard.add(tid)
+                if not hard and len(specs) >= 4:
+                    # 纯历史真题集时，取问题描述复杂度 Top-35% 作为高难专才子集
+                    ranked = sorted(
+                        specs,
+                        key=lambda item: len(getattr(item[1], "problem_statement", "") or ""),
+                        reverse=True,
+                    )
+                    k = max(2, int(round(len(ranked) * 0.35)))
+                    hard = {tid for tid, _ in ranked[:k]}
+                return hard
+
+        return {
+            tid
+            for tid in self.task_ids
+            if any(tag in tid.lower() for tag in ("hard", "coupled", "chain", "multi"))
+        }
 
     # ---------------- 工具 ----------------
     def _new_id(self, base: str) -> str:
@@ -326,19 +425,49 @@ class EvolutionEngine:
                 raise ValueError(f"评测器未返回结果: {wf.workflow_id}")
 
         resolved_rate = sum(r.resolved for r in results) / len(results)
-        avg_tokens = sum(r.token_usage.total_tokens for r in results) / len(results)
+        raw_avg_tokens = sum(r.token_usage.total_tokens for r in results) / len(results)
         progress_score = compute_progress_score(results)
+
+        if self.cfg.cost_metric == "usd":
+            avg_usd, micro_usd = compute_workflow_usd_cost(wf, results, self.cfg.model_pricing)
+            objectives = ObjectiveVector(
+                resolved_rate=resolved_rate,
+                avg_tokens=micro_usd,
+                progress_score=progress_score,
+                cost_value=micro_usd,
+                raw_avg_tokens=raw_avg_tokens,
+                avg_cost_usd=avg_usd,
+            )
+        else:
+            objectives = ObjectiveVector(
+                resolved_rate=resolved_rate,
+                avg_tokens=raw_avg_tokens,
+                progress_score=progress_score,
+            )
+
+        niche_obj: Optional[Tuple[float, float]] = None
+        if self._hard_task_ids and wf.workflow_id not in self._aborted_ids:
+            hard_res = [r for r in results if r.task_id in self._hard_task_ids]
+            if hard_res:
+                h_rate = sum(r.resolved for r in hard_res) / len(hard_res)
+                if self.cfg.cost_metric == "usd":
+                    _, h_cost = compute_workflow_usd_cost(wf, hard_res, self.cfg.model_pricing)
+                else:
+                    h_cost = sum(r.token_usage.total_tokens for r in hard_res) / len(hard_res)
+                niche_obj = (h_rate, h_cost)
+
         ind = Individual(
             wf.workflow_id,
-            ObjectiveVector(resolved_rate, avg_tokens, progress_score=progress_score),
+            objectives,
             payload=wf,
+            niche_objectives=niche_obj,
         )
         self._fp_to_ind[fp] = ind
         self._results[wf.workflow_id] = results
         self.lineage[wf.workflow_id] = origin
         logger.info(
-            "eval %s rate=%.3f prog=%.3f tokens=%.0f (%s)",
-            wf.workflow_id, resolved_rate, progress_score, avg_tokens, origin,
+            "eval %s rate=%.3f prog=%.3f cost=%.1f (%s)",
+            wf.workflow_id, resolved_rate, progress_score, objectives.effective_cost(), origin,
         )
         return ind
 

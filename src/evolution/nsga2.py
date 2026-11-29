@@ -8,14 +8,20 @@ from typing import List, Optional, Sequence, Tuple
 
 @dataclass
 class ObjectiveVector:
-    """双目标评价向量（保留原始语义，不提前合并成单一标量）+ 小样本细粒度进展决胜分"""
-    resolved_rate: float         # 目标 1：修复成功率 [0.0, 1.0]，最大化
-    avg_tokens: float            # 目标 2：平均执行 Token 消耗，最小化
-    progress_score: float = 0.0  # 细粒度进展分 [0.0, 1.0]（补丁应用/编译/单测通过率），仅在 resolved_rate 相同时决胜
+    """双目标评价向量（保留原始语义，不提前合并成单一标量）+ 小样本细粒度进展决胜分 + 可选原生 USD 成本轴"""
+    resolved_rate: float                    # 目标 1：修复成功率 [0.0, 1.0]，最大化
+    avg_tokens: float                       # 目标 2：平均执行成本（默认 Token；USD 模式下为 micro-USD = USD * 1e6），最小化
+    progress_score: float = 0.0             # 细粒度进展分 [0.0, 1.0]（补丁应用/编译/单测通过率），仅在 resolved_rate 相同时决胜
+    cost_value: Optional[float] = None      # 可选显式成本值覆盖（未设置时等价于 avg_tokens）
+    raw_avg_tokens: Optional[float] = None  # USD 模式下记录原始单题平均 Token
+    avg_cost_usd: Optional[float] = None    # USD 模式下记录单题平均美元成本
+
+    def effective_cost(self) -> float:
+        return self.cost_value if self.cost_value is not None else self.avg_tokens
 
     def as_minimization_tuple(self) -> Tuple[float, float]:
-        """统一转化为最小化目标元组: (-resolved_rate, avg_tokens)"""
-        return (-self.resolved_rate, self.avg_tokens)
+        """统一转化为最小化目标元组: (-resolved_rate, effective_cost)"""
+        return (-self.resolved_rate, self.effective_cost())
 
     def effectiveness_key(self) -> Tuple[float, float]:
         """目标 1 字典序最小化比较键: (-resolved_rate, -progress_score)"""
@@ -30,6 +36,8 @@ class Individual:
     payload: Optional[object] = None  # 可挂载 WorkflowConfig 对象
     rank: int = field(default=0)
     crowding_distance: float = field(default=0.0)
+    niche_objectives: Optional[Tuple[float, float]] = None  # 高难子集 (hard_resolved_rate, hard_cost)
+    is_niche_specialist: bool = False
 
 
 def dominates(ind_a: Individual, ind_b: Individual) -> bool:
@@ -40,8 +48,8 @@ def dominates(ind_a: Individual, ind_b: Individual) -> bool:
     """
     eff_a = ind_a.objectives.effectiveness_key()
     eff_b = ind_b.objectives.effectiveness_key()
-    tok_a = ind_a.objectives.avg_tokens
-    tok_b = ind_b.objectives.avg_tokens
+    tok_a = ind_a.objectives.effective_cost()
+    tok_b = ind_b.objectives.effective_cost()
 
     not_worse_in_all = (eff_a <= eff_b) and (tok_a <= tok_b)
     strictly_better_in_one = (eff_a < eff_b) or (tok_a < tok_b)
