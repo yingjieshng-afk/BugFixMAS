@@ -1,0 +1,1730 @@
+{
+  "completed": [
+    "Group_B4_Standard4Stage",
+    "Group_B5_Deep5Stage",
+    "Flagship_Max_3Stage",
+    "Group_H_EvolvedTester"
+  ],
+  "comparisons": {
+    "Group_B4_Standard4Stage": {
+      "workflow_id": "wf_repair_baseline",
+      "repro_off": {
+        "resolved": 8,
+        "total": 15,
+        "resolved_rate": 0.5333,
+        "avg_tokens": 6784.8,
+        "total_tokens": 101772,
+        "avg_cost_usd": 0.002075,
+        "avg_cost_micro_usd": 2075.35,
+        "total_cost_usd": 0.03113,
+        "cost_per_resolved_usd": 0.003891,
+        "by_repo": {
+          "astropy": {
+            "resolved": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "requests": {
+            "resolved": 1,
+            "total": 2,
+            "rate": 0.5
+          },
+          "sqlfluff": {
+            "resolved": 2,
+            "total": 2,
+            "rate": 1.0
+          },
+          "sympy": {
+            "resolved": 4,
+            "total": 10,
+            "rate": 0.4
+          }
+        },
+        "per_task": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "repo": "sympy",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": true,
+            "total_tokens": 9579,
+            "cost_usd": 0.00325,
+            "cost_micro_usd": 3249.508,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-23534",
+            "repo": "sympy",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": true,
+            "total_tokens": 3461,
+            "cost_usd": 0.000929,
+            "cost_micro_usd": 928.516,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-23413",
+            "repo": "sympy",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": false,
+            "total_tokens": 7437,
+            "cost_usd": 0.002197,
+            "cost_micro_usd": 2197.216,
+            "evidence": [
+              "empty_patch"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-23191",
+            "repo": "sympy",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": false,
+            "total_tokens": 7390,
+            "cost_usd": 0.002165,
+            "cost_micro_usd": 2164.74,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "repo": "sympy",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": false,
+            "total_tokens": 7017,
+            "cost_usd": 0.00226,
+            "cost_micro_usd": 2260.376,
+            "evidence": [
+              "empty_patch"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-22914",
+            "repo": "sympy",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": true,
+            "total_tokens": 3323,
+            "cost_usd": 0.000911,
+            "cost_micro_usd": 910.6,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "repo": "sympy",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": false,
+            "total_tokens": 11375,
+            "cost_usd": 0.004758,
+            "cost_micro_usd": 4757.524,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "repo": "sympy",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": false,
+            "total_tokens": 7677,
+            "cost_usd": 0.002302,
+            "cost_micro_usd": 2301.832,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-21171",
+            "repo": "sympy",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": false,
+            "total_tokens": 8866,
+            "cost_usd": 0.002431,
+            "cost_micro_usd": 2430.752,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-20801",
+            "repo": "sympy",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": true,
+            "total_tokens": 7775,
+            "cost_usd": 0.002022,
+            "cost_micro_usd": 2021.532,
+            "evidence": []
+          },
+          {
+            "task_id": "requests__requests-7309",
+            "repo": "requests",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": true,
+            "total_tokens": 7122,
+            "cost_usd": 0.001966,
+            "cost_micro_usd": 1965.624,
+            "evidence": []
+          },
+          {
+            "task_id": "requests__requests-6628",
+            "repo": "requests",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": false,
+            "total_tokens": 6282,
+            "cost_usd": 0.001932,
+            "cost_micro_usd": 1932.364,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-9259",
+            "repo": "sqlfluff",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": true,
+            "total_tokens": 4158,
+            "cost_usd": 0.001107,
+            "cost_micro_usd": 1106.664,
+            "evidence": []
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-8871",
+            "repo": "sqlfluff",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": true,
+            "total_tokens": 6220,
+            "cost_usd": 0.00171,
+            "cost_micro_usd": 1709.58,
+            "evidence": []
+          },
+          {
+            "task_id": "astropy__astropy-19106",
+            "repo": "astropy",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": true,
+            "total_tokens": 4090,
+            "cost_usd": 0.001193,
+            "cost_micro_usd": 1193.496,
+            "evidence": []
+          }
+        ]
+      },
+      "repro_on": {
+        "resolved": 8,
+        "total": 15,
+        "resolved_rate": 0.5333,
+        "avg_tokens": 8633.8,
+        "total_tokens": 129507,
+        "avg_cost_usd": 0.00262,
+        "avg_cost_micro_usd": 2619.57,
+        "total_cost_usd": 0.039293,
+        "cost_per_resolved_usd": 0.004912,
+        "by_repo": {
+          "astropy": {
+            "resolved": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "requests": {
+            "resolved": 1,
+            "total": 2,
+            "rate": 0.5
+          },
+          "sqlfluff": {
+            "resolved": 2,
+            "total": 2,
+            "rate": 1.0
+          },
+          "sympy": {
+            "resolved": 4,
+            "total": 10,
+            "rate": 0.4
+          }
+        },
+        "per_task": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "repo": "sympy",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": false,
+            "total_tokens": 12024,
+            "cost_usd": 0.004367,
+            "cost_micro_usd": 4366.844,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-23534",
+            "repo": "sympy",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": true,
+            "total_tokens": 7682,
+            "cost_usd": 0.002099,
+            "cost_micro_usd": 2099.032,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-23413",
+            "repo": "sympy",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": false,
+            "total_tokens": 9964,
+            "cost_usd": 0.003027,
+            "cost_micro_usd": 3026.712,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-23191",
+            "repo": "sympy",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": false,
+            "total_tokens": 6820,
+            "cost_usd": 0.002085,
+            "cost_micro_usd": 2084.644,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "repo": "sympy",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": false,
+            "total_tokens": 8740,
+            "cost_usd": 0.002743,
+            "cost_micro_usd": 2743.408,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-22914",
+            "repo": "sympy",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": true,
+            "total_tokens": 4305,
+            "cost_usd": 0.001192,
+            "cost_micro_usd": 1192.224,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "repo": "sympy",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": true,
+            "total_tokens": 9076,
+            "cost_usd": 0.002833,
+            "cost_micro_usd": 2832.664,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "repo": "sympy",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": false,
+            "total_tokens": 9423,
+            "cost_usd": 0.002899,
+            "cost_micro_usd": 2898.748,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-21171",
+            "repo": "sympy",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": false,
+            "total_tokens": 10493,
+            "cost_usd": 0.002895,
+            "cost_micro_usd": 2894.804,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-20801",
+            "repo": "sympy",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": true,
+            "total_tokens": 9312,
+            "cost_usd": 0.002508,
+            "cost_micro_usd": 2507.66,
+            "evidence": []
+          },
+          {
+            "task_id": "requests__requests-7309",
+            "repo": "requests",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": true,
+            "total_tokens": 8464,
+            "cost_usd": 0.002377,
+            "cost_micro_usd": 2376.7,
+            "evidence": []
+          },
+          {
+            "task_id": "requests__requests-6628",
+            "repo": "requests",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": false,
+            "total_tokens": 7722,
+            "cost_usd": 0.002422,
+            "cost_micro_usd": 2422.296,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-9259",
+            "repo": "sqlfluff",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": true,
+            "total_tokens": 10113,
+            "cost_usd": 0.002956,
+            "cost_micro_usd": 2956.008,
+            "evidence": []
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-8871",
+            "repo": "sqlfluff",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": true,
+            "total_tokens": 9737,
+            "cost_usd": 0.003206,
+            "cost_micro_usd": 3206.048,
+            "evidence": []
+          },
+          {
+            "task_id": "astropy__astropy-19106",
+            "repo": "astropy",
+            "workflow_id": "wf_repair_baseline",
+            "resolved": true,
+            "total_tokens": 5632,
+            "cost_usd": 0.001686,
+            "cost_micro_usd": 1685.692,
+            "evidence": []
+          }
+        ]
+      },
+      "delta_resolved_rate": 0.0,
+      "hist_holdout_10_rate_off": 0.4,
+      "hist_holdout_10_rate_on": 0.4,
+      "cross_repo_new5_rate_off": 0.8,
+      "cross_repo_new5_rate_on": 0.8,
+      "repro_synthesis": {
+        "attempted": 15,
+        "valid_repro_count": 14,
+        "valid_repro_rate": 0.9333,
+        "caught_false_positive_count": 8,
+        "rescued_by_repro_tasks": [
+          "sympy__sympy-23534",
+          "sqlfluff__sqlfluff-9259",
+          "sqlfluff__sqlfluff-8871"
+        ],
+        "net_gained_tasks_vs_off": [
+          "sympy__sympy-22840"
+        ]
+      },
+      "mcnemar_on_vs_off": {
+        "n_tasks": 15,
+        "n11": 7,
+        "n10_a_only": 1,
+        "n01_b_only": 1,
+        "n00": 6,
+        "p_value": 1.0
+      }
+    },
+    "Group_B5_Deep5Stage": {
+      "workflow_id": "wf_deep_5stage",
+      "repro_off": {
+        "resolved": 5,
+        "total": 15,
+        "resolved_rate": 0.3333,
+        "avg_tokens": 10202.1,
+        "total_tokens": 153032,
+        "avg_cost_usd": 0.003649,
+        "avg_cost_micro_usd": 3648.86,
+        "total_cost_usd": 0.054733,
+        "cost_per_resolved_usd": 0.010947,
+        "by_repo": {
+          "astropy": {
+            "resolved": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "requests": {
+            "resolved": 1,
+            "total": 2,
+            "rate": 0.5
+          },
+          "sqlfluff": {
+            "resolved": 1,
+            "total": 2,
+            "rate": 0.5
+          },
+          "sympy": {
+            "resolved": 3,
+            "total": 10,
+            "rate": 0.3
+          }
+        },
+        "per_task": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "repo": "sympy",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": false,
+            "total_tokens": 7009,
+            "cost_usd": 0.002406,
+            "cost_micro_usd": 2406.14,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-23534",
+            "repo": "sympy",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": true,
+            "total_tokens": 5372,
+            "cost_usd": 0.001565,
+            "cost_micro_usd": 1564.65,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-23413",
+            "repo": "sympy",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": false,
+            "total_tokens": 9681,
+            "cost_usd": 0.003114,
+            "cost_micro_usd": 3113.95,
+            "evidence": [
+              "empty_patch"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-23191",
+            "repo": "sympy",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": false,
+            "total_tokens": 15491,
+            "cost_usd": 0.006209,
+            "cost_micro_usd": 6209.21,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "repo": "sympy",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": false,
+            "total_tokens": 9911,
+            "cost_usd": 0.003548,
+            "cost_micro_usd": 3547.82,
+            "evidence": [
+              "empty_patch"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-22914",
+            "repo": "sympy",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": true,
+            "total_tokens": 10671,
+            "cost_usd": 0.004375,
+            "cost_micro_usd": 4374.83,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "repo": "sympy",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": false,
+            "total_tokens": 10908,
+            "cost_usd": 0.004107,
+            "cost_micro_usd": 4107.0,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "repo": "sympy",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": false,
+            "total_tokens": 10812,
+            "cost_usd": 0.003878,
+            "cost_micro_usd": 3877.57,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-21171",
+            "repo": "sympy",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": false,
+            "total_tokens": 11544,
+            "cost_usd": 0.003482,
+            "cost_micro_usd": 3481.6,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-20801",
+            "repo": "sympy",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": true,
+            "total_tokens": 11268,
+            "cost_usd": 0.00372,
+            "cost_micro_usd": 3719.63,
+            "evidence": []
+          },
+          {
+            "task_id": "requests__requests-7309",
+            "repo": "requests",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": true,
+            "total_tokens": 10886,
+            "cost_usd": 0.003939,
+            "cost_micro_usd": 3938.91,
+            "evidence": []
+          },
+          {
+            "task_id": "requests__requests-6628",
+            "repo": "requests",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": false,
+            "total_tokens": 7922,
+            "cost_usd": 0.002693,
+            "cost_micro_usd": 2693.07,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-9259",
+            "repo": "sqlfluff",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": true,
+            "total_tokens": 7116,
+            "cost_usd": 0.002351,
+            "cost_micro_usd": 2351.37,
+            "evidence": []
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-8871",
+            "repo": "sqlfluff",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": false,
+            "total_tokens": 10363,
+            "cost_usd": 0.003405,
+            "cost_micro_usd": 3404.78,
+            "evidence": [
+              "empty_patch"
+            ]
+          },
+          {
+            "task_id": "astropy__astropy-19106",
+            "repo": "astropy",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": false,
+            "total_tokens": 14078,
+            "cost_usd": 0.005942,
+            "cost_micro_usd": 5942.38,
+            "evidence": [
+              "test_failed"
+            ]
+          }
+        ]
+      },
+      "repro_on": {
+        "resolved": 9,
+        "total": 15,
+        "resolved_rate": 0.6,
+        "avg_tokens": 11799.1,
+        "total_tokens": 176987,
+        "avg_cost_usd": 0.004185,
+        "avg_cost_micro_usd": 4184.67,
+        "total_cost_usd": 0.06277,
+        "cost_per_resolved_usd": 0.006974,
+        "by_repo": {
+          "astropy": {
+            "resolved": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "requests": {
+            "resolved": 2,
+            "total": 2,
+            "rate": 1.0
+          },
+          "sqlfluff": {
+            "resolved": 2,
+            "total": 2,
+            "rate": 1.0
+          },
+          "sympy": {
+            "resolved": 4,
+            "total": 10,
+            "rate": 0.4
+          }
+        },
+        "per_task": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "repo": "sympy",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": true,
+            "total_tokens": 13624,
+            "cost_usd": 0.004931,
+            "cost_micro_usd": 4930.56,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-23534",
+            "repo": "sympy",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": true,
+            "total_tokens": 9679,
+            "cost_usd": 0.002955,
+            "cost_micro_usd": 2955.02,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-23413",
+            "repo": "sympy",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": false,
+            "total_tokens": 13331,
+            "cost_usd": 0.004933,
+            "cost_micro_usd": 4933.23,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-23191",
+            "repo": "sympy",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": false,
+            "total_tokens": 18268,
+            "cost_usd": 0.00736,
+            "cost_micro_usd": 7360.38,
+            "evidence": [
+              "compile_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "repo": "sympy",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": false,
+            "total_tokens": 9305,
+            "cost_usd": 0.003334,
+            "cost_micro_usd": 3333.91,
+            "evidence": [
+              "empty_patch"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-22914",
+            "repo": "sympy",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": true,
+            "total_tokens": 11066,
+            "cost_usd": 0.004192,
+            "cost_micro_usd": 4192.43,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "repo": "sympy",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": false,
+            "total_tokens": 11015,
+            "cost_usd": 0.003853,
+            "cost_micro_usd": 3852.95,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "repo": "sympy",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": false,
+            "total_tokens": 12559,
+            "cost_usd": 0.004542,
+            "cost_micro_usd": 4542.43,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-21171",
+            "repo": "sympy",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": false,
+            "total_tokens": 13154,
+            "cost_usd": 0.004003,
+            "cost_micro_usd": 4003.25,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-20801",
+            "repo": "sympy",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": true,
+            "total_tokens": 12460,
+            "cost_usd": 0.003931,
+            "cost_micro_usd": 3931.02,
+            "evidence": []
+          },
+          {
+            "task_id": "requests__requests-7309",
+            "repo": "requests",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": true,
+            "total_tokens": 12252,
+            "cost_usd": 0.004429,
+            "cost_micro_usd": 4428.99,
+            "evidence": []
+          },
+          {
+            "task_id": "requests__requests-6628",
+            "repo": "requests",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": true,
+            "total_tokens": 10567,
+            "cost_usd": 0.004156,
+            "cost_micro_usd": 4156.4,
+            "evidence": []
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-9259",
+            "repo": "sqlfluff",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": true,
+            "total_tokens": 12168,
+            "cost_usd": 0.003872,
+            "cost_micro_usd": 3872.39,
+            "evidence": []
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-8871",
+            "repo": "sqlfluff",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": true,
+            "total_tokens": 9749,
+            "cost_usd": 0.003665,
+            "cost_micro_usd": 3664.82,
+            "evidence": []
+          },
+          {
+            "task_id": "astropy__astropy-19106",
+            "repo": "astropy",
+            "workflow_id": "wf_deep_5stage",
+            "resolved": true,
+            "total_tokens": 7790,
+            "cost_usd": 0.002612,
+            "cost_micro_usd": 2612.31,
+            "evidence": []
+          }
+        ]
+      },
+      "delta_resolved_rate": 0.2667,
+      "hist_holdout_10_rate_off": 0.3,
+      "hist_holdout_10_rate_on": 0.4,
+      "cross_repo_new5_rate_off": 0.4,
+      "cross_repo_new5_rate_on": 1.0,
+      "repro_synthesis": {
+        "attempted": 14,
+        "valid_repro_count": 13,
+        "valid_repro_rate": 0.8667,
+        "caught_false_positive_count": 6,
+        "rescued_by_repro_tasks": [
+          "sympy__sympy-24443",
+          "sympy__sympy-23534",
+          "sqlfluff__sqlfluff-9259"
+        ],
+        "net_gained_tasks_vs_off": [
+          "sympy__sympy-24443",
+          "requests__requests-6628",
+          "sqlfluff__sqlfluff-8871",
+          "astropy__astropy-19106"
+        ]
+      },
+      "mcnemar_on_vs_off": {
+        "n_tasks": 15,
+        "n11": 5,
+        "n10_a_only": 4,
+        "n01_b_only": 0,
+        "n00": 6,
+        "p_value": 0.125
+      }
+    },
+    "Flagship_Max_3Stage": {
+      "workflow_id": "wf_flagship_max",
+      "repro_off": {
+        "resolved": 8,
+        "total": 15,
+        "resolved_rate": 0.5333,
+        "avg_tokens": 6103.5,
+        "total_tokens": 91552,
+        "avg_cost_usd": 0.00753,
+        "avg_cost_micro_usd": 7530.16,
+        "total_cost_usd": 0.112952,
+        "cost_per_resolved_usd": 0.014119,
+        "by_repo": {
+          "astropy": {
+            "resolved": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "requests": {
+            "resolved": 2,
+            "total": 2,
+            "rate": 1.0
+          },
+          "sqlfluff": {
+            "resolved": 2,
+            "total": 2,
+            "rate": 1.0
+          },
+          "sympy": {
+            "resolved": 3,
+            "total": 10,
+            "rate": 0.3
+          }
+        },
+        "per_task": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "repo": "sympy",
+            "workflow_id": "wf_flagship_max",
+            "resolved": false,
+            "total_tokens": 6877,
+            "cost_usd": 0.007745,
+            "cost_micro_usd": 7744.86,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-23534",
+            "repo": "sympy",
+            "workflow_id": "wf_flagship_max",
+            "resolved": true,
+            "total_tokens": 3488,
+            "cost_usd": 0.003757,
+            "cost_micro_usd": 3756.66,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-23413",
+            "repo": "sympy",
+            "workflow_id": "wf_flagship_max",
+            "resolved": false,
+            "total_tokens": 7519,
+            "cost_usd": 0.008058,
+            "cost_micro_usd": 8057.915,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-23191",
+            "repo": "sympy",
+            "workflow_id": "wf_flagship_max",
+            "resolved": false,
+            "total_tokens": 8547,
+            "cost_usd": 0.011836,
+            "cost_micro_usd": 11835.91,
+            "evidence": [
+              "empty_patch"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "repo": "sympy",
+            "workflow_id": "wf_flagship_max",
+            "resolved": false,
+            "total_tokens": 10097,
+            "cost_usd": 0.019672,
+            "cost_micro_usd": 19672.4,
+            "evidence": [
+              "empty_patch"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-22914",
+            "repo": "sympy",
+            "workflow_id": "wf_flagship_max",
+            "resolved": true,
+            "total_tokens": 3147,
+            "cost_usd": 0.003493,
+            "cost_micro_usd": 3493.16,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "repo": "sympy",
+            "workflow_id": "wf_flagship_max",
+            "resolved": false,
+            "total_tokens": 5714,
+            "cost_usd": 0.00627,
+            "cost_micro_usd": 6270.11,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "repo": "sympy",
+            "workflow_id": "wf_flagship_max",
+            "resolved": false,
+            "total_tokens": 4934,
+            "cost_usd": 0.005456,
+            "cost_micro_usd": 5456.49,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-21171",
+            "repo": "sympy",
+            "workflow_id": "wf_flagship_max",
+            "resolved": false,
+            "total_tokens": 7888,
+            "cost_usd": 0.009035,
+            "cost_micro_usd": 9035.33,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-20801",
+            "repo": "sympy",
+            "workflow_id": "wf_flagship_max",
+            "resolved": true,
+            "total_tokens": 7317,
+            "cost_usd": 0.007714,
+            "cost_micro_usd": 7713.58,
+            "evidence": []
+          },
+          {
+            "task_id": "requests__requests-7309",
+            "repo": "requests",
+            "workflow_id": "wf_flagship_max",
+            "resolved": true,
+            "total_tokens": 6464,
+            "cost_usd": 0.007475,
+            "cost_micro_usd": 7474.645,
+            "evidence": []
+          },
+          {
+            "task_id": "requests__requests-6628",
+            "repo": "requests",
+            "workflow_id": "wf_flagship_max",
+            "resolved": true,
+            "total_tokens": 4924,
+            "cost_usd": 0.005558,
+            "cost_micro_usd": 5557.81,
+            "evidence": []
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-9259",
+            "repo": "sqlfluff",
+            "workflow_id": "wf_flagship_max",
+            "resolved": true,
+            "total_tokens": 5816,
+            "cost_usd": 0.007014,
+            "cost_micro_usd": 7013.69,
+            "evidence": []
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-8871",
+            "repo": "sqlfluff",
+            "workflow_id": "wf_flagship_max",
+            "resolved": true,
+            "total_tokens": 5148,
+            "cost_usd": 0.00562,
+            "cost_micro_usd": 5619.69,
+            "evidence": []
+          },
+          {
+            "task_id": "astropy__astropy-19106",
+            "repo": "astropy",
+            "workflow_id": "wf_flagship_max",
+            "resolved": true,
+            "total_tokens": 3672,
+            "cost_usd": 0.00425,
+            "cost_micro_usd": 4250.17,
+            "evidence": []
+          }
+        ]
+      },
+      "repro_on": {
+        "resolved": 7,
+        "total": 15,
+        "resolved_rate": 0.4667,
+        "avg_tokens": 7995.3,
+        "total_tokens": 119929,
+        "avg_cost_usd": 0.009992,
+        "avg_cost_micro_usd": 9991.65,
+        "total_cost_usd": 0.149875,
+        "cost_per_resolved_usd": 0.021411,
+        "by_repo": {
+          "astropy": {
+            "resolved": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "requests": {
+            "resolved": 2,
+            "total": 2,
+            "rate": 1.0
+          },
+          "sqlfluff": {
+            "resolved": 1,
+            "total": 2,
+            "rate": 0.5
+          },
+          "sympy": {
+            "resolved": 3,
+            "total": 10,
+            "rate": 0.3
+          }
+        },
+        "per_task": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "repo": "sympy",
+            "workflow_id": "wf_flagship_max",
+            "resolved": false,
+            "total_tokens": 8453,
+            "cost_usd": 0.010373,
+            "cost_micro_usd": 10372.55,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-23534",
+            "repo": "sympy",
+            "workflow_id": "wf_flagship_max",
+            "resolved": true,
+            "total_tokens": 7377,
+            "cost_usd": 0.008497,
+            "cost_micro_usd": 8496.94,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-23413",
+            "repo": "sympy",
+            "workflow_id": "wf_flagship_max",
+            "resolved": false,
+            "total_tokens": 9712,
+            "cost_usd": 0.012066,
+            "cost_micro_usd": 12066.175,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-23191",
+            "repo": "sympy",
+            "workflow_id": "wf_flagship_max",
+            "resolved": false,
+            "total_tokens": 10342,
+            "cost_usd": 0.0146,
+            "cost_micro_usd": 14599.855,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "repo": "sympy",
+            "workflow_id": "wf_flagship_max",
+            "resolved": false,
+            "total_tokens": 8604,
+            "cost_usd": 0.010801,
+            "cost_micro_usd": 10800.95,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-22914",
+            "repo": "sympy",
+            "workflow_id": "wf_flagship_max",
+            "resolved": true,
+            "total_tokens": 4248,
+            "cost_usd": 0.004881,
+            "cost_micro_usd": 4880.955,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "repo": "sympy",
+            "workflow_id": "wf_flagship_max",
+            "resolved": false,
+            "total_tokens": 7216,
+            "cost_usd": 0.008462,
+            "cost_micro_usd": 8462.345,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "repo": "sympy",
+            "workflow_id": "wf_flagship_max",
+            "resolved": false,
+            "total_tokens": 7629,
+            "cost_usd": 0.008638,
+            "cost_micro_usd": 8637.7,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-21171",
+            "repo": "sympy",
+            "workflow_id": "wf_flagship_max",
+            "resolved": false,
+            "total_tokens": 9695,
+            "cost_usd": 0.011315,
+            "cost_micro_usd": 11315.115,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-20801",
+            "repo": "sympy",
+            "workflow_id": "wf_flagship_max",
+            "resolved": true,
+            "total_tokens": 8803,
+            "cost_usd": 0.00963,
+            "cost_micro_usd": 9629.99,
+            "evidence": []
+          },
+          {
+            "task_id": "requests__requests-7309",
+            "repo": "requests",
+            "workflow_id": "wf_flagship_max",
+            "resolved": true,
+            "total_tokens": 7766,
+            "cost_usd": 0.00939,
+            "cost_micro_usd": 9390.29,
+            "evidence": []
+          },
+          {
+            "task_id": "requests__requests-6628",
+            "repo": "requests",
+            "workflow_id": "wf_flagship_max",
+            "resolved": true,
+            "total_tokens": 6575,
+            "cost_usd": 0.009094,
+            "cost_micro_usd": 9093.555,
+            "evidence": []
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-9259",
+            "repo": "sqlfluff",
+            "workflow_id": "wf_flagship_max",
+            "resolved": true,
+            "total_tokens": 9624,
+            "cost_usd": 0.01338,
+            "cost_micro_usd": 13380.445,
+            "evidence": []
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-8871",
+            "repo": "sqlfluff",
+            "workflow_id": "wf_flagship_max",
+            "resolved": false,
+            "total_tokens": 8607,
+            "cost_usd": 0.011839,
+            "cost_micro_usd": 11839.31,
+            "evidence": [
+              "compile_failed"
+            ]
+          },
+          {
+            "task_id": "astropy__astropy-19106",
+            "repo": "astropy",
+            "workflow_id": "wf_flagship_max",
+            "resolved": true,
+            "total_tokens": 5278,
+            "cost_usd": 0.006909,
+            "cost_micro_usd": 6908.545,
+            "evidence": []
+          }
+        ]
+      },
+      "delta_resolved_rate": -0.0666,
+      "hist_holdout_10_rate_off": 0.3,
+      "hist_holdout_10_rate_on": 0.3,
+      "cross_repo_new5_rate_off": 1.0,
+      "cross_repo_new5_rate_on": 0.8,
+      "repro_synthesis": {
+        "attempted": 15,
+        "valid_repro_count": 13,
+        "valid_repro_rate": 0.8667,
+        "caught_false_positive_count": 6,
+        "rescued_by_repro_tasks": [
+          "sympy__sympy-23534",
+          "requests__requests-6628",
+          "sqlfluff__sqlfluff-9259"
+        ],
+        "net_gained_tasks_vs_off": []
+      },
+      "mcnemar_on_vs_off": {
+        "n_tasks": 15,
+        "n11": 7,
+        "n10_a_only": 0,
+        "n01_b_only": 1,
+        "n00": 7,
+        "p_value": 1.0
+      }
+    },
+    "Group_H_EvolvedTester": {
+      "workflow_id": "wf_minimal_2stage__g0018",
+      "repro_off": {
+        "resolved": 7,
+        "total": 15,
+        "resolved_rate": 0.4667,
+        "avg_tokens": 4151.5,
+        "total_tokens": 62273,
+        "avg_cost_usd": 0.000637,
+        "avg_cost_micro_usd": 637.2,
+        "total_cost_usd": 0.009558,
+        "cost_per_resolved_usd": 0.001365,
+        "by_repo": {
+          "astropy": {
+            "resolved": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "requests": {
+            "resolved": 1,
+            "total": 2,
+            "rate": 0.5
+          },
+          "sqlfluff": {
+            "resolved": 1,
+            "total": 2,
+            "rate": 0.5
+          },
+          "sympy": {
+            "resolved": 5,
+            "total": 10,
+            "rate": 0.5
+          }
+        },
+        "per_task": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "repo": "sympy",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": true,
+            "total_tokens": 3561,
+            "cost_usd": 0.000543,
+            "cost_micro_usd": 542.78,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-23534",
+            "repo": "sympy",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": true,
+            "total_tokens": 2969,
+            "cost_usd": 0.000437,
+            "cost_micro_usd": 436.8,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-23413",
+            "repo": "sympy",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": false,
+            "total_tokens": 5642,
+            "cost_usd": 0.000893,
+            "cost_micro_usd": 892.78,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-23191",
+            "repo": "sympy",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": false,
+            "total_tokens": 4533,
+            "cost_usd": 0.000729,
+            "cost_micro_usd": 728.98,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "repo": "sympy",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": false,
+            "total_tokens": 4881,
+            "cost_usd": 0.000766,
+            "cost_micro_usd": 765.94,
+            "evidence": [
+              "empty_patch"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-22914",
+            "repo": "sympy",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": true,
+            "total_tokens": 2885,
+            "cost_usd": 0.000429,
+            "cost_micro_usd": 428.54,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "repo": "sympy",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": false,
+            "total_tokens": 4305,
+            "cost_usd": 0.000645,
+            "cost_micro_usd": 644.84,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "repo": "sympy",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": true,
+            "total_tokens": 2999,
+            "cost_usd": 0.000452,
+            "cost_micro_usd": 451.78,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-21171",
+            "repo": "sympy",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": false,
+            "total_tokens": 5802,
+            "cost_usd": 0.000886,
+            "cost_micro_usd": 885.5,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-20801",
+            "repo": "sympy",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": true,
+            "total_tokens": 5171,
+            "cost_usd": 0.000763,
+            "cost_micro_usd": 762.58,
+            "evidence": []
+          },
+          {
+            "task_id": "requests__requests-7309",
+            "repo": "requests",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": true,
+            "total_tokens": 4537,
+            "cost_usd": 0.000705,
+            "cost_micro_usd": 705.46,
+            "evidence": []
+          },
+          {
+            "task_id": "requests__requests-6628",
+            "repo": "requests",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": false,
+            "total_tokens": 3843,
+            "cost_usd": 0.000623,
+            "cost_micro_usd": 623.42,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-9259",
+            "repo": "sqlfluff",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": true,
+            "total_tokens": 3671,
+            "cost_usd": 0.000544,
+            "cost_micro_usd": 543.76,
+            "evidence": []
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-8871",
+            "repo": "sqlfluff",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": false,
+            "total_tokens": 4049,
+            "cost_usd": 0.00061,
+            "cost_micro_usd": 610.12,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "astropy__astropy-19106",
+            "repo": "astropy",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": false,
+            "total_tokens": 3425,
+            "cost_usd": 0.000535,
+            "cost_micro_usd": 534.66,
+            "evidence": [
+              "test_failed"
+            ]
+          }
+        ]
+      },
+      "repro_on": {
+        "resolved": 11,
+        "total": 15,
+        "resolved_rate": 0.7333,
+        "avg_tokens": 5895.0,
+        "total_tokens": 88425,
+        "avg_cost_usd": 0.000932,
+        "avg_cost_micro_usd": 931.93,
+        "total_cost_usd": 0.013979,
+        "cost_per_resolved_usd": 0.001271,
+        "by_repo": {
+          "astropy": {
+            "resolved": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "requests": {
+            "resolved": 2,
+            "total": 2,
+            "rate": 1.0
+          },
+          "sqlfluff": {
+            "resolved": 2,
+            "total": 2,
+            "rate": 1.0
+          },
+          "sympy": {
+            "resolved": 6,
+            "total": 10,
+            "rate": 0.6
+          }
+        },
+        "per_task": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "repo": "sympy",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": false,
+            "total_tokens": 6440,
+            "cost_usd": 0.00102,
+            "cost_micro_usd": 1019.9,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-23534",
+            "repo": "sympy",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": true,
+            "total_tokens": 5367,
+            "cost_usd": 0.000826,
+            "cost_micro_usd": 826.0,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-23413",
+            "repo": "sympy",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": true,
+            "total_tokens": 7455,
+            "cost_usd": 0.001207,
+            "cost_micro_usd": 1206.52,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-23191",
+            "repo": "sympy",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": false,
+            "total_tokens": 7444,
+            "cost_usd": 0.001171,
+            "cost_micro_usd": 1170.96,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "repo": "sympy",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": true,
+            "total_tokens": 4911,
+            "cost_usd": 0.00078,
+            "cost_micro_usd": 779.66,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-22914",
+            "repo": "sympy",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": true,
+            "total_tokens": 4419,
+            "cost_usd": 0.000668,
+            "cost_micro_usd": 668.36,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "repo": "sympy",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": true,
+            "total_tokens": 5594,
+            "cost_usd": 0.00088,
+            "cost_micro_usd": 880.32,
+            "evidence": []
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "repo": "sympy",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": false,
+            "total_tokens": 4147,
+            "cost_usd": 0.000645,
+            "cost_micro_usd": 645.26,
+            "evidence": [
+              "empty_patch"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-21171",
+            "repo": "sympy",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": false,
+            "total_tokens": 7135,
+            "cost_usd": 0.00109,
+            "cost_micro_usd": 1089.62,
+            "evidence": [
+              "test_failed"
+            ]
+          },
+          {
+            "task_id": "sympy__sympy-20801",
+            "repo": "sympy",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": true,
+            "total_tokens": 6703,
+            "cost_usd": 0.001013,
+            "cost_micro_usd": 1012.62,
+            "evidence": []
+          },
+          {
+            "task_id": "requests__requests-7309",
+            "repo": "requests",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": true,
+            "total_tokens": 5891,
+            "cost_usd": 0.000928,
+            "cost_micro_usd": 928.2,
+            "evidence": []
+          },
+          {
+            "task_id": "requests__requests-6628",
+            "repo": "requests",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": true,
+            "total_tokens": 5155,
+            "cost_usd": 0.000862,
+            "cost_micro_usd": 861.56,
+            "evidence": []
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-9259",
+            "repo": "sqlfluff",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": true,
+            "total_tokens": 6771,
+            "cost_usd": 0.00105,
+            "cost_micro_usd": 1050.28,
+            "evidence": []
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-8871",
+            "repo": "sqlfluff",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": true,
+            "total_tokens": 6062,
+            "cost_usd": 0.001047,
+            "cost_micro_usd": 1046.92,
+            "evidence": []
+          },
+          {
+            "task_id": "astropy__astropy-19106",
+            "repo": "astropy",
+            "workflow_id": "wf_minimal_2stage__g0018",
+            "resolved": true,
+            "total_tokens": 4931,
+            "cost_usd": 0.000793,
+            "cost_micro_usd": 792.82,
+            "evidence": []
+          }
+        ]
+      },
+      "delta_resolved_rate": 0.2666,
+      "hist_holdout_10_rate_off": 0.5,
+      "hist_holdout_10_rate_on": 0.6,
+      "cross_repo_new5_rate_off": 0.4,
+      "cross_repo_new5_rate_on": 1.0,
+      "repro_synthesis": {
+        "attempted": 14,
+        "valid_repro_count": 12,
+        "valid_repro_rate": 0.8,
+        "caught_false_positive_count": 5,
+        "rescued_by_repro_tasks": [
+          "sympy__sympy-23534",
+          "sympy__sympy-23413",
+          "sqlfluff__sqlfluff-9259"
+        ],
+        "net_gained_tasks_vs_off": [
+          "sympy__sympy-23413",
+          "sympy__sympy-23117",
+          "sympy__sympy-22840",
+          "requests__requests-6628",
+          "sqlfluff__sqlfluff-8871",
+          "astropy__astropy-19106"
+        ]
+      },
+      "mcnemar_on_vs_off": {
+        "n_tasks": 15,
+        "n11": 5,
+        "n10_a_only": 6,
+        "n01_b_only": 2,
+        "n00": 2,
+        "p_value": 0.289062
+      }
+    }
+  }
+}

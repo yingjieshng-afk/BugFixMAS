@@ -1,0 +1,860 @@
+{
+  "hetero_phase9_repro_v1::78352d8f2e2c::sympy__sympy-24443": {
+    "repro": {
+      "task_id": "sympy__sympy-24443",
+      "workflow_id": "wf_repair_baseline",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::78352d8f2e2c::sympy__sympy-23534": {
+    "repro": {
+      "task_id": "sympy__sympy-23534",
+      "workflow_id": "wf_repair_baseline",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": true,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::78352d8f2e2c::sympy__sympy-23413": {
+    "repro": {
+      "task_id": "sympy__sympy-23413",
+      "workflow_id": "wf_repair_baseline",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::78352d8f2e2c::sympy__sympy-23191": {
+    "repro": {
+      "task_id": "sympy__sympy-23191",
+      "workflow_id": "wf_repair_baseline",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::78352d8f2e2c::sympy__sympy-23117": {
+    "repro": {
+      "task_id": "sympy__sympy-23117",
+      "workflow_id": "wf_repair_baseline",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::78352d8f2e2c::sympy__sympy-22914": {
+    "repro": {
+      "task_id": "sympy__sympy-22914",
+      "workflow_id": "wf_repair_baseline",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::78352d8f2e2c::sympy__sympy-22840": {
+    "repro": {
+      "task_id": "sympy__sympy-22840",
+      "workflow_id": "wf_repair_baseline",
+      "attempted": true,
+      "valid_repro": false,
+      "status_on_buggy": "passed",
+      "exit_on_buggy": 0,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::78352d8f2e2c::sympy__sympy-21379": {
+    "repro": {
+      "task_id": "sympy__sympy-21379",
+      "workflow_id": "wf_repair_baseline",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::78352d8f2e2c::sympy__sympy-21171": {
+    "repro": {
+      "task_id": "sympy__sympy-21171",
+      "workflow_id": "wf_repair_baseline",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::78352d8f2e2c::sympy__sympy-20801": {
+    "repro": {
+      "task_id": "sympy__sympy-20801",
+      "workflow_id": "wf_repair_baseline",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::78352d8f2e2c::requests__requests-7309": {
+    "repro": {
+      "task_id": "requests__requests-7309",
+      "workflow_id": "wf_repair_baseline",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::78352d8f2e2c::requests__requests-6628": {
+    "repro": {
+      "task_id": "requests__requests-6628",
+      "workflow_id": "wf_repair_baseline",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::78352d8f2e2c::sqlfluff__sqlfluff-9259": {
+    "repro": {
+      "task_id": "sqlfluff__sqlfluff-9259",
+      "workflow_id": "wf_repair_baseline",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": true,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::78352d8f2e2c::sqlfluff__sqlfluff-8871": {
+    "repro": {
+      "task_id": "sqlfluff__sqlfluff-8871",
+      "workflow_id": "wf_repair_baseline",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": true,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::78352d8f2e2c::astropy__astropy-19106": {
+    "repro": {
+      "task_id": "astropy__astropy-19106",
+      "workflow_id": "wf_repair_baseline",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::c0272c1bdee6::sympy__sympy-24443": {
+    "repro": {
+      "task_id": "sympy__sympy-24443",
+      "workflow_id": "wf_deep_5stage",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": true,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::c0272c1bdee6::sympy__sympy-23534": {
+    "repro": {
+      "task_id": "sympy__sympy-23534",
+      "workflow_id": "wf_deep_5stage",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": true,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::c0272c1bdee6::sympy__sympy-23413": {
+    "repro": {
+      "task_id": "sympy__sympy-23413",
+      "workflow_id": "wf_deep_5stage",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::c0272c1bdee6::sympy__sympy-23191": {
+    "repro": {
+      "task_id": "sympy__sympy-23191",
+      "workflow_id": "wf_deep_5stage",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::c0272c1bdee6::sympy__sympy-23117": {
+    "repro": {
+      "task_id": "sympy__sympy-23117",
+      "workflow_id": "wf_deep_5stage",
+      "attempted": false,
+      "valid_repro": false,
+      "status_on_buggy": "not_run",
+      "exit_on_buggy": null,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::c0272c1bdee6::sympy__sympy-22914": {
+    "repro": {
+      "task_id": "sympy__sympy-22914",
+      "workflow_id": "wf_deep_5stage",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::c0272c1bdee6::sympy__sympy-22840": {
+    "repro": {
+      "task_id": "sympy__sympy-22840",
+      "workflow_id": "wf_deep_5stage",
+      "attempted": true,
+      "valid_repro": false,
+      "status_on_buggy": "passed",
+      "exit_on_buggy": 0,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::c0272c1bdee6::sympy__sympy-21379": {
+    "repro": {
+      "task_id": "sympy__sympy-21379",
+      "workflow_id": "wf_deep_5stage",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::c0272c1bdee6::sympy__sympy-21171": {
+    "repro": {
+      "task_id": "sympy__sympy-21171",
+      "workflow_id": "wf_deep_5stage",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::c0272c1bdee6::sympy__sympy-20801": {
+    "repro": {
+      "task_id": "sympy__sympy-20801",
+      "workflow_id": "wf_deep_5stage",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::c0272c1bdee6::requests__requests-7309": {
+    "repro": {
+      "task_id": "requests__requests-7309",
+      "workflow_id": "wf_deep_5stage",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::c0272c1bdee6::requests__requests-6628": {
+    "repro": {
+      "task_id": "requests__requests-6628",
+      "workflow_id": "wf_deep_5stage",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::c0272c1bdee6::sqlfluff__sqlfluff-9259": {
+    "repro": {
+      "task_id": "sqlfluff__sqlfluff-9259",
+      "workflow_id": "wf_deep_5stage",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": true,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::c0272c1bdee6::sqlfluff__sqlfluff-8871": {
+    "repro": {
+      "task_id": "sqlfluff__sqlfluff-8871",
+      "workflow_id": "wf_deep_5stage",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::c0272c1bdee6::astropy__astropy-19106": {
+    "repro": {
+      "task_id": "astropy__astropy-19106",
+      "workflow_id": "wf_deep_5stage",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::50134c0a5298::sympy__sympy-24443": {
+    "repro": {
+      "task_id": "sympy__sympy-24443",
+      "workflow_id": "wf_flagship_max",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::50134c0a5298::sympy__sympy-23534": {
+    "repro": {
+      "task_id": "sympy__sympy-23534",
+      "workflow_id": "wf_flagship_max",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": true,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::50134c0a5298::sympy__sympy-23413": {
+    "repro": {
+      "task_id": "sympy__sympy-23413",
+      "workflow_id": "wf_flagship_max",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::50134c0a5298::sympy__sympy-23191": {
+    "repro": {
+      "task_id": "sympy__sympy-23191",
+      "workflow_id": "wf_flagship_max",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::50134c0a5298::sympy__sympy-23117": {
+    "repro": {
+      "task_id": "sympy__sympy-23117",
+      "workflow_id": "wf_flagship_max",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::50134c0a5298::sympy__sympy-22914": {
+    "repro": {
+      "task_id": "sympy__sympy-22914",
+      "workflow_id": "wf_flagship_max",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::50134c0a5298::sympy__sympy-22840": {
+    "repro": {
+      "task_id": "sympy__sympy-22840",
+      "workflow_id": "wf_flagship_max",
+      "attempted": true,
+      "valid_repro": false,
+      "status_on_buggy": "passed",
+      "exit_on_buggy": 0,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::50134c0a5298::sympy__sympy-21379": {
+    "repro": {
+      "task_id": "sympy__sympy-21379",
+      "workflow_id": "wf_flagship_max",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::50134c0a5298::sympy__sympy-21171": {
+    "repro": {
+      "task_id": "sympy__sympy-21171",
+      "workflow_id": "wf_flagship_max",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::50134c0a5298::sympy__sympy-20801": {
+    "repro": {
+      "task_id": "sympy__sympy-20801",
+      "workflow_id": "wf_flagship_max",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::50134c0a5298::requests__requests-7309": {
+    "repro": {
+      "task_id": "requests__requests-7309",
+      "workflow_id": "wf_flagship_max",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::50134c0a5298::requests__requests-6628": {
+    "repro": {
+      "task_id": "requests__requests-6628",
+      "workflow_id": "wf_flagship_max",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": true,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::50134c0a5298::sqlfluff__sqlfluff-9259": {
+    "repro": {
+      "task_id": "sqlfluff__sqlfluff-9259",
+      "workflow_id": "wf_flagship_max",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 2,
+      "caught_false_positive": true,
+      "rescued_by_repro": true,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::50134c0a5298::sqlfluff__sqlfluff-8871": {
+    "repro": {
+      "task_id": "sqlfluff__sqlfluff-8871",
+      "workflow_id": "wf_flagship_max",
+      "attempted": true,
+      "valid_repro": false,
+      "status_on_buggy": "passed",
+      "exit_on_buggy": 0,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::50134c0a5298::astropy__astropy-19106": {
+    "repro": {
+      "task_id": "astropy__astropy-19106",
+      "workflow_id": "wf_flagship_max",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::207f5548101f::sympy__sympy-24443": {
+    "repro": {
+      "task_id": "sympy__sympy-24443",
+      "workflow_id": "wf_minimal_2stage__g0018",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::207f5548101f::sympy__sympy-23534": {
+    "repro": {
+      "task_id": "sympy__sympy-23534",
+      "workflow_id": "wf_minimal_2stage__g0018",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": true,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::207f5548101f::sympy__sympy-23413": {
+    "repro": {
+      "task_id": "sympy__sympy-23413",
+      "workflow_id": "wf_minimal_2stage__g0018",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": true,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::207f5548101f::sympy__sympy-23191": {
+    "repro": {
+      "task_id": "sympy__sympy-23191",
+      "workflow_id": "wf_minimal_2stage__g0018",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::207f5548101f::sympy__sympy-23117": {
+    "repro": {
+      "task_id": "sympy__sympy-23117",
+      "workflow_id": "wf_minimal_2stage__g0018",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::207f5548101f::sympy__sympy-22914": {
+    "repro": {
+      "task_id": "sympy__sympy-22914",
+      "workflow_id": "wf_minimal_2stage__g0018",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::207f5548101f::sympy__sympy-22840": {
+    "repro": {
+      "task_id": "sympy__sympy-22840",
+      "workflow_id": "wf_minimal_2stage__g0018",
+      "attempted": true,
+      "valid_repro": false,
+      "status_on_buggy": "passed",
+      "exit_on_buggy": 0,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::207f5548101f::sympy__sympy-21379": {
+    "repro": {
+      "task_id": "sympy__sympy-21379",
+      "workflow_id": "wf_minimal_2stage__g0018",
+      "attempted": false,
+      "valid_repro": false,
+      "status_on_buggy": "not_run",
+      "exit_on_buggy": null,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::207f5548101f::sympy__sympy-21171": {
+    "repro": {
+      "task_id": "sympy__sympy-21171",
+      "workflow_id": "wf_minimal_2stage__g0018",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::207f5548101f::sympy__sympy-20801": {
+    "repro": {
+      "task_id": "sympy__sympy-20801",
+      "workflow_id": "wf_minimal_2stage__g0018",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::207f5548101f::requests__requests-7309": {
+    "repro": {
+      "task_id": "requests__requests-7309",
+      "workflow_id": "wf_minimal_2stage__g0018",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::207f5548101f::requests__requests-6628": {
+    "repro": {
+      "task_id": "requests__requests-6628",
+      "workflow_id": "wf_minimal_2stage__g0018",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::207f5548101f::sqlfluff__sqlfluff-9259": {
+    "repro": {
+      "task_id": "sqlfluff__sqlfluff-9259",
+      "workflow_id": "wf_minimal_2stage__g0018",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": true,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::207f5548101f::sqlfluff__sqlfluff-8871": {
+    "repro": {
+      "task_id": "sqlfluff__sqlfluff-8871",
+      "workflow_id": "wf_minimal_2stage__g0018",
+      "attempted": true,
+      "valid_repro": false,
+      "status_on_buggy": "syntax_error",
+      "exit_on_buggy": 2,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::207f5548101f::astropy__astropy-19106": {
+    "repro": {
+      "task_id": "astropy__astropy-19106",
+      "workflow_id": "wf_minimal_2stage__g0018",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::78352d8f2e2c::sympy__sympy-24909": {
+    "repro": {
+      "task_id": "sympy__sympy-24909",
+      "workflow_id": "wf_repair_baseline__g0003",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::78352d8f2e2c::sympy__sympy-24213": {
+    "repro": {
+      "task_id": "sympy__sympy-24213",
+      "workflow_id": "wf_repair_baseline__g0003",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": true,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::78352d8f2e2c::sympy__sympy-24152": {
+    "repro": {
+      "task_id": "sympy__sympy-24152",
+      "workflow_id": "wf_repair_baseline__g0003",
+      "attempted": true,
+      "valid_repro": false,
+      "status_on_buggy": "passed",
+      "exit_on_buggy": 0,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::78352d8f2e2c::sympy__sympy-24066": {
+    "repro": {
+      "task_id": "sympy__sympy-24066",
+      "workflow_id": "wf_repair_baseline__g0003",
+      "attempted": true,
+      "valid_repro": false,
+      "status_on_buggy": "passed",
+      "exit_on_buggy": 0,
+      "caught_false_positive": false,
+      "rescued_by_repro": false,
+      "final_resolved": true
+    }
+  },
+  "hetero_phase9_repro_v1::78352d8f2e2c::sympy__sympy-23262": {
+    "repro": {
+      "task_id": "sympy__sympy-23262",
+      "workflow_id": "wf_repair_baseline__g0003",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  },
+  "hetero_phase9_repro_v1::78352d8f2e2c::sympy__sympy-22714": {
+    "repro": {
+      "task_id": "sympy__sympy-22714",
+      "workflow_id": "wf_repair_baseline__g0003",
+      "attempted": true,
+      "valid_repro": true,
+      "status_on_buggy": "failed",
+      "exit_on_buggy": 1,
+      "caught_false_positive": true,
+      "rescued_by_repro": false,
+      "final_resolved": false
+    }
+  }
+}

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="540" viewBox="0 0 860 540">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="430.0" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#0F172A">Exp 9A: Zero-Leakage ReproTester vs Legacy Tester (Unseen Native-Holdout-15, micro-USD)</text>
+<line x1="85" y1="470.0" x2="820" y2="470.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="75" y="474.0" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#475569">0.0</text>
+<line x1="85" y1="388.4" x2="820" y2="388.4" stroke="#E2E8F0" stroke-width="1"/>
+<text x="75" y="392.4" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#475569">0.2</text>
+<line x1="85" y1="306.8" x2="820" y2="306.8" stroke="#E2E8F0" stroke-width="1"/>
+<text x="75" y="310.8" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#475569">0.4</text>
+<line x1="85" y1="225.2" x2="820" y2="225.2" stroke="#E2E8F0" stroke-width="1"/>
+<text x="75" y="229.2" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#475569">0.6</text>
+<line x1="85" y1="143.6" x2="820" y2="143.6" stroke="#E2E8F0" stroke-width="1"/>
+<text x="75" y="147.6" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#475569">0.8</text>
+<line x1="85" y1="62.0" x2="820" y2="62.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="75" y="66.0" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#475569">1.0</text>
+<line x1="85.0" y1="62" x2="85.0" y2="470" stroke="#E2E8F0" stroke-width="1"/>
+<text x="85.0" y="492" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#475569">0</text>
+<line x1="232.0" y1="62" x2="232.0" y2="470" stroke="#E2E8F0" stroke-width="1"/>
+<text x="232.0" y="492" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#475569">2,298</text>
+<line x1="379.0" y1="62" x2="379.0" y2="470" stroke="#E2E8F0" stroke-width="1"/>
+<text x="379.0" y="492" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#475569">4,596</text>
+<line x1="526.0" y1="62" x2="526.0" y2="470" stroke="#E2E8F0" stroke-width="1"/>
+<text x="526.0" y="492" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#475569">6,894</text>
+<line x1="673.0" y1="62" x2="673.0" y2="470" stroke="#E2E8F0" stroke-width="1"/>
+<text x="673.0" y="492" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#475569">9,192</text>
+<line x1="820.0" y1="62" x2="820.0" y2="470" stroke="#E2E8F0" stroke-width="1"/>
+<text x="820.0" y="492" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#475569">11,490</text>
+<rect x="85" y="62" width="735" height="408" fill="none" stroke="#334155" stroke-width="1.5"/>
+<text x="452.5" y="522" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Average Execution Tokens per Issue (Minimize ↓)</text>
+<text x="24" y="266.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E293B" transform="rotate(-90 24 266.0)">Resolved Rate (Maximize ↑)</text>
+<rect x="555" y="70" width="255" height="62" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+<polyline fill="none" stroke="#1D4ED8" stroke-width="2.5" points="125.8,279.6 217.8,279.6 217.8,252.4"/>
+<circle cx="125.8" cy="279.6" r="5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="217.8" cy="252.4" r="5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.5"/>
+<line x1="565" y1="80" x2="587" y2="80" stroke="#1D4ED8" stroke-width="3"/>
+<circle cx="576" cy="80" r="4" fill="#1D4ED8"/>
+<text x="595" y="84" font-family="Arial, sans-serif" font-size="12" fill="#0F172A">Repro OFF (Standard Tester) (HV=0.495)</text>
+<circle cx="144.6" cy="170.8" r="5" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.5"/>
+<line x1="565" y1="106" x2="587" y2="106" stroke="#0F766E" stroke-width="3"/>
+<circle cx="576" cy="106" r="4" fill="#0F766E"/>
+<text x="595" y="110" font-family="Arial, sans-serif" font-size="12" fill="#0F172A">Repro ON (Zero-Leak ReproTester) (HV=0.674)</text>
+</svg>
