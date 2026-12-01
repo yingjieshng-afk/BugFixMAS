@@ -77,3 +77,43 @@ def test_evaluate_paired_clusters_dual_counting() -> None:
     assert rep["task_level_counts"] == {"win": 2, "tie": 2, "loss": 0, "total": 4}
     assert rep["trial_level_counts"] == {"a_only": 4, "tie": 8, "b_only": 0, "total": 12}
     assert abs(rep["exact_sign_flip"]["p_two_sided"] - 0.5) < 1e-6
+
+
+def test_native_holdout_35_is_disjoint_from_train_20() -> None:
+    """确认新增 20 道原生历史留出题与训练集及既有留出 15 题严格零交集。"""
+    from src.dataset.cross_repo_native_historical_tasks import (
+        NATIVE_HIST_HOLDOUT_15_IDS,
+        NATIVE_HIST_TRAIN_20_IDS,
+    )
+    from src.dataset.native_holdout_ext20_tasks import (
+        NATIVE_HIST_HOLDOUT_35_IDS,
+        NATIVE_HOLDOUT_EXT20_IDS,
+        NATIVE_HOLDOUT_EXT20_TASKS,
+    )
+
+    assert len(NATIVE_HOLDOUT_EXT20_IDS) == 20
+    assert len(NATIVE_HIST_HOLDOUT_35_IDS) == 35
+    assert len(set(NATIVE_HIST_HOLDOUT_35_IDS)) == 35
+    assert set(NATIVE_HIST_TRAIN_20_IDS).isdisjoint(set(NATIVE_HIST_HOLDOUT_35_IDS))
+    assert set(NATIVE_HIST_HOLDOUT_15_IDS).isdisjoint(set(NATIVE_HOLDOUT_EXT20_IDS))
+    # 确保全部 20 题均无硬编码 python_executable 且为原生历史 base_commit
+    for tid in NATIVE_HOLDOUT_EXT20_IDS:
+        spec = NATIVE_HOLDOUT_EXT20_TASKS[tid]
+        assert spec.python_executable is None
+        assert spec.bug_patch == ""
+        assert spec.base_commit and len(spec.base_commit) == 40
+
+
+def test_exact_hv_2d_min_analytic_rectangle_sum() -> None:
+    """验证最小化 2D 超体积（f1=1-SR, f2=USD）的精确矩形面积计算。"""
+    from scripts.run_stage1_frontier_benchmark import compute_exact_hv_2d_min
+
+    # 单点 (f1=0.2, f2=0.5) 相对参考点 (1.0, 1.0): 面积 = (1 - 0.5) * (1 - 0.2) = 0.40
+    assert abs(compute_exact_hv_2d_min([(0.2, 0.5)], ref_f1=1.0, ref_f2=1.0) - 0.40) < 1e-6
+    # 两点非支配: (0.4, 0.2) 和 (0.1, 0.6), 含被支配点 (0.5, 0.7) 应自动过滤
+    # 矩形和 = (0.6 - 0.2)*(1 - 0.4) + (1.0 - 0.6)*(1 - 0.1) = 0.24 + 0.36 = 0.60
+    pts = [(0.4, 0.2), (0.1, 0.6), (0.5, 0.7)]
+    assert abs(compute_exact_hv_2d_min(pts, ref_f1=1.0, ref_f2=1.0) - 0.60) < 1e-6
+    # 超出参考点的解自动剔除
+    assert compute_exact_hv_2d_min([(0.2, 1.5)], ref_f1=1.0, ref_f2=1.0) == 0.0
+

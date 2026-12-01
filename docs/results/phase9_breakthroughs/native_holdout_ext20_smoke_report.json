@@ -1,0 +1,292 @@
+{
+  "experiment": "stage1_task2_native_holdout_ext20_golden_gate",
+  "total_mined": 20,
+  "all_passed_golden_gate": true,
+  "quota": {
+    "sympy": 10,
+    "requests": 2,
+    "sqlfluff": 8
+  },
+  "tasks": [
+    {
+      "task_id": "sympy__sympy-cb1e66de",
+      "repo": "sympy",
+      "fix_commit": "b1e66de20261664dbd5ae1ff409fa7ed8db509a7",
+      "base_commit": "410277478e711376b2f25a9e161be9e1cecc6c4c",
+      "target_relpath": "sympy/matrices/sparse.py",
+      "pytest_args": [
+        "sympy/matrices/tests/test_sparse.py",
+        "-k",
+        "test_sparse_applyfunc"
+      ],
+      "empty_patch_failed": true,
+      "gold_patch_passed": true
+    },
+    {
+      "task_id": "sympy__sympy-31197",
+      "repo": "sympy",
+      "fix_commit": "62e9cfc7f1d9598508720310f4f4717e9716721c",
+      "base_commit": "2542c76f562a5a52444e22868a463c7aafa4c4a3",
+      "target_relpath": "sympy/polys/polytools.py",
+      "pytest_args": [
+        "sympy/polys/tests/test_polytools.py",
+        "-k",
+        "test_factor_list_symbolic_powers"
+      ],
+      "empty_patch_failed": true,
+      "gold_patch_passed": true
+    },
+    {
+      "task_id": "sympy__sympy-c76869de",
+      "repo": "sympy",
+      "fix_commit": "76869de47a2dc5cb527e4e5cc360be72cba6f322",
+      "base_commit": "f5084ccc9da1bd11590a4f2dd360fa1d01e71e14",
+      "target_relpath": "sympy/matrices/sparse.py",
+      "pytest_args": [
+        "sympy/matrices/tests/test_sparse.py",
+        "-k",
+        "test_sparse_solve"
+      ],
+      "empty_patch_failed": true,
+      "gold_patch_passed": true
+    },
+    {
+      "task_id": "sympy__sympy-31175",
+      "repo": "sympy",
+      "fix_commit": "dfbf10ed7df122dbc5379127ec76179560bf04de",
+      "base_commit": "df03839ae85f76a7a659a006fc767e100cfcd7ae",
+      "target_relpath": "sympy/printing/mathml.py",
+      "pytest_args": [
+        "sympy/printing/tests/test_mathml.py",
+        "-k",
+        "test_presentation_mathml_derivative_denominator_powers"
+      ],
+      "empty_patch_failed": true,
+      "gold_patch_passed": true
+    },
+    {
+      "task_id": "sympy__sympy-ca1cc8de",
+      "repo": "sympy",
+      "fix_commit": "a1cc8de17010ef448b17de416355d69a7eda1c67",
+      "base_commit": "2ee20313984031d2a727a920395d4053cd73f171",
+      "target_relpath": "sympy/printing/pycode.py",
+      "pytest_args": [
+        "sympy/printing/tests/test_pycode.py",
+        "-k",
+        "test_sympyprinter_not"
+      ],
+      "empty_patch_failed": true,
+      "gold_patch_passed": true
+    },
+    {
+      "task_id": "sympy__sympy-31181",
+      "repo": "sympy",
+      "fix_commit": "18ea603fd60690c0409e90a78fe2f65388121329",
+      "base_commit": "70145823b48fec69f83a3e793ea544843d15e06f",
+      "target_relpath": "sympy/ntheory/modular.py",
+      "pytest_args": [
+        "sympy/ntheory/tests/test_modular.py",
+        "-k",
+        "test_crt_noncoprime_and_edge_cases"
+      ],
+      "empty_patch_failed": true,
+      "gold_patch_passed": true
+    },
+    {
+      "task_id": "sympy__sympy-c78db9ed",
+      "repo": "sympy",
+      "fix_commit": "78db9edea749c0c498666696fed1863b5e176df8",
+      "base_commit": "02c63e794de784a5f9ccc71dbb7658ec3037d094",
+      "target_relpath": "sympy/matrices/expressions/blockmatrix.py",
+      "pytest_args": [
+        "sympy/matrices/expressions/tests/test_blockmatrix.py",
+        "-k",
+        "test_block_collapse_blockdiag_inverse"
+      ],
+      "empty_patch_failed": true,
+      "gold_patch_passed": true
+    },
+    {
+      "task_id": "sympy__sympy-31134",
+      "repo": "sympy",
+      "fix_commit": "475d07861d9d13baa195ef031aa03f468f404f92",
+      "base_commit": "48070617c9e974ebb90fdb393da4fc6a39f8b4c6",
+      "target_relpath": "sympy/sets/handlers/union.py",
+      "pytest_args": [
+        "sympy/sets/tests/test_sets.py",
+        "-k",
+        "test_union_interval_symbolic_endpoints"
+      ],
+      "empty_patch_failed": true,
+      "gold_patch_passed": true
+    },
+    {
+      "task_id": "sympy__sympy-c181b216",
+      "repo": "sympy",
+      "fix_commit": "181b216260760a59fb5e54d653ff5806ee4383fc",
+      "base_commit": "43239d67766e39b50d0a160be525be975c832e1e",
+      "target_relpath": "sympy/algebras/quaternion.py",
+      "pytest_args": [
+        "sympy/algebras/tests/test_quaternion.py",
+        "-k",
+        "test_quaternion_construction"
+      ],
+      "empty_patch_failed": true,
+      "gold_patch_passed": true
+    },
+    {
+      "task_id": "sympy__sympy-31087",
+      "repo": "sympy",
+      "fix_commit": "d41110f35552d6eae4dae7206cb692d992f17ffa",
+      "base_commit": "bad9365d788889cdf450cd9a24a734004b876e2b",
+      "target_relpath": "sympy/core/function.py",
+      "pytest_args": [
+        "sympy/core/tests/test_function.py",
+        "-k",
+        "test_Subs_composite_arguments_derivative"
+      ],
+      "empty_patch_failed": true,
+      "gold_patch_passed": true
+    },
+    {
+      "task_id": "requests__requests-7205",
+      "repo": "requests",
+      "fix_commit": "47914226c2968802f2cdee3f6f0f6e06e4472f64",
+      "base_commit": "1b40fdd004bfc8ba5301bcf8a6908264e9b6b877",
+      "target_relpath": "src/requests/utils.py",
+      "pytest_args": [
+        "tests/test_utils.py",
+        "-k",
+        "test_empty_default_credentials_ignored"
+      ],
+      "empty_patch_failed": true,
+      "gold_patch_passed": true
+    },
+    {
+      "task_id": "requests__requests-c74ea7cf",
+      "repo": "requests",
+      "fix_commit": "74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5",
+      "base_commit": "302225334678490ec66b3614a9dddb8a02c5f4fe",
+      "target_relpath": "requests/sessions.py",
+      "pytest_args": [
+        "tests/test_requests.py",
+        "-k",
+        "test_proxy_authorization_not_appended_to_https_request"
+      ],
+      "empty_patch_failed": true,
+      "gold_patch_passed": true
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-9077",
+      "repo": "sqlfluff",
+      "fix_commit": "56a22f93ae8e54b3095baeae56d740b668c53d3a",
+      "base_commit": "a43f9f197494256650a38d35c01179a8523996bd",
+      "target_relpath": "src/sqlfluff/utils/reflow/respace.py",
+      "pytest_args": [
+        "test/utils/reflow/respace_test.py",
+        "-k",
+        "test_reflow__process_spacing_equal_whitespace_kept_by_identity"
+      ],
+      "empty_patch_failed": true,
+      "gold_patch_passed": true
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-9066",
+      "repo": "sqlfluff",
+      "fix_commit": "fbf351eba2184f1db8bd5f9c7653c04eae3f75db",
+      "base_commit": "a56611a39fb752a1d112c503a09c5dae5b5762fc",
+      "target_relpath": "src/sqlfluff/cli/commands.py",
+      "pytest_args": [
+        "test/cli/commands_test.py",
+        "-k",
+        "test__cli__command_render_large_file_skip"
+      ],
+      "empty_patch_failed": true,
+      "gold_patch_passed": true
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8944",
+      "repo": "sqlfluff",
+      "fix_commit": "4d500c1369be381e6399ccb715c07d55ee655d4c",
+      "base_commit": "97551769341f0425a31b72703ad7ce3267b3dd4b",
+      "target_relpath": "src/sqlfluff/utils/reflow/reindent.py",
+      "pytest_args": [
+        "test/utils/reflow/reindent_test.py",
+        "-k",
+        "test_reflow_empty_inline_loop_comma"
+      ],
+      "empty_patch_failed": true,
+      "gold_patch_passed": true
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8624",
+      "repo": "sqlfluff",
+      "fix_commit": "79d7d9e722d3d882b9f1af964cf27899ff9275ad",
+      "base_commit": "5ecad33baf2e4c609bae3d67ef33910824d6a0ee",
+      "target_relpath": "src/sqlfluff/rules/layout/LT09.py",
+      "pytest_args": [
+        "test/rules/std_LT05_LT09_combo_test.py",
+        "-k",
+        "test__rules__std_LT05_LT09_long_single_target_converges"
+      ],
+      "empty_patch_failed": true,
+      "gold_patch_passed": true
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8907",
+      "repo": "sqlfluff",
+      "fix_commit": "ace2a86979c57a19ead9d9d35e11cfab9d5369db",
+      "base_commit": "a7b9f42e60803194a67867c06622a93e3f7b5aaf",
+      "target_relpath": "src/sqlfluff/rules/references/RF02.py",
+      "pytest_args": [
+        "test/core/rules/docstring_test.py",
+        "-k",
+        "test_default_config_keys_are_config_keywords"
+      ],
+      "empty_patch_failed": true,
+      "gold_patch_passed": true
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8911",
+      "repo": "sqlfluff",
+      "fix_commit": "97ff778e9a349c37e83636ab76e599e45fae1c11",
+      "base_commit": "e4fe050c39023fca36734036592be6c2cb597dad",
+      "target_relpath": "src/sqlfluff/rules/convention/CV06.py",
+      "pytest_args": [
+        "test/rules/std_CV06_test.py",
+        "-k",
+        "test__rules__CV06_description"
+      ],
+      "empty_patch_failed": true,
+      "gold_patch_passed": true
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8852",
+      "repo": "sqlfluff",
+      "fix_commit": "05456f0f51f1c321eeabaeb9bee95e0f21811bb9",
+      "base_commit": "91483afb5fd966e211335866d8edb69a07e8faba",
+      "target_relpath": "src/sqlfluff/rules/capitalisation/CP03.py",
+      "pytest_args": [
+        "test/rules/cp03_rust_dispatch_test.py",
+        "-k",
+        "test__cp03_dispatch__clickhouse_function_names_preserved"
+      ],
+      "empty_patch_failed": true,
+      "gold_patch_passed": true
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8834",
+      "repo": "sqlfluff",
+      "fix_commit": "32e44c312df6a3d188ec1c9400aa96c3b23de498",
+      "base_commit": "eb7c71bb40ce3e4df31f6a08c0303c6dff92b503",
+      "target_relpath": "src/sqlfluff/core/rules/noqa.py",
+      "pytest_args": [
+        "test/core/rules/noqa_test.py",
+        "-k",
+        "test_linter_disable_noqa_except_line_range"
+      ],
+      "empty_patch_failed": true,
+      "gold_patch_passed": true
+    }
+  ]
+}
