@@ -1,0 +1,79 @@
+"""接口契约零改动守卫与第一段簇级统计函数单元测试。"""
+
+from __future__ import annotations
+
+import hashlib
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from scripts.recheck_phase9_cluster_stats import (
+    EXPECTED_SCHEMA_SHA256,
+    SCHEMA_PATH,
+    assert_schema_contract_integrity,
+    cluster_bca_ci,
+    evaluate_paired_clusters,
+    exact_sign_flip_permutation_test,
+    task_level_cliffs_delta,
+)
+
+
+def test_schema_contract_sha256_is_frozen() -> None:
+    """硬约束：src/interfaces/schema.py 严禁任何改动。"""
+    actual = hashlib.sha256(SCHEMA_PATH.read_bytes()).hexdigest()
+    assert actual == EXPECTED_SCHEMA_SHA256
+    assert assert_schema_contract_integrity() == EXPECTED_SCHEMA_SHA256
+
+
+def test_exact_sign_flip_matches_known_analytic_values() -> None:
+    # 4 道非零题全为正：双尾精确 p = 2 / 2^4 = 0.125，单侧精确 p = 1 / 16 = 0.0625
+    res4 = exact_sign_flip_permutation_test([1.0, 1.0, 1.0, 1.0, 0.0, 0.0])
+    assert res4["nonzero_tasks"] == 4
+    assert abs(res4["p_two_sided"] - 0.125) < 1e-6
+    assert abs(res4["p_one_sided_gt"] - 0.0625) < 1e-6
+
+    # 7 道非零题全为正：双尾精确 p = 2 / 2^7 = 0.015625
+    res7 = exact_sign_flip_permutation_test([0.333333] * 7 + [0.0] * 8)
+    assert res7["nonzero_tasks"] == 7
+    assert abs(res7["p_two_sided"] - (2.0 / 128.0)) < 1e-6
+
+    # 全零无差异：p = 1.0
+    res0 = exact_sign_flip_permutation_test([0.0] * 10)
+    assert res0["p_two_sided"] == 1.0
+
+
+def test_cluster_bca_ci_and_cliffs_delta_behavior() -> None:
+    diffs = [0.0] * 5 + [0.5, 0.5, 1.0, 1.0, 1.0]
+    ci = cluster_bca_ci(diffs, n_boot=4000, seed=42)
+    assert ci["low"] > 0.0
+    assert ci["high"] <= 1.0
+    assert ci["low"] < ci["high"]
+
+    # 常量边界安全退化，不抛异常
+    ci_const = cluster_bca_ci([0.0] * 8, n_boot=500, seed=42)
+    assert ci_const["low"] == 0.0 and ci_const["high"] == 0.0
+
+    cd = task_level_cliffs_delta([1.0, 1.0, 0.5, 0.0], [0.0, 0.0, 0.0, 0.0])
+    assert cd["delta"] > 0.5 and cd["magnitude"] == "large"
+
+
+def test_evaluate_paired_clusters_dual_counting() -> None:
+    tids = ["t1", "t2", "t3", "t4"]
+    # 3 seeds x 4 tasks: A beats B on t1 (3/3) and t2 (1/3), ties on t3/t4
+    trials_a = [
+        [True, True, False, True],
+        [True, False, False, True],
+        [True, False, False, True],
+    ]
+    trials_b = [
+        [False, False, False, True],
+        [False, False, False, True],
+        [False, False, False, True],
+    ]
+    rep = evaluate_paired_clusters(tids, trials_a, trials_b, n_boot=2000, seed=42)
+    assert rep["task_level_counts"] == {"win": 2, "tie": 2, "loss": 0, "total": 4}
+    assert rep["trial_level_counts"] == {"a_only": 4, "tie": 8, "b_only": 0, "total": 12}
+    assert abs(rep["exact_sign_flip"]["p_two_sided"] - 0.5) < 1e-6
