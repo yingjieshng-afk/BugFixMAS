@@ -1,0 +1,3382 @@
+{
+  "generated_at_utc": "2026-12-01T08:07:54Z",
+  "schema_sha256": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
+  "methodology": {
+    "cluster_unit": "task_id",
+    "permutation_test": "exact_sign_flip_over_nonzero_tasks",
+    "ci_method": "cluster_bootstrap_bca_B10000_seed42",
+    "effect_size": "task_level_cliffs_delta"
+  },
+  "exp9b_native35": {
+    "m_tasks": 15,
+    "seeds": [
+      42,
+      100,
+      2025
+    ],
+    "system_deployed": {
+      "H_vs_D": {
+        "m_tasks": 15,
+        "repeats_per_task": 3,
+        "total_trials": 45,
+        "mean_rate_a": 0.688889,
+        "mean_rate_b": 0.422222,
+        "mean_diff": 0.266667,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 7,
+          "observed_mean_diff": 0.266667,
+          "p_two_sided": 0.015625,
+          "p_one_sided_gt": 0.007812,
+          "min_achievable_two_sided_p": 0.015625,
+          "method": "exact_sign_flip_2^7"
+        },
+        "bca_95_ci": {
+          "low": 0.133333,
+          "high": 0.466667,
+          "percentile_low": 0.111111,
+          "percentile_high": 0.444444,
+          "z0": 0.0312,
+          "acceleration": 0.0359,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.306667,
+          "magnitude": "small",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 7,
+          "tie": 8,
+          "loss": 0,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 12,
+          "tie": 33,
+          "b_only": 0,
+          "total": 45
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23413",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-9259",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 1.0
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-8871",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "astropy__astropy-19106",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          }
+        ]
+      },
+      "H_vs_G_rand": {
+        "m_tasks": 15,
+        "repeats_per_task": 3,
+        "total_trials": 45,
+        "mean_rate_a": 0.688889,
+        "mean_rate_b": 0.511111,
+        "mean_diff": 0.177778,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 6,
+          "observed_mean_diff": 0.177778,
+          "p_two_sided": 0.09375,
+          "p_one_sided_gt": 0.046875,
+          "min_achievable_two_sided_p": 0.03125,
+          "method": "exact_sign_flip_2^6"
+        },
+        "bca_95_ci": {
+          "low": 0.022222,
+          "high": 0.355556,
+          "percentile_low": 0.022222,
+          "percentile_high": 0.355556,
+          "z0": 0.0259,
+          "acceleration": 0.0254,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.173333,
+          "magnitude": "small",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 5,
+          "tie": 9,
+          "loss": 1,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 9,
+          "tie": 35,
+          "b_only": 1,
+          "total": 45
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23413",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-9259",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-8871",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          }
+        ]
+      },
+      "H_vs_C": {
+        "m_tasks": 15,
+        "repeats_per_task": 3,
+        "total_trials": 45,
+        "mean_rate_a": 0.688889,
+        "mean_rate_b": 0.733333,
+        "mean_diff": -0.044444,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 4,
+          "observed_mean_diff": -0.044444,
+          "p_two_sided": 0.625,
+          "p_one_sided_gt": 0.9375,
+          "min_achievable_two_sided_p": 0.125,
+          "method": "exact_sign_flip_2^4"
+        },
+        "bca_95_ci": {
+          "low": -0.133333,
+          "high": 0.044444,
+          "percentile_low": -0.133333,
+          "percentile_high": 0.044444,
+          "z0": 0.0091,
+          "acceleration": -0.0109,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": -0.097778,
+          "magnitude": "negligible",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 1,
+          "tie": 11,
+          "loss": 3,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 3,
+          "tie": 37,
+          "b_only": 5,
+          "total": 45
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23413",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          }
+        ]
+      }
+    },
+    "same_router_learned_highrel_v2": {
+      "H_vs_D": {
+        "m_tasks": 15,
+        "repeats_per_task": 3,
+        "total_trials": 45,
+        "mean_rate_a": 0.688889,
+        "mean_rate_b": 0.577778,
+        "mean_diff": 0.111111,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 4,
+          "observed_mean_diff": 0.111111,
+          "p_two_sided": 0.125,
+          "p_one_sided_gt": 0.0625,
+          "min_achievable_two_sided_p": 0.125,
+          "method": "exact_sign_flip_2^4"
+        },
+        "bca_95_ci": {
+          "low": 0.044444,
+          "high": 0.244444,
+          "percentile_low": 0.022222,
+          "percentile_high": 0.222222,
+          "z0": 0.0547,
+          "acceleration": 0.0692,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.182222,
+          "magnitude": "small",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 4,
+          "tie": 11,
+          "loss": 0,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 6,
+          "tie": 38,
+          "b_only": 1,
+          "total": 45
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "requests__requests-6628",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-9259",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "astropy__astropy-19106",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          }
+        ]
+      },
+      "H_vs_G_rand": {
+        "m_tasks": 15,
+        "repeats_per_task": 3,
+        "total_trials": 45,
+        "mean_rate_a": 0.688889,
+        "mean_rate_b": 0.577778,
+        "mean_diff": 0.111111,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 6,
+          "observed_mean_diff": 0.111111,
+          "p_two_sided": 0.1875,
+          "p_one_sided_gt": 0.09375,
+          "min_achievable_two_sided_p": 0.03125,
+          "method": "exact_sign_flip_2^6"
+        },
+        "bca_95_ci": {
+          "low": 0.0,
+          "high": 0.244444,
+          "percentile_low": 0.0,
+          "percentile_high": 0.244444,
+          "z0": 0.0231,
+          "acceleration": 0.0261,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.182222,
+          "magnitude": "small",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 5,
+          "tie": 9,
+          "loss": 1,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 9,
+          "tie": 32,
+          "b_only": 4,
+          "total": 45
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-23413",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "a_wins_out_of_repeats": 0,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "requests__requests-6628",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-8871",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "astropy__astropy-19106",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          }
+        ]
+      },
+      "H_vs_C": {
+        "m_tasks": 15,
+        "repeats_per_task": 3,
+        "total_trials": 45,
+        "mean_rate_a": 0.688889,
+        "mean_rate_b": 0.733333,
+        "mean_diff": -0.044444,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 4,
+          "observed_mean_diff": -0.044444,
+          "p_two_sided": 0.625,
+          "p_one_sided_gt": 0.9375,
+          "min_achievable_two_sided_p": 0.125,
+          "method": "exact_sign_flip_2^4"
+        },
+        "bca_95_ci": {
+          "low": -0.133333,
+          "high": 0.044444,
+          "percentile_low": -0.133333,
+          "percentile_high": 0.044444,
+          "z0": 0.0091,
+          "acceleration": -0.0109,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": -0.097778,
+          "magnitude": "negligible",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 1,
+          "tie": 11,
+          "loss": 3,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 3,
+          "tie": 37,
+          "b_only": 5,
+          "total": 45
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23413",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          }
+        ]
+      }
+    },
+    "same_router_learned_adaptive_v2": {
+      "H_vs_D": {
+        "m_tasks": 15,
+        "repeats_per_task": 3,
+        "total_trials": 45,
+        "mean_rate_a": 0.688889,
+        "mean_rate_b": 0.622222,
+        "mean_diff": 0.066667,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 6,
+          "observed_mean_diff": 0.066667,
+          "p_two_sided": 0.53125,
+          "p_one_sided_gt": 0.265625,
+          "min_achievable_two_sided_p": 0.03125,
+          "method": "exact_sign_flip_2^6"
+        },
+        "bca_95_ci": {
+          "low": -0.044444,
+          "high": 0.2,
+          "percentile_low": -0.044444,
+          "percentile_high": 0.2,
+          "z0": 0.0199,
+          "acceleration": 0.0263,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.115556,
+          "magnitude": "negligible",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 4,
+          "tie": 9,
+          "loss": 2,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 6,
+          "tie": 36,
+          "b_only": 3,
+          "total": 45
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23413",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "requests__requests-6628",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-9259",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "astropy__astropy-19106",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          }
+        ]
+      },
+      "H_vs_G_rand": {
+        "m_tasks": 15,
+        "repeats_per_task": 3,
+        "total_trials": 45,
+        "mean_rate_a": 0.688889,
+        "mean_rate_b": 0.577778,
+        "mean_diff": 0.111111,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 6,
+          "observed_mean_diff": 0.111111,
+          "p_two_sided": 0.1875,
+          "p_one_sided_gt": 0.09375,
+          "min_achievable_two_sided_p": 0.03125,
+          "method": "exact_sign_flip_2^6"
+        },
+        "bca_95_ci": {
+          "low": 0.0,
+          "high": 0.244444,
+          "percentile_low": 0.0,
+          "percentile_high": 0.244444,
+          "z0": 0.0231,
+          "acceleration": 0.0261,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.182222,
+          "magnitude": "small",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 5,
+          "tie": 9,
+          "loss": 1,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 9,
+          "tie": 32,
+          "b_only": 4,
+          "total": 45
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-23413",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "a_wins_out_of_repeats": 0,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "requests__requests-6628",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-8871",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "astropy__astropy-19106",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          }
+        ]
+      },
+      "H_vs_C": {
+        "m_tasks": 15,
+        "repeats_per_task": 3,
+        "total_trials": 45,
+        "mean_rate_a": 0.688889,
+        "mean_rate_b": 0.733333,
+        "mean_diff": -0.044444,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 4,
+          "observed_mean_diff": -0.044444,
+          "p_two_sided": 0.625,
+          "p_one_sided_gt": 0.9375,
+          "min_achievable_two_sided_p": 0.125,
+          "method": "exact_sign_flip_2^4"
+        },
+        "bca_95_ci": {
+          "low": -0.133333,
+          "high": 0.044444,
+          "percentile_low": -0.133333,
+          "percentile_high": 0.044444,
+          "z0": 0.0091,
+          "acceleration": -0.0109,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": -0.097778,
+          "magnitude": "negligible",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 1,
+          "tie": 11,
+          "loss": 3,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 3,
+          "tie": 37,
+          "b_only": 5,
+          "total": 45
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23413",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          }
+        ]
+      }
+    },
+    "same_router_static_best_accuracy": {
+      "H_vs_D": {
+        "m_tasks": 15,
+        "repeats_per_task": 3,
+        "total_trials": 45,
+        "mean_rate_a": 0.666667,
+        "mean_rate_b": 0.6,
+        "mean_diff": 0.066667,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 5,
+          "observed_mean_diff": 0.066667,
+          "p_two_sided": 0.375,
+          "p_one_sided_gt": 0.1875,
+          "min_achievable_two_sided_p": 0.0625,
+          "method": "exact_sign_flip_2^5"
+        },
+        "bca_95_ci": {
+          "low": -0.022222,
+          "high": 0.155556,
+          "percentile_low": -0.022222,
+          "percentile_high": 0.155556,
+          "z0": 0.0029,
+          "acceleration": 0.0043,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.12,
+          "magnitude": "negligible",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 4,
+          "tie": 10,
+          "loss": 1,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 5,
+          "tie": 38,
+          "b_only": 2,
+          "total": 45
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "requests__requests-6628",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-9259",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-8871",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "astropy__astropy-19106",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          }
+        ]
+      },
+      "H_vs_G_rand": {
+        "m_tasks": 15,
+        "repeats_per_task": 3,
+        "total_trials": 45,
+        "mean_rate_a": 0.666667,
+        "mean_rate_b": 0.555556,
+        "mean_diff": 0.111111,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 5,
+          "observed_mean_diff": 0.111111,
+          "p_two_sided": 0.0625,
+          "p_one_sided_gt": 0.03125,
+          "min_achievable_two_sided_p": 0.0625,
+          "method": "exact_sign_flip_2^5"
+        },
+        "bca_95_ci": {
+          "low": 0.044444,
+          "high": 0.222222,
+          "percentile_low": 0.044444,
+          "percentile_high": 0.2,
+          "z0": 0.2025,
+          "acceleration": 0.0304,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.164444,
+          "magnitude": "small",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 5,
+          "tie": 10,
+          "loss": 0,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 8,
+          "tie": 34,
+          "b_only": 3,
+          "total": 45
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "requests__requests-6628",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "astropy__astropy-19106",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          }
+        ]
+      },
+      "H_vs_C": {
+        "m_tasks": 15,
+        "repeats_per_task": 3,
+        "total_trials": 45,
+        "mean_rate_a": 0.666667,
+        "mean_rate_b": 0.688889,
+        "mean_diff": -0.022222,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 4,
+          "observed_mean_diff": -0.022222,
+          "p_two_sided": 1.0,
+          "p_one_sided_gt": 0.75,
+          "min_achievable_two_sided_p": 0.125,
+          "method": "exact_sign_flip_2^4"
+        },
+        "bca_95_ci": {
+          "low": -0.111111,
+          "high": 0.155556,
+          "percentile_low": -0.133333,
+          "percentile_high": 0.111111,
+          "z0": 0.1684,
+          "acceleration": 0.0583,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": -0.08,
+          "magnitude": "negligible",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 1,
+          "tie": 11,
+          "loss": 3,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 4,
+          "tie": 36,
+          "b_only": 5,
+          "total": 45
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23413",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-8871",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          }
+        ]
+      }
+    },
+    "within_group_router_gain_highrel_vs_heurv1": {
+      "H": {
+        "m_tasks": 15,
+        "repeats_per_task": 3,
+        "total_trials": 45,
+        "mean_rate_a": 0.688889,
+        "mean_rate_b": 0.444444,
+        "mean_diff": 0.244444,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 5,
+          "observed_mean_diff": 0.244444,
+          "p_two_sided": 0.0625,
+          "p_one_sided_gt": 0.03125,
+          "min_achievable_two_sided_p": 0.0625,
+          "method": "exact_sign_flip_2^5"
+        },
+        "bca_95_ci": {
+          "low": 0.088889,
+          "high": 0.488889,
+          "percentile_low": 0.066667,
+          "percentile_high": 0.444444,
+          "z0": 0.051,
+          "acceleration": 0.0474,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.257778,
+          "magnitude": "small",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 5,
+          "tie": 10,
+          "loss": 0,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 12,
+          "tie": 32,
+          "b_only": 1,
+          "total": 45
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-23413",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-9259",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 1.0
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-8871",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 1.0
+          }
+        ]
+      },
+      "C": {
+        "m_tasks": 15,
+        "repeats_per_task": 3,
+        "total_trials": 45,
+        "mean_rate_a": 0.733333,
+        "mean_rate_b": 0.533333,
+        "mean_diff": 0.2,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 4,
+          "observed_mean_diff": 0.2,
+          "p_two_sided": 0.125,
+          "p_one_sided_gt": 0.0625,
+          "min_achievable_two_sided_p": 0.125,
+          "method": "exact_sign_flip_2^4"
+        },
+        "bca_95_ci": {
+          "low": 0.044444,
+          "high": 0.422222,
+          "percentile_low": 0.044444,
+          "percentile_high": 0.377778,
+          "z0": 0.0561,
+          "acceleration": 0.0532,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.217778,
+          "magnitude": "small",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 4,
+          "tie": 11,
+          "loss": 0,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 9,
+          "tie": 36,
+          "b_only": 0,
+          "total": 45
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-23413",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 1.0
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-9259",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-8871",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          }
+        ]
+      },
+      "D": {
+        "m_tasks": 15,
+        "repeats_per_task": 3,
+        "total_trials": 45,
+        "mean_rate_a": 0.577778,
+        "mean_rate_b": 0.422222,
+        "mean_diff": 0.155556,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 6,
+          "observed_mean_diff": 0.155556,
+          "p_two_sided": 0.125,
+          "p_one_sided_gt": 0.0625,
+          "min_achievable_two_sided_p": 0.03125,
+          "method": "exact_sign_flip_2^6"
+        },
+        "bca_95_ci": {
+          "low": 0.022222,
+          "high": 0.333333,
+          "percentile_low": 0.0,
+          "percentile_high": 0.311111,
+          "z0": 0.0355,
+          "acceleration": 0.0292,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.2,
+          "magnitude": "small",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 5,
+          "tie": 9,
+          "loss": 1,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 8,
+          "tie": 36,
+          "b_only": 1,
+          "total": 45
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-23413",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "requests__requests-6628",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-9259",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-8871",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          }
+        ]
+      },
+      "G_rand": {
+        "m_tasks": 15,
+        "repeats_per_task": 3,
+        "total_trials": 45,
+        "mean_rate_a": 0.577778,
+        "mean_rate_b": 0.511111,
+        "mean_diff": 0.066667,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 8,
+          "observed_mean_diff": 0.066667,
+          "p_two_sided": 0.640625,
+          "p_one_sided_gt": 0.320312,
+          "min_achievable_two_sided_p": 0.007812,
+          "method": "exact_sign_flip_2^8"
+        },
+        "bca_95_ci": {
+          "low": -0.111111,
+          "high": 0.244444,
+          "percentile_low": -0.111111,
+          "percentile_high": 0.244444,
+          "z0": 0.0155,
+          "acceleration": -0.0024,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.062222,
+          "magnitude": "negligible",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 5,
+          "tie": 7,
+          "loss": 3,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 8,
+          "tie": 32,
+          "b_only": 5,
+          "total": 45
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "requests__requests-6628",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-9259",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-8871",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "astropy__astropy-19106",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -0.6667
+          }
+        ]
+      }
+    },
+    "vs_static_baselines": {
+      "H_vs_Group_A_SingleAgent": {
+        "m_tasks": 15,
+        "repeats_per_task": 3,
+        "total_trials": 45,
+        "mean_rate_a": 0.688889,
+        "mean_rate_b": 0.466667,
+        "mean_diff": 0.222222,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 6,
+          "observed_mean_diff": 0.222222,
+          "p_two_sided": 0.09375,
+          "p_one_sided_gt": 0.046875,
+          "min_achievable_two_sided_p": 0.03125,
+          "method": "exact_sign_flip_2^6"
+        },
+        "bca_95_ci": {
+          "low": 0.044444,
+          "high": 0.466667,
+          "percentile_low": 0.044444,
+          "percentile_high": 0.444444,
+          "z0": 0.0401,
+          "acceleration": 0.0387,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.208889,
+          "magnitude": "small",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 5,
+          "tie": 9,
+          "loss": 1,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 11,
+          "tie": 33,
+          "b_only": 1,
+          "total": 45
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23413",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-9259",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 1.0
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-8871",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 1.0
+          }
+        ]
+      },
+      "H_vs_Group_B2_Minimal2Stage": {
+        "m_tasks": 15,
+        "repeats_per_task": 3,
+        "total_trials": 45,
+        "mean_rate_a": 0.688889,
+        "mean_rate_b": 0.466667,
+        "mean_diff": 0.222222,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 6,
+          "observed_mean_diff": 0.222222,
+          "p_two_sided": 0.09375,
+          "p_one_sided_gt": 0.046875,
+          "min_achievable_two_sided_p": 0.03125,
+          "method": "exact_sign_flip_2^6"
+        },
+        "bca_95_ci": {
+          "low": 0.044444,
+          "high": 0.466667,
+          "percentile_low": 0.044444,
+          "percentile_high": 0.422222,
+          "z0": 0.032,
+          "acceleration": 0.0387,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.208889,
+          "magnitude": "small",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 5,
+          "tie": 9,
+          "loss": 1,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 11,
+          "tie": 33,
+          "b_only": 1,
+          "total": 45
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-23413",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "requests__requests-6628",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 1.0
+          },
+          {
+            "task_id": "astropy__astropy-19106",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 1.0
+          }
+        ]
+      },
+      "H_vs_Group_B4_Standard4Stage": {
+        "m_tasks": 15,
+        "repeats_per_task": 3,
+        "total_trials": 45,
+        "mean_rate_a": 0.688889,
+        "mean_rate_b": 0.533333,
+        "mean_diff": 0.155556,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 5,
+          "observed_mean_diff": 0.155556,
+          "p_two_sided": 0.1875,
+          "p_one_sided_gt": 0.09375,
+          "min_achievable_two_sided_p": 0.0625,
+          "method": "exact_sign_flip_2^5"
+        },
+        "bca_95_ci": {
+          "low": 0.022222,
+          "high": 0.377778,
+          "percentile_low": -0.0,
+          "percentile_high": 0.333333,
+          "z0": 0.0426,
+          "acceleration": 0.0519,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.124444,
+          "magnitude": "negligible",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 4,
+          "tie": 10,
+          "loss": 1,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 8,
+          "tie": 36,
+          "b_only": 1,
+          "total": 45
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-23413",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "requests__requests-6628",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 1.0
+          }
+        ]
+      },
+      "H_vs_Group_B5_Deep5Stage": {
+        "m_tasks": 15,
+        "repeats_per_task": 3,
+        "total_trials": 45,
+        "mean_rate_a": 0.688889,
+        "mean_rate_b": 0.6,
+        "mean_diff": 0.088889,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 4,
+          "observed_mean_diff": 0.088889,
+          "p_two_sided": 0.375,
+          "p_one_sided_gt": 0.1875,
+          "min_achievable_two_sided_p": 0.125,
+          "method": "exact_sign_flip_2^4"
+        },
+        "bca_95_ci": {
+          "low": -0.0,
+          "high": 0.266667,
+          "percentile_low": -0.022222,
+          "percentile_high": 0.222222,
+          "z0": 0.1255,
+          "acceleration": 0.0535,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.04,
+          "magnitude": "negligible",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 3,
+          "tie": 11,
+          "loss": 1,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 5,
+          "tie": 39,
+          "b_only": 1,
+          "total": 45
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23413",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          }
+        ]
+      }
+    }
+  },
+  "exp8b_sympy_hist10": {
+    "m_tasks": 10,
+    "seeds": [
+      42,
+      100,
+      2025
+    ],
+    "static_best_accuracy": {
+      "H_vs_D": {
+        "m_tasks": 10,
+        "repeats_per_task": 3,
+        "total_trials": 30,
+        "mean_rate_a": 0.433333,
+        "mean_rate_b": 0.166667,
+        "mean_diff": 0.266667,
+        "exact_sign_flip": {
+          "m_tasks": 10,
+          "nonzero_tasks": 4,
+          "observed_mean_diff": 0.266667,
+          "p_two_sided": 0.125,
+          "p_one_sided_gt": 0.0625,
+          "min_achievable_two_sided_p": 0.125,
+          "method": "exact_sign_flip_2^4"
+        },
+        "bca_95_ci": {
+          "low": 0.066667,
+          "high": 0.466667,
+          "percentile_low": 0.066667,
+          "percentile_high": 0.466667,
+          "z0": 0.0199,
+          "acceleration": 0.0215,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.36,
+          "magnitude": "medium",
+          "m_tasks": 10
+        },
+        "task_level_counts": {
+          "win": 4,
+          "tie": 6,
+          "loss": 0,
+          "total": 10
+        },
+        "trial_level_counts": {
+          "a_only": 9,
+          "tie": 20,
+          "b_only": 1,
+          "total": 30
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-22914",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          }
+        ]
+      },
+      "H_vs_G_rand": {
+        "m_tasks": 10,
+        "repeats_per_task": 3,
+        "total_trials": 30,
+        "mean_rate_a": 0.433333,
+        "mean_rate_b": 0.366667,
+        "mean_diff": 0.066667,
+        "exact_sign_flip": {
+          "m_tasks": 10,
+          "nonzero_tasks": 5,
+          "observed_mean_diff": 0.066667,
+          "p_two_sided": 0.75,
+          "p_one_sided_gt": 0.375,
+          "min_achievable_two_sided_p": 0.0625,
+          "method": "exact_sign_flip_2^5"
+        },
+        "bca_95_ci": {
+          "low": -0.066667,
+          "high": 0.3,
+          "percentile_low": -0.1,
+          "percentile_high": 0.266667,
+          "z0": 0.1569,
+          "acceleration": 0.0267,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.09,
+          "magnitude": "negligible",
+          "m_tasks": 10
+        },
+        "task_level_counts": {
+          "win": 3,
+          "tie": 5,
+          "loss": 2,
+          "total": 10
+        },
+        "trial_level_counts": {
+          "a_only": 5,
+          "tie": 22,
+          "b_only": 3,
+          "total": 30
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-23534",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23413",
+            "a_wins_out_of_repeats": 0,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-22914",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          }
+        ]
+      },
+      "H_vs_C": {
+        "m_tasks": 10,
+        "repeats_per_task": 3,
+        "total_trials": 30,
+        "mean_rate_a": 0.433333,
+        "mean_rate_b": 0.266667,
+        "mean_diff": 0.166667,
+        "exact_sign_flip": {
+          "m_tasks": 10,
+          "nonzero_tasks": 5,
+          "observed_mean_diff": 0.166667,
+          "p_two_sided": 0.25,
+          "p_one_sided_gt": 0.125,
+          "min_achievable_two_sided_p": 0.0625,
+          "method": "exact_sign_flip_2^5"
+        },
+        "bca_95_ci": {
+          "low": 0.0,
+          "high": 0.366667,
+          "percentile_low": -0.033333,
+          "percentile_high": 0.366667,
+          "z0": 0.0251,
+          "acceleration": 0.0202,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.22,
+          "magnitude": "small",
+          "m_tasks": 10
+        },
+        "task_level_counts": {
+          "win": 4,
+          "tie": 5,
+          "loss": 1,
+          "total": 10
+        },
+        "trial_level_counts": {
+          "a_only": 7,
+          "tie": 21,
+          "b_only": 2,
+          "total": 30
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-22914",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "a_wins_out_of_repeats": 0,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          }
+        ]
+      }
+    },
+    "learned_adaptive": {
+      "H_vs_D": {
+        "m_tasks": 10,
+        "repeats_per_task": 3,
+        "total_trials": 30,
+        "mean_rate_a": 0.4,
+        "mean_rate_b": 0.166667,
+        "mean_diff": 0.233333,
+        "exact_sign_flip": {
+          "m_tasks": 10,
+          "nonzero_tasks": 4,
+          "observed_mean_diff": 0.233333,
+          "p_two_sided": 0.125,
+          "p_one_sided_gt": 0.0625,
+          "min_achievable_two_sided_p": 0.125,
+          "method": "exact_sign_flip_2^4"
+        },
+        "bca_95_ci": {
+          "low": 0.1,
+          "high": 0.466667,
+          "percentile_low": 0.066667,
+          "percentile_high": 0.433333,
+          "z0": 0.1456,
+          "acceleration": 0.033,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.34,
+          "magnitude": "medium",
+          "m_tasks": 10
+        },
+        "task_level_counts": {
+          "win": 4,
+          "tie": 6,
+          "loss": 0,
+          "total": 10
+        },
+        "trial_level_counts": {
+          "a_only": 8,
+          "tie": 21,
+          "b_only": 1,
+          "total": 30
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-22914",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          }
+        ]
+      },
+      "H_vs_G_rand": {
+        "m_tasks": 10,
+        "repeats_per_task": 3,
+        "total_trials": 30,
+        "mean_rate_a": 0.4,
+        "mean_rate_b": 0.366667,
+        "mean_diff": 0.033333,
+        "exact_sign_flip": {
+          "m_tasks": 10,
+          "nonzero_tasks": 6,
+          "observed_mean_diff": 0.033333,
+          "p_two_sided": 1.0,
+          "p_one_sided_gt": 0.5,
+          "min_achievable_two_sided_p": 0.03125,
+          "method": "exact_sign_flip_2^6"
+        },
+        "bca_95_ci": {
+          "low": -0.133333,
+          "high": 0.266667,
+          "percentile_low": -0.166667,
+          "percentile_high": 0.233333,
+          "z0": 0.1367,
+          "acceleration": 0.0271,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.04,
+          "magnitude": "negligible",
+          "m_tasks": 10
+        },
+        "task_level_counts": {
+          "win": 3,
+          "tie": 4,
+          "loss": 3,
+          "total": 10
+        },
+        "trial_level_counts": {
+          "a_only": 5,
+          "tie": 21,
+          "b_only": 4,
+          "total": 30
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23534",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23413",
+            "a_wins_out_of_repeats": 0,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-22914",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          }
+        ]
+      },
+      "H_vs_C": {
+        "m_tasks": 10,
+        "repeats_per_task": 3,
+        "total_trials": 30,
+        "mean_rate_a": 0.4,
+        "mean_rate_b": 0.266667,
+        "mean_diff": 0.133333,
+        "exact_sign_flip": {
+          "m_tasks": 10,
+          "nonzero_tasks": 5,
+          "observed_mean_diff": 0.133333,
+          "p_two_sided": 0.3125,
+          "p_one_sided_gt": 0.15625,
+          "min_achievable_two_sided_p": 0.0625,
+          "method": "exact_sign_flip_2^5"
+        },
+        "bca_95_ci": {
+          "low": -0.033333,
+          "high": 0.3,
+          "percentile_low": -0.033333,
+          "percentile_high": 0.3,
+          "z0": 0.0277,
+          "acceleration": 0.0173,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.18,
+          "magnitude": "small",
+          "m_tasks": 10
+        },
+        "task_level_counts": {
+          "win": 4,
+          "tie": 5,
+          "loss": 1,
+          "total": 10
+        },
+        "trial_level_counts": {
+          "a_only": 6,
+          "tie": 22,
+          "b_only": 2,
+          "total": 30
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-22914",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "a_wins_out_of_repeats": 0,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          }
+        ]
+      }
+    },
+    "learned_highrel": {
+      "H_vs_D": {
+        "m_tasks": 10,
+        "repeats_per_task": 3,
+        "total_trials": 30,
+        "mean_rate_a": 0.4,
+        "mean_rate_b": 0.166667,
+        "mean_diff": 0.233333,
+        "exact_sign_flip": {
+          "m_tasks": 10,
+          "nonzero_tasks": 4,
+          "observed_mean_diff": 0.233333,
+          "p_two_sided": 0.125,
+          "p_one_sided_gt": 0.0625,
+          "min_achievable_two_sided_p": 0.125,
+          "method": "exact_sign_flip_2^4"
+        },
+        "bca_95_ci": {
+          "low": 0.1,
+          "high": 0.466667,
+          "percentile_low": 0.066667,
+          "percentile_high": 0.433333,
+          "z0": 0.1456,
+          "acceleration": 0.033,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.34,
+          "magnitude": "medium",
+          "m_tasks": 10
+        },
+        "task_level_counts": {
+          "win": 4,
+          "tie": 6,
+          "loss": 0,
+          "total": 10
+        },
+        "trial_level_counts": {
+          "a_only": 8,
+          "tie": 21,
+          "b_only": 1,
+          "total": 30
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-22914",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          }
+        ]
+      },
+      "H_vs_G_rand": {
+        "m_tasks": 10,
+        "repeats_per_task": 3,
+        "total_trials": 30,
+        "mean_rate_a": 0.4,
+        "mean_rate_b": 0.366667,
+        "mean_diff": 0.033333,
+        "exact_sign_flip": {
+          "m_tasks": 10,
+          "nonzero_tasks": 6,
+          "observed_mean_diff": 0.033333,
+          "p_two_sided": 1.0,
+          "p_one_sided_gt": 0.5,
+          "min_achievable_two_sided_p": 0.03125,
+          "method": "exact_sign_flip_2^6"
+        },
+        "bca_95_ci": {
+          "low": -0.133333,
+          "high": 0.266667,
+          "percentile_low": -0.166667,
+          "percentile_high": 0.233333,
+          "z0": 0.1367,
+          "acceleration": 0.0271,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.04,
+          "magnitude": "negligible",
+          "m_tasks": 10
+        },
+        "task_level_counts": {
+          "win": 3,
+          "tie": 4,
+          "loss": 3,
+          "total": 10
+        },
+        "trial_level_counts": {
+          "a_only": 5,
+          "tie": 21,
+          "b_only": 4,
+          "total": 30
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23534",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23413",
+            "a_wins_out_of_repeats": 0,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-22914",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          }
+        ]
+      },
+      "H_vs_C": {
+        "m_tasks": 10,
+        "repeats_per_task": 3,
+        "total_trials": 30,
+        "mean_rate_a": 0.4,
+        "mean_rate_b": 0.266667,
+        "mean_diff": 0.133333,
+        "exact_sign_flip": {
+          "m_tasks": 10,
+          "nonzero_tasks": 5,
+          "observed_mean_diff": 0.133333,
+          "p_two_sided": 0.3125,
+          "p_one_sided_gt": 0.15625,
+          "min_achievable_two_sided_p": 0.0625,
+          "method": "exact_sign_flip_2^5"
+        },
+        "bca_95_ci": {
+          "low": -0.033333,
+          "high": 0.3,
+          "percentile_low": -0.033333,
+          "percentile_high": 0.3,
+          "z0": 0.0277,
+          "acceleration": 0.0173,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.18,
+          "magnitude": "small",
+          "m_tasks": 10
+        },
+        "task_level_counts": {
+          "win": 4,
+          "tie": 5,
+          "loss": 1,
+          "total": 10
+        },
+        "trial_level_counts": {
+          "a_only": 6,
+          "tie": 22,
+          "b_only": 2,
+          "total": 30
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-22914",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 2,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "a_wins_out_of_repeats": 0,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          }
+        ]
+      }
+    },
+    "vs_static_baselines_static_best": {
+      "H_vs_Group_A_SingleAgent": {
+        "m_tasks": 10,
+        "repeats_per_task": 3,
+        "total_trials": 30,
+        "mean_rate_a": 0.433333,
+        "mean_rate_b": 0.1,
+        "mean_diff": 0.333333,
+        "exact_sign_flip": {
+          "m_tasks": 10,
+          "nonzero_tasks": 6,
+          "observed_mean_diff": 0.333333,
+          "p_two_sided": 0.09375,
+          "p_one_sided_gt": 0.046875,
+          "min_achievable_two_sided_p": 0.03125,
+          "method": "exact_sign_flip_2^6"
+        },
+        "bca_95_ci": {
+          "low": 0.066667,
+          "high": 0.633333,
+          "percentile_low": 0.066667,
+          "percentile_high": 0.600833,
+          "z0": 0.0149,
+          "acceleration": 0.0131,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.46,
+          "magnitude": "medium",
+          "m_tasks": 10
+        },
+        "task_level_counts": {
+          "win": 5,
+          "tie": 4,
+          "loss": 1,
+          "total": 10
+        },
+        "trial_level_counts": {
+          "a_only": 11,
+          "tie": 18,
+          "b_only": 1,
+          "total": 30
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23534",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-22914",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 1.0
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-20801",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 1.0
+          }
+        ]
+      },
+      "H_vs_Group_B_Standard4Stage": {
+        "m_tasks": 10,
+        "repeats_per_task": 3,
+        "total_trials": 30,
+        "mean_rate_a": 0.433333,
+        "mean_rate_b": 0.3,
+        "mean_diff": 0.133333,
+        "exact_sign_flip": {
+          "m_tasks": 10,
+          "nonzero_tasks": 7,
+          "observed_mean_diff": 0.133333,
+          "p_two_sided": 0.65625,
+          "p_one_sided_gt": 0.328125,
+          "min_achievable_two_sided_p": 0.015625,
+          "method": "exact_sign_flip_2^7"
+        },
+        "bca_95_ci": {
+          "low": -0.266667,
+          "high": 0.533333,
+          "percentile_low": -0.266667,
+          "percentile_high": 0.533333,
+          "z0": 0.0099,
+          "acceleration": -0.0089,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.18,
+          "magnitude": "small",
+          "m_tasks": 10
+        },
+        "task_level_counts": {
+          "win": 4,
+          "tie": 3,
+          "loss": 3,
+          "total": 10
+        },
+        "trial_level_counts": {
+          "a_only": 10,
+          "tie": 14,
+          "b_only": 6,
+          "total": 30
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -0.3333
+          },
+          {
+            "task_id": "sympy__sympy-23534",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -0.6667
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-22914",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 1.0
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "a_wins_out_of_repeats": 0,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -1.0
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-20801",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 1.0
+          }
+        ]
+      },
+      "H_vs_Group_B_Deep5Stage": {
+        "m_tasks": 10,
+        "repeats_per_task": 3,
+        "total_trials": 30,
+        "mean_rate_a": 0.433333,
+        "mean_rate_b": 0.3,
+        "mean_diff": 0.133333,
+        "exact_sign_flip": {
+          "m_tasks": 10,
+          "nonzero_tasks": 6,
+          "observed_mean_diff": 0.133333,
+          "p_two_sided": 0.65625,
+          "p_one_sided_gt": 0.328125,
+          "min_achievable_two_sided_p": 0.03125,
+          "method": "exact_sign_flip_2^6"
+        },
+        "bca_95_ci": {
+          "low": -0.266667,
+          "high": 0.466667,
+          "percentile_low": -0.233333,
+          "percentile_high": 0.5,
+          "z0": -0.0142,
+          "acceleration": -0.0213,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.18,
+          "magnitude": "small",
+          "m_tasks": 10
+        },
+        "task_level_counts": {
+          "win": 4,
+          "tie": 4,
+          "loss": 2,
+          "total": 10
+        },
+        "trial_level_counts": {
+          "a_only": 9,
+          "tie": 16,
+          "b_only": 5,
+          "total": 30
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-23534",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -0.6667
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "a_wins_out_of_repeats": 0,
+            "b_wins_out_of_repeats": 3,
+            "repeats": 3,
+            "mean_diff": -1.0
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 2,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 0.6667
+          },
+          {
+            "task_id": "sympy__sympy-20801",
+            "a_wins_out_of_repeats": 3,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 3,
+            "mean_diff": 1.0
+          }
+        ]
+      }
+    }
+  },
+  "exp9a_repro_tester": {
+    "m_tasks": 15,
+    "num_workflows": 4,
+    "pooled_clustered_across_4_workflows": {
+      "m_tasks": 15,
+      "repeats_per_task": 4,
+      "total_trials": 60,
+      "mean_rate_a": 0.583333,
+      "mean_rate_b": 0.466667,
+      "mean_diff": 0.116667,
+      "exact_sign_flip": {
+        "m_tasks": 15,
+        "nonzero_tasks": 8,
+        "observed_mean_diff": 0.116667,
+        "p_two_sided": 0.148438,
+        "p_one_sided_gt": 0.074219,
+        "min_achievable_two_sided_p": 0.007812,
+        "method": "exact_sign_flip_2^8"
+      },
+      "bca_95_ci": {
+        "low": 0.0,
+        "high": 0.25,
+        "percentile_low": 0.0,
+        "percentile_high": 0.233333,
+        "z0": 0.0114,
+        "acceleration": 0.0139,
+        "method": "bca"
+      },
+      "task_level_cliffs_delta": {
+        "delta": 0.146667,
+        "magnitude": "negligible",
+        "m_tasks": 15
+      },
+      "task_level_counts": {
+        "win": 6,
+        "tie": 7,
+        "loss": 2,
+        "total": 15
+      },
+      "trial_level_counts": {
+        "a_only": 11,
+        "tie": 45,
+        "b_only": 4,
+        "total": 60
+      },
+      "nonzero_tasks": [
+        {
+          "task_id": "sympy__sympy-24443",
+          "a_wins_out_of_repeats": 1,
+          "b_wins_out_of_repeats": 2,
+          "repeats": 4,
+          "mean_diff": -0.25
+        },
+        {
+          "task_id": "sympy__sympy-23413",
+          "a_wins_out_of_repeats": 1,
+          "b_wins_out_of_repeats": 0,
+          "repeats": 4,
+          "mean_diff": 0.25
+        },
+        {
+          "task_id": "sympy__sympy-23117",
+          "a_wins_out_of_repeats": 1,
+          "b_wins_out_of_repeats": 0,
+          "repeats": 4,
+          "mean_diff": 0.25
+        },
+        {
+          "task_id": "sympy__sympy-22840",
+          "a_wins_out_of_repeats": 2,
+          "b_wins_out_of_repeats": 0,
+          "repeats": 4,
+          "mean_diff": 0.5
+        },
+        {
+          "task_id": "sympy__sympy-21379",
+          "a_wins_out_of_repeats": 0,
+          "b_wins_out_of_repeats": 1,
+          "repeats": 4,
+          "mean_diff": -0.25
+        },
+        {
+          "task_id": "requests__requests-6628",
+          "a_wins_out_of_repeats": 3,
+          "b_wins_out_of_repeats": 1,
+          "repeats": 4,
+          "mean_diff": 0.5
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-8871",
+          "a_wins_out_of_repeats": 3,
+          "b_wins_out_of_repeats": 2,
+          "repeats": 4,
+          "mean_diff": 0.25
+        },
+        {
+          "task_id": "astropy__astropy-19106",
+          "a_wins_out_of_repeats": 4,
+          "b_wins_out_of_repeats": 2,
+          "repeats": 4,
+          "mean_diff": 0.5
+        }
+      ]
+    },
+    "per_workflow": {
+      "Group_B4_Standard4Stage": {
+        "m_tasks": 15,
+        "repeats_per_task": 1,
+        "total_trials": 15,
+        "mean_rate_a": 0.533333,
+        "mean_rate_b": 0.533333,
+        "mean_diff": 0.0,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 2,
+          "observed_mean_diff": 0.0,
+          "p_two_sided": 1.0,
+          "p_one_sided_gt": 0.75,
+          "min_achievable_two_sided_p": 0.5,
+          "method": "exact_sign_flip_2^2"
+        },
+        "bca_95_ci": {
+          "low": -0.2,
+          "high": 0.2,
+          "percentile_low": -0.2,
+          "percentile_high": 0.2,
+          "z0": -0.0033,
+          "acceleration": 0.0,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.0,
+          "magnitude": "negligible",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 1,
+          "tie": 13,
+          "loss": 1,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 1,
+          "tie": 13,
+          "b_only": 1,
+          "total": 15
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 0,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 1,
+            "mean_diff": -1.0
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 1,
+            "mean_diff": 1.0
+          }
+        ]
+      },
+      "Group_B5_Deep5Stage": {
+        "m_tasks": 15,
+        "repeats_per_task": 1,
+        "total_trials": 15,
+        "mean_rate_a": 0.6,
+        "mean_rate_b": 0.333333,
+        "mean_diff": 0.266667,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 4,
+          "observed_mean_diff": 0.266667,
+          "p_two_sided": 0.125,
+          "p_one_sided_gt": 0.0625,
+          "min_achievable_two_sided_p": 0.125,
+          "method": "exact_sign_flip_2^4"
+        },
+        "bca_95_ci": {
+          "low": 0.066667,
+          "high": 0.533333,
+          "percentile_low": 0.066667,
+          "percentile_high": 0.466667,
+          "z0": 0.0429,
+          "acceleration": 0.0454,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.266667,
+          "magnitude": "small",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 4,
+          "tie": 11,
+          "loss": 0,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 4,
+          "tie": 11,
+          "b_only": 0,
+          "total": 15
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 1,
+            "mean_diff": 1.0
+          },
+          {
+            "task_id": "requests__requests-6628",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 1,
+            "mean_diff": 1.0
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-8871",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 1,
+            "mean_diff": 1.0
+          },
+          {
+            "task_id": "astropy__astropy-19106",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 1,
+            "mean_diff": 1.0
+          }
+        ]
+      },
+      "Flagship_Max_3Stage": {
+        "m_tasks": 15,
+        "repeats_per_task": 1,
+        "total_trials": 15,
+        "mean_rate_a": 0.466667,
+        "mean_rate_b": 0.533333,
+        "mean_diff": -0.066667,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 1,
+          "observed_mean_diff": -0.066667,
+          "p_two_sided": 1.0,
+          "p_one_sided_gt": 1.0,
+          "min_achievable_two_sided_p": 1.0,
+          "method": "exact_sign_flip_2^1"
+        },
+        "bca_95_ci": {
+          "low": -0.333333,
+          "high": 0.0,
+          "percentile_low": -0.2,
+          "percentile_high": 0.0,
+          "z0": -0.1206,
+          "acceleration": -0.1495,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": -0.066667,
+          "magnitude": "negligible",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 0,
+          "tie": 14,
+          "loss": 1,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 0,
+          "tie": 14,
+          "b_only": 1,
+          "total": 15
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sqlfluff__sqlfluff-8871",
+            "a_wins_out_of_repeats": 0,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 1,
+            "mean_diff": -1.0
+          }
+        ]
+      },
+      "Group_H_EvolvedTester": {
+        "m_tasks": 15,
+        "repeats_per_task": 1,
+        "total_trials": 15,
+        "mean_rate_a": 0.733333,
+        "mean_rate_b": 0.466667,
+        "mean_diff": 0.266667,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 8,
+          "observed_mean_diff": 0.266667,
+          "p_two_sided": 0.289062,
+          "p_one_sided_gt": 0.144531,
+          "min_achievable_two_sided_p": 0.007812,
+          "method": "exact_sign_flip_2^8"
+        },
+        "bca_95_ci": {
+          "low": -0.133333,
+          "high": 0.6,
+          "percentile_low": -0.066667,
+          "percentile_high": 0.6,
+          "z0": -0.0254,
+          "acceleration": -0.0167,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.266667,
+          "magnitude": "small",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 6,
+          "tie": 7,
+          "loss": 2,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 6,
+          "tie": 7,
+          "b_only": 2,
+          "total": 15
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 0,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 1,
+            "mean_diff": -1.0
+          },
+          {
+            "task_id": "sympy__sympy-23413",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 1,
+            "mean_diff": 1.0
+          },
+          {
+            "task_id": "sympy__sympy-23117",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 1,
+            "mean_diff": 1.0
+          },
+          {
+            "task_id": "sympy__sympy-22840",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 1,
+            "mean_diff": 1.0
+          },
+          {
+            "task_id": "sympy__sympy-21379",
+            "a_wins_out_of_repeats": 0,
+            "b_wins_out_of_repeats": 1,
+            "repeats": 1,
+            "mean_diff": -1.0
+          },
+          {
+            "task_id": "requests__requests-6628",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 1,
+            "mean_diff": 1.0
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-8871",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 1,
+            "mean_diff": 1.0
+          },
+          {
+            "task_id": "astropy__astropy-19106",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 1,
+            "mean_diff": 1.0
+          }
+        ]
+      }
+    }
+  },
+  "exp9c_reposearch_v2": {
+    "m_tasks": 15,
+    "v2_pairwise": {
+      "H_vs_Group_A_SingleAgent_KeywordGrep": {
+        "m_tasks": 15,
+        "repeats_per_task": 1,
+        "total_trials": 15,
+        "mean_rate_a": 0.466667,
+        "mean_rate_b": 0.2,
+        "mean_diff": 0.266667,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 4,
+          "observed_mean_diff": 0.266667,
+          "p_two_sided": 0.125,
+          "p_one_sided_gt": 0.0625,
+          "min_achievable_two_sided_p": 0.125,
+          "method": "exact_sign_flip_2^4"
+        },
+        "bca_95_ci": {
+          "low": 0.066667,
+          "high": 0.533333,
+          "percentile_low": 0.066667,
+          "percentile_high": 0.466667,
+          "z0": 0.0542,
+          "acceleration": 0.0454,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.266667,
+          "magnitude": "small",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 4,
+          "tie": 11,
+          "loss": 0,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 4,
+          "tie": 11,
+          "b_only": 0,
+          "total": 15
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 1,
+            "mean_diff": 1.0
+          },
+          {
+            "task_id": "sympy__sympy-22914",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 1,
+            "mean_diff": 1.0
+          },
+          {
+            "task_id": "requests__requests-7309",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 1,
+            "mean_diff": 1.0
+          },
+          {
+            "task_id": "astropy__astropy-19106",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 1,
+            "mean_diff": 1.0
+          }
+        ]
+      },
+      "H_vs_Group_B2_Minimal2Stage_ReAct": {
+        "m_tasks": 15,
+        "repeats_per_task": 1,
+        "total_trials": 15,
+        "mean_rate_a": 0.466667,
+        "mean_rate_b": 0.4,
+        "mean_diff": 0.066667,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 1,
+          "observed_mean_diff": 0.066667,
+          "p_two_sided": 1.0,
+          "p_one_sided_gt": 0.5,
+          "min_achievable_two_sided_p": 1.0,
+          "method": "exact_sign_flip_2^1"
+        },
+        "bca_95_ci": {
+          "low": 0.0,
+          "high": 0.333333,
+          "percentile_low": 0.0,
+          "percentile_high": 0.2,
+          "z0": 0.1241,
+          "acceleration": 0.1495,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.066667,
+          "magnitude": "negligible",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 1,
+          "tie": 14,
+          "loss": 0,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 1,
+          "tie": 14,
+          "b_only": 0,
+          "total": 15
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 1,
+            "mean_diff": 1.0
+          }
+        ]
+      },
+      "H_vs_Group_D_AttrEvo_ReAct": {
+        "m_tasks": 15,
+        "repeats_per_task": 1,
+        "total_trials": 15,
+        "mean_rate_a": 0.466667,
+        "mean_rate_b": 0.333333,
+        "mean_diff": 0.133333,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 2,
+          "observed_mean_diff": 0.133333,
+          "p_two_sided": 0.5,
+          "p_one_sided_gt": 0.25,
+          "min_achievable_two_sided_p": 0.5,
+          "method": "exact_sign_flip_2^2"
+        },
+        "bca_95_ci": {
+          "low": 0.0,
+          "high": 0.4,
+          "percentile_low": 0.0,
+          "percentile_high": 0.333333,
+          "z0": 0.092,
+          "acceleration": 0.0928,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.133333,
+          "magnitude": "negligible",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 2,
+          "tie": 13,
+          "loss": 0,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 2,
+          "tie": 13,
+          "b_only": 0,
+          "total": 15
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 1,
+            "mean_diff": 1.0
+          },
+          {
+            "task_id": "sympy__sympy-22914",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 1,
+            "mean_diff": 1.0
+          }
+        ]
+      },
+      "H_vs_Group_H_EvolvedTester_ReAct_Repro": {
+        "m_tasks": 15,
+        "repeats_per_task": 1,
+        "total_trials": 15,
+        "mean_rate_a": 0.466667,
+        "mean_rate_b": 0.333333,
+        "mean_diff": 0.133333,
+        "exact_sign_flip": {
+          "m_tasks": 15,
+          "nonzero_tasks": 2,
+          "observed_mean_diff": 0.133333,
+          "p_two_sided": 0.5,
+          "p_one_sided_gt": 0.25,
+          "min_achievable_two_sided_p": 0.5,
+          "method": "exact_sign_flip_2^2"
+        },
+        "bca_95_ci": {
+          "low": 0.0,
+          "high": 0.4,
+          "percentile_low": 0.0,
+          "percentile_high": 0.333333,
+          "z0": 0.0751,
+          "acceleration": 0.0928,
+          "method": "bca"
+        },
+        "task_level_cliffs_delta": {
+          "delta": 0.133333,
+          "magnitude": "negligible",
+          "m_tasks": 15
+        },
+        "task_level_counts": {
+          "win": 2,
+          "tie": 13,
+          "loss": 0,
+          "total": 15
+        },
+        "trial_level_counts": {
+          "a_only": 2,
+          "tie": 13,
+          "b_only": 0,
+          "total": 15
+        },
+        "nonzero_tasks": [
+          {
+            "task_id": "sympy__sympy-24443",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 1,
+            "mean_diff": 1.0
+          },
+          {
+            "task_id": "requests__requests-6628",
+            "a_wins_out_of_repeats": 1,
+            "b_wins_out_of_repeats": 0,
+            "repeats": 1,
+            "mean_diff": 1.0
+          }
+        ]
+      }
+    },
+    "v2_vs_v1_clustered_across_4_groups": {
+      "m_tasks": 15,
+      "repeats_per_task": 4,
+      "total_trials": 60,
+      "mean_rate_a": 0.35,
+      "mean_rate_b": 0.266667,
+      "mean_diff": 0.083333,
+      "exact_sign_flip": {
+        "m_tasks": 15,
+        "nonzero_tasks": 5,
+        "observed_mean_diff": 0.083333,
+        "p_two_sided": 0.25,
+        "p_one_sided_gt": 0.125,
+        "min_achievable_two_sided_p": 0.0625,
+        "method": "exact_sign_flip_2^5"
+      },
+      "bca_95_ci": {
+        "low": 0.0,
+        "high": 0.2,
+        "percentile_low": -0.016667,
+        "percentile_high": 0.183333,
+        "z0": 0.0466,
+        "acceleration": 0.0416,
+        "method": "bca"
+      },
+      "task_level_cliffs_delta": {
+        "delta": 0.08,
+        "magnitude": "negligible",
+        "m_tasks": 15
+      },
+      "task_level_counts": {
+        "win": 4,
+        "tie": 10,
+        "loss": 1,
+        "total": 15
+      },
+      "trial_level_counts": {
+        "a_only": 6,
+        "tie": 53,
+        "b_only": 1,
+        "total": 60
+      },
+      "nonzero_tasks": [
+        {
+          "task_id": "sympy__sympy-24443",
+          "a_wins_out_of_repeats": 1,
+          "b_wins_out_of_repeats": 0,
+          "repeats": 4,
+          "mean_diff": 0.25
+        },
+        {
+          "task_id": "sympy__sympy-22914",
+          "a_wins_out_of_repeats": 2,
+          "b_wins_out_of_repeats": 1,
+          "repeats": 4,
+          "mean_diff": 0.25
+        },
+        {
+          "task_id": "sympy__sympy-22840",
+          "a_wins_out_of_repeats": 0,
+          "b_wins_out_of_repeats": 1,
+          "repeats": 4,
+          "mean_diff": -0.25
+        },
+        {
+          "task_id": "sympy__sympy-20801",
+          "a_wins_out_of_repeats": 4,
+          "b_wins_out_of_repeats": 2,
+          "repeats": 4,
+          "mean_diff": 0.5
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-8871",
+          "a_wins_out_of_repeats": 4,
+          "b_wins_out_of_repeats": 2,
+          "repeats": 4,
+          "mean_diff": 0.5
+        }
+      ]
+    }
+  }
+}
