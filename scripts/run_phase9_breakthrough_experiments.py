@@ -599,9 +599,10 @@ def run_exp9b_native35(
     pop_size: int = 6,
     generations: int = 3,
     smoke_test_size: int = 6,
+    reuse_existing_seeds: bool = False,
 ) -> dict[str, Any]:
     print(
-        f"\n========== [EXP 9B] 跨 4 仓库 35 道原生历史真题多种子大考 (seeds={list(seeds)}, pop={pop_size}, gen={generations}) ==========",
+        f"\n========== [EXP 9B] 跨 4 仓库 35 道原生历史真题多种子大考 (seeds={list(seeds)}, pop={pop_size}, gen={generations}, reuse={reuse_existing_seeds}) ==========",
         flush=True,
     )
     f2p = build_f2p_evaluator_with_native_35()
@@ -669,8 +670,35 @@ def run_exp9b_native35(
     evo_groups = ("C", "D", "G_rand", "H")
     by_group_runs: dict[str, list[dict[str, Any]]] = defaultdict(list)
 
+    existing_runs: dict[tuple[str, int], dict[str, Any]] = {}
+    if reuse_existing_seeds:
+        for src_p in (OUT_DIR / "exp9b_native35_summary.json", partial_path):
+            if not src_p.exists():
+                continue
+            try:
+                raw_prev = json.loads(src_p.read_text(encoding="utf-8"))
+                prev_evo = raw_prev.get("evolutionary_groups") or raw_prev.get("evo_runs") or {}
+                for g_k, g_val in prev_evo.items():
+                    runs_list = g_val.get("runs", []) if isinstance(g_val, dict) else (g_val if isinstance(g_val, list) else [])
+                    for rec in runs_list:
+                        if isinstance(rec, dict) and "seed" in rec:
+                            existing_runs.setdefault((str(g_k), int(rec["seed"])), rec)
+            except Exception:
+                pass
+
     for seed in seeds:
         for grp in evo_groups:
+            if reuse_existing_seeds and (grp, int(seed)) in existing_runs:
+                prev_rec = existing_runs[(grp, int(seed))]
+                by_group_runs[grp].append(prev_rec)
+                dep = prev_rec["deployed_holdout_15"]
+                print(
+                    f"    -> [REUSE ARCHIVED] Group {grp} seed={seed}: TrainHV={prev_rec['train_hv_usd']:.4f}, "
+                    f"Deployed Holdout={dep['resolved']}/15 ({dep['resolved_rate']*100:.1f}%) "
+                    f"@ ${dep['avg_cost_usd']:.5f}",
+                    flush=True,
+                )
+                continue
             niche_k = 2 if grp == "H" else 0
             cfg = EngineConfig.for_experiment_group(
                 grp,
@@ -904,8 +932,19 @@ def _load_best_workflow_from_9b_or_default(grp: str, fallback_wf: WorkflowConfig
     return fallback_wf
 
 
-def run_exp9c_reposearch() -> dict[str, Any]:
-    print("\n========== [EXP 9C] 突破 ③ 零先验全仓多跳检索 `repo_search` 同台盲测 (Unseen Native-Holdout-15) ==========", flush=True)
+def run_exp9c_reposearch(
+    *,
+    profile: str = "hetero_phase9_reposearch_v1",
+    include_evolved_tester: bool = False,
+    output_stem: str = "exp9c_reposearch",
+    compare_v1_path: Path | None = None,
+) -> dict[str, Any]:
+    tag = "9C v2 (AST Slicing)" if profile != "hetero_phase9_reposearch_v1" else "9C"
+    print(
+        f"\n========== [EXP {tag}] 突破 ③ 零先验全仓多跳检索 `repo_search` 同台盲测 "
+        f"(profile={profile}, Unseen Native-Holdout-15) ==========",
+        flush=True,
+    )
     f2p = build_f2p_evaluator_with_native_35()
     yaml_seeds = {s.workflow_id: s for s in load_seed_workflows(PROJECT_ROOT / "configs")}
     wf_single = build_single_agent_workflow()
@@ -923,7 +962,7 @@ def run_exp9c_reposearch() -> dict[str, Any]:
         ),
         cache_file=CACHE_FILE,
         telemetry_file=TELEMETRY_CACHE_FILE,
-        profile="hetero_phase9_reposearch_v1",
+        profile=profile,
     )
 
     holdout_ids = list(NATIVE_HIST_HOLDOUT_15_IDS)
@@ -933,16 +972,23 @@ def run_exp9c_reposearch() -> dict[str, Any]:
         "Group_D_AttrEvo_ReAct": wf_d_best,
         "Group_H_FullBugFixMAS_ReAct_Repro": wf_h_best,
     }
+    if include_evolved_tester:
+        evo_tester_wf = _load_evolved_tester_workflow()
+        if evo_tester_wf is not None:
+            contenders["Group_H_EvolvedTester_ReAct_Repro"] = evo_tester_wf
 
     t0 = time.time()
-    partial_path = OUT_DIR / "exp9c_partial.json"
+    partial_path = OUT_DIR / f"{output_stem}_partial.json"
     results_by_group: dict[str, Any] = {}
     outcome_vecs: dict[str, list[bool]] = {}
 
     for label, wf in contenders.items():
-        print(f"  [9C Blind Search] 评测 {label} ({wf.workflow_id}) on 15 zero-prior tasks ...", flush=True)
+        print(f"  [{tag} Blind Search] 评测 {label} ({wf.workflow_id}) on 15 zero-prior tasks ...", flush=True)
         rs = ev_search.evaluate(wf, holdout_ids)
         usd_sum = summarize_usd_and_repo_breakdown(wf, rs, f2p)
+        empty_patch_cnt = sum(
+            1 for row in usd_sum["per_task"] if "empty_patch" in (row.get("evidence") or [])
+        )
 
         top1_hits = 0
         top2_hits = 0
@@ -973,6 +1019,7 @@ def run_exp9c_reposearch() -> dict[str, Any]:
             "top1_file_hit_rate": round(top1_hits / n, 4),
             "top2_file_hit_count": top2_hits,
             "top2_file_hit_rate": round(top2_hits / n, 4),
+            "empty_patch_count": empty_patch_cnt,
             **usd_sum,
             "localization_per_task": loc_rows,
         }
@@ -980,41 +1027,90 @@ def run_exp9c_reposearch() -> dict[str, Any]:
         print(
             f"    -> {label}: Top1={top1_hits}/15 ({top1_hits/n*100:.1f}%), "
             f"Top2={top2_hits}/15 ({top2_hits/n*100:.1f}%), "
-            f"Resolved={usd_sum['resolved']}/15 ({usd_sum['resolved_rate']*100:.1f}%) "
-            f"@ ${usd_sum['avg_cost_usd']:.5f}",
+            f"Resolved={usd_sum['resolved']}/15 ({usd_sum['resolved_rate']*100:.1f}%), "
+            f"EmptyPatch={empty_patch_cnt} @ ${usd_sum['avg_cost_usd']:.5f}",
             flush=True,
         )
 
-    h_key = "Group_H_FullBugFixMAS_ReAct_Repro"
+    h_key = (
+        "Group_H_EvolvedTester_ReAct_Repro"
+        if "Group_H_EvolvedTester_ReAct_Repro" in outcome_vecs
+        and results_by_group["Group_H_EvolvedTester_ReAct_Repro"]["resolved"]
+        > results_by_group["Group_H_FullBugFixMAS_ReAct_Repro"]["resolved"]
+        else "Group_H_FullBugFixMAS_ReAct_Repro"
+    )
     stats_9c = {
-        f"H_vs_{k}": mcnemar_exact_test(outcome_vecs[h_key], v)
+        f"{h_key}_vs_{k}": mcnemar_exact_test(outcome_vecs[h_key], v)
         for k, v in outcome_vecs.items()
         if k != h_key
     }
+
+    v2_vs_v1_comparison: dict[str, Any] = {}
+    if compare_v1_path is not None and compare_v1_path.exists():
+        try:
+            v1_raw = json.loads(compare_v1_path.read_text(encoding="utf-8"))
+            v1_groups = v1_raw.get("groups", {}) if isinstance(v1_raw, dict) else {}
+            pooled_v1: list[bool] = []
+            pooled_v2: list[bool] = []
+            for grp_k, v2_g in results_by_group.items():
+                if grp_k not in v1_groups:
+                    continue
+                v1_g = v1_groups[grp_k]
+                vec1 = [bool(r["resolved"]) for r in v1_g.get("per_task", [])]
+                vec2 = [bool(r["resolved"]) for r in v2_g.get("per_task", [])]
+                if len(vec1) == len(vec2) and vec1:
+                    pooled_v1.extend(vec1)
+                    pooled_v2.extend(vec2)
+                    v1_empty = sum(1 for r in v1_g.get("per_task", []) if "empty_patch" in (r.get("evidence") or []))
+                    v2_empty = int(v2_g.get("empty_patch_count", 0))
+                    v2_vs_v1_comparison[grp_k] = {
+                        "v1_resolved": v1_g.get("resolved", 0),
+                        "v2_resolved": v2_g.get("resolved", 0),
+                        "delta_rate_pp": round((v2_g.get("resolved_rate", 0.0) - v1_g.get("resolved_rate", 0.0)) * 100.0, 2),
+                        "v1_empty_patch": v1_empty,
+                        "v2_empty_patch": v2_empty,
+                        "v1_avg_cost_usd": v1_g.get("avg_cost_usd"),
+                        "v2_avg_cost_usd": v2_g.get("avg_cost_usd"),
+                        "mcnemar_v2_vs_v1": mcnemar_exact_test(vec2, vec1),
+                    }
+            if pooled_v1:
+                v2_vs_v1_comparison["pooled_4groups"] = {
+                    "n": len(pooled_v1),
+                    "v1_resolved": sum(pooled_v1),
+                    "v2_resolved": sum(pooled_v2),
+                    "v1_rate": round(sum(pooled_v1) / len(pooled_v1), 4),
+                    "v2_rate": round(sum(pooled_v2) / len(pooled_v2), 4),
+                    "delta_rate_pp": round((sum(pooled_v2) - sum(pooled_v1)) / len(pooled_v1) * 100.0, 2),
+                    "mcnemar_v2_vs_v1": mcnemar_exact_test(pooled_v2, pooled_v1),
+                }
+        except Exception as exc:
+            v2_vs_v1_comparison["error"] = str(exc)
+
     svg_fronts_9c = {
         k: [Individual(k, ObjectiveVector(v["resolved_rate"], v["avg_cost_micro_usd"]))]
         for k, v in results_by_group.items()
     }
     svg_path = render_pareto_front_svg(
         svg_fronts_9c,
-        OUT_DIR / "exp9c_reposearch_pareto.svg",
-        title="Exp 9C: Zero-Prior Repo-Search Blind Benchmark (Unseen Native-Holdout-15, micro-USD)",
+        OUT_DIR / f"{output_stem}_pareto.svg",
+        title=f"Exp {tag}: Zero-Prior Repo-Search Blind Benchmark (Unseen Native-Holdout-15, micro-USD)",
     )
 
     summary = {
-        "experiment": "9C_zero_prior_repo_search_benchmark",
+        "experiment": f"{output_stem}_zero_prior_benchmark",
         "benchmark": "NATIVE_HIST_HOLDOUT_15_IDS",
         "localization_mode": "repo_search",
-        "cache_profile": "hetero_phase9_reposearch_v1",
+        "cache_profile": profile,
         "cache_stats": {"hits": ev_search.hits, "misses": ev_search.misses},
         "groups": results_by_group,
         "mcnemar_tests": stats_9c,
+        "v2_vs_v1_ablation": v2_vs_v1_comparison,
         "svg_path": str(svg_path),
         "elapsed_sec": round(time.time() - t0, 2),
     }
-    out_path = OUT_DIR / "exp9c_reposearch_summary.json"
+    out_path = OUT_DIR / f"{output_stem}_summary.json"
     _atomic_write_json(out_path, summary)
-    print(f"[EXP 9C DONE] saved {out_path}", flush=True)
+    print(f"[EXP {tag} DONE] saved {out_path}", flush=True)
     return summary
 
 
@@ -1022,13 +1118,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="BugFixMAS Phase 9 Breakthrough Experiments Driver")
     parser.add_argument(
         "--step",
-        choices=["smoke_native15", "exp9a_repro", "exp9b_native35", "exp9c_reposearch", "all_online"],
+        choices=["smoke_native15", "exp9a_repro", "exp9b_native35", "exp9c_reposearch", "exp9c_reposearch_v2", "all_online"],
         required=True,
     )
     parser.add_argument("--seeds", type=int, nargs="+", default=[42, 100])
     parser.add_argument("--pop-size", type=int, default=6)
     parser.add_argument("--generations", type=int, default=3)
     parser.add_argument("--smoke-test-size", type=int, default=6)
+    parser.add_argument("--reuse-existing-seeds", action="store_true")
     args = parser.parse_args()
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -1042,9 +1139,17 @@ def main() -> None:
             pop_size=args.pop_size,
             generations=args.generations,
             smoke_test_size=args.smoke_test_size,
+            reuse_existing_seeds=args.reuse_existing_seeds,
         )
     elif args.step == "exp9c_reposearch":
         run_exp9c_reposearch()
+    elif args.step == "exp9c_reposearch_v2":
+        run_exp9c_reposearch(
+            profile="hetero_phase9_reposearch_v2",
+            include_evolved_tester=True,
+            output_stem="exp9c_reposearch_v2",
+            compare_v1_path=OUT_DIR / "exp9c_reposearch_summary.json",
+        )
     elif args.step == "all_online":
         run_exp9a_repro()
         run_exp9b_native35(

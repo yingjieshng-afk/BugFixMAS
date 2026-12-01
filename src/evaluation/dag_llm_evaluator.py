@@ -19,7 +19,10 @@ from src.dataset.f2p_patch_evaluator import F2PPatchEvaluator
 from src.evaluation.repo_search_tools import (
     RepoSearchError,
     execute_tool_call,
+    extract_ast_enclosing_spans,
     extract_issue_keywords,
+    extract_line_hints_from_observations,
+    extract_symbol_hints_from_text,
     hidden_test_names_from_patch,
     is_test_path,
     keyword_seed_snippets,
@@ -513,15 +516,29 @@ def _build_repo_search_context(
     loc_report: str = "",
     problem_statement: str = "",
     max_files: int = 2,
+    search_observations: Sequence[str] = (),
+    inspected_spans: dict[str, list[tuple[int, int]]] | None = None,
 ) -> str:
-    """仅基于 repo_search 锁定的候选文件构造带行号代码窗口（绝不读取 spec.target_relpath / anchor_hint）。"""
+    """仅基于 repo_search 锁定的候选文件与观测构造 AST 函数级精准切片（绝不读取 spec.target_relpath / anchor_hint）。"""
     sections: list[str] = []
-    kws = extract_issue_keywords(problem_statement, max_terms=6)
-    line_hint: int | None = None
+    loc_syms = extract_symbol_hints_from_text(loc_report, max_terms=8)
+    issue_kws = extract_issue_keywords(problem_statement, max_terms=6)
+    symbol_hints: list[str] = []
+    for sym in (*loc_syms, *issue_kws):
+        if sym not in symbol_hints:
+            symbol_hints.append(sym)
+
+    loc_lines_generic: list[int] = []
     if loc_report:
-        m = _LINE_HINT_RE.search(loc_report)
-        if m:
-            line_hint = int(m.group(1))
+        for m in _LINE_HINT_RE.finditer(loc_report):
+            ln = int(m.group(1))
+            if ln not in loc_lines_generic:
+                loc_lines_generic.append(ln)
+        for m in re.finditer(r"\blines?\s+(\d+)(?:\s*[-–]\s*(\d+))?", loc_report, flags=re.IGNORECASE):
+            ln1 = int(m.group(1))
+            if ln1 not in loc_lines_generic:
+                loc_lines_generic.append(ln1)
+
     for idx, rel in enumerate(list(candidate_files)[:max_files]):
         try:
             fp = safe_repo_path(wt_dir, rel, must_exist=True)
@@ -532,33 +549,34 @@ def _build_repo_search_context(
         lines = fp.read_text(encoding="utf-8", errors="ignore").splitlines()
         if not lines:
             continue
-        center = 0
-        m_file_ln = re.search(rf"{re.escape(rel)}\s*:\s*(\d+)", loc_report or "")
-        if m_file_ln and 1 <= int(m_file_ln.group(1)) <= len(lines):
-            center = int(m_file_ln.group(1)) - 1
-        elif idx == 0 and line_hint is not None and 1 <= line_hint <= len(lines):
-            center = line_hint - 1
-        else:
-            matched = False
-            for kw in kws:
-                for i, ln in enumerate(lines):
-                    if ln.lstrip().startswith((f"def {kw}", f"class {kw}")):
-                        center = i
-                        matched = True
-                        break
-                if matched:
-                    break
-            if not matched:
-                for kw in kws:
-                    for i, ln in enumerate(lines):
-                        if kw in ln:
-                            center = i
-                            matched = True
-                            break
-                    if matched:
-                        break
-        snippet, s_ln, e_ln = _slice_lines(lines, center, radius)
-        sections.append(f"=== FILE: {rel} (lines {s_ln}-{e_ln}) ===\n{snippet}")
+
+        target_lines: list[int] = []
+        for m_fl in re.finditer(rf"{re.escape(rel)}\s*:\s*(\d+)", loc_report or ""):
+            ln = int(m_fl.group(1))
+            if 1 <= ln <= len(lines) and ln not in target_lines:
+                target_lines.append(ln)
+        if idx == 0:
+            for ln in loc_lines_generic:
+                if 1 <= ln <= len(lines) and ln not in target_lines:
+                    target_lines.append(ln)
+        for ln in extract_line_hints_from_observations(search_observations, rel):
+            if 1 <= ln <= len(lines) and ln not in target_lines:
+                target_lines.append(ln)
+
+        file_inspected = list((inspected_spans or {}).get(rel, ()))
+        spans = extract_ast_enclosing_spans(
+            wt_dir,
+            rel,
+            target_lines=target_lines,
+            symbol_hints=symbol_hints,
+            inspected_spans=file_inspected,
+            max_total_lines=(185 if idx == 0 else 95),
+            max_func_lines=130,
+            fallback_radius=max(35, radius),
+        )
+        for s_ln, e_ln, lbl in spans:
+            body = "\n".join(f"{i}: {lines[i - 1]}" for i in range(s_ln, min(e_ln, len(lines)) + 1))
+            sections.append(f"=== FILE: {rel} (lines {s_ln}-{e_ln}, {lbl}) ===\n{body}")
     return "\n\n".join(sections)
 
 
@@ -598,9 +616,14 @@ def _apply_multi_edit_blocks(
 
     wt_resolved = wt_dir.resolve()
     applied_modes: list[str] = []
-    for hint_file, raw_old, raw_new in parsed_blocks:
-        old = _strip_numbered_block(raw_old.strip("\n"))
-        new = _strip_numbered_block(raw_new.strip("\n"))
+    effective_blocks = [
+        (hf, _strip_numbered_block(ro.strip("\n")), _strip_numbered_block(rn.strip("\n")))
+        for hf, ro, rn in parsed_blocks
+    ]
+    non_noop_blocks = [(hf, o, n) for hf, o, n in effective_blocks if o != n]
+    if not non_noop_blocks:
+        return False, "empty_delta_diff"
+    for hint_file, old, new in non_noop_blocks:
 
         candidate_rels: list[str] = []
         if hint_file:
@@ -1194,6 +1217,7 @@ class MultiAgentDAGEvaluator:
             search_seed_ctx = ""
             search_observations: list[str] = []
             inspected_files: list[str] = []
+            inspected_spans: dict[str, list[tuple[int, int]]] = defaultdict(list)
             tool_call_log: list[str] = []
             if zero_oracle and not has_loc_stage:
                 # 无专门定位子图（如 Group A 单智能体）时提供一次关键词 git grep Top-3 片段
@@ -1285,7 +1309,8 @@ class MultiAgentDAGEvaluator:
                                     + '  TOOL: outline_python_file("relative/path.py")\n'
                                     + '  TOOL: read_file_span("relative/path.py", start_line, end_line)\n'
                                     + "When ready (or on step 3), output `FINAL_LOCALIZATION:` with up to 2 "
-                                    + "`CANDIDATE_FILE: <relative_path>`, `LINE: <exact line number>`, and root-cause summary."
+                                    + "`CANDIDATE_FILE: <relative_path>`, `SYMBOL: <function_or_method_name>`, "
+                                    + "`LINE: <exact line number>`, and root-cause summary."
                                 )
                                 content, in_t, out_t = self._call_client(
                                     client, prompt, spec.task_id, wf.workflow_id, node, step_rem
@@ -1310,8 +1335,16 @@ class MultiAgentDAGEvaluator:
                                             try:
                                                 fp = safe_repo_path(wt_dir, str(t_args[0]), must_exist=True)
                                                 rel_ok = fp.relative_to(wt_dir.resolve()).as_posix()
-                                                if fp.is_file() and not is_test_path(rel_ok) and rel_ok not in inspected_files:
-                                                    inspected_files.append(rel_ok)
+                                                if fp.is_file() and not is_test_path(rel_ok):
+                                                    if rel_ok not in inspected_files:
+                                                        inspected_files.append(rel_ok)
+                                                    if t_name == "read_file_span" and len(t_args) >= 3:
+                                                        try:
+                                                            sp = (int(t_args[1]), int(t_args[2]))
+                                                            if sp not in inspected_spans[rel_ok]:
+                                                                inspected_spans[rel_ok].append(sp)
+                                                        except (TypeError, ValueError):
+                                                            pass
                                             except RepoSearchError:
                                                 pass
                                 if not calls or "FINAL_LOCALIZATION" in content.upper() or react_step == 2:
@@ -1382,12 +1415,16 @@ class MultiAgentDAGEvaluator:
                                     loc_report=loc_report,
                                     problem_statement=prob,
                                     max_files=2,
+                                    search_observations=search_observations,
+                                    inspected_spans=inspected_spans,
                                 )
                             else:
                                 code_ctx = search_seed_ctx
                             block_fmt = (
-                                "Return ONLY edit block(s) with explicit relative file path (NO markdown fences, NO prose, NO line numbers):\n"
-                                "<<<FILE: <relative_path>\n<<<OLD\n<exact buggy lines>\n===\n<minimal fixed lines>\n>>>NEW"
+                                "Return ONLY concise edit block(s) with explicit relative file path (NO markdown fences, NO prose, NO line numbers).\n"
+                                "Keep each <<<OLD block short (3-15 exact contiguous lines copied verbatim from the retrieved code above — DO NOT copy whole long functions), "
+                                "and ensure >>>NEW strictly modifies the buggy lines (never emit identical OLD and NEW):\n"
+                                "<<<FILE: <relative_path>\n<<<OLD\n<3-15 exact buggy lines>\n===\n<minimal fixed lines>\n>>>NEW"
                             )
                             prompt = (
                                 f"Role ({nid}/{role}): {tpl[:500]}\n"
@@ -1442,7 +1479,19 @@ class MultiAgentDAGEvaluator:
                             patch_payload = {"diff_patch": ""}
                             self._publish_to_context_bus(context_bus, wf, nid, "candidate_patch", patch_payload)
                             self._validate_node_subgraph_ports(context_bus, wf, nid, "out", patch_payload)
-                            feedback_ctx = f"patch_apply:{apply_info}"
+                            if zero_oracle and "empty_delta_diff" in apply_info:
+                                feedback_ctx = (
+                                    f"patch_apply:{apply_info} — Your previous <<<OLD and >>>NEW blocks were IDENTICAL "
+                                    "(0 lines changed). You MUST actually fix the buggy logic so >>>NEW differs from <<<OLD, "
+                                    "keeping <<<OLD concise (3-15 exact lines)."
+                                )
+                            elif zero_oracle and "block_failed" in apply_info:
+                                feedback_ctx = (
+                                    f"patch_apply:{apply_info} — Your <<<OLD block did not match the file verbatim or was truncated. "
+                                    "Copy only 3-12 exact contiguous lines directly from the retrieved code above (without line numbers)."
+                                )
+                            else:
+                                feedback_ctx = f"patch_apply:{apply_info}"
                             route_target = getattr(policy, "route_on_compile_fail", "repair") or "repair"
                             round_applied = False
                             break
@@ -1556,6 +1605,8 @@ class MultiAgentDAGEvaluator:
                                             loc_report=loc_report,
                                             problem_statement=prob,
                                             max_files=2,
+                                            search_observations=search_observations,
+                                            inspected_spans=inspected_spans,
                                         )
                                         if has_loc_stage
                                         else search_seed_ctx

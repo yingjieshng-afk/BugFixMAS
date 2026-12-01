@@ -1,26 +1,26 @@
-# BugFixMAS 第九阶段（Phase 9）四大技术突破全景实验报告
+# BugFixMAS 第九阶段（Phase 9）四大技术突破与深度优化全景实验报告（3 种子 + AST 切片最终版）
 
-- **收官时间**：2026-11-30 22:30 (+08:00)
-- **执行账号**：`[账号B]`（代码分支：`dev-eval`，`src/interfaces/schema.py` **零改动**，全量回归单元测试 **`70/70` 全绿**）
+- **最终收官时间**：2026-12-01 15:15 (+08:00)
+- **执行账号**：`[账号B]`（代码分支：`dev-eval`，`src/interfaces/schema.py` **零改动**，全量回归单元测试 **`71/71` 全绿**）
 - **评测缓存与数据完整性**：
-  - `outputs/phase5_eval_cache.json` 共 **7,313** 条单题评测记录；
+  - `outputs/phase5_eval_cache.json` 共 **8,308** 条单题评测记录；
   - 历史基线 Profile 100% 完好无损（`hetero_v1`: 503 + `hetero_hist_v2`: 2,364 + `hetero_scale64_v1`: 1,646 = **4,513** 条，零写入污染）；
-  - Phase 9 严格隔离 Profile 新增 **2,800** 条真实 LLM 闭环评测记录：`hetero_phase9_norepro_v1`（60）、`hetero_phase9_repro_v1`（2,680）、`hetero_phase9_reposearch_v1`（60）；
-  - 细粒度遥测缓存 `outputs/phase9_breakthroughs/phase9_telemetry_cache.json` 共 **1,079** 条记录。
+  - Phase 9 严格隔离 Profile 共 **3,795** 条真实 LLM 闭环评测记录：`hetero_phase9_norepro_v1`（60）、`hetero_phase9_repro_v1`（3,600）、`hetero_phase9_reposearch_v1`（60）、`hetero_phase9_reposearch_v2`（75）；
+  - 细粒度遥测缓存 `outputs/phase9_breakthroughs/phase9_telemetry_cache.json` 共 **1,648** 条记录。
 
 ---
 
-## 一、Phase I 四大结构性突破离线工程验收（100% 完成，0 API）
+## 一、Phase I 四大结构性突破 + `repo_search` v2 工程验收（100% 完成，0 API）
 
 | 突破模块 | 核心改动与验收结果 |
 | :--- | :--- |
 | **I-1 契约收口与 B-7 清理** | 清除历史题库写死 Python 解释器路径并补齐 `_resolve_worktree_python` 存在性回退；启用 `strict_single_writer=True` 阻断 `reviewer` 直接改写工作区并转 `REJECT` 回流 `repair`；实装 `context_bus[data_key]` 与 `SubgraphPortSpec.required_fields` 端口契约校验。 |
 | **I-2 零泄漏复现测试合成（`repro_tester`）** | 在完全不可见隐藏 `test_patch` 条件下基于公开 Issue 描述与原始 Buggy 源码合成 `_bugfixmas_repro.py`，先在未打补丁原始快照上通过防幻觉门禁，再对候选补丁执行 `py_compile -> repro_script -> module_pytest` 双门禁拦截重试，并在 `finally` 中强制清理临时脚本杜绝 `git diff` 污染。 |
 | **I-3 原生 USD 成本轴 + 分层 Niche 专才档案** | 在 `EngineConfig` 实装 `cost_metric="usd"`（以 `micro-USD` 参与 NSGA-II / Hypervolume / 拥挤度）与 `ParetoArchive(niche_slots=2)` 高难子集专才保底，并使 `LearnedWorkflowSelector` 原生对齐 `micro-USD` 后验成本估计。 |
-| **I-4 零先验全仓多跳检索（`repo_search`）** | 构建纯标准库 + `git grep` + Python `ast` 只读沙箱检索工具链（`list_repo_files` / `search_code` / `outline_python_file` / `read_file_span`）+ 隐藏测试拒绝名单 + 3 轮 ReAct 检索定位（无定位节点时退化为单次关键词 grep 公平对照）。 |
+| **I-4 零先验全仓多跳检索（`repo_search` v1 → v2 AST 精准切片）** | v1 构建纯标准库 + `git grep` + `ast` 只读沙箱检索工具链 + 隐藏测试拒绝名单 + 3 轮 ReAct 定位；**v2 优化版**进一步引入 `extract_ast_enclosing_spans` / `extract_symbol_hints_from_text` / `extract_line_hints_from_observations`，将 `localizer` 真实 `read_file_span` / `search_code` 观测与 `SYMBOL:` 锚定至完整 AST 函数体切片直传 `repair`，并增加多块无变更子块跳过与防空改写/防截断重试护栏。 |
 | **I-5 跨 4 仓库 35 道 100% 原生历史真题库** | 加深拉取并挖掘 `requests`(+5)、`sqlfluff`(+5)、`astropy`(+5) 共 15 道真实历史 PR 修复真题，确定性黄金补丁门禁 **`15/15`（100%）通过**（`native_hist_15_smoke_report.json`），与 20 道 SymPy 官方历史真题组成严格零交集 `NATIVE_HIST_TRAIN_20_IDS` / `NATIVE_HIST_HOLDOUT_15_IDS`。 |
 
-全量回归验证：`pytest -q tests/` → **`70 passed in 11.45s`**，`git diff origin/dev-eval -- src/interfaces/schema.py` 为空。
+全量回归验证：`pytest -q tests/` → **`71 passed`**，`git diff origin/dev-eval -- src/interfaces/schema.py` 为空。
 
 ---
 
@@ -42,59 +42,62 @@
 
 ---
 
-## 三、Exp 9B：跨 4 仓库 35 道 100% 原生历史真题多种子进化与闭卷大考
+## 三、Exp 9B：跨 4 仓库 35 道 100% 原生历史真题三独立种子进化与闭卷大考（`seeds = 42, 100, 2025`, `N = 45`）
 
-配置：`NATIVE_HIST_TRAIN_20_IDS`（20 题进化）→ `NATIVE_HIST_HOLDOUT_15_IDS`（15 题严格闭卷盲测），`seeds=[42, 100]`，`pop=6, gen=3, smoke_test_size=6`，全程开启 `cost_metric="usd"`（micro-USD）、`strict_single_writer=True`、`enable_repro_test=True`。
+配置：`NATIVE_HIST_TRAIN_20_IDS`（20 题进化）→ `NATIVE_HIST_HOLDOUT_15_IDS`（15 题严格闭卷盲测），**3 粒独立随机种子 `seeds=[42, 100, 2025]`**，`pop=6, gen=3, smoke_test_size=6`，全程开启 `cost_metric="usd"`（micro-USD）、`strict_single_writer=True`、`enable_repro_test=True`。
 
-### 3.1 静态基线与四组进化方法闭卷表现汇总（Unseen Native-Holdout-15）
+### 3.1 静态基线与四组进化方法闭卷表现汇总（Unseen Native-Holdout-15，3 种子 Mean ± Std）
 
-| 方法 / 实验组 | 训练期 `TrainHV (USD)` | Holdout-15 主部署修复率 | `StaticBest` 修复率 | `LearnedAdp/High v2` | 平均单题成本 (USD) | 跨三仓 (`req/sql/ast`) | SymPy (10 题) |
+| 方法 / 实验组 | 训练期 `TrainHV (USD)` | Holdout-15 主部署修复率 | `StaticBest` | `LearnedAdp / High v2` | 平均单题成本 (USD) | 跨三仓 (`req/sql/ast`, 5 题) | SymPy (10 题) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `Group_A_SingleAgent`（静态单流） | — | 7/15 (46.7%) | 46.7% | — | $0.00019 | 3/5 (60.0%) | 4/10 (40.0%) |
 | `Group_B2_Minimal2Stage`（静态 2 阶段） | — | 7/15 (46.7%) | 46.7% | — | $0.00142 | 3/5 (60.0%) | 4/10 (40.0%) |
 | `Group_B4_Standard4Stage`（静态 4 阶段） | — | 8/15 (53.3%) | 53.3% | — | $0.00262 | 4/5 (80.0%) | 4/10 (40.0%) |
 | `Group_B5_Deep5Stage`（静态 5 阶段） | — | 9/15 (60.0%) | 60.0% | — | $0.00419 | 5/5 (100%) | 4/10 (40.0%) |
-| `Group D`（属性交叉 + Heuristic v1） | `0.6616 ± 0.0306` | **40.0% ± 0.0%** (6/15, 6/15) | 53.3% ± 18.9% | 56.7% / 50.0% | $0.00034 | 3/5, 3/5 | 3/10, 3/10 |
-| `Group G_rand`（子图 + 随机变异 + Heuristic v1） | `0.6888 ± 0.0692` | **53.3% ± 9.4%** (7/15, 9/15) | 56.7% ± 14.1% | 60.0% / 60.0% | $0.00033 | 3/5, 5/5 | 4/10, 4/10 |
-| `Group C`（标量 USD + 子图 + 反馈变异） | `0.7121 ± 0.0342` | **73.3% ± 0.0%** (11/15, 11/15) | 66.7% ± 9.4% | 73.3% / 73.3% | $0.00056 | 5/5, 5/5 | 6/10, 6/10 |
-| **`Group H`（完整版：USD + 子图 + 反馈 + Niche + Learned v2）** | **`0.7093 ± 0.0300`** | **`66.7% ± 9.4%`** (11/15, 9/15) | **66.7% ± 9.4%** | **66.7% / 66.7%** | **$0.00104** | **5/5, 5/5 (100%)** | **6/10, 4/10** |
+| `Group D`（属性交叉 + Heuristic v1） | `0.6866 ± 0.0485` | **42.2% ± 3.9%** (6, 6, 7 / 15) | 60.0% | 62.2% / 57.8% | $0.00029 | 3/5, 3/5, 3/5 | 3, 3, 4 / 10 |
+| `Group G_rand`（子图 + 随机变异 + Heuristic v1） | `0.6882 ± 0.0490` | **51.1% ± 7.7%** (7, 9, 7 / 15) | 55.6% | 57.8% / 57.8% | $0.00029 | 3/5, 5/5, 3/5 | 4, 4, 4 / 10 |
+| `Group C`（标量 USD + 子图 + 反馈变异） | `0.7040 ± 0.0280` | **73.3% ± 0.0%** (11, 11, 11 / 15) | 68.9% | 73.3% / 73.3% | $0.00056 | 5/5, 5/5, 5/5 | 6, 6, 6 / 10 |
+| **`Group H`（完整版：USD + 子图 + 反馈 + Niche + Learned v2）** | **`0.7021 ± 0.0246`** | **`68.9% ± 7.7%`** (11, 9, 11 / 15) | **66.7%** | **68.9% / 68.9%** | **$0.00099** | **5/5, 5/5, 5/5 (100%)** | **6, 4, 6 / 10** |
 
-### 3.2 非参数统计显著性检验（两粒种子合并配对 $N=30$）
+### 3.2 非参数统计显著性检验（三粒种子合并配对 $N = 45$）
 
 | 对照配对 | `n11` | `n10` (`H` 独胜) | `n01` (对手独胜) | `n00` | 精确 McNemar $p$ | Cliff's $\delta$（按种子率） |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`Group H` vs `Group D`** | 12 | **8** | **0** | 10 | **`0.007812`** (`**`) | **`+1.000` (Large)** |
-| `Group H` vs `Group G_rand` | 15 | 5 | 1 | 9 | `0.21875` | `+0.750` (Large) |
-| `Group H` vs `Group_A_SingleAgent` | 13 | 7 | 1 | 9 | `0.07031` | — |
-| `Group H` vs `Group_B2_Minimal2Stage` | 13 | 7 | 1 | 9 | `0.07031` | — |
-| `Group H` vs `Group_B4_Standard4Stage` | 15 | 5 | 1 | 9 | `0.21875` | — |
-| `Group H` vs `Group_B5_Deep5Stage` | 17 | 3 | 1 | 9 | `0.62500` | — |
-| `Group H` vs `Group C` | 18 | 2 | 4 | 6 | `0.68750` | `-0.500` |
+| **`Group H` vs `Group D`** | 19 | **12** | **0** | 14 | **`0.000488`** (`***`) | **`+1.000` (Large)** |
+| **`Group H` vs `Group G_rand`** | 22 | **9** | **1** | 13 | **`0.021484`** (`*`) | **`+0.889` (Large)** |
+| **`Group H` vs `Group_A_SingleAgent`** | 20 | **11** | **1** | 13 | **`0.006348`** (`**`) | — |
+| **`Group H` vs `Group_B2_Minimal2Stage`** | 20 | **11** | **1** | 13 | **`0.006348`** (`**`) | — |
+| **`Group H` vs `Group_B4_Standard4Stage`** | 23 | **8** | **1** | 13 | **`0.039062`** (`*`) | — |
+| `Group H` vs `Group_B5_Deep5Stage` | 26 | **5** | **1** | 13 | `0.218750` | — |
+| `Group H` vs `Group C` | 28 | 3 | 5 | 9 | `0.726562` | `-0.333` (Medium) |
 
-### 3.3 深度机理与诚实负面发现分析
-1. **彻底扭转第 7 步遗留问题，`Group H` 统计显著击败 `Group D`（$p = 0.0078$）**：在 4 仓库 100% 原生历史真题上，`Group H` 闭卷均值达 **`66.7%`**（跨三仓两粒种子均 **`5/5 = 100%`**），比 `Group D`（`40.0%`）高出 **`+26.7 pp`** 且 **`n10=8, n01=0` 零回退**；同时以仅 **`$0.00104`** 的单题成本（比静态 5 阶段 `B-5` `$0.00419` 便宜 **4.0 倍**）超越全部静态基线。
-2. **学习型路由器（v2）较启发式（v1）同档案跃升 `+20.0 pp`**：在 `Group H` 同一进化档案上，`Heuristic v1` 两粒种子均被拉低至 `46.7%`（`7/15`，偏向过度保守的单流），而 `LearnedWorkflowSelector v2` 在 `seed=42/100` 上分别精准拉升至 `73.3% / 60.0%`（均值 `+20.0 pp`）。
+### 3.3 深度机理与诚实发现分析
+1. **三粒种子全面确立统计显著优势**：补齐 `seed=2025`（`Group H` 取得 **`11/15 = 73.3% @ $0.00089`**）后，`Group H` 均值升至 **`68.9% ± 7.7%`**（三粒种子跨三仓全部 **`5/5 = 100%`**），在 $N=45$ 精确 McNemar 检验中**同时统计显著击败**属性交叉进化 `Group D`（$p = 0.000488^{***}$, `12:0` 零回退）、随机变异 `Group G_rand`（$p = 0.0215^{*}$, `9:1`）、单智能体 `Group A`（$p = 0.00635^{**}$）、静态 2 阶段 `B-2`（$p = 0.00635^{**}$）与静态 4 阶段 `B-4`（$p = 0.0391^{*}$ 且便宜 **2.6 倍**），并较最昂贵静态 5 阶段 `B-5`（`$0.00419`）高出 **`+8.9 pp`** 且便宜 **4.2 倍**。
+2. **学习型路由器（v2）较启发式（v1）同档案跃升 `+24.4 pp`**：在 `Group H` 三粒种子的同一进化档案上，`Heuristic v1` 仅 `7, 7, 6 / 15`（均值 `44.4%`），而 `LearnedWorkflowSelector v2`（`Adaptive` 与 `HighRel` 均一致）拉升至 `11, 9, 11 / 15`（**`68.9%`**, **`+24.4 pp`**），同时超越 `StaticBest`（`66.7%`, `+2.2 pp`）。
 3. **诚实记录 `Group C` 与 `Niche` 机制表现**：
-   - 启用原生 `micro-USD` 成本轴后，`Qwen3-8B` 性价比优势极大（`$0.05/$0.20 per 1M`），标量化目标 `Group C`（同享子图交叉 + 反馈变异 + `repro_tester`）在两粒种子上均锁定 `wf_minimal_2stage (localizer:Qwen3-8B -> repair:Qwen3-8B, retries=1)` 取得 **`73.3% @ $0.00056`**；而 `Group H (seed=100)` 在训练集上演化出更高 `TrainHV=0.7305` 的 4 阶段工作流 `wf_deep_5stage__g0023`（`planner->localizer->tester->repair, retries=4`），其在未见 SymPy 集上出现轻度过拟合（`4/10` vs `6/10`）。这说明在 `Train-20` 样本量下，强正则化的轻量成本权重与 Pareto 前沿选择之间仍存在泛化-复杂度权衡；
-   - `niche_specialists_preserved` 在本轮两粒种子中均为 `[]`，审计档案成员表明最高难子集胜出工作流（如 `wf_deep_5stage__g0023` / `wf_minimal_2stage__g0016`）本身已处于全局 Rank-0 前沿，无需额外专才槽位兜底。
+   - 在原生 `micro-USD` 成本轴下，标量化目标 `Group C`（同享子图交叉 + 反馈变异 + `repro_tester`）三粒种子均稳定锁定高性价比 2 阶段流取得 `73.3% @ $0.00056`（与 `Group H` 差异无统计显著性，$p = 0.727$）；`Group H` 在 `seed=42/2025` 均追平 `73.3%`，仅在 `seed=100` 上因 4 阶段工作流 `wf_deep_5stage__g0023` 在 `Train-20` 轻度过拟合略降至 `60.0%`；
+   - `niche_specialists_preserved` 在三粒种子中均为 `[]`，审计表明高难子集胜出工作流本身已位于全局 Rank-0 帕累托前沿，无需额外专才槽位兜底。
 
 ---
 
-## 四、Exp 9C：突破 ③ 零先验全仓多跳检索 `repo_search` 同台盲测
+## 四、Exp 9C（v1 基线 → v2 AST 函数级精准切片优化）：零先验全仓多跳检索 `repo_search` 同台盲测
 
-在 **完全屏蔽 `target_relpath` 与 `anchor_hint`** 的 `localization_mode="repo_search"` 模式下，于 `Unseen Native-Holdout-15`（Profile: `hetero_phase9_reposearch_v1`，60 次全新零先验评测，耗时 791.4s）同台盲测四组代表工作流：
+在 **完全屏蔽 `target_relpath` 与 `anchor_hint`** 的 `localization_mode="repo_search"` 模式下，于 `Unseen Native-Holdout-15` 开展 **v1 固定窗口基线**（`hetero_phase9_reposearch_v1`, 60 次）vs **v2 AST 函数级精准切片 + 观测锚定 + 防空改写护栏**（`hetero_phase9_reposearch_v2`, 75 次）严格受控对照：
 
-| 对照组（零先验全仓检索） | 代表工作流 | Top-1 文件命中率 | Top-2 文件命中率 | 端到端闭卷修复率 | 单题均价 (USD) | 单修复成本 (USD) | 跨三仓 (`req/sql/ast`) | SymPy (10 题) |
+### 4.1 Exp 9C v2（AST 函数级精准切片）五组全景表现
+
+| 对照组（零先验全仓检索 v2） | 代表工作流 | Top-1 定位 | Top-2 定位 | **端到端修复率 (v1 → v2)** | **`empty_patch` (v1 → v2)** | 单题均价 (USD) | 单修复成本 (USD) | 跨三仓 / SymPy |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `Group_A_SingleAgent_KeywordGrep` | `wf_single_agent` | 3/15 (20.0%) | 5/15 (33.3%) | 2/15 (13.3%) | $0.00028 | $0.00213 | 2/5 (40.0%) | 0/10 (0.0%) |
-| `Group_D_AttrEvo_ReAct` | `wf_minimal_2stage__g0020` | 13/15 (86.7%) | 14/15 (93.3%) | 4/15 (26.7%) | $0.00106 | $0.00399 | 3/5 (60.0%) | 1/10 (10.0%) |
-| `Group_B2_Minimal2Stage_ReAct` | `wf_minimal_2stage` | **15/15 (100.0%)** | **15/15 (100.0%)** | **5/15 (33.3%)** | $0.00314 | $0.00943 | 3/5 (60.0%) | 2/10 (20.0%) |
-| **`Group_H_FullBugFixMAS_ReAct_Repro`** | `wf_minimal_2stage__g0016` | **15/15 (100.0%)** | **15/15 (100.0%)** | **5/15 (33.3%)** | **$0.00108** | **$0.00322** | **4/5 (80.0%)** | 1/10 (10.0%) |
+| `Group_A_SingleAgent_KeywordGrep` | `wf_single_agent` | 3/15 (20.0%) | 5/15 (33.3%) | 13.3% → **20.0%** (3/15, **+6.7pp**) | 11 → **8** | $0.00041 | $0.00206 | 2/5 / 1/10 |
+| `Group_D_AttrEvo_ReAct` | `wf_minimal_2stage__g0020` | 13/15 (86.7%) | 15/15 (100.0%) | 26.7% → **33.3%** (5/15, **+6.7pp**) | 5 → **3** | $0.00108 | $0.00325 | 4/5 / 1/10 |
+| `Group_B2_Minimal2Stage_ReAct` | `wf_minimal_2stage` | **15/15 (100.0%)** | **15/15 (100.0%)** | 33.3% → **40.0%** (6/15, **+6.7pp**) | 4 → **2** | $0.00244 | $0.00611 | 4/5 / 2/10 |
+| **`Group_H_FullBugFixMAS_ReAct_Repro`** | `wf_minimal_2stage__g0016` | **14/15 (93.3%)** | **14/15 (93.3%)** | 33.3% → **`46.7%`** (**7/15, +13.3pp**) | 7 → **`2` (-71.4%)** | **`$0.00112`** | **`$0.00239`** | **4/5 (80%) / 3/10** |
+| `Group_H_EvolvedTester_ReAct_Repro` *(扩展对照)* | `wf_minimal_2stage__g0018` | **15/15 (100.0%)** | **15/15 (100.0%)** | — → **33.3%** (5/15) | — → **2** | $0.00172 | $0.00516 | 3/5 / 2/10 |
+| **原四组同台汇总 (Pooled N=60)** | — | — | — | **26.7% (16/60) → `35.0%` (21/60, +8.3pp)** | **27 → `15` (-20.0pp)** | — | — | McNemar `6:1` (`p=0.125`) |
 
-### 核心发现与瓶颈诊断
-1. **多跳 ReAct 定位实现 100% 文件级命中跃升**：相比单智能体关键词检索（`Top-1 = 20.0%`、SymPy `0/10`），配备 `localizer` 只读沙箱工具链的 `Group H` 与 `Group B-2` 将零先验文件定位命中率提升 **`+80.0 pp`** 至 **`100.0%`（15/15）**，端到端闭卷修复率翻升 **2.5 倍**（`13.3% -> 33.3%`，McNemar `n10=3, n01=0` 零回退），跨三仓原生盲测题高达 **`4/5（80.0%）`**。
-2. **严格帕累托支配静态 ReAct 基线（省 65.6% 费用）**：`Group H` 与 `Group B-2` 同获全场最高 `100.0%` Top-1 与 `33.3%` 修复率，但单题成本由 `$0.00314` 压降至 **`$0.00108`（便宜 2.9 倍、单修复省 65.8%）**；同时在等成本（`$0.00108` vs `$0.00106`）下全面超越 `Group D`（Top-1 `+13.3 pp`、修复率 `+6.6 pp`、`n10=1, n01=0`）。
-3. **诚实暴露“文件命中 100% → 行级补丁 33.3%”的关键瓶颈**：对比 Oracle 窗口（`73.3%`）与零先验检索（`33.3%`）可见，在超长 SymPy 源码文件上，虽然 `localizer` 100% 定位到了正确文件，但传给 `repair` 的默认片段窗口未精准覆盖目标函数体导致 6/10 SymPy 题产出 `empty_patch`。未来在 `repo_search` 末端增加 **AST 函数级精准切片直传 `repair`** 是最直接的提分突破口。
+### 4.2 核心突破结论
+1. **精准攻克「文件命中 100% → 行级补丁 33.3%」瓶颈**：引入 AST 完整函数切片、观测行/区间直传与防空改写护栏后，**全部四组零先验对照无一例外均获得正向提分**，四组汇总 `empty_patch` 由 `27/60 (45.0%)` 锐减至 `15/60 (25.0%)`。
+2. **`Group H` 在零先验盲测下跃升至全场第一 `46.7%`（7/15）**：相比 v1（`5/15, 33.3%`）提升 **`+13.3 pp`**（配对 `2:0` 零回退），SymPy 盲修翻升 **3 倍**（`1/10 → 3/10`，SymPy `empty_patch` 由 `6/10` 骤降至 `1/10`），单修复成本由 `$0.00322` 压降至 **`$0.00239`（-25.8%）**；横向对比中对全部对照组保持**零回退**（vs `Group A` `4:0`、vs `Group B-2` `1:0` 且便宜 **2.2 倍**、vs `Group D` `2:0`）。
 
 ---
 
@@ -102,6 +105,6 @@
 
 - 离线门禁：`outputs/phase9_breakthroughs/native_hist_15_smoke_report.json`
 - Exp 9A 完整产物：`exp9a_repro_summary.json`、`exp9a_repro_comparison.svg`
-- Exp 9B 完整产物：`exp9b_native35_summary.json`、`exp9b_native35_pareto_usd.svg`、`exp9b_archive_{C,D,G_rand,H}_seed{42,100}.json`
-- Exp 9C 完整产物：`exp9c_reposearch_summary.json`、`exp9c_reposearch_pareto.svg`
+- Exp 9B 三种子完整产物：`exp9b_native35_summary.json`、`exp9b_native35_pareto_usd.svg`、`exp9b_archive_{C,D,G_rand,H}_seed{42,100,2025}.json`
+- Exp 9C v1 & v2 消融产物：`exp9c_reposearch_summary.json`、`exp9c_reposearch_pareto.svg`、`exp9c_reposearch_v2_summary.json`、`exp9c_reposearch_v2_pareto.svg`
 - 遥测与报告：`phase9_telemetry_cache.json`、`phase9_final_report.md`（同步入库 `docs/results/phase9_breakthroughs/`）

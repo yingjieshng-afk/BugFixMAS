@@ -1,0 +1,2373 @@
+{
+  "experiment": "exp9c_reposearch_v2_zero_prior_benchmark",
+  "benchmark": "NATIVE_HIST_HOLDOUT_15_IDS",
+  "localization_mode": "repo_search",
+  "cache_profile": "hetero_phase9_reposearch_v2",
+  "cache_stats": {
+    "hits": 0,
+    "misses": 75
+  },
+  "groups": {
+    "Group_A_SingleAgent_KeywordGrep": {
+      "workflow_id": "wf_single_agent",
+      "top1_file_hit_count": 3,
+      "top1_file_hit_rate": 0.2,
+      "top2_file_hit_count": 5,
+      "top2_file_hit_rate": 0.3333,
+      "empty_patch_count": 8,
+      "resolved": 3,
+      "total": 15,
+      "resolved_rate": 0.2,
+      "avg_tokens": 2749.3,
+      "total_tokens": 41239,
+      "avg_cost_usd": 0.000412,
+      "avg_cost_micro_usd": 411.63,
+      "total_cost_usd": 0.006174,
+      "cost_per_resolved_usd": 0.002058,
+      "by_repo": {
+        "astropy": {
+          "resolved": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "requests": {
+          "resolved": 1,
+          "total": 2,
+          "rate": 0.5
+        },
+        "sqlfluff": {
+          "resolved": 1,
+          "total": 2,
+          "rate": 0.5
+        },
+        "sympy": {
+          "resolved": 1,
+          "total": 10,
+          "rate": 0.1
+        }
+      },
+      "per_task": [
+        {
+          "task_id": "sympy__sympy-24443",
+          "repo": "sympy",
+          "workflow_id": "wf_single_agent",
+          "resolved": false,
+          "total_tokens": 2901,
+          "cost_usd": 0.000433,
+          "cost_micro_usd": 433.02,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23534",
+          "repo": "sympy",
+          "workflow_id": "wf_single_agent",
+          "resolved": false,
+          "total_tokens": 2741,
+          "cost_usd": 0.000401,
+          "cost_micro_usd": 401.38,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23413",
+          "repo": "sympy",
+          "workflow_id": "wf_single_agent",
+          "resolved": false,
+          "total_tokens": 2331,
+          "cost_usd": 0.000351,
+          "cost_micro_usd": 350.56,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23191",
+          "repo": "sympy",
+          "workflow_id": "wf_single_agent",
+          "resolved": false,
+          "total_tokens": 3427,
+          "cost_usd": 0.00051,
+          "cost_micro_usd": 509.88,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23117",
+          "repo": "sympy",
+          "workflow_id": "wf_single_agent",
+          "resolved": false,
+          "total_tokens": 3661,
+          "cost_usd": 0.000537,
+          "cost_micro_usd": 536.9,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-22914",
+          "repo": "sympy",
+          "workflow_id": "wf_single_agent",
+          "resolved": false,
+          "total_tokens": 2188,
+          "cost_usd": 0.000327,
+          "cost_micro_usd": 327.32,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-22840",
+          "repo": "sympy",
+          "workflow_id": "wf_single_agent",
+          "resolved": false,
+          "total_tokens": 2081,
+          "cost_usd": 0.000299,
+          "cost_micro_usd": 299.32,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-21379",
+          "repo": "sympy",
+          "workflow_id": "wf_single_agent",
+          "resolved": false,
+          "total_tokens": 2559,
+          "cost_usd": 0.000376,
+          "cost_micro_usd": 375.9,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-21171",
+          "repo": "sympy",
+          "workflow_id": "wf_single_agent",
+          "resolved": false,
+          "total_tokens": 3015,
+          "cost_usd": 0.000445,
+          "cost_micro_usd": 444.78,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-20801",
+          "repo": "sympy",
+          "workflow_id": "wf_single_agent",
+          "resolved": true,
+          "total_tokens": 3318,
+          "cost_usd": 0.000473,
+          "cost_micro_usd": 473.2,
+          "evidence": []
+        },
+        {
+          "task_id": "requests__requests-7309",
+          "repo": "requests",
+          "workflow_id": "wf_single_agent",
+          "resolved": false,
+          "total_tokens": 2939,
+          "cost_usd": 0.000465,
+          "cost_micro_usd": 464.8,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "requests__requests-6628",
+          "repo": "requests",
+          "workflow_id": "wf_single_agent",
+          "resolved": true,
+          "total_tokens": 2621,
+          "cost_usd": 0.00042,
+          "cost_micro_usd": 420.0,
+          "evidence": []
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-9259",
+          "repo": "sqlfluff",
+          "workflow_id": "wf_single_agent",
+          "resolved": false,
+          "total_tokens": 2916,
+          "cost_usd": 0.000441,
+          "cost_micro_usd": 440.86,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-8871",
+          "repo": "sqlfluff",
+          "workflow_id": "wf_single_agent",
+          "resolved": true,
+          "total_tokens": 2279,
+          "cost_usd": 0.00035,
+          "cost_micro_usd": 350.14,
+          "evidence": []
+        },
+        {
+          "task_id": "astropy__astropy-19106",
+          "repo": "astropy",
+          "workflow_id": "wf_single_agent",
+          "resolved": false,
+          "total_tokens": 2262,
+          "cost_usd": 0.000346,
+          "cost_micro_usd": 346.36,
+          "evidence": [
+            "empty_patch"
+          ]
+        }
+      ],
+      "localization_per_task": [
+        {
+          "task_id": "sympy__sympy-24443",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/combinatorics/fp_groups.py",
+            "sympy/combinatorics/homomorphisms.py",
+            "sympy/combinatorics/coset_table.py"
+          ],
+          "oracle_files": [
+            "sympy/combinatorics/homomorphisms.py"
+          ],
+          "top1_hit": false,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-23534",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/core/function.py",
+            "sympy/algebras/quaternion.py",
+            "isympy.py"
+          ],
+          "oracle_files": [
+            "sympy/core/symbol.py"
+          ],
+          "top1_hit": false,
+          "top2_hit": false,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-23413",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/assumptions/ask.py",
+            "sympy/__init__.py",
+            "examples/intermediate/sample.py"
+          ],
+          "oracle_files": [
+            "sympy/polys/matrices/normalforms.py"
+          ],
+          "top1_hit": false,
+          "top2_hit": false,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-23191",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/printing/pretty/pretty.py",
+            "sympy/diffgeom/diffgeom.py",
+            "sympy/core/expr.py"
+          ],
+          "oracle_files": [
+            "sympy/printing/pretty/pretty.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-23117",
+          "repo": "sympy",
+          "predicted_files": [
+            "bin/coverage_doctest.py",
+            "sympy/algebras/quaternion.py",
+            "sympy/tensor/array/ndim_array.py"
+          ],
+          "oracle_files": [
+            "sympy/tensor/array/ndim_array.py"
+          ],
+          "top1_hit": false,
+          "top2_hit": false,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-22914",
+          "repo": "sympy",
+          "predicted_files": [
+            "bin/coverage_doctest.py",
+            "examples/intermediate/sample.py",
+            "sympy/functions/elementary/miscellaneous.py"
+          ],
+          "oracle_files": [
+            "sympy/printing/pycode.py"
+          ],
+          "top1_hit": false,
+          "top2_hit": false,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-22840",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/assumptions/predicates/matrices.py",
+            "sympy/codegen/ast.py",
+            "sympy/assumptions/handlers/matrices.py"
+          ],
+          "oracle_files": [
+            "sympy/simplify/cse_main.py"
+          ],
+          "top1_hit": false,
+          "top2_hit": false,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-21379",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/combinatorics/fp_groups.py",
+            "bin/coverage_doctest.py",
+            "sympy/core/expr.py"
+          ],
+          "oracle_files": [
+            "sympy/core/mod.py"
+          ],
+          "top1_hit": false,
+          "top2_hit": false,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-21171",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/functions/special/singularity_functions.py",
+            "bin/coverage_doctest.py",
+            "sympy/core/exprtools.py"
+          ],
+          "oracle_files": [
+            "sympy/printing/latex.py"
+          ],
+          "top1_hit": false,
+          "top2_hit": false,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-20801",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/core/numbers.py",
+            "sympy/codegen/ast.py",
+            "bin/coverage_doctest.py"
+          ],
+          "oracle_files": [
+            "sympy/core/numbers.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": true
+        },
+        {
+          "task_id": "requests__requests-7309",
+          "repo": "requests",
+          "predicted_files": [
+            "src/requests/adapters.py",
+            "docs/conf.py",
+            "src/requests/models.py"
+          ],
+          "oracle_files": [
+            "src/requests/utils.py"
+          ],
+          "top1_hit": false,
+          "top2_hit": false,
+          "resolved": false
+        },
+        {
+          "task_id": "requests__requests-6628",
+          "repo": "requests",
+          "predicted_files": [
+            "src/requests/models.py",
+            "src/requests/adapters.py",
+            "src/requests/exceptions.py"
+          ],
+          "oracle_files": [
+            "src/requests/exceptions.py"
+          ],
+          "top1_hit": false,
+          "top2_hit": false,
+          "resolved": true
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-9259",
+          "repo": "sqlfluff",
+          "predicted_files": [
+            "src/sqlfluff/utils/reflow/respace.py",
+            "docsv/scripts/generate-internals-docs.py",
+            "src/sqlfluff/utils/reflow/elements.py"
+          ],
+          "oracle_files": [
+            "src/sqlfluff/utils/reflow/respace.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-8871",
+          "repo": "sqlfluff",
+          "predicted_files": [
+            "docsv/scripts/assemble-site.py",
+            "src/sqlfluff/core/templaters/placeholder.py",
+            "src/sqlfluff/core/helpers/dict.py"
+          ],
+          "oracle_files": [
+            "src/sqlfluff/core/templaters/placeholder.py"
+          ],
+          "top1_hit": false,
+          "top2_hit": true,
+          "resolved": true
+        },
+        {
+          "task_id": "astropy__astropy-19106",
+          "repo": "astropy",
+          "predicted_files": [
+            "astropy/constants/constant.py",
+            ".pyinstaller/run_astropy_tests.py",
+            "astropy/__init__.py"
+          ],
+          "oracle_files": [
+            "astropy/units/quantity_helper/function_helpers.py"
+          ],
+          "top1_hit": false,
+          "top2_hit": false,
+          "resolved": false
+        }
+      ]
+    },
+    "Group_B2_Minimal2Stage_ReAct": {
+      "workflow_id": "wf_minimal_2stage",
+      "top1_file_hit_count": 15,
+      "top1_file_hit_rate": 1.0,
+      "top2_file_hit_count": 15,
+      "top2_file_hit_rate": 1.0,
+      "empty_patch_count": 2,
+      "resolved": 6,
+      "total": 15,
+      "resolved_rate": 0.4,
+      "avg_tokens": 5840.6,
+      "total_tokens": 87609,
+      "avg_cost_usd": 0.002442,
+      "avg_cost_micro_usd": 2442.15,
+      "total_cost_usd": 0.036632,
+      "cost_per_resolved_usd": 0.006105,
+      "by_repo": {
+        "astropy": {
+          "resolved": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "requests": {
+          "resolved": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "sqlfluff": {
+          "resolved": 1,
+          "total": 2,
+          "rate": 0.5
+        },
+        "sympy": {
+          "resolved": 2,
+          "total": 10,
+          "rate": 0.2
+        }
+      },
+      "per_task": [
+        {
+          "task_id": "sympy__sympy-24443",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage",
+          "resolved": false,
+          "total_tokens": 8120,
+          "cost_usd": 0.00423,
+          "cost_micro_usd": 4230.3267,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23534",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage",
+          "resolved": false,
+          "total_tokens": 8559,
+          "cost_usd": 0.003109,
+          "cost_micro_usd": 3108.7,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23413",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage",
+          "resolved": false,
+          "total_tokens": 6283,
+          "cost_usd": 0.002482,
+          "cost_micro_usd": 2481.9733,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23191",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage",
+          "resolved": false,
+          "total_tokens": 4215,
+          "cost_usd": 0.00155,
+          "cost_micro_usd": 1549.8,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23117",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage",
+          "resolved": false,
+          "total_tokens": 7338,
+          "cost_usd": 0.002672,
+          "cost_micro_usd": 2671.6,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-22914",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage",
+          "resolved": true,
+          "total_tokens": 2891,
+          "cost_usd": 0.001151,
+          "cost_micro_usd": 1151.1867,
+          "evidence": []
+        },
+        {
+          "task_id": "sympy__sympy-22840",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage",
+          "resolved": false,
+          "total_tokens": 9243,
+          "cost_usd": 0.004197,
+          "cost_micro_usd": 4197.08,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-21379",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage",
+          "resolved": false,
+          "total_tokens": 7078,
+          "cost_usd": 0.003607,
+          "cost_micro_usd": 3606.8733,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-21171",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage",
+          "resolved": false,
+          "total_tokens": 7637,
+          "cost_usd": 0.002664,
+          "cost_micro_usd": 2664.3667,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-20801",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage",
+          "resolved": true,
+          "total_tokens": 6567,
+          "cost_usd": 0.003341,
+          "cost_micro_usd": 3341.2,
+          "evidence": []
+        },
+        {
+          "task_id": "requests__requests-7309",
+          "repo": "requests",
+          "workflow_id": "wf_minimal_2stage",
+          "resolved": true,
+          "total_tokens": 1022,
+          "cost_usd": 0.00044,
+          "cost_micro_usd": 440.2867,
+          "evidence": []
+        },
+        {
+          "task_id": "requests__requests-6628",
+          "repo": "requests",
+          "workflow_id": "wf_minimal_2stage",
+          "resolved": true,
+          "total_tokens": 4101,
+          "cost_usd": 0.001719,
+          "cost_micro_usd": 1719.4,
+          "evidence": []
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-9259",
+          "repo": "sqlfluff",
+          "workflow_id": "wf_minimal_2stage",
+          "resolved": false,
+          "total_tokens": 6514,
+          "cost_usd": 0.002379,
+          "cost_micro_usd": 2379.1933,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-8871",
+          "repo": "sqlfluff",
+          "workflow_id": "wf_minimal_2stage",
+          "resolved": true,
+          "total_tokens": 2558,
+          "cost_usd": 0.001066,
+          "cost_micro_usd": 1065.9867,
+          "evidence": []
+        },
+        {
+          "task_id": "astropy__astropy-19106",
+          "repo": "astropy",
+          "workflow_id": "wf_minimal_2stage",
+          "resolved": true,
+          "total_tokens": 5483,
+          "cost_usd": 0.002024,
+          "cost_micro_usd": 2024.2467,
+          "evidence": []
+        }
+      ],
+      "localization_per_task": [
+        {
+          "task_id": "sympy__sympy-24443",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/combinatorics/homomorphisms.py",
+            "sympy/polys/agca/homomorphisms.py"
+          ],
+          "oracle_files": [
+            "sympy/combinatorics/homomorphisms.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-23534",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/core/symbol.py",
+            "sympy/stats/rv.py",
+            "sympy/stats/frv.py",
+            "sympy/assumptions/cnf.py",
+            "sympy/diffgeom/diffgeom.py"
+          ],
+          "oracle_files": [
+            "sympy/core/symbol.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-23413",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/polys/matrices/normalforms.py",
+            "sympy/polys/numberfields/modules.py",
+            "sympy/matrices/normalforms.py"
+          ],
+          "oracle_files": [
+            "sympy/polys/matrices/normalforms.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-23191",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/printing/pretty/pretty.py",
+            "sympy/printing/latex.py",
+            "sympy/printing/mathml.py"
+          ],
+          "oracle_files": [
+            "sympy/printing/pretty/pretty.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-23117",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/tensor/array/ndim_array.py",
+            "sympy/tensor/array/dense_ndim_array.py",
+            "sympy/tensor/array/sparse_ndim_array.py",
+            "doc/ext/docscrape.py"
+          ],
+          "oracle_files": [
+            "sympy/tensor/array/ndim_array.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-22914",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/printing/pycode.py",
+            "sympy/printing/c.py",
+            "sympy/printing/cxx.py",
+            "sympy/printing/latex.py",
+            "sympy/printing/mathml.py"
+          ],
+          "oracle_files": [
+            "sympy/printing/pycode.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": true
+        },
+        {
+          "task_id": "sympy__sympy-22840",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/simplify/cse_main.py",
+            "sympy/codegen/ast.py",
+            "sympy/assumptions/handlers/sets.py",
+            "sympy/assumptions/refine.py",
+            "sympy/core/expr.py"
+          ],
+          "oracle_files": [
+            "sympy/simplify/cse_main.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-21379",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/core/mod.py",
+            "sympy/polys/polytools.py",
+            "sympy/assumptions/relation/equality.py",
+            "sympy/concrete/summations.py",
+            "sympy/codegen/cfunctions.py"
+          ],
+          "oracle_files": [
+            "sympy/core/mod.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-21171",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/printing/latex.py",
+            "sympy/printing/pycode.py",
+            "sympy/printing/mathml.py",
+            "sympy/printing/pretty/pretty.py",
+            "sympy/polys/numberfields.py"
+          ],
+          "oracle_files": [
+            "sympy/printing/latex.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-20801",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/core/numbers.py",
+            "sympy/codegen/ast.py",
+            "sympy/assumptions/handlers/ntheory.py",
+            "sympy/assumptions/handlers/sets.py",
+            "sympy/assumptions/cnf.py"
+          ],
+          "oracle_files": [
+            "sympy/core/numbers.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": true
+        },
+        {
+          "task_id": "requests__requests-7309",
+          "repo": "requests",
+          "predicted_files": [
+            "src/requests/utils.py"
+          ],
+          "oracle_files": [
+            "src/requests/utils.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": true
+        },
+        {
+          "task_id": "requests__requests-6628",
+          "repo": "requests",
+          "predicted_files": [
+            "src/requests/exceptions.py",
+            "src/requests/compat.py",
+            "src/requests/models.py",
+            "src/requests/__init__.py"
+          ],
+          "oracle_files": [
+            "src/requests/exceptions.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": true
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-9259",
+          "repo": "sqlfluff",
+          "predicted_files": [
+            "src/sqlfluff/utils/reflow/respace.py",
+            "src/sqlfluff/utils/reflow/elements.py"
+          ],
+          "oracle_files": [
+            "src/sqlfluff/utils/reflow/respace.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-8871",
+          "repo": "sqlfluff",
+          "predicted_files": [
+            "src/sqlfluff/core/templaters/placeholder.py",
+            "src/sqlfluff/core/templaters/base.py",
+            "src/sqlfluff/core/templaters/python.py"
+          ],
+          "oracle_files": [
+            "src/sqlfluff/core/templaters/placeholder.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": true
+        },
+        {
+          "task_id": "astropy__astropy-19106",
+          "repo": "astropy",
+          "predicted_files": [
+            "astropy/units/quantity_helper/function_helpers.py",
+            "astropy/units/structured.py",
+            "astropy/units/quantity.py"
+          ],
+          "oracle_files": [
+            "astropy/units/quantity_helper/function_helpers.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": true
+        }
+      ]
+    },
+    "Group_D_AttrEvo_ReAct": {
+      "workflow_id": "wf_minimal_2stage__g0020",
+      "top1_file_hit_count": 13,
+      "top1_file_hit_rate": 0.8667,
+      "top2_file_hit_count": 15,
+      "top2_file_hit_rate": 1.0,
+      "empty_patch_count": 3,
+      "resolved": 5,
+      "total": 15,
+      "resolved_rate": 0.3333,
+      "avg_tokens": 6507.9,
+      "total_tokens": 97619,
+      "avg_cost_usd": 0.001084,
+      "avg_cost_micro_usd": 1084.01,
+      "total_cost_usd": 0.01626,
+      "cost_per_resolved_usd": 0.003252,
+      "by_repo": {
+        "astropy": {
+          "resolved": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "requests": {
+          "resolved": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "sqlfluff": {
+          "resolved": 1,
+          "total": 2,
+          "rate": 0.5
+        },
+        "sympy": {
+          "resolved": 1,
+          "total": 10,
+          "rate": 0.1
+        }
+      },
+      "per_task": [
+        {
+          "task_id": "sympy__sympy-24443",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0020",
+          "resolved": false,
+          "total_tokens": 9384,
+          "cost_usd": 0.001666,
+          "cost_micro_usd": 1666.42,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23534",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0020",
+          "resolved": false,
+          "total_tokens": 8018,
+          "cost_usd": 0.001193,
+          "cost_micro_usd": 1192.52,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23413",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0020",
+          "resolved": false,
+          "total_tokens": 10269,
+          "cost_usd": 0.001571,
+          "cost_micro_usd": 1571.22,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23191",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0020",
+          "resolved": false,
+          "total_tokens": 6863,
+          "cost_usd": 0.001026,
+          "cost_micro_usd": 1026.34,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23117",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0020",
+          "resolved": false,
+          "total_tokens": 5430,
+          "cost_usd": 0.000846,
+          "cost_micro_usd": 845.88,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-22914",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0020",
+          "resolved": false,
+          "total_tokens": 8013,
+          "cost_usd": 0.001457,
+          "cost_micro_usd": 1457.12,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-22840",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0020",
+          "resolved": false,
+          "total_tokens": 9247,
+          "cost_usd": 0.001626,
+          "cost_micro_usd": 1625.68,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-21379",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0020",
+          "resolved": false,
+          "total_tokens": 11008,
+          "cost_usd": 0.002163,
+          "cost_micro_usd": 2162.86,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-21171",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0020",
+          "resolved": false,
+          "total_tokens": 4717,
+          "cost_usd": 0.000712,
+          "cost_micro_usd": 711.62,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-20801",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0020",
+          "resolved": true,
+          "total_tokens": 6514,
+          "cost_usd": 0.001217,
+          "cost_micro_usd": 1216.74,
+          "evidence": []
+        },
+        {
+          "task_id": "requests__requests-7309",
+          "repo": "requests",
+          "workflow_id": "wf_minimal_2stage__g0020",
+          "resolved": true,
+          "total_tokens": 993,
+          "cost_usd": 0.000169,
+          "cost_micro_usd": 169.12,
+          "evidence": []
+        },
+        {
+          "task_id": "requests__requests-6628",
+          "repo": "requests",
+          "workflow_id": "wf_minimal_2stage__g0020",
+          "resolved": true,
+          "total_tokens": 3437,
+          "cost_usd": 0.000543,
+          "cost_micro_usd": 542.5,
+          "evidence": []
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-9259",
+          "repo": "sqlfluff",
+          "workflow_id": "wf_minimal_2stage__g0020",
+          "resolved": false,
+          "total_tokens": 9171,
+          "cost_usd": 0.001353,
+          "cost_micro_usd": 1352.54,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-8871",
+          "repo": "sqlfluff",
+          "workflow_id": "wf_minimal_2stage__g0020",
+          "resolved": true,
+          "total_tokens": 2277,
+          "cost_usd": 0.000363,
+          "cost_micro_usd": 363.3,
+          "evidence": []
+        },
+        {
+          "task_id": "astropy__astropy-19106",
+          "repo": "astropy",
+          "workflow_id": "wf_minimal_2stage__g0020",
+          "resolved": true,
+          "total_tokens": 2278,
+          "cost_usd": 0.000356,
+          "cost_micro_usd": 356.3,
+          "evidence": []
+        }
+      ],
+      "localization_per_task": [
+        {
+          "task_id": "sympy__sympy-24443",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/combinatorics/homomorphisms.py",
+            "sympy/polys/agca/homomorphisms.py"
+          ],
+          "oracle_files": [
+            "sympy/combinatorics/homomorphisms.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-23534",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/core/symbol.py",
+            "sympy/stats/rv.py",
+            "sympy/stats/frv.py",
+            "sympy/assumptions/cnf.py",
+            "sympy/diffgeom/diffgeom.py"
+          ],
+          "oracle_files": [
+            "sympy/core/symbol.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-23413",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/matrices/normalforms.py",
+            "sympy/polys/matrices/normalforms.py",
+            "sympy/polys/numberfields/modules.py"
+          ],
+          "oracle_files": [
+            "sympy/polys/matrices/normalforms.py"
+          ],
+          "top1_hit": false,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-23191",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/printing/pretty/pretty.py",
+            "sympy/printing/latex.py",
+            "sympy/printing/mathml.py"
+          ],
+          "oracle_files": [
+            "sympy/printing/pretty/pretty.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-23117",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/tensor/array/ndim_array.py",
+            "sympy/tensor/array/dense_ndim_array.py",
+            "sympy/tensor/array/sparse_ndim_array.py",
+            "doc/ext/docscrape.py"
+          ],
+          "oracle_files": [
+            "sympy/tensor/array/ndim_array.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-22914",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/printing/pycode.py",
+            "sympy/printing/c.py",
+            "sympy/printing/latex.py",
+            "sympy/printing/mathml.py",
+            "sympy/printing/cxx.py"
+          ],
+          "oracle_files": [
+            "sympy/printing/pycode.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-22840",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/simplify/cse_main.py",
+            "sympy/assumptions/handlers/matrices.py",
+            "sympy/codegen/ast.py",
+            "sympy/assumptions/predicates/matrices.py",
+            "sympy/assumptions/handlers/sets.py"
+          ],
+          "oracle_files": [
+            "sympy/simplify/cse_main.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-21379",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/core/mod.py",
+            "sympy/polys/polytools.py",
+            "sympy/assumptions/relation/equality.py",
+            "sympy/concrete/summations.py",
+            "sympy/codegen/cfunctions.py"
+          ],
+          "oracle_files": [
+            "sympy/core/mod.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-21171",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/printing/latex.py",
+            "sympy/functions/special/delta_functions.py",
+            "sympy/__init__.py",
+            "sympy/functions/__init__.py",
+            "sympy/printing/mathml.py"
+          ],
+          "oracle_files": [
+            "sympy/printing/latex.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-20801",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/core/numbers.py",
+            "sympy/codegen/ast.py",
+            "sympy/assumptions/cnf.py",
+            "sympy/parsing/autolev/_antlr/autolevparser.py",
+            "sympy/combinatorics/free_groups.py"
+          ],
+          "oracle_files": [
+            "sympy/core/numbers.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": true
+        },
+        {
+          "task_id": "requests__requests-7309",
+          "repo": "requests",
+          "predicted_files": [
+            "src/requests/utils.py"
+          ],
+          "oracle_files": [
+            "src/requests/utils.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": true
+        },
+        {
+          "task_id": "requests__requests-6628",
+          "repo": "requests",
+          "predicted_files": [
+            "src/requests/exceptions.py",
+            "src/requests/compat.py",
+            "src/requests/models.py",
+            "src/requests/__init__.py"
+          ],
+          "oracle_files": [
+            "src/requests/exceptions.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": true
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-9259",
+          "repo": "sqlfluff",
+          "predicted_files": [
+            "src/sqlfluff/utils/reflow/respace.py",
+            "src/sqlfluff/utils/reflow/elements.py",
+            "src/sqlfluff/utils/reflow/rebreak.py",
+            "src/sqlfluff/core/parser/client_commands.py",
+            "src/sqlfluff/core/parser/lexer.py"
+          ],
+          "oracle_files": [
+            "src/sqlfluff/utils/reflow/respace.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-8871",
+          "repo": "sqlfluff",
+          "predicted_files": [
+            "src/sqlfluff/core/templaters/placeholder.py",
+            "src/sqlfluff/core/templaters/__init__.py"
+          ],
+          "oracle_files": [
+            "src/sqlfluff/core/templaters/placeholder.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": true
+        },
+        {
+          "task_id": "astropy__astropy-19106",
+          "repo": "astropy",
+          "predicted_files": [
+            "astropy/units/structured.py",
+            "astropy/units/quantity_helper/function_helpers.py",
+            "astropy/units/quantity.py"
+          ],
+          "oracle_files": [
+            "astropy/units/quantity_helper/function_helpers.py"
+          ],
+          "top1_hit": false,
+          "top2_hit": true,
+          "resolved": true
+        }
+      ]
+    },
+    "Group_H_FullBugFixMAS_ReAct_Repro": {
+      "workflow_id": "wf_minimal_2stage__g0016",
+      "top1_file_hit_count": 14,
+      "top1_file_hit_rate": 0.9333,
+      "top2_file_hit_count": 14,
+      "top2_file_hit_rate": 0.9333,
+      "empty_patch_count": 2,
+      "resolved": 7,
+      "total": 15,
+      "resolved_rate": 0.4667,
+      "avg_tokens": 6587.7,
+      "total_tokens": 98815,
+      "avg_cost_usd": 0.001117,
+      "avg_cost_micro_usd": 1117.47,
+      "total_cost_usd": 0.016762,
+      "cost_per_resolved_usd": 0.002395,
+      "by_repo": {
+        "astropy": {
+          "resolved": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "requests": {
+          "resolved": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "sqlfluff": {
+          "resolved": 1,
+          "total": 2,
+          "rate": 0.5
+        },
+        "sympy": {
+          "resolved": 3,
+          "total": 10,
+          "rate": 0.3
+        }
+      },
+      "per_task": [
+        {
+          "task_id": "sympy__sympy-24443",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0016",
+          "resolved": true,
+          "total_tokens": 12236,
+          "cost_usd": 0.002356,
+          "cost_micro_usd": 2356.48,
+          "evidence": []
+        },
+        {
+          "task_id": "sympy__sympy-23534",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0016",
+          "resolved": false,
+          "total_tokens": 7497,
+          "cost_usd": 0.001371,
+          "cost_micro_usd": 1370.74,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23413",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0016",
+          "resolved": false,
+          "total_tokens": 7874,
+          "cost_usd": 0.001499,
+          "cost_micro_usd": 1499.26,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23191",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0016",
+          "resolved": false,
+          "total_tokens": 3754,
+          "cost_usd": 0.000578,
+          "cost_micro_usd": 577.5,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23117",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0016",
+          "resolved": false,
+          "total_tokens": 7296,
+          "cost_usd": 0.001101,
+          "cost_micro_usd": 1100.96,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-22914",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0016",
+          "resolved": true,
+          "total_tokens": 6443,
+          "cost_usd": 0.000985,
+          "cost_micro_usd": 985.04,
+          "evidence": []
+        },
+        {
+          "task_id": "sympy__sympy-22840",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0016",
+          "resolved": false,
+          "total_tokens": 8985,
+          "cost_usd": 0.0016,
+          "cost_micro_usd": 1600.2,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-21379",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0016",
+          "resolved": false,
+          "total_tokens": 4936,
+          "cost_usd": 0.000737,
+          "cost_micro_usd": 736.82,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-21171",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0016",
+          "resolved": false,
+          "total_tokens": 7457,
+          "cost_usd": 0.001377,
+          "cost_micro_usd": 1376.62,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-20801",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0016",
+          "resolved": true,
+          "total_tokens": 3979,
+          "cost_usd": 0.000595,
+          "cost_micro_usd": 595.28,
+          "evidence": []
+        },
+        {
+          "task_id": "requests__requests-7309",
+          "repo": "requests",
+          "workflow_id": "wf_minimal_2stage__g0016",
+          "resolved": true,
+          "total_tokens": 6414,
+          "cost_usd": 0.00124,
+          "cost_micro_usd": 1239.84,
+          "evidence": []
+        },
+        {
+          "task_id": "requests__requests-6628",
+          "repo": "requests",
+          "workflow_id": "wf_minimal_2stage__g0016",
+          "resolved": true,
+          "total_tokens": 4704,
+          "cost_usd": 0.000716,
+          "cost_micro_usd": 715.54,
+          "evidence": []
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-9259",
+          "repo": "sqlfluff",
+          "workflow_id": "wf_minimal_2stage__g0016",
+          "resolved": false,
+          "total_tokens": 9216,
+          "cost_usd": 0.001332,
+          "cost_micro_usd": 1332.1,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-8871",
+          "repo": "sqlfluff",
+          "workflow_id": "wf_minimal_2stage__g0016",
+          "resolved": true,
+          "total_tokens": 3245,
+          "cost_usd": 0.000533,
+          "cost_micro_usd": 532.84,
+          "evidence": []
+        },
+        {
+          "task_id": "astropy__astropy-19106",
+          "repo": "astropy",
+          "workflow_id": "wf_minimal_2stage__g0016",
+          "resolved": true,
+          "total_tokens": 4779,
+          "cost_usd": 0.000743,
+          "cost_micro_usd": 742.84,
+          "evidence": []
+        }
+      ],
+      "localization_per_task": [
+        {
+          "task_id": "sympy__sympy-24443",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/combinatorics/homomorphisms.py",
+            "sympy/categories/diagram_drawing.py",
+            "bin/ask_update.py",
+            "sympy/combinatorics/fp_groups.py",
+            "sympy/polys/agca/homomorphisms.py"
+          ],
+          "oracle_files": [
+            "sympy/combinatorics/homomorphisms.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": true
+        },
+        {
+          "task_id": "sympy__sympy-23534",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/core/symbol.py",
+            "sympy/stats/rv.py",
+            "sympy/stats/frv.py",
+            "sympy/assumptions/cnf.py",
+            "sympy/diffgeom/diffgeom.py"
+          ],
+          "oracle_files": [
+            "sympy/core/symbol.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-23413",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/polys/matrices/normalforms.py",
+            "sympy/polys/numberfields/modules.py",
+            "sympy/matrices/normalforms.py"
+          ],
+          "oracle_files": [
+            "sympy/polys/matrices/normalforms.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-23191",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/printing/pretty/pretty.py",
+            "sympy/printing/latex.py",
+            "sympy/printing/mathml.py"
+          ],
+          "oracle_files": [
+            "sympy/printing/pretty/pretty.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-23117",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/tensor/array/ndim_array.py",
+            "sympy/tensor/array/dense_ndim_array.py",
+            "sympy/tensor/array/sparse_ndim_array.py",
+            "doc/ext/docscrape.py"
+          ],
+          "oracle_files": [
+            "sympy/tensor/array/ndim_array.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-22914",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/printing/pycode.py",
+            "sympy/printing/c.py",
+            "sympy/printing/cxx.py",
+            "sympy/printing/latex.py",
+            "sympy/printing/mathml.py"
+          ],
+          "oracle_files": [
+            "sympy/printing/pycode.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": true
+        },
+        {
+          "task_id": "sympy__sympy-22840",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/simplify/cse_main.py",
+            "sympy/assumptions/handlers/matrices.py",
+            "sympy/codegen/ast.py",
+            "sympy/assumptions/predicates/matrices.py",
+            "sympy/assumptions/handlers/sets.py"
+          ],
+          "oracle_files": [
+            "sympy/simplify/cse_main.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-21379",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/core/mod.py",
+            "sympy/printing/printer.py",
+            "sympy/polys/agca/modules.py",
+            "sympy/core/exprtools.py",
+            "sympy/core/numbers.py"
+          ],
+          "oracle_files": [
+            "sympy/core/mod.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-21171",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/printing/latex.py",
+            "sympy/functions/special/delta_functions.py",
+            "sympy/printing/mathml.py",
+            "sympy/printing/pretty/pretty.py",
+            "sympy/__init__.py"
+          ],
+          "oracle_files": [
+            "sympy/printing/latex.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-20801",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/core/numbers.py",
+            "sympy/codegen/ast.py",
+            "sympy/assumptions/cnf.py",
+            "sympy/combinatorics/free_groups.py",
+            "sympy/core/exprtools.py"
+          ],
+          "oracle_files": [
+            "sympy/core/numbers.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": true
+        },
+        {
+          "task_id": "requests__requests-7309",
+          "repo": "requests",
+          "predicted_files": [
+            "src/requests/utils.py",
+            "src/requests/adapters.py"
+          ],
+          "oracle_files": [
+            "src/requests/utils.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": true
+        },
+        {
+          "task_id": "requests__requests-6628",
+          "repo": "requests",
+          "predicted_files": [
+            "src/requests/exceptions.py",
+            "src/requests/compat.py",
+            "src/requests/models.py",
+            "src/requests/__init__.py"
+          ],
+          "oracle_files": [
+            "src/requests/exceptions.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": true
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-9259",
+          "repo": "sqlfluff",
+          "predicted_files": [
+            "src/sqlfluff/utils/reflow/elements.py",
+            "src/sqlfluff/utils/reflow/rebreak.py",
+            "src/sqlfluff/utils/reflow/respace.py",
+            "src/sqlfluff/core/parser/client_commands.py",
+            "src/sqlfluff/core/parser/lexer.py"
+          ],
+          "oracle_files": [
+            "src/sqlfluff/utils/reflow/respace.py"
+          ],
+          "top1_hit": false,
+          "top2_hit": false,
+          "resolved": false
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-8871",
+          "repo": "sqlfluff",
+          "predicted_files": [
+            "src/sqlfluff/core/templaters/placeholder.py",
+            "src/sqlfluff/core/templaters/base.py",
+            "src/sqlfluff/core/templaters/python.py"
+          ],
+          "oracle_files": [
+            "src/sqlfluff/core/templaters/placeholder.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": true
+        },
+        {
+          "task_id": "astropy__astropy-19106",
+          "repo": "astropy",
+          "predicted_files": [
+            "astropy/units/quantity_helper/function_helpers.py",
+            "astropy/units/structured.py",
+            "astropy/units/quantity.py"
+          ],
+          "oracle_files": [
+            "astropy/units/quantity_helper/function_helpers.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": true
+        }
+      ]
+    },
+    "Group_H_EvolvedTester_ReAct_Repro": {
+      "workflow_id": "wf_minimal_2stage__g0018",
+      "top1_file_hit_count": 15,
+      "top1_file_hit_rate": 1.0,
+      "top2_file_hit_count": 15,
+      "top2_file_hit_rate": 1.0,
+      "empty_patch_count": 2,
+      "resolved": 5,
+      "total": 15,
+      "resolved_rate": 0.3333,
+      "avg_tokens": 10869.7,
+      "total_tokens": 163045,
+      "avg_cost_usd": 0.00172,
+      "avg_cost_micro_usd": 1720.41,
+      "total_cost_usd": 0.025806,
+      "cost_per_resolved_usd": 0.005161,
+      "by_repo": {
+        "astropy": {
+          "resolved": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "requests": {
+          "resolved": 1,
+          "total": 2,
+          "rate": 0.5
+        },
+        "sqlfluff": {
+          "resolved": 1,
+          "total": 2,
+          "rate": 0.5
+        },
+        "sympy": {
+          "resolved": 2,
+          "total": 10,
+          "rate": 0.2
+        }
+      },
+      "per_task": [
+        {
+          "task_id": "sympy__sympy-24443",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0018",
+          "resolved": false,
+          "total_tokens": 16340,
+          "cost_usd": 0.002763,
+          "cost_micro_usd": 2762.62,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23534",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0018",
+          "resolved": false,
+          "total_tokens": 5155,
+          "cost_usd": 0.000754,
+          "cost_micro_usd": 754.32,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23413",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0018",
+          "resolved": false,
+          "total_tokens": 17581,
+          "cost_usd": 0.002907,
+          "cost_micro_usd": 2906.68,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23191",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0018",
+          "resolved": false,
+          "total_tokens": 9827,
+          "cost_usd": 0.0015,
+          "cost_micro_usd": 1500.1,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23117",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0018",
+          "resolved": false,
+          "total_tokens": 14883,
+          "cost_usd": 0.00226,
+          "cost_micro_usd": 2260.44,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-22914",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0018",
+          "resolved": true,
+          "total_tokens": 9560,
+          "cost_usd": 0.001472,
+          "cost_micro_usd": 1471.96,
+          "evidence": []
+        },
+        {
+          "task_id": "sympy__sympy-22840",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0018",
+          "resolved": false,
+          "total_tokens": 11899,
+          "cost_usd": 0.001765,
+          "cost_micro_usd": 1765.12,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-21379",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0018",
+          "resolved": false,
+          "total_tokens": 11484,
+          "cost_usd": 0.001701,
+          "cost_micro_usd": 1700.58,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-21171",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0018",
+          "resolved": false,
+          "total_tokens": 17291,
+          "cost_usd": 0.002803,
+          "cost_micro_usd": 2802.8,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-20801",
+          "repo": "sympy",
+          "workflow_id": "wf_minimal_2stage__g0018",
+          "resolved": true,
+          "total_tokens": 9543,
+          "cost_usd": 0.001408,
+          "cost_micro_usd": 1407.84,
+          "evidence": []
+        },
+        {
+          "task_id": "requests__requests-7309",
+          "repo": "requests",
+          "workflow_id": "wf_minimal_2stage__g0018",
+          "resolved": true,
+          "total_tokens": 11402,
+          "cost_usd": 0.002005,
+          "cost_micro_usd": 2004.8,
+          "evidence": []
+        },
+        {
+          "task_id": "requests__requests-6628",
+          "repo": "requests",
+          "workflow_id": "wf_minimal_2stage__g0018",
+          "resolved": false,
+          "total_tokens": 8379,
+          "cost_usd": 0.001292,
+          "cost_micro_usd": 1291.5,
+          "evidence": [
+            "test_failed"
+          ]
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-9259",
+          "repo": "sqlfluff",
+          "workflow_id": "wf_minimal_2stage__g0018",
+          "resolved": false,
+          "total_tokens": 6561,
+          "cost_usd": 0.001002,
+          "cost_micro_usd": 1002.4,
+          "evidence": [
+            "empty_patch"
+          ]
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-8871",
+          "repo": "sqlfluff",
+          "workflow_id": "wf_minimal_2stage__g0018",
+          "resolved": true,
+          "total_tokens": 5866,
+          "cost_usd": 0.001026,
+          "cost_micro_usd": 1026.48,
+          "evidence": []
+        },
+        {
+          "task_id": "astropy__astropy-19106",
+          "repo": "astropy",
+          "workflow_id": "wf_minimal_2stage__g0018",
+          "resolved": true,
+          "total_tokens": 7274,
+          "cost_usd": 0.001149,
+          "cost_micro_usd": 1148.56,
+          "evidence": []
+        }
+      ],
+      "localization_per_task": [
+        {
+          "task_id": "sympy__sympy-24443",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/combinatorics/homomorphisms.py",
+            "sympy/categories/diagram_drawing.py",
+            "bin/ask_update.py",
+            "sympy/combinatorics/fp_groups.py",
+            "sympy/polys/agca/homomorphisms.py"
+          ],
+          "oracle_files": [
+            "sympy/combinatorics/homomorphisms.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-23534",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/core/symbol.py",
+            "sympy/stats/rv.py",
+            "sympy/stats/frv.py",
+            "sympy/assumptions/cnf.py",
+            "sympy/diffgeom/diffgeom.py"
+          ],
+          "oracle_files": [
+            "sympy/core/symbol.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-23413",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/polys/matrices/normalforms.py",
+            "sympy/polys/numberfields/modules.py",
+            "sympy/matrices/normalforms.py"
+          ],
+          "oracle_files": [
+            "sympy/polys/matrices/normalforms.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-23191",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/printing/pretty/pretty.py",
+            "sympy/vector/basisdependent.py",
+            "sympy/printing/mathml.py",
+            "sympy/printing/latex.py"
+          ],
+          "oracle_files": [
+            "sympy/printing/pretty/pretty.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-23117",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/tensor/array/ndim_array.py",
+            "sympy/tensor/array/dense_ndim_array.py",
+            "sympy/tensor/array/sparse_ndim_array.py",
+            "doc/ext/docscrape.py"
+          ],
+          "oracle_files": [
+            "sympy/tensor/array/ndim_array.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-22914",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/printing/pycode.py",
+            "sympy/printing/c.py",
+            "sympy/printing/cxx.py",
+            "sympy/printing/latex.py",
+            "sympy/printing/mathml.py"
+          ],
+          "oracle_files": [
+            "sympy/printing/pycode.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": true
+        },
+        {
+          "task_id": "sympy__sympy-22840",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/simplify/cse_main.py",
+            "sympy/codegen/ast.py"
+          ],
+          "oracle_files": [
+            "sympy/simplify/cse_main.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-21379",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/core/mod.py",
+            "sympy/printing/printer.py",
+            "sympy/polys/agca/modules.py",
+            "sympy/core/exprtools.py",
+            "sympy/core/numbers.py"
+          ],
+          "oracle_files": [
+            "sympy/core/mod.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-21171",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/printing/latex.py",
+            "sympy/printing/mathml.py",
+            "sympy/printing/pretty/pretty.py",
+            "sympy/functions/special/singularity_functions.py"
+          ],
+          "oracle_files": [
+            "sympy/printing/latex.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sympy__sympy-20801",
+          "repo": "sympy",
+          "predicted_files": [
+            "sympy/core/numbers.py",
+            "sympy/codegen/ast.py",
+            "sympy/assumptions/cnf.py",
+            "sympy/combinatorics/free_groups.py",
+            "sympy/core/exprtools.py"
+          ],
+          "oracle_files": [
+            "sympy/core/numbers.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": true
+        },
+        {
+          "task_id": "requests__requests-7309",
+          "repo": "requests",
+          "predicted_files": [
+            "src/requests/utils.py",
+            "src/requests/adapters.py"
+          ],
+          "oracle_files": [
+            "src/requests/utils.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": true
+        },
+        {
+          "task_id": "requests__requests-6628",
+          "repo": "requests",
+          "predicted_files": [
+            "src/requests/exceptions.py",
+            "src/requests/compat.py",
+            "src/requests/models.py",
+            "src/requests/__init__.py"
+          ],
+          "oracle_files": [
+            "src/requests/exceptions.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-9259",
+          "repo": "sqlfluff",
+          "predicted_files": [
+            "src/sqlfluff/utils/reflow/respace.py",
+            "src/sqlfluff/utils/reflow/elements.py",
+            "src/sqlfluff/utils/reflow/rebreak.py",
+            "src/sqlfluff/core/parser/client_commands.py",
+            "src/sqlfluff/core/parser/lexer.py"
+          ],
+          "oracle_files": [
+            "src/sqlfluff/utils/reflow/respace.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": false
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-8871",
+          "repo": "sqlfluff",
+          "predicted_files": [
+            "src/sqlfluff/core/templaters/placeholder.py"
+          ],
+          "oracle_files": [
+            "src/sqlfluff/core/templaters/placeholder.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": true
+        },
+        {
+          "task_id": "astropy__astropy-19106",
+          "repo": "astropy",
+          "predicted_files": [
+            "astropy/units/quantity_helper/function_helpers.py",
+            "astropy/units/structured.py",
+            "astropy/units/quantity.py"
+          ],
+          "oracle_files": [
+            "astropy/units/quantity_helper/function_helpers.py"
+          ],
+          "top1_hit": true,
+          "top2_hit": true,
+          "resolved": true
+        }
+      ]
+    }
+  },
+  "mcnemar_tests": {
+    "Group_H_FullBugFixMAS_ReAct_Repro_vs_Group_A_SingleAgent_KeywordGrep": {
+      "n_tasks": 15,
+      "n11": 3,
+      "n10_a_only": 4,
+      "n01_b_only": 0,
+      "n00": 8,
+      "p_value": 0.125
+    },
+    "Group_H_FullBugFixMAS_ReAct_Repro_vs_Group_B2_Minimal2Stage_ReAct": {
+      "n_tasks": 15,
+      "n11": 6,
+      "n10_a_only": 1,
+      "n01_b_only": 0,
+      "n00": 8,
+      "p_value": 1.0
+    },
+    "Group_H_FullBugFixMAS_ReAct_Repro_vs_Group_D_AttrEvo_ReAct": {
+      "n_tasks": 15,
+      "n11": 5,
+      "n10_a_only": 2,
+      "n01_b_only": 0,
+      "n00": 8,
+      "p_value": 0.5
+    },
+    "Group_H_FullBugFixMAS_ReAct_Repro_vs_Group_H_EvolvedTester_ReAct_Repro": {
+      "n_tasks": 15,
+      "n11": 5,
+      "n10_a_only": 2,
+      "n01_b_only": 0,
+      "n00": 8,
+      "p_value": 0.5
+    }
+  },
+  "v2_vs_v1_ablation": {
+    "Group_A_SingleAgent_KeywordGrep": {
+      "v1_resolved": 2,
+      "v2_resolved": 3,
+      "delta_rate_pp": 6.67,
+      "v1_empty_patch": 11,
+      "v2_empty_patch": 8,
+      "v1_avg_cost_usd": 0.000284,
+      "v2_avg_cost_usd": 0.000412,
+      "mcnemar_v2_vs_v1": {
+        "n_tasks": 15,
+        "n11": 2,
+        "n10_a_only": 1,
+        "n01_b_only": 0,
+        "n00": 12,
+        "p_value": 1.0
+      }
+    },
+    "Group_B2_Minimal2Stage_ReAct": {
+      "v1_resolved": 5,
+      "v2_resolved": 6,
+      "delta_rate_pp": 6.67,
+      "v1_empty_patch": 4,
+      "v2_empty_patch": 2,
+      "v1_avg_cost_usd": 0.003143,
+      "v2_avg_cost_usd": 0.002442,
+      "mcnemar_v2_vs_v1": {
+        "n_tasks": 15,
+        "n11": 4,
+        "n10_a_only": 2,
+        "n01_b_only": 1,
+        "n00": 8,
+        "p_value": 1.0
+      }
+    },
+    "Group_D_AttrEvo_ReAct": {
+      "v1_resolved": 4,
+      "v2_resolved": 5,
+      "delta_rate_pp": 6.66,
+      "v1_empty_patch": 5,
+      "v2_empty_patch": 3,
+      "v1_avg_cost_usd": 0.001063,
+      "v2_avg_cost_usd": 0.001084,
+      "mcnemar_v2_vs_v1": {
+        "n_tasks": 15,
+        "n11": 4,
+        "n10_a_only": 1,
+        "n01_b_only": 0,
+        "n00": 10,
+        "p_value": 1.0
+      }
+    },
+    "Group_H_FullBugFixMAS_ReAct_Repro": {
+      "v1_resolved": 5,
+      "v2_resolved": 7,
+      "delta_rate_pp": 13.34,
+      "v1_empty_patch": 7,
+      "v2_empty_patch": 2,
+      "v1_avg_cost_usd": 0.001075,
+      "v2_avg_cost_usd": 0.001117,
+      "mcnemar_v2_vs_v1": {
+        "n_tasks": 15,
+        "n11": 5,
+        "n10_a_only": 2,
+        "n01_b_only": 0,
+        "n00": 8,
+        "p_value": 0.5
+      }
+    },
+    "pooled_4groups": {
+      "n": 60,
+      "v1_resolved": 16,
+      "v2_resolved": 21,
+      "v1_rate": 0.2667,
+      "v2_rate": 0.35,
+      "delta_rate_pp": 8.33,
+      "mcnemar_v2_vs_v1": {
+        "n_tasks": 60,
+        "n11": 15,
+        "n10_a_only": 6,
+        "n01_b_only": 1,
+        "n00": 38,
+        "p_value": 0.125
+      }
+    }
+  },
+  "svg_path": "/home/eternity/ai_projects/BugFixMAS/outputs/phase9_breakthroughs/exp9c_reposearch_v2_pareto.svg",
+  "elapsed_sec": 866.06
+}

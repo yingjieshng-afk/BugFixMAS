@@ -749,3 +749,81 @@ def test_learned_workflow_selector_aligns_with_usd_cost_metric() -> None:
     _, t_exp = sel.predict(expensive, feats["sympy__sympy-1"])
     assert t_cheap < 500.0 and t_exp > 5000.0
     assert sel.select(feats["sympy__sympy-1"]).individual.workflow_id == "wf_cheap_8b"
+
+
+def test_repo_search_v2_ast_slicing_and_noop_subblock_guard(tmp_path: Path) -> None:
+    from src.evaluation.dag_llm_evaluator import _apply_multi_edit_blocks, _build_repo_search_context
+    from src.evaluation.repo_search_tools import (
+        extract_ast_enclosing_spans,
+        extract_line_hints_from_observations,
+        extract_symbol_hints_from_text,
+    )
+
+    repo_dir, _ = _init_mini_git_repo(tmp_path)
+    long_file = repo_dir / "src" / "minirepo" / "big_printer.py"
+    filler = "\n".join(f"def helper_{i}(x):\n    return x + {i}\n" for i in range(70))
+    target_method = (
+        "\nclass FancyPrinter:\n"
+        "    def _print_Header(self, expr):\n"
+        "        return str(expr)\n\n"
+        "    def _print_TargetBug(self, expr, exp=None):\n"
+        "        base = str(expr)\n"
+        "        # deep inside 220+ lines\n"
+        "        if exp is not None:\n"
+        "            return f'{base}^{exp}'\n"
+        "        return base\n"
+    )
+    long_file.write_text(filler + target_method, encoding="utf-8")
+
+    # 1. Symbol hint + observation line extraction
+    loc_report = (
+        "FINAL_LOCALIZATION:\n"
+        "CANDIDATE_FILE: src/minirepo/big_printer.py\n"
+        "SYMBOL: FancyPrinter._print_TargetBug\n"
+        "Root cause in _print_TargetBug."
+    )
+    syms = extract_symbol_hints_from_text(loc_report)
+    assert "_print_TargetBug" in syms
+
+    obs = [
+        "[read_file_span('src/minirepo/big_printer.py', 215, 225)]\n215:     def _print_TargetBug(self, expr, exp=None):",
+        "[search_code('_print_TargetBug')]\nsrc/minirepo/big_printer.py:215: def _print_TargetBug(self, expr, exp=None):",
+    ]
+    obs_lines = extract_line_hints_from_observations(obs, "src/minirepo/big_printer.py")
+    assert 215 in obs_lines
+
+    spans = extract_ast_enclosing_spans(
+        repo_dir,
+        "src/minirepo/big_printer.py",
+        target_lines=obs_lines,
+        symbol_hints=syms,
+        max_total_lines=120,
+    )
+    assert spans
+    ctx = _build_repo_search_context(
+        repo_dir,
+        ["src/minirepo/big_printer.py"],
+        radius=20,
+        loc_report=loc_report,
+        problem_statement="Fix _print_TargetBug exponent rendering.",
+        search_observations=obs,
+        inspected_spans={"src/minirepo/big_printer.py": [(215, 225)]},
+    )
+    assert "def _print_TargetBug" in ctx
+    assert "return f'{base}^{exp}'" in ctx
+    assert "ast:FancyPrinter._print_TargetBug" in ctx
+
+    # 2. No-op sub-block skipping in multi-block edits & empty_delta_diff detection
+    f_edit = tmp_path / "edit_guard.py"
+    f_edit.write_text("def a():\n    return 1\n\ndef b():\n    return 2\n", encoding="utf-8")
+    raw_mixed = (
+        "<<<FILE: edit_guard.py\n<<<OLD\n    return 1\n===\n    return 99\n>>>NEW\n"
+        "<<<FILE: edit_guard.py\n<<<OLD\n    return 2\n===\n    return 2\n>>>NEW"
+    )
+    ok_mixed, _ = _apply_multi_edit_blocks(tmp_path, ["edit_guard.py"], raw_mixed)
+    assert ok_mixed is True
+    assert "return 99" in f_edit.read_text(encoding="utf-8")
+
+    raw_all_noop = "<<<FILE: edit_guard.py\n<<<OLD\n    return 99\n===\n    return 99\n>>>NEW"
+    ok_noop, mode_noop = _apply_multi_edit_blocks(tmp_path, ["edit_guard.py"], raw_all_noop)
+    assert ok_noop is False and mode_noop == "empty_delta_diff"
