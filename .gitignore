@@ -39,3 +39,9 @@ venv/
 # 6. 本地临时工作目录
 .dsh-home/
 workspace/
+
+# 7. 双边云端交接目录（仅忽略临时交换文件与快照，保留 README 与定稿 plans/ 按需入库）
+handoff/*
+!handoff/README.md
+!handoff/plans/
+!handoff/plans/**
