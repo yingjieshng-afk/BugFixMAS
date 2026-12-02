@@ -22,14 +22,14 @@
 | [`phase5_step8_rigor/`](./phase5_step8_rigor/) | **第 8 步统计严谨性与路由升级**：Exp 8A（学习型期望效用路由 v2 零泄漏同档案消融）+ Exp 8B（官方历史真题 **3 独立随机种子 `42/100/2025` × 4 组消融**） | ① **8A**：`LearnedWorkflowSelector (v2)` 在 Holdout-24 合并 72 题次显著击败旧启发式 v1（`p=0.0118*`，Group H HighRel 达 **`58.3% @ 3787`** 严格帕累托支配 `StaticBest`），在 Hist-Holdout-10 上 Group H_meta 冲至 **`60.0% (6/10) @ 4248`**（超 `StaticBest +20pp` 且省 `-10.2%`，合并 30 题次 `p=0.0127*`）；② **8B（3 种子真机）**：闭卷均值 **`H (43.3±11.5%) > G_rand (36.7±20.8%) > C (26.7±15.3%) > D (16.7±11.5%)`**，合并 30 题次精确 McNemar 检验 **`H vs D` 达统计学显著（`p=0.0215*`, Cliff's `δ=+0.889` Large）**，`G_rand vs D`（`p=0.0313*`），`H vs A`（`p=0.0225*`） | [`exp8a_learned_router_summary.json`](./phase5_step8_rigor/exp8a_learned_router_summary.json)<br>[`exp8b_multiseed_hist10_summary.json`](./phase5_step8_rigor/exp8b_multiseed_hist10_summary.json)<br>[`exp8a_learned_router_vs_heuristic_holdout24.svg`](./phase5_step8_rigor/exp8a_learned_router_vs_heuristic_holdout24.svg)<br>[`exp8b_multiseed_hist10_pareto.svg`](./phase5_step8_rigor/exp8b_multiseed_hist10_pareto.svg) |
 | [`phase5_offline_rigor/`](./phase5_offline_rigor/) | **五项全离线（零网络、零 API）严谨深化套件 O-1～O-5**：真实 USD 计费成本建模、路由器 λ 曲线/特征消融/LORO-64 跨新仓零样本泛化、4,513 次评测故障谱系取证、30 种子离线代理收敛、全项目 McNemar 统计总表 | ① **真实云端 USD 成本**：Holdout-24 上进化解较 B-5 省 **`-76%～-80%`**、较 `FlagshipMax` 省 **`-89%～-90%`**（每修复一题低至 `$0.70 mUSD` vs `$10.87 mUSD`，**便宜 15.6 倍**）；Hist-10 上 Group H 比 `FlagshipMax` 每修一题便宜 **18.0 倍**；② **LORO-64 未见新仓库零样本路由**：v2 在全部三档案上显著超越 v1（`+21.8pp～+25.0pp`, **`p=0.0001～0.0026`**）；③ **故障机理**：Holdout-24 上 `empty_patch` 由单智能体 `50%` / B-5 `37.5%` 骤降至进化后 **`0%～4.2%`** | [`offline_rigor_suite_summary.json`](./phase5_offline_rigor/offline_rigor_suite_summary.json)<br>[`o1_monetary_cost_pareto_holdout24.svg`](./phase5_offline_rigor/o1_monetary_cost_pareto_holdout24.svg)<br>[`o2_router_operating_curve_and_ablation.svg`](./phase5_offline_rigor/o2_router_operating_curve_and_ablation.svg)<br>[`o4_offline_30seed_convergence_pareto.svg`](./phase5_offline_rigor/o4_offline_30seed_convergence_pareto.svg) |
 | [`phase5_full_report.md`](./phase5_full_report.md) | **第五～八阶段与全离线严谨性全景实验报告** | 完整记录 64 题基准、4,513 次真实大模型评测、3 独立种子非参数检验、学习型路由与真实云端 USD 成本全量实证 | [`phase5_full_report.md`](./phase5_full_report.md) |
-| [`phase9_breakthroughs/`](./phase9_breakthroughs/) | **第九阶段四大核心技术突破（Exp 9A / 9B / 9C v2）**：零泄漏 `repro_tester`、跨 4 仓 **35 道 100% 原生历史真题**（总题库 **79 题**）、原生 `micro-USD` 成本轴 + `strict_single_writer` + 零先验全仓多跳检索 `repo_search`（AST 函数级精准切片 v2） | ① **Exp 9A**：`repro_tester` 零泄漏有效复现率 **`86.7%`**（52/60），将 `Group_H_EvolvedTester` 闭卷修复率从 `46.7%` 跃升至 **`73.3% (+26.7pp)`**；② **Exp 9B（3 种子 `N=45`）**：`Group H` 达 **`68.9% ± 7.7% @ $0.00099`**（跨三仓全种子 `5/5 = 100%`），端到端显著胜 `D/G_rand/A/B2/B4`，同档案 `Learned v2` 较 `Heur v1` 显著跃升 **`+24.4pp (p=0.0034**)`**；③ **Exp 9C v2（零先验盲测）**：`Group H` 定位 Top-1 达 **`93.3%`**、修复率从 v1 `33.3%` 跃升至 **`46.7% (7/15, +13.3pp)`**，`empty_patch` 由 `7 → 2 (-71.4%)`，单修复成本 `$0.00239`（比 `B-2` 省 2.6×） | [`phase9_final_report.md`](./phase9_breakthroughs/phase9_final_report.md)<br>[`exp9a_repro_summary.json`](./phase9_breakthroughs/exp9a_repro_summary.json)<br>[`exp9b_native35_summary.json`](./phase9_breakthroughs/exp9b_native35_summary.json)<br>[`exp9c_reposearch_v2_summary.json`](./phase9_breakthroughs/exp9c_reposearch_v2_summary.json)<br>[`exp9b_native35_pareto_usd.svg`](./phase9_breakthroughs/exp9b_native35_pareto_usd.svg)<br>[`exp9c_reposearch_v2_pareto.svg`](./phase9_breakthroughs/exp9c_reposearch_v2_pareto.svg) |
+| [`phase9_breakthroughs/`](./phase9_breakthroughs/) | **第九阶段突破 + 第一段收官冻结（Exp 9A / 9B / 9C v2 + 簇级重算 + 真·等预算 `M=35` 留出前沿）**：99 题库（含 **55 道** 100% 原生历史真题）、10,395 次真机评测、SHA-256 契约冻结与一键主表重建校验 | ① **Exp 9A / 9C v2**：`repro_tester` 有效复现 **`86.7%`**（进化含测流达 **`73.3%, +26.7pp`**）；零先验全仓检索 v2 `Group H` Top-1 **`93.3%`**、闭卷 **`46.7%`**；② **全口径题级簇重算**：Exp 9B `H vs D` 精确 $2^{15}$ 翻转 **`p=0.0156*`**（BCa `[+13.3, +46.7]pp`）；③ **真·等预算 2D 留出前沿（`M=35`）**：`NSGA-II (HV=0.4511)` 以 BCa 95% CI 严格 > 0 显著击败 `Scalar-Sweep K=3 (Top-3: 0.3509, +0.1002, CI [+0.0423,+0.1645])`、`All-Archive (0.3803, +0.0707, CI [+0.0154,+0.1552])` 与静态基线（`0.3480, +0.1031`），无泄漏中预算帽胜率 **`48.6%`**，单流最高 **`51.4% @ $0.00057`**（较 B-5 便宜 `8.5×`） | [`phase9_final_report.md`](./phase9_breakthroughs/phase9_final_report.md)<br>[`phase9_stats_recheck.md`](./phase9_breakthroughs/phase9_stats_recheck.md)<br>[`frontier_coverage_report.json`](./phase9_breakthroughs/frontier_coverage_report.json)<br>[`frontier_coverage_m35.svg`](./phase9_breakthroughs/frontier_coverage_m35.svg)<br>[`MANIFEST.json`](./phase9_breakthroughs/MANIFEST.json) |
 
 ---
 
 ## 二、一键复现实验命令速查
 
 ```bash
-# 1. 运行全库 71 项离线单元测试（零外部网络依赖）
+# 1. 运行全库 78 项离线单元测试（含 schema.py SHA-256 契约守卫，零网络依赖）
 python -m pytest -q tests/
 
 # 2. 复现主干标准泛化对比实验（12 题训练 + 8 题未见新题考试，含 Group A/B 对照）
@@ -53,9 +53,12 @@ python scripts/run_step8_rigor_experiments.py --step exp8b_multiseed_hist10 --se
 # 7. 一键秒级复现全部 5 项全离线（零网络、零 API）严谨实验套件 (O-1 ~ O-5)
 python scripts/run_offline_rigor_suite.py
 
-# 8. 复现第九阶段四大突破：跨 4 仓 35 题原生历史真题黄金门禁、Exp 9A / 9B / 9C v2
+# 8. 复现第九阶段四大突破与第一段冻结校验（全口径题级簇重算 + M=35 等预算前沿 + MANIFEST 重建）
 python scripts/run_phase9_breakthrough_experiments.py --step smoke_native15
 python scripts/run_phase9_breakthrough_experiments.py --step exp9a
 python scripts/run_phase9_breakthrough_experiments.py --step exp9b --seeds 42 100 2025 --pop-size 6 --generations 3
 python scripts/run_phase9_breakthrough_experiments.py --step exp9c_v2
+python scripts/recheck_phase9_cluster_stats.py
+python scripts/run_stage1_frontier_benchmark.py --eval-from-frozen
+python scripts/rebuild_phase9_tables.py
 ```

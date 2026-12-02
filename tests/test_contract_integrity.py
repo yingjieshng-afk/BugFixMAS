@@ -117,3 +117,31 @@ def test_exact_hv_2d_min_analytic_rectangle_sum() -> None:
     # 超出参考点的解自动剔除
     assert compute_exact_hv_2d_min([(0.2, 1.5)], ref_f1=1.0, ref_f2=1.0) == 0.0
 
+
+def test_stage2_cross_task_streams_integrity() -> None:
+    """验证第二段三仓库跨题顺序流均引用合法原生历史真题，且 seen/unseen 标注准确。"""
+    from src.dataset.native_holdout_ext20_tasks import NATIVE_HISTORICAL_55_TASKS
+    from src.dataset.stage2_cross_task_streams import (
+        STAGE2_REPO_STREAMS,
+        build_permuted_stream,
+        summarize_stage2_streams,
+    )
+
+    for repo, tids in STAGE2_REPO_STREAMS.items():
+        assert len(tids) == len(set(tids))
+        for tid in tids:
+            assert tid in NATIVE_HISTORICAL_55_TASKS
+            assert NATIVE_HISTORICAL_55_TASKS[tid].repo_name == repo
+
+    s42 = build_permuted_stream("sympy", 42)
+    s100 = build_permuted_stream("sympy", 100)
+    assert [x.task_id for x in s42] != [x.task_id for x in s100]
+    assert s42[0].is_seen_file is False
+    assert s42[0].is_primary_eval_step is False
+
+    summary = summarize_stage2_streams()
+    assert summary["total_unique_tasks"] == 27
+    assert summary["total_trials_per_group"] == 81
+    assert summary["primary_t_ge2_unseen_file_trials_per_group"] >= 55
+
+
