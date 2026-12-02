@@ -1,0 +1,235 @@
+{
+  "manifest_version": "stage1_v1.0_frozen",
+  "generated_at_utc": "2026-12-02T04:10:49Z",
+  "git_branch": "dev-eval",
+  "git_head_at_build": "36a8ea60d01f9533c0d2d140ae47774675f540c1",
+  "contract_schema_sha256": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
+  "dataset_summary": {
+    "total_deterministic_tasks": 99,
+    "native_historical_tasks": 55,
+    "native_train_20": 20,
+    "native_holdout_15": 15,
+    "native_holdout_35": 35
+  },
+  "equal_budget_protocol": {
+    "shared_seed_evals": 4,
+    "extra_unique_evals_per_method": 18,
+    "scalar_k": 3,
+    "scalar_extra_per_weight": 6,
+    "scalar_betas": [
+      [
+        "low_cost_w",
+        0.0002
+      ],
+      [
+        "balanced_w",
+        5e-05
+      ],
+      [
+        "high_rel_w",
+        5e-06
+      ]
+    ]
+  },
+  "preregistered_reference_point": {
+    "r1": 1.0,
+    "r2_usd": 0.004956
+  },
+  "preregistered_cost_caps_usd": {
+    "low": 0.0005,
+    "mid": 0.0012,
+    "high": 0.003
+  },
+  "cache_profile_counts": {
+    "hetero_v1": 503,
+    "hetero_hist_v2": 2364,
+    "hetero_scale64_v1": 1646,
+    "hetero_phase9_norepro_v1": 60,
+    "hetero_phase9_repro_v1": 3600,
+    "hetero_phase9_reposearch_v1": 60,
+    "hetero_phase9_reposearch_v2": 75,
+    "hetero_stage1_frontier_v1": 2087
+  },
+  "rebuilt_main_tables_verified": {
+    "exp9a_pooled_on_vs_off": {
+      "off_rate": 0.4667,
+      "on_rate": 0.5833,
+      "delta": 0.1167,
+      "valid_repro_rate": 0.8667,
+      "cluster_p_two_sided": 0.148438
+    },
+    "exp9b_native35_m15": {
+      "H_deployed_mean": 0.6889,
+      "D_deployed_mean": 0.4222,
+      "C_deployed_mean": 0.7333,
+      "H_vs_D_cluster_p2": 0.015625,
+      "H_vs_D_task_wtl": {
+        "win": 7,
+        "tie": 8,
+        "loss": 0,
+        "total": 15
+      },
+      "H_vs_D_bca95_ci": [
+        0.133333,
+        0.466667
+      ]
+    },
+    "exp9c_v2_zero_prior": {
+      "H_resolved_rate": 0.4667,
+      "H_top1_hit": 0.9333,
+      "H_empty_patch": 2,
+      "A_resolved_rate": 0.2
+    },
+    "stage1_task2_equal_budget_frontier_m15": {
+      "nsga2_equal_budget": {
+        "mean_hv": 0.663017,
+        "std_hv": 0.087001,
+        "caps_train_routed": {
+          "low": 0.4,
+          "mid": 0.666667,
+          "high": 0.666667
+        }
+      },
+      "scalar_sweep_k3_top3": {
+        "mean_hv": 0.496939,
+        "std_hv": 0.065191,
+        "caps_train_routed": {
+          "low": 0.133333,
+          "mid": 0.311111,
+          "high": 0.6
+        }
+      },
+      "scalar_sweep_k3_all_archive": {
+        "mean_hv": 0.556218,
+        "std_hv": 0.043467,
+        "caps_train_routed": {
+          "low": 0.422222,
+          "mid": 0.488889,
+          "high": 0.6
+        }
+      },
+      "group_d_attr_equal_budget": {
+        "mean_hv": 0.683773,
+        "std_hv": 0.056487,
+        "caps_train_routed": {
+          "low": 0.444445,
+          "mid": 0.733333,
+          "high": 0.733333
+        }
+      },
+      "static_baselines_4": {
+        "mean_hv": 0.490135,
+        "std_hv": 0.0,
+        "caps_train_routed": {
+          "low": 0.466667,
+          "mid": 0.466667,
+          "high": 0.466667
+        }
+      }
+    },
+    "stage1_task2_equal_budget_frontier_m35": {
+      "nsga2_equal_budget": {
+        "mean_hv": 0.451078,
+        "std_hv": 0.043772,
+        "caps_train_routed": {
+          "low": 0.285714,
+          "mid": 0.485714,
+          "high": 0.485714
+        }
+      },
+      "scalar_sweep_k3_top3": {
+        "mean_hv": 0.350883,
+        "std_hv": 0.027154,
+        "caps_train_routed": {
+          "low": 0.104762,
+          "mid": 0.238095,
+          "high": 0.390476
+        }
+      },
+      "scalar_sweep_k3_all_archive": {
+        "mean_hv": 0.380347,
+        "std_hv": 0.023295,
+        "caps_train_routed": {
+          "low": 0.295238,
+          "mid": 0.361905,
+          "high": 0.390476
+        }
+      },
+      "group_d_attr_equal_budget": {
+        "mean_hv": 0.460654,
+        "std_hv": 0.029678,
+        "caps_train_routed": {
+          "low": 0.285714,
+          "mid": 0.485714,
+          "high": 0.485714
+        }
+      },
+      "static_baselines_4": {
+        "mean_hv": 0.347983,
+        "std_hv": 0.0,
+        "caps_train_routed": {
+          "low": 0.285714,
+          "mid": 0.285714,
+          "high": 0.371429
+        }
+      }
+    },
+    "stage1_task2_hv_diff_m35": {
+      "nsga2_vs_scalar_top3": {
+        "observed_hv_diff": 0.100196,
+        "ci95_low": 0.042293,
+        "ci95_high": 0.164458,
+        "percentile_low": 0.043661,
+        "percentile_high": 0.165707,
+        "method": "bca",
+        "n_boot": 4000,
+        "m_tasks": 35
+      },
+      "nsga2_vs_scalar_all_archive": {
+        "observed_hv_diff": 0.070731,
+        "ci95_low": 0.015426,
+        "ci95_high": 0.155186,
+        "percentile_low": -0.002497,
+        "percentile_high": 0.131554,
+        "method": "bca",
+        "n_boot": 4000,
+        "m_tasks": 35
+      },
+      "nsga2_vs_group_d_attr": {
+        "observed_hv_diff": -0.009575,
+        "ci95_low": -0.051561,
+        "ci95_high": 0.033972,
+        "percentile_low": -0.05519,
+        "percentile_high": 0.028459,
+        "method": "bca",
+        "n_boot": 4000,
+        "m_tasks": 35
+      },
+      "nsga2_vs_static_baselines": {
+        "observed_hv_diff": 0.103095,
+        "ci95_low": 0.018915,
+        "ci95_high": 0.194884,
+        "percentile_low": 0.017648,
+        "percentile_high": 0.194018,
+        "method": "bca",
+        "n_boot": 4000,
+        "m_tasks": 35
+      }
+    }
+  },
+  "artifact_sha256": {
+    "src/interfaces/schema.py": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
+    "src/dataset/cross_repo_native_historical_tasks.py": "36393bc4fe3f30398b90e7f30947d22a2283b4296f310ebdc3662cc31e7cf13d",
+    "src/dataset/native_holdout_ext20_tasks.py": "868a64f972d63016df7cb1d5b0c06d8410218557d6e1f90150023f1e0cd753d3",
+    "scripts/recheck_phase9_cluster_stats.py": "6bbed50fd09d0076d5e5ac80c555465908849fa9e0cd7eeb123ca707a2c91320",
+    "scripts/run_stage1_frontier_benchmark.py": "b82b556b161dc5e89b104c90ddc972b9ec41467a19a9b338a3d3f74479be8dc2",
+    "docs/two_stage_execution_plan_v2.md": "8dcea3f5e7a994e1111384e0d6eddd5fad077b62a90f822a43a0c87cef64b0ce",
+    "docs/results/phase9_breakthroughs/exp9a_repro_summary.json": "e21ad3a427e17a88c2884518c78028d74cd975603664d78d7117832fb483c4b9",
+    "docs/results/phase9_breakthroughs/exp9b_native35_summary.json": "f115c793c14c6c471d00ecf37f8ad554b9f61d32c6066f6ff207f905d33f24d4",
+    "docs/results/phase9_breakthroughs/exp9c_reposearch_v2_summary.json": "6c4985393b17e1453962b55a81339f243662fb36a82f0a3ab916d774e87be28f",
+    "docs/results/phase9_breakthroughs/phase9_stats_recheck.json": "cf2fc7d7ab1434062485c3857b62f7141c59c90f35cebd5cbe987ee2afcc5fe5",
+    "docs/results/phase9_breakthroughs/native_holdout_ext20_smoke_report.json": "8cb2d86f8797333b583540570a9e51216d50c17a855d6c2b1c562e18d07c5eac",
+    "docs/results/phase9_breakthroughs/frozen_frontier_manifest.json": "1485a267373b3d72e7d6596072e8d1d31ad05a1266163854a35b80b48cc3e645",
+    "docs/results/phase9_breakthroughs/frontier_coverage_report.json": "f94464de0daaa35a2c8eea2f494ef1342faf389d016eab568e9282ded0bcbc90"
+  }
+}

@@ -167,6 +167,6 @@
 
 - [x] **前置准备**：`schema.py` SHA-256 提取 + Exp 9B 题级分布与 35 题多文件审计完成
 - [x] **Step 1（Day 1，已完成）**：落地 `tests/test_contract_integrity.py` + `scripts/recheck_phase9_cluster_stats.py`，产出全口径 `phase9_stats_recheck.{json,md}`，全库 `75 passed`
-- [ ] **Step 2（Day 2–3，已完成 75% 断点存档）**：20 道新增原生留出题黄金门禁 `20/20` 已落盘（总题库 99 题）；全部 3 种子等预算训练搜索已完结并冻结 33 个唯一工作流至 `frozen_frontier_manifest.json`（`sha=8e436e968ce0`，`hetero_stage1_frontier_v1` 已落盘 1,087 条评测）；待续跑 Step 3 剩余 31 个冻结流 × 35 题闭卷评测（`--eval-from-frozen`）
-- [ ] **Step 3（Day 4）**：主张校准 + `MANIFEST.json` + 一键主表重建验证 + `v1.0-stage1-frozen` 冻结
-- [ ] **Step 4（第二段，按需启动）**：实现增量 `localization_memory.py` 并运行 3 仓库跨题顺序流 `G0–G3` 最小闭环
+- [x] **Step 2（Day 2–3，100% 完成）**：20 道新增原生留出题黄金门禁 `20/20`（总题库 99 题）；全部 3 种子等预算训练冻结 33 流并完成 `M=15 / M=35` 一次性闭卷评测（`NSGA-II HV=0.4511` 以 BCa 95% CI 严格 > 0 显著胜 `Scalar-Sweep K=3 Top-3/All-Archive` 与静态基线）
+- [x] **Step 3（Day 4，100% 完成）**：主张分级校准 + `MANIFEST.json` + `scripts/rebuild_phase9_tables.py` 一键重建 0 偏差校验 + 全库 `78 passed` + `v1.0-stage1-frozen` 冻结打标
+- [ ] **Step 4（第二段，已备好数据流等待云端架构回传）**：已落盘 `src/dataset/stage2_cross_task_streams.py`（3 仓 27 题 × 3 排列）并推送 `TASK_FOR_GEMINI_APP.md` 至网盘，待 `inbox/` 回传后实现 `localization_memory.py` 并运行 `G0–G3` 最小闭环

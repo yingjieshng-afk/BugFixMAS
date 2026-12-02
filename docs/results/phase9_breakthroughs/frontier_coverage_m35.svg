@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="380.0" y="28" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0f172a">Equal-Budget Frontier Coverage on Unseen Native Holdout-35 (E=22)</text>
+<line x1="78" y1="392.0" x2="724" y2="392.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="396.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">0%</text>
+<line x1="78" y1="324.0" x2="724" y2="324.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="328.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">20%</text>
+<line x1="78" y1="256.0" x2="724" y2="256.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="260.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">40%</text>
+<line x1="78" y1="188.0" x2="724" y2="188.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="192.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">60%</text>
+<line x1="78" y1="120.0" x2="724" y2="120.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="124.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">80%</text>
+<line x1="78" y1="52.0" x2="724" y2="52.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="56.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">100%</text>
+<line x1="78.0" y1="52" x2="78.0" y2="392" stroke="#e2e8f0" stroke-width="1"/>
+<text x="78.0" y="410" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">$0.0000</text>
+<line x1="207.2" y1="52" x2="207.2" y2="392" stroke="#e2e8f0" stroke-width="1"/>
+<text x="207.2" y="410" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">$0.0010</text>
+<line x1="336.4" y1="52" x2="336.4" y2="392" stroke="#e2e8f0" stroke-width="1"/>
+<text x="336.4" y="410" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">$0.0020</text>
+<line x1="465.6" y1="52" x2="465.6" y2="392" stroke="#e2e8f0" stroke-width="1"/>
+<text x="465.6" y="410" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">$0.0030</text>
+<line x1="594.8" y1="52" x2="594.8" y2="392" stroke="#e2e8f0" stroke-width="1"/>
+<text x="594.8" y="410" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">$0.0040</text>
+<line x1="724.0" y1="52" x2="724.0" y2="392" stroke="#e2e8f0" stroke-width="1"/>
+<text x="724.0" y="410" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">$0.0050</text>
+<line x1="143.2" y1="52" x2="143.2" y2="392" stroke="#94a3b8" stroke-dasharray="4,4" stroke-width="1"/>
+<text x="146.2" y="66" font-family="sans-serif" font-size="10" fill="#64748b">low</text>
+<line x1="234.4" y1="52" x2="234.4" y2="392" stroke="#94a3b8" stroke-dasharray="4,4" stroke-width="1"/>
+<text x="237.4" y="66" font-family="sans-serif" font-size="10" fill="#64748b">mid</text>
+<line x1="469.0" y1="52" x2="469.0" y2="392" stroke="#94a3b8" stroke-dasharray="4,4" stroke-width="1"/>
+<text x="472.0" y="66" font-family="sans-serif" font-size="10" fill="#64748b">high</text>
+<line x1="78" y1="52" x2="78" y2="392" stroke="#334155" stroke-width="1.5"/>
+<line x1="78" y1="392" x2="724" y2="392" stroke="#334155" stroke-width="1.5"/>
+<text x="401.0" y="442" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1e293b">Average Cost per Task (USD, ref r2=$0.0050)</text>
+<text x="20" y="222.0" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1e293b" transform="rotate(-90 20 222.0)">Unseen Holdout Resolved Rate (%)</text>
+<polyline points="101.1,294.9 107.6,285.1 151.3,265.7 152.0,217.1" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="101.1" cy="294.9" r="5.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="107.6" cy="285.1" r="5.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="151.3" cy="265.7" r="5.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="152.0" cy="217.1" r="5.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+<polyline points="107.6,285.1 152.3,256.0 261.8,236.6" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,3"/>
+<circle cx="107.6" cy="285.1" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="152.3" cy="256.0" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="261.8" cy="236.6" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<polyline points="101.1,294.9 107.6,285.1 148.9,256.0 411.9,236.6" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="6,3"/>
+<circle cx="101.1" cy="294.9" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="107.6" cy="285.1" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="148.9" cy="256.0" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="411.9" cy="236.6" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="102.5" cy="294.9" r="4.5" fill="#475569" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="259.3" cy="265.7" r="4.5" fill="#475569" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="465.3" cy="256.0" r="4.5" fill="#475569" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="709.4" cy="256.0" r="4.5" fill="#475569" stroke="#ffffff" stroke-width="1.2"/>
+<rect x="489" y="297" width="228" height="86" rx="6" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1"/>
+<circle cx="503" cy="313" r="4.5" fill="#0f766e"/>
+<text x="515" y="317" font-family="sans-serif" font-size="11" fill="#1e293b">NSGA-II (Equal Budget)</text>
+<circle cx="503" cy="332" r="4.5" fill="#dc2626"/>
+<text x="515" y="336" font-family="sans-serif" font-size="11" fill="#1e293b">Scalar-Sweep K=3 (Top-3)</text>
+<circle cx="503" cy="351" r="4.5" fill="#ea580c"/>
+<text x="515" y="355" font-family="sans-serif" font-size="11" fill="#1e293b">Scalar-Sweep K=3 (All-Archive)</text>
+<circle cx="503" cy="370" r="4.5" fill="#475569"/>
+<text x="515" y="374" font-family="sans-serif" font-size="11" fill="#1e293b">Static Baselines (A/B2/B4/B5)</text>
+</svg>
