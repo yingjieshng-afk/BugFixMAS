@@ -232,7 +232,7 @@ def build_report_md(summary: Mapping[str, Any]) -> str:
         ci = rec["bca_95_ci"]
         mc = rec["mcnemar"]
         lines.append(
-            f"| `{k}` | **`{rec['delta_pp']:+.1f} pp`** | `{mc['n10']}:{mc['n01']}` "
+            f"| `{k}` | **`{rec['delta_pp']:+.1f} pp`** | `{mc['n10_a_only']}:{mc['n01_b_only']}` "
             f"| `{sf['p_two_sided']:.4f}` | `[{ci['low']*100:+.1f}, {ci['high']*100:+.1f}]pp` "
             f"| `${rec['usd_diff']:+.5f}` |"
         )
