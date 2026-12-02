@@ -808,10 +808,12 @@ class MultiAgentDAGEvaluator:
     strict_single_writer: bool = True
     enable_repro_test: bool = False
     localization_mode: Literal["oracle_window", "repo_search"] = "oracle_window"
-    localization_memory: Any = None  # 第二段可选增量跨题定位记忆管理器（默认 None 零开销）
+    localization_memory: Any = None  # 第二段 v1 可选增量跨题定位记忆管理器（默认 None 零开销）
+    repair_memory: Any = None        # 第二段 v2 可选失败门控 Repair 记忆管理器（默认 None 零开销）
     last_context_bus: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
     repro_telemetry: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
     localization_telemetry: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
+    repair_telemetry: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
 
     def _call_client(
         self,
@@ -1138,6 +1140,10 @@ class MultiAgentDAGEvaluator:
         loc_react_steps = 0
         first_step_hit = False
         triggered_rule_ids: list[str] = []
+        att0_failed = False
+        att0_failure_reason = ""
+        retry_injected = False
+        triggered_repair_rule_ids: list[str] = []
         last_notes: list[str] = []
         last_valid_diff = ""
         last_attempt = 0
@@ -1435,6 +1441,23 @@ class MultiAgentDAGEvaluator:
 
                     if _has_write_repo(node):
                         self._validate_node_subgraph_ports(context_bus, wf, nid, "in")
+                        repair_mem_hint = ""
+                        if attempt >= 1:
+                            if not att0_failed:
+                                att0_failed = True
+                                att0_failure_reason = (feedback_ctx or "")[:360]
+                            if self.repair_memory is not None:
+                                repair_mem_hint, rep_trigs = self.repair_memory.build_retry_hint(
+                                    repo=str(spec.repo_name),
+                                    attempt=attempt,
+                                    feedback_ctx=feedback_ctx,
+                                    problem_statement=prob,
+                                )
+                                if repair_mem_hint:
+                                    retry_injected = True
+                                for rrid in rep_trigs:
+                                    if rrid not in triggered_repair_rule_ids:
+                                        triggered_repair_rule_ids.append(rrid)
                         if zero_oracle:
                             if has_loc_stage:
                                 code_ctx = _build_repo_search_context(
@@ -1461,6 +1484,7 @@ class MultiAgentDAGEvaluator:
                                 + (f"Problem: {prob}\n" if prob else "")
                                 + (f"Localization:\n{loc_report}\n" if loc_report else "")
                                 + (f"Previous feedback:\n{feedback_ctx}\n" if feedback_ctx else "")
+                                + (f"Failure-gated repair guidance:\n{repair_mem_hint}\n" if repair_mem_hint else "")
                                 + f"Retrieved repository code:\n{code_ctx or '(no code snippets retrieved)'}\n\n"
                                 + block_fmt
                             )
@@ -1485,6 +1509,7 @@ class MultiAgentDAGEvaluator:
                                 + (f"Failing test output:\n{precheck_err}\n" if precheck_err else "")
                                 + (f"Localization:\n{loc_report}\n" if loc_report else "")
                                 + (f"Previous feedback:\n{feedback_ctx}\n" if feedback_ctx else "")
+                                + (f"Failure-gated repair guidance:\n{repair_mem_hint}\n" if repair_mem_hint else "")
                                 + f"Buggy code:\n{code_ctx}\n\n"
                                 + block_fmt
                             )
@@ -1522,6 +1547,9 @@ class MultiAgentDAGEvaluator:
                             else:
                                 feedback_ctx = f"patch_apply:{apply_info}"
                             route_target = getattr(policy, "route_on_compile_fail", "repair") or "repair"
+                            if attempt == 0 and not att0_failed:
+                                att0_failed = True
+                                att0_failure_reason = (feedback_ctx or "")[:360]
                             round_applied = False
                             break
                         round_diff = diff
@@ -1737,6 +1765,9 @@ class MultiAgentDAGEvaluator:
                                 feedback_ctx = f"{stage}:{err_msg}\nreviewer_reject:{review_rejected}"
                             else:
                                 feedback_ctx = f"{stage}:{err_msg}"
+                            if attempt == 0 and not att0_failed:
+                                att0_failed = True
+                                att0_failure_reason = (feedback_ctx or "")[:360]
                             if stage == "compile":
                                 route_target = getattr(policy, "route_on_compile_fail", "repair") or "repair"
                             else:
@@ -1754,6 +1785,18 @@ class MultiAgentDAGEvaluator:
 
             return last_valid_diff, total_in, total_out, last_notes, last_attempt
         finally:
+            self.repair_telemetry[tel_key] = {
+                "task_id": spec.task_id,
+                "workflow_id": wf.workflow_id,
+                "att0_failed": bool(att0_failed),
+                "att0_failure_reason": att0_failure_reason,
+                "retry_triggered": bool(last_attempt >= 1 or att0_failed),
+                "retry_injected": bool(retry_injected),
+                "triggered_repair_rule_ids": list(triggered_repair_rule_ids),
+                "attempts_used": int(last_attempt + 1),
+                "final_resolved": False,
+                "rescued_on_retry": False,
+            }
             if zero_oracle:
                 preds = list(search_candidate_files)
                 self.localization_telemetry[tel_key] = {
@@ -1810,6 +1853,10 @@ class MultiAgentDAGEvaluator:
                     rtel["rescued_by_repro"] = bool(rtel.get("caught_false_positive") and res.resolved)
                 if tel_key in self.localization_telemetry:
                     self.localization_telemetry[tel_key]["final_resolved"] = bool(res.resolved)
+                if tel_key in self.repair_telemetry:
+                    rep_t = self.repair_telemetry[tel_key]
+                    rep_t["final_resolved"] = bool(res.resolved)
+                    rep_t["rescued_on_retry"] = bool(rep_t.get("att0_failed") and res.resolved)
                 logger.info(
                     f"[EVAL] wf={wf.workflow_id} task={tid} att={attempt} resolved={res.resolved} "
                     f"tokens={total_in}+{total_out} patch_lines={len(patch_text.splitlines())} "
