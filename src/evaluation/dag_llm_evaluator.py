@@ -810,10 +810,12 @@ class MultiAgentDAGEvaluator:
     localization_mode: Literal["oracle_window", "repo_search"] = "oracle_window"
     localization_memory: Any = None  # 第二段 v1 可选增量跨题定位记忆管理器（默认 None 零开销）
     repair_memory: Any = None        # 第二段 v2 可选失败门控 Repair 记忆管理器（默认 None 零开销）
+    retry_escalation_model_id: str | None = None  # Exp 10 可选失败门控重试升阶模型（仅 attempt>=1 生效，默认 None）
     last_context_bus: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
     repro_telemetry: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
     localization_telemetry: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
     repair_telemetry: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
+    _cur_token_ledger: dict[str, list[int]] | None = field(default=None, init=False, repr=False)
 
     def _call_client(
         self,
@@ -823,11 +825,12 @@ class MultiAgentDAGEvaluator:
         workflow_id: str,
         node: Any,
         remaining_budget: int,
+        model_override: str | None = None,
     ) -> tuple[str, int, int]:
         nid = _nid(node) or "node"
         node_cap = int(getattr(node, "max_tokens", 4096) or 4096)
         effective_max = max(256, min(node_cap, max(256, remaining_budget)))
-        model_id = getattr(node, "model_id", None)
+        model_id = model_override or getattr(node, "model_id", None)
         kwargs: dict[str, Any] = {
             "task_id": task_id,
             "workflow_id": workflow_id,
@@ -849,6 +852,11 @@ class MultiAgentDAGEvaluator:
         content = str(resp.get("content", "") or "")
         in_tok = int(resp.get("input_tokens", 0) or 0)
         out_tok = int(resp.get("output_tokens", 0) or 0)
+        if self._cur_token_ledger is not None:
+            mkey = str(model_id or "default")
+            pair = self._cur_token_ledger.setdefault(mkey, [0, 0])
+            pair[0] += in_tok
+            pair[1] += out_tok
         return content, in_tok, out_tok
 
     def _resolve_worktree_python(self, wt_dir: Path, spec: Any) -> str:
@@ -1144,6 +1152,9 @@ class MultiAgentDAGEvaluator:
         att0_failure_reason = ""
         retry_injected = False
         triggered_repair_rule_ids: list[str] = []
+        escalated_on_retry = False
+        token_ledger: dict[str, list[int]] = {}
+        self._cur_token_ledger = token_ledger
         last_notes: list[str] = []
         last_valid_diff = ""
         last_attempt = 0
@@ -1514,8 +1525,21 @@ class MultiAgentDAGEvaluator:
                                 + block_fmt
                             )
 
+                        esc_model = (
+                            self.retry_escalation_model_id
+                            if (attempt >= 1 and self.retry_escalation_model_id)
+                            else None
+                        )
+                        if esc_model:
+                            escalated_on_retry = True
                         content, in_t, out_t = self._call_client(
-                            client, prompt, spec.task_id, wf.workflow_id, node, remaining
+                            client,
+                            prompt,
+                            spec.task_id,
+                            wf.workflow_id,
+                            node,
+                            remaining,
+                            model_override=esc_model,
                         )
                         total_in += in_t
                         total_out += out_t
@@ -1785,6 +1809,7 @@ class MultiAgentDAGEvaluator:
 
             return last_valid_diff, total_in, total_out, last_notes, last_attempt
         finally:
+            self._cur_token_ledger = None
             self.repair_telemetry[tel_key] = {
                 "task_id": spec.task_id,
                 "workflow_id": wf.workflow_id,
@@ -1793,6 +1818,9 @@ class MultiAgentDAGEvaluator:
                 "retry_triggered": bool(last_attempt >= 1 or att0_failed),
                 "retry_injected": bool(retry_injected),
                 "triggered_repair_rule_ids": list(triggered_repair_rule_ids),
+                "escalated_on_retry": bool(escalated_on_retry),
+                "escalation_model_id": self.retry_escalation_model_id if escalated_on_retry else None,
+                "token_by_model": {k: [int(v[0]), int(v[1])] for k, v in token_ledger.items()},
                 "attempts_used": int(last_attempt + 1),
                 "final_resolved": False,
                 "rescued_on_retry": False,
