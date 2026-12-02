@@ -808,6 +808,7 @@ class MultiAgentDAGEvaluator:
     strict_single_writer: bool = True
     enable_repro_test: bool = False
     localization_mode: Literal["oracle_window", "repo_search"] = "oracle_window"
+    localization_memory: Any = None  # 第二段可选增量跨题定位记忆管理器（默认 None 零开销）
     last_context_bus: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
     repro_telemetry: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
     localization_telemetry: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
@@ -1132,6 +1133,11 @@ class MultiAgentDAGEvaluator:
         wt_dir = tmp_parent / "wt"
         total_in = 0
         total_out = 0
+        loc_in_tokens = 0
+        loc_out_tokens = 0
+        loc_react_steps = 0
+        first_step_hit = False
+        triggered_rule_ids: list[str] = []
         last_notes: list[str] = []
         last_valid_diff = ""
         last_attempt = 0
@@ -1295,10 +1301,23 @@ class MultiAgentDAGEvaluator:
                                 if step_rem <= 0:
                                     break
                                 obs_block = "\n\n".join(search_observations[-6:])
+                                mem_hint = ""
+                                if self.localization_memory is not None:
+                                    mem_hint, step_trig = self.localization_memory.build_prompt_hint(
+                                        repo=str(spec.repo_name),
+                                        problem_statement=prob,
+                                        react_step=react_step,
+                                        search_observations=search_observations,
+                                        tool_call_log=tool_call_log,
+                                    )
+                                    for rid in step_trig:
+                                        if rid not in triggered_rule_ids:
+                                            triggered_rule_ids.append(rid)
                                 prompt = (
                                     f"Role ({nid}/{role}): {tpl[:400]}\n"
                                     f"Task: {spec.task_id} | Repo: {spec.repo_name}\n"
                                     + (f"Problem: {prob}\n" if prob else "")
+                                    + (f"Cross-task localization memory:\n{mem_hint}\n\n" if mem_hint else "")
                                     + (f"Upstream notes:\n{loc_report}\n" if loc_report else "")
                                     + (f"Previous feedback:\n{feedback_ctx}\n" if feedback_ctx else "")
                                     + f"Repository top-level source tree:\n{top_entries}\n\n"
@@ -1317,8 +1336,12 @@ class MultiAgentDAGEvaluator:
                                 )
                                 total_in += in_t
                                 total_out += out_t
+                                loc_in_tokens += in_t
+                                loc_out_tokens += out_t
+                                loc_react_steps += 1
                                 notes.append(f"[{nid} ({role}#s{react_step + 1})]: {content[:800]}")
                                 calls = parse_tool_calls(content, max_calls=3)
+                                step_obs_start = len(search_observations)
                                 if calls:
                                     for t_name, t_args in calls:
                                         obs = execute_tool_call(
@@ -1347,6 +1370,12 @@ class MultiAgentDAGEvaluator:
                                                             pass
                                             except RepoSearchError:
                                                 pass
+                                if react_step == 0 and not first_step_hit:
+                                    step0_files = _extract_candidate_files_from_text(wt_dir, content) + rank_files_from_observations(
+                                        search_observations[step_obs_start:]
+                                    )
+                                    if any(f in oracle_relpaths for f in step0_files[:3]):
+                                        first_step_hit = True
                                 if not calls or "FINAL_LOCALIZATION" in content.upper() or react_step == 2:
                                     if content.strip():
                                         loc_report = content.strip()[:900]
@@ -1734,7 +1763,12 @@ class MultiAgentDAGEvaluator:
                     "oracle_files": list(oracle_relpaths),
                     "top1_hit": bool(preds and preds[0] in oracle_relpaths),
                     "top2_hit": bool(set(preds[:2]) & set(oracle_relpaths)),
+                    "first_step_hit": bool(first_step_hit),
+                    "loc_react_steps": int(loc_react_steps),
+                    "loc_in_tokens": int(loc_in_tokens),
+                    "loc_out_tokens": int(loc_out_tokens),
                     "tool_calls": list(tool_call_log),
+                    "triggered_rule_ids": list(triggered_rule_ids),
                     "final_resolved": False,
                 }
             subprocess.run(
