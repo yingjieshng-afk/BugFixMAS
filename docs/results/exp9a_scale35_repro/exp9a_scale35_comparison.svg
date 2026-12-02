@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="380.0" y="28" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#0f172a">Exp 9A-Scale35: Zero-Leakage repro_tester Ablation on Native Holdout-35 (M=35)</text>
+<rect x="520" y="44" width="14" height="12" rx="2" fill="#94a3b8"/><text x="540" y="54" font-family="sans-serif" font-size="11" fill="#334155">Repro OFF</text>
+<rect x="625" y="44" width="14" height="12" rx="2" fill="#0f766e"/><text x="645" y="54" font-family="sans-serif" font-size="11" fill="#334155">Repro ON</text>
+<line x1="65" y1="315" x2="705" y2="315" stroke="#334155" stroke-width="1.2"/>
+<rect x="95.0" y="220.7" width="46" height="94.3" rx="4" fill="#94a3b8"/>
+<text x="118.0" y="214.7" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#0f172a">42.9%</text>
+<rect x="149.0" y="214.4" width="46" height="100.6" rx="4" fill="#0f766e"/>
+<text x="172.0" y="208.4" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#0f172a">45.7%</text>
+<text x="145.0" y="333" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1e293b">H_EvolvedTester</text>
+<text x="145.0" y="349" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#0f766e">Δ +2.9 pp</text>
+<rect x="255.0" y="220.7" width="46" height="94.3" rx="4" fill="#94a3b8"/>
+<text x="278.0" y="214.7" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#0f172a">42.9%</text>
+<rect x="309.0" y="233.3" width="46" height="81.7" rx="4" fill="#0f766e"/>
+<text x="332.0" y="227.3" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#0f172a">37.1%</text>
+<text x="305.0" y="333" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1e293b">B4_Std4Stage</text>
+<text x="305.0" y="349" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#0f766e">Δ -5.7 pp</text>
+<rect x="415.0" y="214.4" width="46" height="100.6" rx="4" fill="#94a3b8"/>
+<text x="438.0" y="208.4" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#0f172a">45.7%</text>
+<rect x="469.0" y="245.9" width="46" height="69.1" rx="4" fill="#0f766e"/>
+<text x="492.0" y="239.9" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#0f172a">31.4%</text>
+<text x="465.0" y="333" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1e293b">B5_Deep5Stage</text>
+<text x="465.0" y="349" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#0f766e">Δ -14.3 pp</text>
+<rect x="575.0" y="218.6" width="46" height="96.4" rx="4" fill="#94a3b8"/>
+<text x="598.0" y="212.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#0f172a">43.8%</text>
+<rect x="629.0" y="231.2" width="46" height="83.8" rx="4" fill="#0f766e"/>
+<text x="652.0" y="225.2" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#0f172a">38.1%</text>
+<text x="625.0" y="333" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1e293b">Pooled (N=105)</text>
+<text x="625.0" y="349" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#0f766e">Δ -5.7 pp</text>
+</svg>
