@@ -327,7 +327,8 @@ def main() -> None:
                 "output_tokens": int(res_one.token_usage.output_tokens),
             }
             records[rkey] = rec
-            _atomic_write_json(PARTIAL_FILE, {"records": records})
+            if not (("error" in ev_cats) or exact_usd == 0.0):
+                _atomic_write_json(PARTIAL_FILE, {"records": records})
             print(
                 f"  [{done}/{total}] {reg:17s} {idx:2d}/35 {tid:26s} "
                 f"res={int(rec['resolved'])} att0_fail={int(rec['att0_failed'])} "

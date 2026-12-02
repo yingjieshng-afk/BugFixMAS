@@ -1,0 +1,342 @@
+{
+  "experiment": "exp10_failure_gated_adaptive_model_escalation",
+  "generated_at_utc": "2026-12-02T15:24:45Z",
+  "schema_sha256": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
+  "base_workflow_id": "wf_minimal_2stage__g0021",
+  "m_tasks": 35,
+  "regimes": [
+    "E0_AllCheap",
+    "E1_Escalate_Plus",
+    "E2_Escalate_Max",
+    "E3_AllMax_Repair"
+  ],
+  "by_regime": {
+    "E0_AllCheap": {
+      "m_tasks": 35,
+      "resolved_count": 14,
+      "resolved_rate": 0.4,
+      "att0_fail_count": 27,
+      "rescued_count": 8,
+      "retry_rescue_rate": 0.2963,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "empty_patch_count": 5,
+      "avg_exact_usd": 0.000932,
+      "total_exact_usd": 0.032634,
+      "cost_per_resolved_usd": 0.002331,
+      "by_repo": {
+        "astropy": {
+          "resolved": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "requests": {
+          "resolved": 2,
+          "total": 4,
+          "rate": 0.5
+        },
+        "sqlfluff": {
+          "resolved": 2,
+          "total": 10,
+          "rate": 0.2
+        },
+        "sympy": {
+          "resolved": 10,
+          "total": 20,
+          "rate": 0.5
+        }
+      }
+    },
+    "E1_Escalate_Plus": {
+      "m_tasks": 35,
+      "resolved_count": 15,
+      "resolved_rate": 0.4286,
+      "att0_fail_count": 27,
+      "rescued_count": 8,
+      "retry_rescue_rate": 0.2963,
+      "escalation_count": 27,
+      "escalation_rate": 0.7714,
+      "empty_patch_count": 0,
+      "avg_exact_usd": 0.001405,
+      "total_exact_usd": 0.049169,
+      "cost_per_resolved_usd": 0.003278,
+      "by_repo": {
+        "astropy": {
+          "resolved": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "requests": {
+          "resolved": 2,
+          "total": 4,
+          "rate": 0.5
+        },
+        "sqlfluff": {
+          "resolved": 4,
+          "total": 10,
+          "rate": 0.4
+        },
+        "sympy": {
+          "resolved": 8,
+          "total": 20,
+          "rate": 0.4
+        }
+      }
+    },
+    "E2_Escalate_Max": {
+      "m_tasks": 35,
+      "resolved_count": 15,
+      "resolved_rate": 0.4286,
+      "att0_fail_count": 26,
+      "rescued_count": 8,
+      "retry_rescue_rate": 0.3077,
+      "escalation_count": 26,
+      "escalation_rate": 0.7429,
+      "empty_patch_count": 0,
+      "avg_exact_usd": 0.002878,
+      "total_exact_usd": 0.100732,
+      "cost_per_resolved_usd": 0.006715,
+      "by_repo": {
+        "astropy": {
+          "resolved": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "requests": {
+          "resolved": 2,
+          "total": 4,
+          "rate": 0.5
+        },
+        "sqlfluff": {
+          "resolved": 3,
+          "total": 10,
+          "rate": 0.3
+        },
+        "sympy": {
+          "resolved": 10,
+          "total": 20,
+          "rate": 0.5
+        }
+      }
+    },
+    "E3_AllMax_Repair": {
+      "m_tasks": 35,
+      "resolved_count": 14,
+      "resolved_rate": 0.4,
+      "att0_fail_count": 32,
+      "rescued_count": 11,
+      "retry_rescue_rate": 0.3438,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "empty_patch_count": 6,
+      "avg_exact_usd": 0.005824,
+      "total_exact_usd": 0.203851,
+      "cost_per_resolved_usd": 0.014561,
+      "by_repo": {
+        "astropy": {
+          "resolved": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "requests": {
+          "resolved": 2,
+          "total": 4,
+          "rate": 0.5
+        },
+        "sqlfluff": {
+          "resolved": 4,
+          "total": 10,
+          "rate": 0.4
+        },
+        "sympy": {
+          "resolved": 7,
+          "total": 20,
+          "rate": 0.35
+        }
+      }
+    }
+  },
+  "paired_tests": {
+    "E1_Escalate_Plus_vs_E0_AllCheap": {
+      "delta_pp": 2.86,
+      "usd_diff": 0.000472,
+      "mcnemar": {
+        "n_tasks": 35,
+        "n11": 10,
+        "n10_a_only": 5,
+        "n01_b_only": 4,
+        "n00": 16,
+        "p_value": 1.0
+      },
+      "cluster_sign_flip": {
+        "m_tasks": 35,
+        "nonzero_tasks": 9,
+        "observed_mean_diff": 0.028571,
+        "p_two_sided": 1.0,
+        "p_one_sided_gt": 0.5,
+        "min_achievable_two_sided_p": 0.003906,
+        "method": "exact_sign_flip_2^9"
+      },
+      "bca_95_ci": {
+        "low": -0.142857,
+        "high": 0.2,
+        "percentile_low": -0.142857,
+        "percentile_high": 0.2,
+        "z0": 0.0149,
+        "acceleration": 0.0014,
+        "method": "bca"
+      }
+    },
+    "E2_Escalate_Max_vs_E0_AllCheap": {
+      "delta_pp": 2.86,
+      "usd_diff": 0.001946,
+      "mcnemar": {
+        "n_tasks": 35,
+        "n11": 11,
+        "n10_a_only": 4,
+        "n01_b_only": 3,
+        "n00": 17,
+        "p_value": 1.0
+      },
+      "cluster_sign_flip": {
+        "m_tasks": 35,
+        "nonzero_tasks": 7,
+        "observed_mean_diff": 0.028571,
+        "p_two_sided": 1.0,
+        "p_one_sided_gt": 0.5,
+        "min_achievable_two_sided_p": 0.015625,
+        "method": "exact_sign_flip_2^7"
+      },
+      "bca_95_ci": {
+        "low": -0.114286,
+        "high": 0.171429,
+        "percentile_low": -0.114286,
+        "percentile_high": 0.171429,
+        "z0": 0.0039,
+        "acceleration": 0.0036,
+        "method": "bca"
+      }
+    },
+    "E3_AllMax_Repair_vs_E0_AllCheap": {
+      "delta_pp": 0.0,
+      "usd_diff": 0.004892,
+      "mcnemar": {
+        "n_tasks": 35,
+        "n11": 10,
+        "n10_a_only": 4,
+        "n01_b_only": 4,
+        "n00": 17,
+        "p_value": 1.0
+      },
+      "cluster_sign_flip": {
+        "m_tasks": 35,
+        "nonzero_tasks": 8,
+        "observed_mean_diff": 0.0,
+        "p_two_sided": 1.0,
+        "p_one_sided_gt": 0.636719,
+        "min_achievable_two_sided_p": 0.007812,
+        "method": "exact_sign_flip_2^8"
+      },
+      "bca_95_ci": {
+        "low": -0.171429,
+        "high": 0.171429,
+        "percentile_low": -0.171429,
+        "percentile_high": 0.171429,
+        "z0": 0.0083,
+        "acceleration": -0.0,
+        "method": "bca"
+      }
+    },
+    "E2_Escalate_Max_vs_E1_Escalate_Plus": {
+      "delta_pp": 0.0,
+      "usd_diff": 0.001473,
+      "mcnemar": {
+        "n_tasks": 35,
+        "n11": 13,
+        "n10_a_only": 2,
+        "n01_b_only": 2,
+        "n00": 18,
+        "p_value": 1.0
+      },
+      "cluster_sign_flip": {
+        "m_tasks": 35,
+        "nonzero_tasks": 4,
+        "observed_mean_diff": 0.0,
+        "p_two_sided": 1.0,
+        "p_one_sided_gt": 0.6875,
+        "min_achievable_two_sided_p": 0.125,
+        "method": "exact_sign_flip_2^4"
+      },
+      "bca_95_ci": {
+        "low": -0.114286,
+        "high": 0.114286,
+        "percentile_low": -0.114286,
+        "percentile_high": 0.114286,
+        "z0": -0.0035,
+        "acceleration": 0.0,
+        "method": "bca"
+      }
+    },
+    "E2_Escalate_Max_vs_E3_AllMax_Repair": {
+      "delta_pp": 2.86,
+      "usd_diff": -0.002946,
+      "mcnemar": {
+        "n_tasks": 35,
+        "n11": 12,
+        "n10_a_only": 3,
+        "n01_b_only": 2,
+        "n00": 18,
+        "p_value": 1.0
+      },
+      "cluster_sign_flip": {
+        "m_tasks": 35,
+        "nonzero_tasks": 5,
+        "observed_mean_diff": 0.028571,
+        "p_two_sided": 1.0,
+        "p_one_sided_gt": 0.5,
+        "min_achievable_two_sided_p": 0.0625,
+        "method": "exact_sign_flip_2^5"
+      },
+      "bca_95_ci": {
+        "low": -0.085714,
+        "high": 0.171429,
+        "percentile_low": -0.085714,
+        "percentile_high": 0.142857,
+        "z0": 0.0093,
+        "acceleration": 0.0086,
+        "method": "bca"
+      }
+    },
+    "E1_Escalate_Plus_vs_E3_AllMax_Repair": {
+      "delta_pp": 2.86,
+      "usd_diff": -0.004419,
+      "mcnemar": {
+        "n_tasks": 35,
+        "n11": 13,
+        "n10_a_only": 2,
+        "n01_b_only": 1,
+        "n00": 19,
+        "p_value": 1.0
+      },
+      "cluster_sign_flip": {
+        "m_tasks": 35,
+        "nonzero_tasks": 3,
+        "observed_mean_diff": 0.028571,
+        "p_two_sided": 1.0,
+        "p_one_sided_gt": 0.5,
+        "min_achievable_two_sided_p": 0.25,
+        "method": "exact_sign_flip_2^3"
+      },
+      "bca_95_ci": {
+        "low": -0.057143,
+        "high": 0.142857,
+        "percentile_low": -0.057143,
+        "percentile_high": 0.114286,
+        "z0": 0.0399,
+        "acceleration": 0.0242,
+        "method": "bca"
+      }
+    }
+  },
+  "elapsed_sec": 2082.69
+}
