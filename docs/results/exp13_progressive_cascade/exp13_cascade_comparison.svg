@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="380" viewBox="0 0 780 380">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="390.0" y="26" text-anchor="middle" font-family="sans-serif" font-size="14.5" font-weight="bold" fill="#0f172a">Exp 13: Progressive 3-Tier Cascade + Non-Destructive Repro Guard (M=35)</text>
+<line x1="50" y1="305" x2="730" y2="305" stroke="#334155" stroke-width="1.2"/>
+<rect x="83.7" y="217.0" width="74" height="88.0" rx="4" fill="#94a3b8"/>
+<text x="120.7" y="211.0" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0f172a">40.0% (14/35)</text>
+<text x="120.7" y="323" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1e293b">E0(2R)</text>
+<text x="120.7" y="337" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#475569">$0.0009/task</text>
+<rect x="191.4" y="198.1" width="74" height="106.9" rx="4" fill="#0284c7"/>
+<text x="228.4" y="192.1" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0f172a">48.6% (17/35)</text>
+<text x="228.4" y="323" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1e293b">ND+Plus(2R)</text>
+<text x="228.4" y="337" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#475569">$0.0014/task</text>
+<rect x="299.1" y="198.1" width="74" height="106.9" rx="4" fill="#64748b"/>
+<text x="336.1" y="192.1" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0f172a">48.6% (17/35)</text>
+<text x="336.1" y="323" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1e293b">C0:3R Cheap</text>
+<text x="336.1" y="337" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#475569">$0.0011/task</text>
+<rect x="406.9" y="198.1" width="74" height="106.9" rx="4" fill="#0d9488"/>
+<text x="443.9" y="192.1" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0f172a">48.6% (17/35)</text>
+<text x="443.9" y="323" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1e293b">C1:3R Plus</text>
+<text x="443.9" y="337" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#475569">$0.0019/task</text>
+<rect x="514.6" y="185.6" width="74" height="119.4" rx="4" fill="#0f766e"/>
+<text x="551.6" y="179.6" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0f172a">54.3% (19/35)</text>
+<text x="551.6" y="323" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1e293b">C2:Cascade3</text>
+<text x="551.6" y="337" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#475569">$0.0033/task</text>
+<rect x="622.3" y="217.0" width="74" height="88.0" rx="4" fill="#dc2626"/>
+<text x="659.3" y="211.0" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0f172a">40.0% (14/35)</text>
+<text x="659.3" y="323" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1e293b">E3:AllMax</text>
+<text x="659.3" y="337" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#475569">$0.0058/task</text>
+</svg>
