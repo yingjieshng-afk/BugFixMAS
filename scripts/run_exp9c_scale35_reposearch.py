@@ -252,7 +252,8 @@ def main() -> None:
                 "token_by_model": ledger,
             }
             records[rkey] = rec
-            _atomic_write_json(PARTIAL_FILE, {"records": records})
+            if not (("error" in ev_cats) or exact_usd == 0.0):
+                _atomic_write_json(PARTIAL_FILE, {"records": records})
             print(
                 f"  [{done}/{total}] {gname:27s} {idx:2d}/35 {tid:26s} "
                 f"top1={int(rec['top1_hit'])} res={int(rec['resolved'])} "
