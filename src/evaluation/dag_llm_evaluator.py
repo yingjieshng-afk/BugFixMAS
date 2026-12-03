@@ -835,6 +835,7 @@ class MultiAgentDAGEvaluator:
     localization_memory: Any = None  # 第二段 v1 可选增量跨题定位记忆管理器（默认 None 零开销）
     repair_memory: Any = None        # 第二段 v2 可选失败门控 Repair 记忆管理器（默认 None 零开销）
     retry_escalation_model_id: str | None = None  # Exp 10 可选失败门控重试升阶模型（仅 attempt>=1 生效，默认 None）
+    retry_escalation_schedule: tuple[str, ...] | None = None  # Exp 13 可选多阶渐进升阶阶梯（att1->[0], att2->[1], 默认 None）
     non_destructive_repro_guard: bool = False     # Exp 11 可选非破坏性复现守卫（分档严格单调替换 + 预算防截断回退，默认关闭）
     repro_guard_min_remaining_tokens: int = 900   # Exp 11 预算守卫阈值：剩余输出预算不足时中止注定截断的重试并返回最佳已验证补丁
     last_context_bus: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
@@ -1179,6 +1180,7 @@ class MultiAgentDAGEvaluator:
         retry_injected = False
         triggered_repair_rule_ids: list[str] = []
         escalated_on_retry = False
+        last_escalation_model: str | None = None
         token_ledger: dict[str, list[int]] = {}
         self._cur_token_ledger = token_ledger
         last_notes: list[str] = []
@@ -1555,13 +1557,16 @@ class MultiAgentDAGEvaluator:
                                 + block_fmt
                             )
 
-                        esc_model = (
-                            self.retry_escalation_model_id
-                            if (attempt >= 1 and self.retry_escalation_model_id)
-                            else None
-                        )
+                        esc_model: str | None = None
+                        if attempt >= 1:
+                            if self.retry_escalation_schedule:
+                                esc_idx = min(attempt - 1, len(self.retry_escalation_schedule) - 1)
+                                esc_model = self.retry_escalation_schedule[esc_idx]
+                            elif self.retry_escalation_model_id:
+                                esc_model = self.retry_escalation_model_id
                         if esc_model:
                             escalated_on_retry = True
+                            last_escalation_model = esc_model
                         content, in_t, out_t = self._call_client(
                             client,
                             prompt,
@@ -1898,7 +1903,7 @@ class MultiAgentDAGEvaluator:
                 "retry_injected": bool(retry_injected),
                 "triggered_repair_rule_ids": list(triggered_repair_rule_ids),
                 "escalated_on_retry": bool(escalated_on_retry),
-                "escalation_model_id": self.retry_escalation_model_id if escalated_on_retry else None,
+                "escalation_model_id": last_escalation_model if escalated_on_retry else None,
                 "token_by_model": {k: [int(v[0]), int(v[1])] for k, v in token_ledger.items()},
                 "repro_guard_rollback": repro_guard_rollback,
                 "best_patch_tier": int(best_guarded_tier),

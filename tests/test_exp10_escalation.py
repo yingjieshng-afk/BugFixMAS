@@ -44,3 +44,15 @@ def test_call_client_model_override_and_ledger() -> None:
     # 精确校验混合梯队 USD：Qwen3-8B (0.14/0.28) + Qwen-Max (1.60/6.40)
     expected = (1000 * 0.14 + 500 * 0.28 + 1000 * 1.60 + 500 * 6.40) / 1_000_000.0
     assert abs(compute_exact_ledger_usd(ledger) - expected) < 1e-12
+
+
+def test_progressive_escalation_schedule_indexing() -> None:
+    ev = MultiAgentDAGEvaluator(
+        f2p_evaluator=SimpleNamespace(tasks={}),
+        retry_escalation_schedule=("DeepSeek-V4-Flash", "Qwen-Max"),
+    )
+    sched = ev.retry_escalation_schedule
+    assert sched is not None
+    picked = [sched[min(att - 1, len(sched) - 1)] for att in (1, 2, 3)]
+    assert picked == ["DeepSeek-V4-Flash", "Qwen-Max", "Qwen-Max"]
+
