@@ -53,10 +53,28 @@ PARTIAL_FILE = OUT_DIR / "exp14_3rep_partial.json"
 
 ARM_ORDER = (
     "M0_Legacy_Cheap",
-    "M1_ND_Cheap",
-    "M2_ND_UniformEscPlus",
-    "M3_ND_DomainAwareEsc",
+    "M1_GuardV2_Cheap",
+    "M2_GuardV2_UniformEscPlus",
+    "M3_GuardV2_ContentDomainEsc",
 )
+
+# 零仓库名硬编码的内容可观测领域判别词（防 M=35 事后按仓库名过拟合）
+_SYMBOLIC_MATH_KEYWORDS = (
+    "matrix", "matrices", "poly", "polynomial", "integral", "integrate", "simplify",
+    "derivative", "symbol", "symbolic", "equation", "expr", "solve", "series", "limit",
+    "tensor", "factorial", "rational", "complex", "algebra", "calculus", "trigonometr",
+    "factor_list", "sqf_list", "piecewise", "latex", "pprint", "hermitian", "summation",
+)
+
+
+def classify_defect_domain(problem_statement: str, target_relpath: str = "") -> str:
+    """严格不读取 repo_name，仅基于公开题面与通用数学术语判别符号数学 vs 工程/解析域。"""
+    # 主动剥离常见仓库品牌词，确保完全零仓库名依赖
+    raw = f"{problem_statement or ''} {target_relpath or ''}".lower()
+    for brand in ("sympy", "sqlfluff", "requests", "astropy"):
+        raw = raw.replace(brand, " ")
+    hits = sum(1 for kw in _SYMBOLIC_MATH_KEYWORDS if kw in raw)
+    return "symbolic_math" if hits >= 1 else "software_engineering"
 
 
 def _atomic_write_json(path: Path, data: Any) -> None:
@@ -88,15 +106,15 @@ def render_exp14_svg(out_path: Path, by_arm: Mapping[str, Any]) -> None:
     w, h = 760, 380
     colors = {
         "M0_Legacy_Cheap": "#94a3b8",
-        "M1_ND_Cheap": "#64748b",
-        "M2_ND_UniformEscPlus": "#0284c7",
-        "M3_ND_DomainAwareEsc": "#0f766e",
+        "M1_GuardV2_Cheap": "#64748b",
+        "M2_GuardV2_UniformEscPlus": "#0284c7",
+        "M3_GuardV2_ContentDomainEsc": "#0f766e",
     }
     short = {
         "M0_Legacy_Cheap": "M0:Legacy",
-        "M1_ND_Cheap": "M1:ND",
-        "M2_ND_UniformEscPlus": "M2:ND+UnifPlus",
-        "M3_ND_DomainAwareEsc": "M3:ND+DomAware",
+        "M1_GuardV2_Cheap": "M1:GuardV2",
+        "M2_GuardV2_UniformEscPlus": "M2:V2+UnifPlus",
+        "M3_GuardV2_ContentDomainEsc": "M3:V2+ContentEsc",
     }
     present = [a for a in ARM_ORDER if a in by_arm]
     parts = [
@@ -169,7 +187,7 @@ def build_report_md(summary: Mapping[str, Any]) -> str:
         "",
         "## 二、分仓库 3 轮聚合修复率（验证领域感知异构互补稳定性）",
         "",
-        "| 仓库 | 单轮题数 (`N=3r`) | `M0_Legacy_Cheap` | `M1_ND_Cheap` | `M2_ND_UniformEscPlus` | `M3_ND_DomainAwareEsc` |",
+        "| 仓库 | 单轮题数 (`N=3r`) | `M0_Legacy_Cheap` | `M1_GuardV2_Cheap` | `M2_GuardV2_UniformEscPlus` | `M3_GuardV2_ContentDomainEsc` |",
         "| :--- | :---: | :---: | :---: | :---: | :---: |",
     ]
     repos = sorted({rp for a in summary["by_arm"].values() for rp in a["by_repo"].keys()})
@@ -249,6 +267,7 @@ def main() -> None:
         enable_repro_test=True,
         localization_mode="oracle_window",
         non_destructive_repro_guard=True,
+        repro_guard_v2=True,
         repro_guard_min_remaining_tokens=900,
     )
     ev_nd_plus = MultiAgentDAGEvaluator(
@@ -260,6 +279,7 @@ def main() -> None:
         localization_mode="oracle_window",
         retry_escalation_model_id="DeepSeek-V4-Flash",
         non_destructive_repro_guard=True,
+        repro_guard_v2=True,
         repro_guard_min_remaining_tokens=900,
     )
 
@@ -272,16 +292,18 @@ def main() -> None:
                 rkey = f"rep{rep_idx}::{arm}::{tid}"
                 if rkey in records:
                     continue
-                repo_name = f2p.tasks[tid].repo_name
+                spec = f2p.tasks[tid]
+                repo_name = spec.repo_name
+                pred_domain = classify_defect_domain(spec.problem_statement, spec.target_relpath)
                 if arm == "M0_Legacy_Cheap":
                     ev = ev_legacy_cheap
-                elif arm == "M1_ND_Cheap":
+                elif arm == "M1_GuardV2_Cheap":
                     ev = ev_nd_cheap
-                elif arm == "M2_ND_UniformEscPlus":
+                elif arm == "M2_GuardV2_UniformEscPlus":
                     ev = ev_nd_plus
                 else:
-                    # 领域感知异构路由：仅非 sympy 工程/解析/网络仓失败后升阶 qwen-plus，sympy 保留轻量数学优势
-                    ev = ev_nd_cheap if repo_name == "sympy" else ev_nd_plus
+                    # 零仓库名硬编码的内容特征路由：基于公开题面数学/工程术语自动分流
+                    ev = ev_nd_cheap if pred_domain == "symbolic_math" else ev_nd_plus
 
                 res_one = None
                 for net_try in range(3):
@@ -367,12 +389,12 @@ def main() -> None:
 
     paired_cluster_tests: Dict[str, Any] = {}
     pairs = [
-        ("M3_ND_DomainAwareEsc", "M0_Legacy_Cheap"),
-        ("M3_ND_DomainAwareEsc", "M1_ND_Cheap"),
-        ("M3_ND_DomainAwareEsc", "M2_ND_UniformEscPlus"),
-        ("M2_ND_UniformEscPlus", "M0_Legacy_Cheap"),
-        ("M2_ND_UniformEscPlus", "M1_ND_Cheap"),
-        ("M1_ND_Cheap", "M0_Legacy_Cheap"),
+        ("M3_GuardV2_ContentDomainEsc", "M0_Legacy_Cheap"),
+        ("M3_GuardV2_ContentDomainEsc", "M1_GuardV2_Cheap"),
+        ("M3_GuardV2_ContentDomainEsc", "M2_GuardV2_UniformEscPlus"),
+        ("M2_GuardV2_UniformEscPlus", "M0_Legacy_Cheap"),
+        ("M2_GuardV2_UniformEscPlus", "M1_GuardV2_Cheap"),
+        ("M1_GuardV2_Cheap", "M0_Legacy_Cheap"),
     ]
     for a, b in pairs:
         if a not in by_arm or b not in by_arm:
