@@ -812,6 +812,25 @@ def score_patch_verification_tier(
     return 4 if repro_ok else 2
 
 
+def should_replace_guarded_patch(
+    *,
+    cur_tier: int,
+    best_tier: int,
+    tier1_unlock: bool = False,
+) -> bool:
+    """Exp 11/Guard v2：判定新候选补丁是否替换当前受保护最佳补丁。
+
+    - Guard v1 (`tier1_unlock=False`): 严格单调 `cur_tier > best_tier`。
+    - Guard v2 (`tier1_unlock=True`): 仅对 `best_tier >= 2`（已过原模块回归）锁死底牌；
+      当 `best_tier <= 1`（尚未通过原模块回归）时允许同档新重试覆盖旧失败补丁。
+    """
+    if cur_tier > best_tier:
+        return True
+    if tier1_unlock and best_tier <= 1 and cur_tier == best_tier and cur_tier >= 0:
+        return True
+    return False
+
+
 @dataclass
 class MultiAgentDAGEvaluator:
     """按 WorkflowConfig DAG 拓扑执行的真实多智能体 F2P 评测器。
@@ -837,6 +856,7 @@ class MultiAgentDAGEvaluator:
     retry_escalation_model_id: str | None = None  # Exp 10 可选失败门控重试升阶模型（仅 attempt>=1 生效，默认 None）
     retry_escalation_schedule: tuple[str, ...] | None = None  # Exp 13 可选多阶渐进升阶阶梯（att1->[0], att2->[1], 默认 None）
     non_destructive_repro_guard: bool = False     # Exp 11 可选非破坏性复现守卫（分档严格单调替换 + 预算防截断回退，默认关闭）
+    repro_guard_v2: bool = False                  # Guard v2（云端协同评审优化）：仅锁定 Tier>=2 + Tier4 短路剥夺 reviewer 否决 + ImportError/NameError 脏脚本拦截
     repro_guard_min_remaining_tokens: int = 900   # Exp 11 预算守卫阈值：剩余输出预算不足时中止注定截断的重试并返回最佳已验证补丁
     last_context_bus: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
     repro_telemetry: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
@@ -1018,6 +1038,8 @@ class MultiAgentDAGEvaluator:
                 return proc.returncode, combined, "syntax_error"
             if "ModuleNotFoundError:" in combined:
                 return proc.returncode, combined, "module_not_found"
+            if self.repro_guard_v2 and any(err in combined for err in ("ImportError:", "NameError:")):
+                return proc.returncode, combined, "script_import_or_name_error"
             return proc.returncode, combined, "failed"
         except subprocess.TimeoutExpired as exc:
             return 124, f"repro script timeout after {timeout_sec}s: {exc}", "timeout"
@@ -1816,6 +1838,7 @@ class MultiAgentDAGEvaluator:
                                 wt_dir, spec, extra_compile_relpaths=modified_rels_in_round
                             )
 
+                        cur_tier = -1
                         if self.non_destructive_repro_guard and round_diff:
                             cur_tier = score_patch_verification_tier(
                                 compile_ok=compile_ok,
@@ -1823,7 +1846,11 @@ class MultiAgentDAGEvaluator:
                                 repro_checked=repro_checked,
                                 repro_ok=repro_ok,
                             )
-                            if cur_tier > best_guarded_tier:
+                            if should_replace_guarded_patch(
+                                cur_tier=cur_tier,
+                                best_tier=best_guarded_tier,
+                                tier1_unlock=bool(self.repro_guard_v2),
+                            ):
                                 best_guarded_tier = cur_tier
                                 best_guarded_diff = round_diff
                                 best_guarded_attempt = attempt
@@ -1839,7 +1866,7 @@ class MultiAgentDAGEvaluator:
                         self._publish_to_context_bus(context_bus, wf, nid, "test_report", test_payload)
                         self._validate_node_subgraph_ports(context_bus, wf, nid, "out", test_payload)
 
-                        if ok_test and not review_rejected:
+                        if ok_test and (not review_rejected or (self.non_destructive_repro_guard and self.repro_guard_v2 and cur_tier == 4)):
                             self.last_context_bus = context_bus
                             return round_diff, total_in, total_out, notes, attempt
                         if not ok_test:

@@ -5,6 +5,7 @@ from __future__ import annotations
 from src.evaluation.dag_llm_evaluator import (
     MultiAgentDAGEvaluator,
     score_patch_verification_tier,
+    should_replace_guarded_patch,
 )
 from types import SimpleNamespace
 
@@ -55,3 +56,14 @@ def test_strict_monotonic_guard_prevents_overstrict_overwrite_and_preserves_true
     assert best_diff == "patch_att1_rescued"
     assert best_tier == 4
     assert best_att == 1
+
+
+def test_guard_v2_tier1_unlock_keeps_tier2_locked() -> None:
+    # Guard v2: Tier 1 允许新重试覆盖旧失败补丁，但不允许降级到 Tier 0
+    assert should_replace_guarded_patch(cur_tier=1, best_tier=1, tier1_unlock=True) is True
+    assert should_replace_guarded_patch(cur_tier=0, best_tier=1, tier1_unlock=True) is False
+    # Guard v2: Tier >= 2 严格锁底牌，禁止同档覆盖，仅允许严格升级
+    assert should_replace_guarded_patch(cur_tier=2, best_tier=2, tier1_unlock=True) is False
+    assert should_replace_guarded_patch(cur_tier=4, best_tier=2, tier1_unlock=True) is True
+    assert should_replace_guarded_patch(cur_tier=4, best_tier=4, tier1_unlock=True) is False
+
