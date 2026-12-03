@@ -74,13 +74,14 @@ def _mean_std(vals: Sequence[float]) -> tuple[float, float]:
     return m, math.sqrt(v)
 
 
-def render_exp17_svg(out_path: Path, by_arm: Mapping[str, Any]) -> None:
+def render_exp17_svg(out_path: Path, by_arm: Mapping[str, Any], repeats: int = 3, m_tasks: int = 35) -> None:
     w, h = 680, 360
     colors = {"B5_Legacy_Repro": "#dc2626", "B5_GuardV2_Repro": "#0f766e"}
+    tot_trials = m_tasks * repeats * max(1, len(by_arm))
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
-        f'<text x="{w/2}" y="26" text-anchor="middle" font-family="sans-serif" font-size="14.5" font-weight="bold" fill="#0f172a">Exp 17: Guard v2 on Deep 5-Stage Pipeline (B5, M=35 x 3 = 210 trials)</text>',
+        f'<text x="{w/2}" y="26" text-anchor="middle" font-family="sans-serif" font-size="14.5" font-weight="bold" fill="#0f172a">Exp 17: Guard v2 on Deep 5-Stage Pipeline (B5, M={m_tasks} x {repeats} = {tot_trials} trials)</text>',
     ]
     panels = [
         ("Resolved Rate % (Mean ± Std)", "resolved_rate_mean", "resolved_rate_std", 60, 250, True),
@@ -111,18 +112,22 @@ def render_exp17_svg(out_path: Path, by_arm: Mapping[str, Any]) -> None:
 
 
 def build_report_md(summary: Mapping[str, Any]) -> str:
+    rep_n = int(summary["repeats"])
+    m_n = int(summary["m_tasks"])
+    per_arm_n = rep_n * m_n
+    tot_n = per_arm_n * max(1, len(summary.get("by_arm") or {}))
     lines = [
-        "# Exp 17：重型深流 `Group_B5_Deep5Stage` × Guard v2 三独立重复泛化验证报告（$M = 35 \\times 3 = 210$ 题次）",
+        f"# Exp 17：重型深流 `Group_B5_Deep5Stage` × Guard v2 {rep_n} 独立重复泛化验证报告（$M = {m_n} \\times {rep_n} = {tot_n}$ 题次）",
         "",
         f"> **生成时间**：{summary['generated_at_utc']}  ",
         f"> **契约校验**：`src/interfaces/schema.py` SHA-256 = `{summary['schema_sha256']}`（零改动）  ",
-        "> **工作流**：`wf_deep_5stage`（5 阶段深度流含 `planner + reviewer + tester`, `max_outer_retries = 2`），3 独立重复 × `M = 35`。",
+        f"> **工作流**：`wf_deep_5stage`（5 阶段深度流含 `planner + reviewer + tester`, `max_outer_retries = 2`），{rep_n} 独立重复 × `M = {m_n}`。",
         "",
         "---",
         "",
-        "## 一、主表对比（Mean ± Std，每组 `N = 105` 题次）",
+        f"## 一、主表对比（Mean ± Std，每组 `N = {per_arm_n}` 题次）",
         "",
-        "| 实验组 | 3 轮总通过 | **修复率 (Mean ± Std)** | 逐轮明细 | **`compile_fail` (↓)** | `empty_patch` | 守卫回退数 | 预算早停数 | 精确单题均价 | 单修复成本 (`$/fix`) |",
+        f"| 实验组 | {rep_n} 轮总通过 | **修复率 (Mean ± Std)** | 逐轮明细 | **`compile_fail` (↓)** | `empty_patch` | 守卫回退数 | 预算早停数 | 精确单题均价 | 单修复成本 (`$/fix`) |",
         "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
     for arm in ARM_ORDER:
@@ -319,7 +324,7 @@ def main() -> None:
     for d in (OUT_DIR, DOCS_DIR):
         _atomic_write_json(d / "exp17_b5_3rep_summary.json", summary)
         (d / "exp17_b5_3rep_report.md").write_text(md, encoding="utf-8")
-        render_exp17_svg(d / "exp17_b5_3rep_comparison.svg", by_arm)
+        render_exp17_svg(d / "exp17_b5_3rep_comparison.svg", by_arm, repeats=args.repeats, m_tasks=len(holdout_ids))
 
     print("\n" + md, flush=True)
     print(f"[EXP 17 DONE] Saved results to {DOCS_DIR} in {summary['elapsed_sec']}s", flush=True)

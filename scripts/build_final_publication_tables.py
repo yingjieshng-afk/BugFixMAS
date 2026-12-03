@@ -124,7 +124,7 @@ def main() -> None:
             if k not in arms15:
                 continue
             r = arms15[k]
-            bold = k == "Z2_GroupH_ZeroPrior_GuardV2_3R"
+            bold = k == "Z1_GroupH_ZeroPrior_Legacy2R"
             cpf = f"${r['cost_per_resolved_usd']:.5f}" if r.get("cost_per_resolved_usd") else "—"
             md.append(
                 f"| {'**' if bold else ''}`{k}`{'**' if bold else ''} "
@@ -154,11 +154,13 @@ def main() -> None:
         ladder_rows.append(("Fragile Flagship (`qwen-max`)", arms16["M3_Legacy_AllMax_2R"], arms16["M3_GuardV2_AllMax_3R"], t))
     arms17 = e17.get("by_arm") or {}
     if "B5_Legacy_Repro" in arms17 and "B5_GuardV2_Repro" in arms17:
-        ladder_rows.append(("Deep 5-Stage Pipeline (`Group_B5`)", arms17["B5_Legacy_Repro"], arms17["B5_GuardV2_Repro"], e17.get("paired_test") or {}))
+        b5_rep = int(e17.get("repeats") or 3)
+        b5_n = int(arms17["B5_GuardV2_Repro"].get("total_trials") or (35 * b5_rep))
+        ladder_rows.append((f"Deep 5-Stage Pipeline (`Group_B5`, `{b5_rep}R, N={b5_n}`)", arms17["B5_Legacy_Repro"], arms17["B5_GuardV2_Repro"], e17.get("paired_test") or {}))
 
     if ladder_rows:
         md += [
-            "## Table 3：Guard v2 跨脆弱度架构三级泛化阶梯（均 $M = 35 \\times 3 = 105$ 题次/组）",
+            "## Table 3：Guard v2 跨脆弱度架构三级泛化阶梯（$M = 35$ 独立簇多重复验证）",
             "",
             "| 架构脆弱度层级 | Legacy Repro | **Guard v2** | Δ SR | 题级 胜/平/负 | `cf` (Legacy→v2) | 簇级 $p$ (双尾) | BCa 95% CI |",
             "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
@@ -166,7 +168,7 @@ def main() -> None:
         tex += [
             "\\begin{table}[t]",
             "\\centering",
-            "\\caption{Model- and Topology-Agnostic Generalization Ladder of Guard v2 ($M=35 \\times 3$ repeats).}",
+            "\\caption{Model- and Topology-Agnostic Generalization Ladder of Guard v2 ($M=35$ clusters).}",
             "\\label{tab:guard_v2_ladder}",
             "\\begin{tabular}{lccccccc}",
             "\\toprule",
