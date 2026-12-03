@@ -1,12 +1,13 @@
 {
   "experiment": "exp16_2x2_factorial_decoupling",
-  "generated_at_utc": "2026-12-03T06:20:36Z",
+  "generated_at_utc": "2026-12-03T15:30:25Z",
   "schema_sha256": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
   "m_tasks": 35,
   "repeats": 3,
   "new_arms_run": [
     "M0_Legacy_Cheap_3R",
-    "M3_GuardV2_AllMax_3R"
+    "M3_GuardV2_AllMax_3R",
+    "M1_GuardV1_Cheap_3R"
   ],
   "all_arms": {
     "M0_Legacy_Cheap_2R": {
@@ -80,6 +81,43 @@
           "resolved": 27,
           "total": 60,
           "rate": 0.45
+        }
+      }
+    },
+    "M1_GuardV1_Cheap_3R": {
+      "total_trials": 105,
+      "total_resolved": 47,
+      "resolved_rate_mean": 0.4476,
+      "resolved_rate_std": 0.033,
+      "per_repeat_rates": [
+        0.4286,
+        0.4286,
+        0.4857
+      ],
+      "compile_fail_count": 0,
+      "empty_patch_count": 10,
+      "avg_exact_usd": 0.001079,
+      "cost_per_resolved_usd": 0.002411,
+      "by_repo": {
+        "astropy": {
+          "resolved": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "requests": {
+          "resolved": 7,
+          "total": 12,
+          "rate": 0.5833
+        },
+        "sqlfluff": {
+          "resolved": 9,
+          "total": 30,
+          "rate": 0.3
+        },
+        "sympy": {
+          "resolved": 28,
+          "total": 60,
+          "rate": 0.4667
         }
       }
     },
@@ -295,7 +333,32 @@
         "acceleration": -0.0036,
         "method": "bca"
       }
+    },
+    "M1_GuardV2_Cheap_3R_vs_M1_GuardV1_Cheap_3R": {
+      "delta_pp": 1.9,
+      "wins": 5,
+      "ties": 26,
+      "losses": 4,
+      "usd_diff": 6e-06,
+      "cluster_sign_flip": {
+        "m_tasks": 35,
+        "nonzero_tasks": 9,
+        "observed_mean_diff": 0.019048,
+        "p_two_sided": 0.78125,
+        "p_one_sided_gt": 0.390625,
+        "min_achievable_two_sided_p": 0.003906,
+        "method": "exact_sign_flip_2^9"
+      },
+      "bca_95_ci": {
+        "low": -0.038095,
+        "high": 0.095238,
+        "percentile_low": -0.038095,
+        "percentile_high": 0.085714,
+        "z0": 0.0925,
+        "acceleration": 0.0242,
+        "method": "bca"
+      }
     }
   },
-  "elapsed_sec": 4111.67
+  "elapsed_sec": 1621.24
 }
