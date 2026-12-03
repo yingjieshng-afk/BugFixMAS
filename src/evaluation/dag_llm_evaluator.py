@@ -788,6 +788,30 @@ def _dump_patch_debug(wf_id: str, task_id: str, attempt: int, patch_text: str, r
     logger.warning(f"Patch trace dumped to {fname}")
 
 
+def score_patch_verification_tier(
+    *,
+    compile_ok: bool,
+    regression_ok: bool,
+    repro_checked: bool,
+    repro_ok: bool,
+) -> int:
+    """Exp 11 非破坏性复现守卫：按确定性零泄漏验证等级对候选补丁分层打分（0..4）。
+
+    - 4: compile_ok + regression_ok + repro_checked + repro_ok（全绿通过）
+    - 3: compile_ok + regression_ok + 无有效复现脚本
+    - 2: compile_ok + regression_ok + 合成复现未通过（回归洁净回退档）
+    - 1: compile_ok + regression 未通过
+    - 0: 编译失败（绝不允许覆写任何 >= 1 档的已验证补丁）
+    """
+    if not compile_ok:
+        return 0
+    if not regression_ok:
+        return 1
+    if not repro_checked:
+        return 3
+    return 4 if repro_ok else 2
+
+
 @dataclass
 class MultiAgentDAGEvaluator:
     """按 WorkflowConfig DAG 拓扑执行的真实多智能体 F2P 评测器。
@@ -811,6 +835,8 @@ class MultiAgentDAGEvaluator:
     localization_memory: Any = None  # 第二段 v1 可选增量跨题定位记忆管理器（默认 None 零开销）
     repair_memory: Any = None        # 第二段 v2 可选失败门控 Repair 记忆管理器（默认 None 零开销）
     retry_escalation_model_id: str | None = None  # Exp 10 可选失败门控重试升阶模型（仅 attempt>=1 生效，默认 None）
+    non_destructive_repro_guard: bool = False     # Exp 11 可选非破坏性复现守卫（分档严格单调替换 + 预算防截断回退，默认关闭）
+    repro_guard_min_remaining_tokens: int = 900   # Exp 11 预算守卫阈值：剩余输出预算不足时中止注定截断的重试并返回最佳已验证补丁
     last_context_bus: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
     repro_telemetry: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
     localization_telemetry: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
@@ -1158,6 +1184,10 @@ class MultiAgentDAGEvaluator:
         last_notes: list[str] = []
         last_valid_diff = ""
         last_attempt = 0
+        best_guarded_diff = ""
+        best_guarded_tier = -1
+        best_guarded_attempt = -1
+        budget_early_stopped = False
         zero_oracle = self.localization_mode == "repo_search"
         tel_key = f"{wf.workflow_id}::{spec.task_id}"
 
@@ -1731,7 +1761,7 @@ class MultiAgentDAGEvaluator:
                             finally:
                                 self._restore_worktree_files(wt_dir, patched_snaps)
 
-                        # Step B (I-2 + 原回归测试): 严格按规范先校验 py_compile -> 有效复现脚本转绿 -> 原有模块回归测试
+                        # Step B (I-2 + 原回归测试 + Exp 11 非破坏性守卫): 先校验 py_compile -> 有效复现脚本 -> 原有模块回归测试
                         py_exec_chk = self._resolve_worktree_python(wt_dir, spec)
                         comp_rels = list(
                             dict.fromkeys(
@@ -1741,6 +1771,7 @@ class MultiAgentDAGEvaluator:
                         ok_test = True
                         stage = "resolved"
                         err_msg = ""
+                        compile_ok = True
                         if comp_rels:
                             comp_b = subprocess.run(
                                 [str(py_exec_chk), "-m", "py_compile", *comp_rels],
@@ -1751,23 +1782,46 @@ class MultiAgentDAGEvaluator:
                             )
                             if comp_b.returncode != 0:
                                 ok_test = False
+                                compile_ok = False
                                 stage = "compile"
                                 err_msg = (comp_b.stderr or comp_b.stdout or "compile failed").strip()[-350:]
 
-                        if ok_test and repro_valid and repro_script:
+                        repro_checked = bool(compile_ok and repro_valid and repro_script)
+                        repro_ok = True
+                        if repro_checked:
                             rc_fix, out_fix, status_fix = self._run_repro_script(
                                 wt_dir, spec, repro_script, timeout_sec=10.0
                             )
                             if rc_fix != 0:
                                 ok_test = False
+                                repro_ok = False
                                 stage = "timeout" if status_fix == "timeout" else "unit_test"
                                 err_msg = f"repro_test_failed (exit={rc_fix}): {out_fix[-340:]}"
                                 self.repro_telemetry[tel_key]["caught_false_positive"] = True
 
+                        reg_ok = False
                         if ok_test:
                             ok_test, stage, err_msg = self._run_worktree_check(
                                 wt_dir, spec, extra_compile_relpaths=modified_rels_in_round
                             )
+                            reg_ok = bool(ok_test)
+                        elif self.non_destructive_repro_guard and compile_ok:
+                            # Exp 11：即使合成复现脚本失败，仍校验原模块回归测试以判定是否属于 Tier 2 回归洁净回退候选
+                            reg_ok, _, _ = self._run_worktree_check(
+                                wt_dir, spec, extra_compile_relpaths=modified_rels_in_round
+                            )
+
+                        if self.non_destructive_repro_guard and round_diff:
+                            cur_tier = score_patch_verification_tier(
+                                compile_ok=compile_ok,
+                                regression_ok=reg_ok,
+                                repro_checked=repro_checked,
+                                repro_ok=repro_ok,
+                            )
+                            if cur_tier > best_guarded_tier:
+                                best_guarded_tier = cur_tier
+                                best_guarded_diff = round_diff
+                                best_guarded_attempt = attempt
 
                         notes.append(f"[{nid} ({role})]: ok={ok_test} stage={stage} {err_msg[:300]}")
                         test_payload = {
@@ -1806,10 +1860,35 @@ class MultiAgentDAGEvaluator:
                     feedback_ctx = f"reviewer_reject:{review_rejected}"
                     reg_route = getattr(policy, "route_on_regression_fail", "repair") or "repair"
                     route_target = "localizer" if reg_route == "localizer" else "repair"
+                if (
+                    self.non_destructive_repro_guard
+                    and best_guarded_diff
+                    and best_guarded_tier >= 2
+                    and (self.max_out_tokens - total_out) < self.repro_guard_min_remaining_tokens
+                ):
+                    budget_early_stopped = True
+                    break
 
-            return last_valid_diff, total_in, total_out, last_notes, last_attempt
+            final_diff = (
+                best_guarded_diff
+                if (self.non_destructive_repro_guard and best_guarded_diff)
+                else last_valid_diff
+            )
+            return final_diff, total_in, total_out, last_notes, last_attempt
         finally:
             self._cur_token_ledger = None
+            repro_guard_rollback = bool(
+                self.non_destructive_repro_guard
+                and best_guarded_diff
+                and best_guarded_attempt >= 0
+                and best_guarded_attempt < last_attempt
+            )
+            if tel_key in self.repro_telemetry:
+                self.repro_telemetry[tel_key]["repro_guard_enabled"] = bool(self.non_destructive_repro_guard)
+                self.repro_telemetry[tel_key]["repro_guard_rollback"] = repro_guard_rollback
+                self.repro_telemetry[tel_key]["best_patch_tier"] = int(best_guarded_tier)
+                self.repro_telemetry[tel_key]["best_patch_attempt"] = int(best_guarded_attempt)
+                self.repro_telemetry[tel_key]["budget_early_stopped"] = bool(budget_early_stopped)
             self.repair_telemetry[tel_key] = {
                 "task_id": spec.task_id,
                 "workflow_id": wf.workflow_id,
@@ -1821,6 +1900,10 @@ class MultiAgentDAGEvaluator:
                 "escalated_on_retry": bool(escalated_on_retry),
                 "escalation_model_id": self.retry_escalation_model_id if escalated_on_retry else None,
                 "token_by_model": {k: [int(v[0]), int(v[1])] for k, v in token_ledger.items()},
+                "repro_guard_rollback": repro_guard_rollback,
+                "best_patch_tier": int(best_guarded_tier),
+                "best_patch_attempt": int(best_guarded_attempt),
+                "budget_early_stopped": bool(budget_early_stopped),
                 "attempts_used": int(last_attempt + 1),
                 "final_resolved": False,
                 "rescued_on_retry": False,
