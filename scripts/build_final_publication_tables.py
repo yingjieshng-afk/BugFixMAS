@@ -23,6 +23,34 @@ def _load_json(rel: str) -> dict[str, Any]:
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 
+def _exact_pct_sd(
+    r: Mapping[str, Any],
+    num_key: str = "total_resolved",
+    den_key: str = "total_trials",
+    fallback_m: str = "resolved_rate_mean",
+    key_s: str = "resolved_rate_std",
+) -> str:
+    if num_key in r and den_key in r and r[den_key]:
+        mean_pct = (float(r[num_key]) / float(r[den_key])) * 100.0
+    else:
+        mean_pct = float(r[fallback_m]) * 100.0
+    return f"{mean_pct:.1f}% ± {float(r[key_s])*100:.1f}%"
+
+
+def _exact_pct_sd_tex(
+    r: Mapping[str, Any],
+    num_key: str = "total_resolved",
+    den_key: str = "total_trials",
+    fallback_m: str = "resolved_rate_mean",
+    key_s: str = "resolved_rate_std",
+) -> str:
+    if num_key in r and den_key in r and r[den_key]:
+        mean_pct = (float(r[num_key]) / float(r[den_key])) * 100.0
+    else:
+        mean_pct = float(r[fallback_m]) * 100.0
+    return f"{mean_pct:.1f}\\% $\\pm$ {float(r[key_s])*100:.1f}\\%"
+
+
 def _pct_ms(r: Mapping[str, Any], key_m: str = "resolved_rate_mean", key_s: str = "resolved_rate_std") -> str:
     return f"{r[key_m]*100:.1f}% ± {r[key_s]*100:.1f}%"
 
@@ -52,23 +80,23 @@ def main() -> None:
         "",
     ]
 
-    # Table 1: 2x2 Factorial Matrix (Exp 14 + Exp 16)
+    # Table 1: 6-Configuration Comparison (Exp 14 + Exp 16)
     arms16 = e16.get("all_arms") or {}
     if arms16:
         md += [
-            "## Table 1：窗口先验 2×2 因子严格解耦主表（$M = 35 \\times 3 = 105$ 题次/组）",
+            "## Table 1：窗口先验六配置对照主表（35 个任务 × 3 次重复 = 105 题次/组，按任务聚簇推断）",
             "",
-            "| Arm | Model & Rounds | Guard | Resolve Rate (Mean ± Std) | Total | `cf` | Cost/Task | `$/fix` |",
+            "| Arm | Model & Rounds | Guard | Resolve Rate (Mean ± SD) | Total | `cf` | Cost/Task | `$/fix` |",
             "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
         ]
         tex += [
             "\\begin{table}[t]",
             "\\centering",
-            "\\caption{Strict 2$\\times$2 Factorial Decoupling on Native Holdout-35 ($M=35 \\times 3$ repeats, $N=105$/arm).}",
-            "\\label{tab:factorial_2x2}",
+            "\\caption{Six-Configuration Comparison under Oracle-Window Context on Native Holdout-35 (35 tasks $\\times$ 3 runs = 105 trials/arm; $\\pm$ denotes run-level SD; inference clustered by task).}",
+            "\\label{tab:six_config_comparison}",
             "\\begin{tabular}{llccrcc}",
             "\\toprule",
-            "Arm & Model \\& Rounds & Guard & Resolve Rate & CF & USD/Task & USD/Fix \\\\",
+            "Arm & Model \\& Rounds & Guard & Resolve Rate (Mean $\\pm$ SD) & CF & USD/Task & USD/Fix \\\\",
             "\\midrule",
         ]
         meta = [
@@ -87,7 +115,7 @@ def main() -> None:
             cpf = f"${r['cost_per_resolved_usd']:.5f}" if r.get("cost_per_resolved_usd") else "—"
             md.append(
                 f"| {'**' if bold else ''}`{k}`{'**' if bold else ''} | {mr} | {g} "
-                f"| {'**' if bold else ''}`{_pct_ms(r)}`{'**' if bold else ''} "
+                f"| {'**' if bold else ''}`{_exact_pct_sd(r)}`{'**' if bold else ''} "
                 f"| `{r['total_resolved']}/{r['total_trials']}` | `{r['compile_fail_count']}` "
                 f"| `${r['avg_exact_usd']:.5f}` | `{cpf}` |"
             )
@@ -95,7 +123,7 @@ def main() -> None:
             mr_tex = mr.replace("×", "$\\times$")
             tex.append(
                 f"{'\\textbf{' if bold else ''}\\texttt{{{k_tex}}}{'}' if bold else ''} & {mr_tex} & {g} "
-                f"& {'\\textbf{' if bold else ''}{_pct_ms_tex(r)}{'}' if bold else ''} & {r['compile_fail_count']} "
+                f"& {'\\textbf{' if bold else ''}{_exact_pct_sd_tex(r)}{'}' if bold else ''} & {r['compile_fail_count']} "
                 f"& \\${r['avg_exact_usd']:.5f} & \\${r['cost_per_resolved_usd']:.5f} \\\\"
             )
         tex += ["\\bottomrule", "\\end{tabular}", "\\end{table}", ""]
@@ -105,19 +133,19 @@ def main() -> None:
     arms15 = e15.get("by_arm") or {}
     if arms15:
         md += [
-            "## Table 2：100% 零先验全仓检索与端到端盲修主表（Exp 15，$M = 35 \\times 3 = 105$ 题次/组）",
+            "## Table 2：100% 零先验全仓检索与端到端盲修主表（Exp 15，35 个任务 × 3 次重复 = 105 题次/组）",
             "",
-            "| Arm | Top-1 Localization (Mean ± Std) | End-to-End Resolved (Mean ± Std) | Total | `cf` | `empty_patch` | Cost/Task | `$/fix` |",
+            "| Arm | Top-1 Localization (Mean ± SD) | End-to-End Resolved (Mean ± SD) | Total | `cf` | `empty_patch` | Cost/Task | `$/fix` |",
             "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
         ]
         tex += [
             "\\begin{table}[t]",
             "\\centering",
-            "\\caption{100\\% Zero-Prior Full-Repo End-to-End Blind Repair on Native Holdout-35 ($M=35 \\times 3$ repeats).}",
+            "\\caption{100\\% Zero-Prior Full-Repo End-to-End Blind Repair on Native Holdout-35 (35 tasks $\\times$ 3 runs; $\\pm$ denotes run-level SD).}",
             "\\label{tab:zero_prior_3rep}",
             "\\begin{tabular}{lcccrcc}",
             "\\toprule",
-            "Arm & Top-1 Loc. & Blind Resolve & CF & Empty & USD/Task & USD/Fix \\\\",
+            "Arm & Top-1 Loc. (Mean $\\pm$ SD) & Blind Resolve (Mean $\\pm$ SD) & CF & Empty & USD/Task & USD/Fix \\\\",
             "\\midrule",
         ]
         for k in ("Z0_GroupA_KeywordGrep", "Z1_GroupH_ZeroPrior_Legacy2R", "Z2_GroupH_ZeroPrior_GuardV2_3R"):
@@ -129,7 +157,7 @@ def main() -> None:
             md.append(
                 f"| {'**' if bold else ''}`{k}`{'**' if bold else ''} "
                 f"| `{_pct_ms(r, 'top1_rate_mean', 'top1_rate_std')}` "
-                f"| {'**' if bold else ''}`{_pct_ms(r)}`{'**' if bold else ''} "
+                f"| {'**' if bold else ''}`{_exact_pct_sd(r)}`{'**' if bold else ''} "
                 f"| `{r['total_resolved']}/{r['total_trials']}` | `{r['compile_fail_count']}` "
                 f"| `{r['empty_patch_count']}` | `${r['avg_exact_usd']:.5f}` | `{cpf}` |"
             )
@@ -137,21 +165,21 @@ def main() -> None:
             tex.append(
                 f"{'\\textbf{' if bold else ''}\\texttt{{{k_tex}}}{'}' if bold else ''} "
                 f"& {_pct_ms_tex(r, 'top1_rate_mean', 'top1_rate_std')} "
-                f"& {'\\textbf{' if bold else ''}{_pct_ms_tex(r)}{'}' if bold else ''} "
+                f"& {'\\textbf{' if bold else ''}{_exact_pct_sd_tex(r)}{'}' if bold else ''} "
                 f"& {r['compile_fail_count']} & {r['empty_patch_count']} "
                 f"& \\${r['avg_exact_usd']:.5f} & \\${r['cost_per_resolved_usd']:.5f} \\\\"
             )
         tex += ["\\bottomrule", "\\end{tabular}", "\\end{table}", ""]
         md.append("")
 
-    # Table 3: Guard v2 3-Level Generalization Ladder (Group_H -> qwen-max -> B5 Deep5Stage)
+    # Table 3: Paired Results Across Three Architecture Configurations
     ladder_rows = []
     if "M0_Legacy_Cheap_3R" in arms16 and "M1_GuardV2_Cheap_3R" in arms16:
         t = (e16.get("paired_cluster_tests") or {}).get("M1_GuardV2_Cheap_3R_vs_M0_Legacy_Cheap_3R") or {}
-        ladder_rows.append(("Compact Evolved (`Group_H`, `flash × 3R`)", arms16["M0_Legacy_Cheap_3R"], arms16["M1_GuardV2_Cheap_3R"], t))
+        ladder_rows.append(("Compact Evolved (`Group_H`, `flash × 3R`, 复用 Table 1)", arms16["M0_Legacy_Cheap_3R"], arms16["M1_GuardV2_Cheap_3R"], t))
     if "M3_Legacy_AllMax_2R" in arms16 and "M3_GuardV2_AllMax_3R" in arms16:
         t = (e16.get("paired_cluster_tests") or {}).get("M3_GuardV2_AllMax_3R_vs_M3_Legacy_AllMax_2R") or {}
-        ladder_rows.append(("Fragile Flagship (`qwen-max`)", arms16["M3_Legacy_AllMax_2R"], arms16["M3_GuardV2_AllMax_3R"], t))
+        ladder_rows.append(("Flagship `qwen-max` (`2R → 3R`, 复用 Table 1)", arms16["M3_Legacy_AllMax_2R"], arms16["M3_GuardV2_AllMax_3R"], t))
     arms17 = e17.get("by_arm") or {}
     if "B5_Legacy_Repro" in arms17 and "B5_GuardV2_Repro" in arms17:
         b5_rep = int(e17.get("repeats") or 3)
@@ -160,19 +188,19 @@ def main() -> None:
 
     if ladder_rows:
         md += [
-            "## Table 3：Guard v2 跨脆弱度架构三级泛化阶梯（$M = 35$ 独立簇多重复验证）",
+            "## Table 3：三种架构配置的配对结果（35 个任务 × 3 次重复；前两组复用 Table 1 对照臂）",
             "",
-            "| 架构脆弱度层级 | Legacy Repro | **Guard v2** | Δ SR | 题级 胜/平/负 | `cf` (Legacy→v2) | 簇级 $p$ (双尾) | BCa 95% CI |",
+            "| 架构配置 | Legacy Repro (Mean ± SD) | **Guard v2 (Mean ± SD)** | Δ SR | 题级 胜/平/负 | `cf` (Legacy→v2) | 名义簇级 $p$ (双尾) | BCa 95% CI |",
             "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
         ]
         tex += [
             "\\begin{table}[t]",
             "\\centering",
-            "\\caption{Model- and Topology-Agnostic Generalization Ladder of Guard v2 ($M=35$ clusters).}",
-            "\\label{tab:guard_v2_ladder}",
+            "\\caption{Paired Results of Guard v2 Across Three Architecture Configurations (35 tasks $\\times$ 3 runs; first two rows reuse Table 1 arms; $\\pm$ denotes run-level SD).}",
+            "\\label{tab:guard_v2_paired}",
             "\\begin{tabular}{lccccccc}",
             "\\toprule",
-            "Architecture Tier & Legacy & Guard v2 & $\\Delta$ SR & W/T/L & CF & $p_{\\text{two}}$ & BCa 95\\% CI \\\\",
+            "Configuration & Legacy (Mean $\\pm$ SD) & Guard v2 (Mean $\\pm$ SD) & $\\Delta$ SR & W/T/L & CF & $p_{\\text{two}}$ & BCa 95\\% CI \\\\",
             "\\midrule",
         ]
         for lbl, r_leg, r_gv2, pt in ladder_rows:
@@ -184,12 +212,19 @@ def main() -> None:
             p_s = f"{sf.get('p_two_sided', 1.0):.4f}"
             ci_s = f"[{ci.get('low', 0)*100:+.2f}, {ci.get('high', 0)*100:+.2f}]pp"
             md.append(
-                f"| {lbl} | `{_pct_ms(r_leg)}` | **`{_pct_ms(r_gv2)}`** | **`{dpp:+.2f} pp`** "
+                f"| {lbl} | `{_exact_pct_sd(r_leg)}` | **`{_exact_pct_sd(r_gv2)}`** | **`{dpp:+.2f} pp`** "
                 f"| `{wtl}` | **`{cf_s}`** | `{p_s}` | `{ci_s}` |"
             )
-            lbl_tex = lbl.replace("`", "").replace("_", "\\_").replace("×", "$\\times$")
+            lbl_tex = (
+                lbl.replace("`", "")
+                .replace("_", "\\_")
+                .replace("×", "$\\times$")
+                .replace("→", "$\\to$")
+                .replace("，复用 Table 1", ", reused from Tab. 1")
+                .replace(", 复用 Table 1", ", reused from Tab. 1")
+            )
             tex.append(
-                f"{lbl_tex} & {_pct_ms_tex(r_leg)} & \\textbf{{{_pct_ms_tex(r_gv2)}}} "
+                f"{lbl_tex} & {_exact_pct_sd_tex(r_leg)} & \\textbf{{{_exact_pct_sd_tex(r_gv2)}}} "
                 f"& {dpp:+.2f}pp & {wtl} & {r_leg['compile_fail_count']}$\\to${r_gv2['compile_fail_count']} "
                 f"& {p_s} & [{ci.get('low', 0)*100:+.1f}, {ci.get('high', 0)*100:+.1f}]pp \\\\"
             )
@@ -199,20 +234,18 @@ def main() -> None:
     md += [
         "---",
         "",
-        "## 附：统计诚实三级协议与核心边界结论（供论文与大创结题直接引用）",
+        "## 论文 / 大创结题终版摘要（经 Round 4 `gpt-6.2-astra` 审定与原始计数复核）",
         "",
-        "1. **Tier 1（硬统计显著，$p < 0.05$ 且簇级 BCa 95% CI 严格 $> 0$）**：",
-        "   - **预算匹配推理分配（Table 1）**：`M1_GuardV2_Cheap_3R`（`46.7% ± 4.4%`, `$0.00109`/题, `$/fix=$0.00233`）对比全程旗舰 `M3_Legacy_AllMax_2R`（`33.3% ± 1.7%`, `cf=10`）净胜 **`+13.33 pp`**（题级 `10/23/2`, 双尾簇置换 **`p = 0.0352*`**, BCa `[+4.76, +26.67]pp`, 单修复便宜 **`6.8×`**, `cf 10 -> 1`）。",
-        "   - **100% 零先验全仓端到端盲修（Table 2）**：`Z1_GroupH_ZeroPrior_Legacy2R` Top-1 定位达 **`98.1% ± 3.3%`**（**`+78.10 pp`**, `28/7/0`, **`p < 0.0001***`**），端到端盲修达 **`46.7% ± 1.7%`**（较单智能体基线 `Z0` `17.1%` 净增 **`+29.52 pp`**, `13/22/0`, **`p = 0.0002***`**, BCa `[+18.10, +46.67]pp`, `$/fix=$0.00362`），**在零先验条件下完全追平 `oracle_window` 上界（`46.7%`）**。",
-        "2. **Tier 2（严格同条件帕累托支配：精度非劣且量级降本）**：",
-        "   - 同为 `3R + Guard v2` 时，`M1_GuardV2_Cheap_3R` 仍领先 `M3_GuardV2_AllMax_3R` **`+7.62 pp`**（`9/21/5`, `p = 0.2368`），单题成本省 **`7.0×`**、单修复成本省 **`8.4×`**、`compile_fail` 少 **`5×`**。",
-        "3. **Tier 3（方向高度一致的跨模型/跨拓扑因果证据，明确标注 $M=35$ 检验功效边界）**：",
-        "   - **严格单调递进（Table 1）**：`flash × 3R` 上 `Legacy 3R (43.8%, 无护栏增轮较 2R 反跌 -0.95pp 且增费 +19%) < Guard v1 (44.8%, cf=0) < Guard v2 (46.7%, +2.86pp vs Legacy 3R, +1.90pp vs v1)` 且成本更低（`$/fix: $0.00253 -> $0.00241 -> $0.00233`）。",
-        "   - **跨脆弱度三级泛化阶梯（Table 3）**：Guard v2 在紧凑进化流（`+2.86 pp`）、易崩旗舰模型 `qwen-max`（`+5.71 pp`, `cf 10 -> 5`, BCa `[+0.95, +16.19]pp`, 注：`p_two = 0.2188` 不单独宣称 $p<0.05$）与重型 5 阶段深流 `B5`（**`+5.71 pp`**, 三轮全胜 `34.3%/40.0%/45.7%`, **`cf 7 -> 0` 100% 清零**, 单修复省 `-17.7%`）均稳定正向增益，总 `compile_fail` 压降 **`-64.7%`（`17 -> 6`）**。",
-        "4. **诚实边界条件（科学边界闭环）**：",
-        "   - **护栏收益与基线破坏风险正相关**：在已几乎无编译破坏（`cf = 1/105`）的紧凑 2R 零先验流（Exp 15 `Z1`）上，强行叠加 `3R + Guard v2`（`Z2`）虽将 `cf` 彻底清零并在 `sqlfluff` 胜出（`36.7% vs 33.3%`），但在 `sympy` 长上下文（均长 `12.6k` tok）下产生 `-7.62 pp`（`p = 0.0977` 非显著）的保守回滚权衡；",
-        "   - **跨仓库能力互补与模型单调性边界**：`qwen-max` 在复杂规则解析库 `sqlfluff` 具备正收益（Exp 10 翻倍 `20% -> 40%`），但 `M2` 级联中低胜率重试模型触发 Tier-1 覆盖会引发退化（Exp 14: `40.0% -> 29.4%`），表明宽松 Tier-1 覆盖需以重试模型能力单调性为前提；",
-        "   - **纯文本跨题记忆边界**：Stage 2 v1/v2 共 648 题次证实，一旦激活实时 `repro_tester` 报错栈救回（`46.3%`），纯文本跨题提示在廉价推理模型上触及天花板（`sqlfluff` 锁死 `22.2%`）。",
+        "> BugFixMAS 在 35 个仓库级缺陷任务上各重复运行 3 次，评估无预给定位窗口的检索与多轮修复。相较关键词检索，多跳检索将首位定位率从 20.0% 提高至 98.1%，端到端盲修率从 17.1% 提高至 46.7%（任务级双尾簇置换检验，p = 0.0002），与窗口先验配置的观测修复率相同。固定轻量模型与三轮预算时，Guard v2 较无护栏配置多修复 3/105 题次；在五阶段流水线中，修复率由 34.3% 升至 40.0%，破坏性失败由 7 次降至 0 次。然而，零先验流程从无护栏两轮切换至带护栏三轮后，修复率点估计下降 7.62 个百分点。结果支持以端到端收益评价检索，并按配置联合权衡修复率、破坏性失败与成本。",
+        "",
+        "---",
+        "",
+        "## 附：审慎统计口径与部署边界说明（严格对齐 Round 1–4 审稿共识）",
+        "",
+        "1. **推断单位与数值口径**：全部三表均基于 35 个原生历史缺陷任务、每任务 3 次独立运行（每臂 `N = 105`），表内比率均直接由原始计数 `total_resolved / total_trials` 舍入至一位小数（例如 `41/105 = 39.0%`），`±` 明确表示 3 次运行间的样本标准差（SD），所有 $p$ 值与 BCa 95% CI 均按任务聚簇推断（未做多重比较校正者标为名义双尾 $p$ 值）。",
+        "2. **最强核心发现（零先验检索的端到端收益，Table 2）**：`Z1_GroupH_ZeroPrior_Legacy2R` 较关键词基线 `Z0` 将首位定位率由 `20.0%` 升至 `98.1%`（`+78.10 pp`, `28/7/0`, `p < 0.0001`），端到端盲修率由 `17.1%` 升至 `46.7%`（`+29.52 pp`, `13/22/0`, `p = 0.0002`, BCa `[+18.10, +46.67]pp`），与窗口先验配置 `M1_GuardV2_Cheap_3R` 取得相同的观测修复率（均为 `49/105`，注：非形式等效性证明，亦不宣称理论上界）。",
+        "3. **六配置对照口径（Table 1）**：`M1_GuardV2_Cheap_3R`（`46.7%`, `$0.00109`/题）相对 `M3_Legacy_AllMax_2R`（`33.3%`, `cf=10`）的名义双尾簇置换 `p = 0.0352`（`+13.33 pp`, `10/23/2`, 单修复成本省 `6.8×`）支持**完整配置之差**而非护栏单一因子的独立效应；同条件 `3R + Guard v2` 下 `M1` 相对 `M3_GuardV2_AllMax_3R`（`39.0%`）呈现**观测均值上的帕累托支配**（`+7.62 pp`, `p = 0.2368` 未获准确率显著确认，单修复省 `8.4×`）。固定 `flash × 3R` 时三种护栏版本的点估计排序为 `Legacy 3R (43.8%) < Guard v1 (44.8%) < Guard v2 (46.7%)`（`Legacy 2R -> 3R` 仅差 `1/105`，不据此断言第三轮必然退化）。",
+        "4. **三种架构配对结果与部署边界（Table 3 & Exp 15）**：三种架构配置（含复用 Table 1 的两组；`qwen-max` 同时改变轮数）均呈正向点估计差值（`+2.86 / +5.71 / +5.71 pp`），三组等规模对照的描述性 `cf` 总数由 `17` 降至 `6`（`-64.7%`，保留 compact 组 `0 -> 1`，其中 `B5` 五阶段深流由 `7` 降至 `0` 且单修复省 `-17.7%`），未对“脆弱度交互斜率”做额外假设检验。反观零先验盲修（Exp 15），从 `Legacy 2R` 切换至 `Guard v2 3R` 后 `cf` 由 `1/105` 降至 `0/105`，但修复率由 `46.7%` 降至 `39.0%`（`-7.62 pp`, `p = 0.0977`，未达显著但亦不能排除实际性能损失；`sqlfluff` 点估计由 `33.3%` 升至 `36.7%`，`sympy` 记录 31 次回滚；因轮数同时变化，尚不能将净损失单独归因于护栏或回滚）。**部署结论**：应按具体配置联合权衡修复率、`cf` 与成本，而非以 `cf = 0` 单指标判优。",
         "",
     ]
 
