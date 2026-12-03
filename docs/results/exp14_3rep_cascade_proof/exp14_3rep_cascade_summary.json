@@ -1,0 +1,316 @@
+{
+  "experiment": "exp14_3rep_guardv2_cascade3_proof",
+  "generated_at_utc": "2026-12-03T05:02:37Z",
+  "schema_sha256": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
+  "m_tasks": 35,
+  "repeats": 3,
+  "arms": [
+    "M0_Legacy_Cheap_2R",
+    "M1_GuardV2_Cheap_3R",
+    "M2_GuardV2_Cascade3",
+    "M3_Legacy_AllMax_2R"
+  ],
+  "by_arm": {
+    "M0_Legacy_Cheap_2R": {
+      "total_trials": 105,
+      "total_resolved": 47,
+      "resolved_rate_mean": 0.4476,
+      "resolved_rate_std": 0.0165,
+      "per_repeat_rates": [
+        0.4286,
+        0.4571,
+        0.4571
+      ],
+      "compile_fail_count": 1,
+      "empty_patch_count": 9,
+      "avg_exact_usd": 0.000934,
+      "cost_per_resolved_usd": 0.002086,
+      "by_repo": {
+        "astropy": {
+          "resolved": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "requests": {
+          "resolved": 7,
+          "total": 12,
+          "rate": 0.5833
+        },
+        "sqlfluff": {
+          "resolved": 10,
+          "total": 30,
+          "rate": 0.3333
+        },
+        "sympy": {
+          "resolved": 27,
+          "total": 60,
+          "rate": 0.45
+        }
+      }
+    },
+    "M1_GuardV2_Cheap_3R": {
+      "total_trials": 105,
+      "total_resolved": 49,
+      "resolved_rate_mean": 0.4667,
+      "resolved_rate_std": 0.0436,
+      "per_repeat_rates": [
+        0.5143,
+        0.4571,
+        0.4286
+      ],
+      "compile_fail_count": 1,
+      "empty_patch_count": 10,
+      "avg_exact_usd": 0.001085,
+      "cost_per_resolved_usd": 0.002326,
+      "by_repo": {
+        "astropy": {
+          "resolved": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "requests": {
+          "resolved": 8,
+          "total": 12,
+          "rate": 0.6667
+        },
+        "sqlfluff": {
+          "resolved": 8,
+          "total": 30,
+          "rate": 0.2667
+        },
+        "sympy": {
+          "resolved": 30,
+          "total": 60,
+          "rate": 0.5
+        }
+      }
+    },
+    "M2_GuardV2_Cascade3": {
+      "total_trials": 105,
+      "total_resolved": 45,
+      "resolved_rate_mean": 0.4286,
+      "resolved_rate_std": 0.0756,
+      "per_repeat_rates": [
+        0.5143,
+        0.3714,
+        0.4
+      ],
+      "compile_fail_count": 0,
+      "empty_patch_count": 3,
+      "avg_exact_usd": 0.003169,
+      "cost_per_resolved_usd": 0.007395,
+      "by_repo": {
+        "astropy": {
+          "resolved": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "requests": {
+          "resolved": 6,
+          "total": 12,
+          "rate": 0.5
+        },
+        "sqlfluff": {
+          "resolved": 8,
+          "total": 30,
+          "rate": 0.2667
+        },
+        "sympy": {
+          "resolved": 28,
+          "total": 60,
+          "rate": 0.4667
+        }
+      }
+    },
+    "M3_Legacy_AllMax_2R": {
+      "total_trials": 105,
+      "total_resolved": 35,
+      "resolved_rate_mean": 0.3334,
+      "resolved_rate_std": 0.0165,
+      "per_repeat_rates": [
+        0.3429,
+        0.3143,
+        0.3429
+      ],
+      "compile_fail_count": 10,
+      "empty_patch_count": 10,
+      "avg_exact_usd": 0.00529,
+      "cost_per_resolved_usd": 0.01587,
+      "by_repo": {
+        "astropy": {
+          "resolved": 0,
+          "total": 3,
+          "rate": 0.0
+        },
+        "requests": {
+          "resolved": 7,
+          "total": 12,
+          "rate": 0.5833
+        },
+        "sqlfluff": {
+          "resolved": 10,
+          "total": 30,
+          "rate": 0.3333
+        },
+        "sympy": {
+          "resolved": 18,
+          "total": 60,
+          "rate": 0.3
+        }
+      }
+    }
+  },
+  "paired_cluster_tests": {
+    "M2_GuardV2_Cascade3_vs_M0_Legacy_Cheap_2R": {
+      "delta_pp": -1.9,
+      "wins": 5,
+      "ties": 25,
+      "losses": 5,
+      "usd_diff": 0.002236,
+      "cluster_sign_flip": {
+        "m_tasks": 35,
+        "nonzero_tasks": 10,
+        "observed_mean_diff": -0.019048,
+        "p_two_sided": 0.847656,
+        "p_one_sided_gt": 0.719727,
+        "min_achievable_two_sided_p": 0.001953,
+        "method": "exact_sign_flip_2^10"
+      },
+      "bca_95_ci": {
+        "low": -0.12381,
+        "high": 0.057143,
+        "percentile_low": -0.114286,
+        "percentile_high": 0.066667,
+        "z0": -0.0261,
+        "acceleration": -0.0313,
+        "method": "bca"
+      }
+    },
+    "M2_GuardV2_Cascade3_vs_M1_GuardV2_Cheap_3R": {
+      "delta_pp": -3.81,
+      "wins": 3,
+      "ties": 27,
+      "losses": 5,
+      "usd_diff": 0.002084,
+      "cluster_sign_flip": {
+        "m_tasks": 35,
+        "nonzero_tasks": 8,
+        "observed_mean_diff": -0.038095,
+        "p_two_sided": 0.507812,
+        "p_one_sided_gt": 0.886719,
+        "min_achievable_two_sided_p": 0.007812,
+        "method": "exact_sign_flip_2^8"
+      },
+      "bca_95_ci": {
+        "low": -0.12381,
+        "high": 0.028571,
+        "percentile_low": -0.114286,
+        "percentile_high": 0.028571,
+        "z0": 0.0404,
+        "acceleration": -0.0615,
+        "method": "bca"
+      }
+    },
+    "M2_GuardV2_Cascade3_vs_M3_Legacy_AllMax_2R": {
+      "delta_pp": 9.52,
+      "wins": 7,
+      "ties": 25,
+      "losses": 3,
+      "usd_diff": -0.002121,
+      "cluster_sign_flip": {
+        "m_tasks": 35,
+        "nonzero_tasks": 10,
+        "observed_mean_diff": 0.095238,
+        "p_two_sided": 0.113281,
+        "p_one_sided_gt": 0.056641,
+        "min_achievable_two_sided_p": 0.001953,
+        "method": "exact_sign_flip_2^10"
+      },
+      "bca_95_ci": {
+        "low": 0.019048,
+        "high": 0.238095,
+        "percentile_low": -0.0,
+        "percentile_high": 0.2,
+        "z0": 0.1583,
+        "acceleration": 0.0468,
+        "method": "bca"
+      }
+    },
+    "M1_GuardV2_Cheap_3R_vs_M0_Legacy_Cheap_2R": {
+      "delta_pp": 1.9,
+      "wins": 5,
+      "ties": 28,
+      "losses": 2,
+      "usd_diff": 0.000151,
+      "cluster_sign_flip": {
+        "m_tasks": 35,
+        "nonzero_tasks": 7,
+        "observed_mean_diff": 0.019048,
+        "p_two_sided": 0.765625,
+        "p_one_sided_gt": 0.382812,
+        "min_achievable_two_sided_p": 0.015625,
+        "method": "exact_sign_flip_2^7"
+      },
+      "bca_95_ci": {
+        "low": -0.047619,
+        "high": 0.07619,
+        "percentile_low": -0.047619,
+        "percentile_high": 0.07619,
+        "z0": -0.0193,
+        "acceleration": -0.0306,
+        "method": "bca"
+      }
+    },
+    "M1_GuardV2_Cheap_3R_vs_M3_Legacy_AllMax_2R": {
+      "delta_pp": 13.33,
+      "wins": 10,
+      "ties": 23,
+      "losses": 2,
+      "usd_diff": -0.004205,
+      "cluster_sign_flip": {
+        "m_tasks": 35,
+        "nonzero_tasks": 12,
+        "observed_mean_diff": 0.133333,
+        "p_two_sided": 0.035156,
+        "p_one_sided_gt": 0.017578,
+        "min_achievable_two_sided_p": 0.000488,
+        "method": "exact_sign_flip_2^12"
+      },
+      "bca_95_ci": {
+        "low": 0.047619,
+        "high": 0.266667,
+        "percentile_low": 0.028571,
+        "percentile_high": 0.247619,
+        "z0": 0.1143,
+        "acceleration": 0.0252,
+        "method": "bca"
+      }
+    },
+    "M3_Legacy_AllMax_2R_vs_M0_Legacy_Cheap_2R": {
+      "delta_pp": -11.43,
+      "wins": 3,
+      "ties": 24,
+      "losses": 8,
+      "usd_diff": 0.004356,
+      "cluster_sign_flip": {
+        "m_tasks": 35,
+        "nonzero_tasks": 11,
+        "observed_mean_diff": -0.114286,
+        "p_two_sided": 0.114258,
+        "p_one_sided_gt": 0.971191,
+        "min_achievable_two_sided_p": 0.000977,
+        "method": "exact_sign_flip_2^11"
+      },
+      "bca_95_ci": {
+        "low": -0.228571,
+        "high": 0.019048,
+        "percentile_low": -0.238095,
+        "percentile_high": 0.009524,
+        "z0": 0.1161,
+        "acceleration": -0.018,
+        "method": "bca"
+      }
+    }
+  },
+  "elapsed_sec": 0.11
+}

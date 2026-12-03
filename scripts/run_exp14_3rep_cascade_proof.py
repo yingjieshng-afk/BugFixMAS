@@ -199,7 +199,7 @@ def build_report_md(summary: Mapping[str, Any]) -> str:
         lines.append(
             f"| `{k}` | **`{rec['delta_pp']:+.2f} pp`** "
             f"| `{rec['wins']}/{rec['ties']}/{rec['losses']}` "
-            f"| **`{sf['p_two_sided']:.4f}`** | `{sf['p_one_sided']:.4f}` "
+            f"| **`{sf['p_two_sided']:.4f}`** | `{sf['p_one_sided_gt']:.4f}` "
             f"| **`[{ci['low']*100:+.2f}, {ci['high']*100:+.2f}]pp`** "
             f"| `${rec['usd_diff']:+.5f}` |"
         )
