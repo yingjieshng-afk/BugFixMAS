@@ -1,0 +1,458 @@
+{
+  "experiment": "exp18_zero_prior_clean",
+  "generated_at_utc": "2026-12-04T05:52:43Z",
+  "schema_sha256": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
+  "m_tasks": 35,
+  "repeats": 3,
+  "input_manifest_summary": {
+    "orig15_count": 15,
+    "ext20_stripped_count": 20,
+    "offline_audit_exact_path_remaining": 0,
+    "offline_audit_basename_remaining": 0,
+    "cleaned_corpus_sha256": "01e155f0310088e44f69501dd8de6157227f1f7997e46ebd598536a046b7ba0c"
+  },
+  "by_arm": {
+    "Z0_KeywordGrep": {
+      "total_trials": 105,
+      "total_resolved": 16,
+      "resolved_rate_mean": 0.152381,
+      "resolved_rate_sd": 0.016496,
+      "per_repeat_resolved_rates": [
+        0.1714,
+        0.1429,
+        0.1429
+      ],
+      "total_top1": 18,
+      "top1_rate_mean": 0.171429,
+      "top1_rate_sd": 0.0,
+      "compile_fail_count": 0,
+      "empty_patch_count": 57,
+      "rollback_count": 0,
+      "avg_exact_usd": 0.000429,
+      "cost_per_resolved_usd": 0.002817
+    },
+    "Z0b_StaticB2_ReAct": {
+      "total_trials": 105,
+      "total_resolved": 39,
+      "resolved_rate_mean": 0.371429,
+      "resolved_rate_sd": 0.057143,
+      "per_repeat_resolved_rates": [
+        0.4286,
+        0.3714,
+        0.3143
+      ],
+      "total_top1": 90,
+      "top1_rate_mean": 0.857143,
+      "top1_rate_sd": 0.028571,
+      "compile_fail_count": 0,
+      "empty_patch_count": 14,
+      "rollback_count": 0,
+      "avg_exact_usd": 0.001149,
+      "cost_per_resolved_usd": 0.003093
+    },
+    "H_Legacy_2R": {
+      "total_trials": 105,
+      "total_resolved": 36,
+      "resolved_rate_mean": 0.342857,
+      "resolved_rate_sd": 0.0,
+      "per_repeat_resolved_rates": [
+        0.3429,
+        0.3429,
+        0.3429
+      ],
+      "total_top1": 88,
+      "top1_rate_mean": 0.838095,
+      "top1_rate_sd": 0.016496,
+      "compile_fail_count": 0,
+      "empty_patch_count": 15,
+      "rollback_count": 0,
+      "avg_exact_usd": 0.001769,
+      "cost_per_resolved_usd": 0.00516
+    },
+    "H_Legacy_3R": {
+      "total_trials": 105,
+      "total_resolved": 40,
+      "resolved_rate_mean": 0.380952,
+      "resolved_rate_sd": 0.043644,
+      "per_repeat_resolved_rates": [
+        0.3714,
+        0.4286,
+        0.3429
+      ],
+      "total_top1": 90,
+      "top1_rate_mean": 0.857143,
+      "top1_rate_sd": 0.028571,
+      "compile_fail_count": 0,
+      "empty_patch_count": 15,
+      "rollback_count": 0,
+      "avg_exact_usd": 0.002097,
+      "cost_per_resolved_usd": 0.005506
+    },
+    "H_GuardV2_2R": {
+      "total_trials": 105,
+      "total_resolved": 34,
+      "resolved_rate_mean": 0.32381,
+      "resolved_rate_sd": 0.043644,
+      "per_repeat_resolved_rates": [
+        0.3714,
+        0.3143,
+        0.2857
+      ],
+      "total_top1": 87,
+      "top1_rate_mean": 0.828571,
+      "top1_rate_sd": 0.028571,
+      "compile_fail_count": 0,
+      "empty_patch_count": 16,
+      "rollback_count": 20,
+      "avg_exact_usd": 0.001703,
+      "cost_per_resolved_usd": 0.005258
+    },
+    "H_GuardV2_3R": {
+      "total_trials": 105,
+      "total_resolved": 35,
+      "resolved_rate_mean": 0.333333,
+      "resolved_rate_sd": 0.059476,
+      "per_repeat_resolved_rates": [
+        0.2857,
+        0.4,
+        0.3143
+      ],
+      "total_top1": 88,
+      "top1_rate_mean": 0.838095,
+      "top1_rate_sd": 0.016496,
+      "compile_fail_count": 0,
+      "empty_patch_count": 13,
+      "rollback_count": 33,
+      "avg_exact_usd": 0.002109,
+      "cost_per_resolved_usd": 0.006328
+    }
+  },
+  "by_source_stratum": {
+    "ORIG15": {
+      "Z0_KeywordGrep": {
+        "total_trials": 45,
+        "total_resolved": 9,
+        "resolved_rate_mean": 0.2,
+        "resolved_rate_sd": 0.0,
+        "per_repeat_resolved_rates": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "total_top1": 9,
+        "top1_rate_mean": 0.2,
+        "top1_rate_sd": 0.0,
+        "compile_fail_count": 0,
+        "empty_patch_count": 27,
+        "rollback_count": 0,
+        "avg_exact_usd": 0.000414,
+        "cost_per_resolved_usd": 0.002072
+      },
+      "Z0b_StaticB2_ReAct": {
+        "total_trials": 45,
+        "total_resolved": 22,
+        "resolved_rate_mean": 0.488889,
+        "resolved_rate_sd": 0.07698,
+        "per_repeat_resolved_rates": [
+          0.5333,
+          0.5333,
+          0.4
+        ],
+        "total_top1": 43,
+        "top1_rate_mean": 0.955556,
+        "top1_rate_sd": 0.03849,
+        "compile_fail_count": 0,
+        "empty_patch_count": 5,
+        "rollback_count": 0,
+        "avg_exact_usd": 0.001063,
+        "cost_per_resolved_usd": 0.002173
+      },
+      "H_Legacy_2R": {
+        "total_trials": 45,
+        "total_resolved": 19,
+        "resolved_rate_mean": 0.422222,
+        "resolved_rate_sd": 0.03849,
+        "per_repeat_resolved_rates": [
+          0.4,
+          0.4667,
+          0.4
+        ],
+        "total_top1": 43,
+        "top1_rate_mean": 0.955556,
+        "top1_rate_sd": 0.03849,
+        "compile_fail_count": 0,
+        "empty_patch_count": 5,
+        "rollback_count": 0,
+        "avg_exact_usd": 0.001727,
+        "cost_per_resolved_usd": 0.004091
+      },
+      "H_Legacy_3R": {
+        "total_trials": 45,
+        "total_resolved": 25,
+        "resolved_rate_mean": 0.555556,
+        "resolved_rate_sd": 0.101835,
+        "per_repeat_resolved_rates": [
+          0.5333,
+          0.6667,
+          0.4667
+        ],
+        "total_top1": 45,
+        "top1_rate_mean": 1.0,
+        "top1_rate_sd": 0.0,
+        "compile_fail_count": 0,
+        "empty_patch_count": 6,
+        "rollback_count": 0,
+        "avg_exact_usd": 0.002201,
+        "cost_per_resolved_usd": 0.003962
+      },
+      "H_GuardV2_2R": {
+        "total_trials": 45,
+        "total_resolved": 20,
+        "resolved_rate_mean": 0.444444,
+        "resolved_rate_sd": 0.03849,
+        "per_repeat_resolved_rates": [
+          0.4667,
+          0.4,
+          0.4667
+        ],
+        "total_top1": 43,
+        "top1_rate_mean": 0.955556,
+        "top1_rate_sd": 0.03849,
+        "compile_fail_count": 0,
+        "empty_patch_count": 6,
+        "rollback_count": 10,
+        "avg_exact_usd": 0.001757,
+        "cost_per_resolved_usd": 0.003954
+      },
+      "H_GuardV2_3R": {
+        "total_trials": 45,
+        "total_resolved": 21,
+        "resolved_rate_mean": 0.466667,
+        "resolved_rate_sd": 0.133333,
+        "per_repeat_resolved_rates": [
+          0.3333,
+          0.6,
+          0.4667
+        ],
+        "total_top1": 44,
+        "top1_rate_mean": 0.977778,
+        "top1_rate_sd": 0.03849,
+        "compile_fail_count": 0,
+        "empty_patch_count": 6,
+        "rollback_count": 15,
+        "avg_exact_usd": 0.002093,
+        "cost_per_resolved_usd": 0.004485
+      }
+    },
+    "EXT20_stripped": {
+      "Z0_KeywordGrep": {
+        "total_trials": 60,
+        "total_resolved": 7,
+        "resolved_rate_mean": 0.116667,
+        "resolved_rate_sd": 0.028868,
+        "per_repeat_resolved_rates": [
+          0.15,
+          0.1,
+          0.1
+        ],
+        "total_top1": 9,
+        "top1_rate_mean": 0.15,
+        "top1_rate_sd": 0.0,
+        "compile_fail_count": 0,
+        "empty_patch_count": 30,
+        "rollback_count": 0,
+        "avg_exact_usd": 0.00044,
+        "cost_per_resolved_usd": 0.003776
+      },
+      "Z0b_StaticB2_ReAct": {
+        "total_trials": 60,
+        "total_resolved": 17,
+        "resolved_rate_mean": 0.283333,
+        "resolved_rate_sd": 0.057735,
+        "per_repeat_resolved_rates": [
+          0.35,
+          0.25,
+          0.25
+        ],
+        "total_top1": 47,
+        "top1_rate_mean": 0.783333,
+        "top1_rate_sd": 0.028868,
+        "compile_fail_count": 0,
+        "empty_patch_count": 9,
+        "rollback_count": 0,
+        "avg_exact_usd": 0.001214,
+        "cost_per_resolved_usd": 0.004283
+      },
+      "H_Legacy_2R": {
+        "total_trials": 60,
+        "total_resolved": 17,
+        "resolved_rate_mean": 0.283333,
+        "resolved_rate_sd": 0.028868,
+        "per_repeat_resolved_rates": [
+          0.3,
+          0.25,
+          0.3
+        ],
+        "total_top1": 45,
+        "top1_rate_mean": 0.75,
+        "top1_rate_sd": 0.05,
+        "compile_fail_count": 0,
+        "empty_patch_count": 10,
+        "rollback_count": 0,
+        "avg_exact_usd": 0.0018,
+        "cost_per_resolved_usd": 0.006355
+      },
+      "H_Legacy_3R": {
+        "total_trials": 60,
+        "total_resolved": 15,
+        "resolved_rate_mean": 0.25,
+        "resolved_rate_sd": 0.0,
+        "per_repeat_resolved_rates": [
+          0.25,
+          0.25,
+          0.25
+        ],
+        "total_top1": 45,
+        "top1_rate_mean": 0.75,
+        "top1_rate_sd": 0.05,
+        "compile_fail_count": 0,
+        "empty_patch_count": 9,
+        "rollback_count": 0,
+        "avg_exact_usd": 0.002019,
+        "cost_per_resolved_usd": 0.008078
+      },
+      "H_GuardV2_2R": {
+        "total_trials": 60,
+        "total_resolved": 14,
+        "resolved_rate_mean": 0.233333,
+        "resolved_rate_sd": 0.076376,
+        "per_repeat_resolved_rates": [
+          0.3,
+          0.25,
+          0.15
+        ],
+        "total_top1": 44,
+        "top1_rate_mean": 0.733333,
+        "top1_rate_sd": 0.028868,
+        "compile_fail_count": 0,
+        "empty_patch_count": 10,
+        "rollback_count": 10,
+        "avg_exact_usd": 0.001662,
+        "cost_per_resolved_usd": 0.007122
+      },
+      "H_GuardV2_3R": {
+        "total_trials": 60,
+        "total_resolved": 14,
+        "resolved_rate_mean": 0.233333,
+        "resolved_rate_sd": 0.028868,
+        "per_repeat_resolved_rates": [
+          0.25,
+          0.25,
+          0.2
+        ],
+        "total_top1": 44,
+        "top1_rate_mean": 0.733333,
+        "top1_rate_sd": 0.028868,
+        "compile_fail_count": 0,
+        "empty_patch_count": 7,
+        "rollback_count": 18,
+        "avg_exact_usd": 0.002121,
+        "cost_per_resolved_usd": 0.009092
+      }
+    }
+  },
+  "primary_confirmatory_tests": {
+    "H_Legacy_2R_vs_Z0b_StaticB2_ReAct": {
+      "delta_pp": -2.86,
+      "wins": 1,
+      "ties": 30,
+      "losses": 4,
+      "usd_diff": 0.00062,
+      "p_two_sided_raw": 0.375,
+      "p_two_sided_holm": 0.75,
+      "stratified_bootstrap_95_ci": {
+        "low": -0.066667,
+        "high": 0.009524
+      }
+    },
+    "H_GuardV2_2R_vs_H_Legacy_2R": {
+      "delta_pp": -1.9,
+      "wins": 4,
+      "ties": 26,
+      "losses": 5,
+      "usd_diff": -6.6e-05,
+      "p_two_sided_raw": 0.78125,
+      "p_two_sided_holm": 0.78125,
+      "stratified_bootstrap_95_ci": {
+        "low": -0.085714,
+        "high": 0.038095
+      }
+    }
+  },
+  "factorial_decomposition": {
+    "L3 - L2": {
+      "meaning": "纯轮数效应 (Legacy 下 2R -> 3R)",
+      "delta_pp": 3.81,
+      "stratified_bootstrap_95_ci": {
+        "low": -0.019048,
+        "high": 0.085714
+      },
+      "wins": 6,
+      "ties": 28,
+      "losses": 1
+    },
+    "G3 - L3": {
+      "meaning": "纯 Guard v2 效应 (固定 3R)",
+      "delta_pp": -4.76,
+      "stratified_bootstrap_95_ci": {
+        "low": -0.12381,
+        "high": 0.028571
+      },
+      "wins": 4,
+      "ties": 24,
+      "losses": 7
+    },
+    "G2 - L2": {
+      "meaning": "纯 Guard v2 效应 (固定 2R，同 Primary 2)",
+      "delta_pp": -1.9,
+      "stratified_bootstrap_95_ci": {
+        "low": -0.085714,
+        "high": 0.038095
+      },
+      "wins": 4,
+      "ties": 26,
+      "losses": 5
+    },
+    "G3 - G2": {
+      "meaning": "纯轮数效应 (Guard v2 下 2R -> 3R)",
+      "delta_pp": 0.95,
+      "stratified_bootstrap_95_ci": {
+        "low": -0.038095,
+        "high": 0.057143
+      },
+      "wins": 4,
+      "ties": 28,
+      "losses": 3
+    },
+    "G3 - L2": {
+      "meaning": "对角线总差 = (L3 - L2) + (G3 - L3)",
+      "delta_pp": -0.95,
+      "stratified_bootstrap_95_ci": {
+        "low": -0.085714,
+        "high": 0.057143
+      },
+      "wins": 6,
+      "ties": 23,
+      "losses": 6
+    },
+    "(G3 - L3) - (G2 - L2)": {
+      "meaning": "2×2 交互项（Guard 效应是否随轮数改变）",
+      "delta_pp": -2.86,
+      "stratified_bootstrap_95_ci": {
+        "low": -0.085714,
+        "high": 0.038095
+      }
+    }
+  },
+  "elapsed_sec": 9203.93
+}
