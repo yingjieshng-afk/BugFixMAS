@@ -1,0 +1,70 @@
+{
+  "experiment": "exp22_b4_3rep_guardv2",
+  "generated_at_utc": "2026-12-04T15:16:52Z",
+  "schema_sha256": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
+  "workflow_id": "wf_repair_baseline__r2",
+  "m_tasks": 35,
+  "repeats": 3,
+  "by_arm": {
+    "B4_Legacy_Repro": {
+      "total_trials": 105,
+      "total_resolved": 41,
+      "resolved_rate_mean": 0.390476,
+      "resolved_rate_sd": 0.071903,
+      "per_repeat_rates": [
+        0.4,
+        0.3143,
+        0.4571
+      ],
+      "compile_fail_count": 6,
+      "empty_patch_count": 6,
+      "rollback_count": 0,
+      "budget_early_stop_count": 0,
+      "avg_exact_usd": 0.003311,
+      "cost_per_resolved_usd": 0.00848
+    },
+    "B4_GuardV2_Repro": {
+      "total_trials": 105,
+      "total_resolved": 38,
+      "resolved_rate_mean": 0.361905,
+      "resolved_rate_sd": 0.016496,
+      "per_repeat_rates": [
+        0.3714,
+        0.3714,
+        0.3429
+      ],
+      "compile_fail_count": 1,
+      "empty_patch_count": 4,
+      "rollback_count": 51,
+      "budget_early_stop_count": 1,
+      "avg_exact_usd": 0.003363,
+      "cost_per_resolved_usd": 0.009293
+    }
+  },
+  "paired_test": {
+    "delta_pp": -2.86,
+    "wins": 5,
+    "ties": 25,
+    "losses": 5,
+    "usd_diff": 5.2e-05,
+    "cluster_sign_flip": {
+      "m_tasks": 35,
+      "nonzero_tasks": 10,
+      "observed_mean_diff": -0.028571,
+      "p_two_sided": 0.697266,
+      "p_one_sided_gt": 0.783203,
+      "min_achievable_two_sided_p": 0.001953,
+      "method": "exact_sign_flip_2^10"
+    },
+    "bca_95_ci": {
+      "low": -0.114286,
+      "high": 0.066667,
+      "percentile_low": -0.12381,
+      "percentile_high": 0.057143,
+      "z0": 0.1273,
+      "acceleration": -0.0198,
+      "method": "bca"
+    }
+  },
+  "elapsed_sec": 8935.67
+}
