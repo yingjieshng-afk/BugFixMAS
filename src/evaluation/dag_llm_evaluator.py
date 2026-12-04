@@ -227,6 +227,23 @@ def _nid(node: Any) -> str:
     ).strip()
 
 
+_SYNTHETIC_PATH_PREFIX_RE = re.compile(
+    r"^Native historical bug fix in `[^`]+` \(`[^`]+`\):\s*"
+)
+
+
+def strip_synthetic_path_prefix(problem_statement: str) -> tuple[str, bool]:
+    """仅剥离 EXT20 构造期精确匹配的人工前缀 `Native historical bug fix in `<repo>` (`<relpath>`): `。
+
+    设计红线（Round 5 审稿契约）：
+    - 严禁读取金标 `spec.target_relpath` 对自然 issue 文本做全文替换；
+    - 仅撤销已知模板构造错误，保证 ORIG15 逐字节不变、EXT20 剩余文本逐字节等于原始标题。
+    """
+    raw = (problem_statement or "").strip()
+    cleaned, count = _SYNTHETIC_PATH_PREFIX_RE.subn("", raw, count=1)
+    return (cleaned.strip() if count > 0 else raw), bool(count > 0)
+
+
 def _role(node: Any) -> str:
     raw = getattr(node, "role", "")
     val = getattr(raw, "value", raw)
@@ -858,6 +875,7 @@ class MultiAgentDAGEvaluator:
     non_destructive_repro_guard: bool = False     # Exp 11 可选非破坏性复现守卫（分档严格单调替换 + 预算防截断回退，默认关闭）
     repro_guard_v2: bool = False                  # Guard v2（云端协同评审优化）：仅锁定 Tier>=2 + Tier4 短路剥夺 reviewer 否决 + ImportError/NameError 脏脚本拦截
     repro_guard_min_remaining_tokens: int = 900   # Exp 11 预算守卫阈值：剩余输出预算不足时中止注定截断的重试并返回最佳已验证补丁
+    strip_synthetic_path_prefix: bool = False     # Exp 18 可选零先验盲测清洗开关：仅剥离 EXT20 构造期人工路径模板前缀（默认关闭，保持历史兼容）
     last_context_bus: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
     repro_telemetry: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
     localization_telemetry: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
@@ -1249,6 +1267,8 @@ class MultiAgentDAGEvaluator:
             )
             blocked_terms = hidden_test_names_from_patch(getattr(spec, "test_patch", "") or "")
             prob = (getattr(spec, "problem_statement", "") or "").strip()
+            if self.strip_synthetic_path_prefix:
+                prob, _ = strip_synthetic_path_prefix(prob)
 
             precheck_err = ""
             if not has_hidden_test and not zero_oracle:
