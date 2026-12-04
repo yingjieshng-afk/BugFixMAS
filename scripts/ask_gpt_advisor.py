@@ -27,6 +27,34 @@ DEFAULT_ENV_PATHS = (
     Path("/home/eternity/swe_bench_b/.env"),
 )
 
+# 知识产权与核心代码防泄漏拦截关键词（严禁向第三方中转 API 发送项目核心源码与私有架构细节）
+_IP_LEAK_BLOCKLIST = (
+    "class MultiAgentDAGEvaluator",
+    "def score_patch_verification_tier",
+    "def should_replace_guarded_patch",
+    "def strip_synthetic_path_prefix",
+    "SubgraphPortSpec",
+    "BugFixMAS",
+    "wf_minimal_2stage__g0021",
+    "sk-",
+)
+
+
+def assert_prompt_sanitized(prompt: str, prompt_file: str = "") -> None:
+    if prompt_file:
+        p = Path(prompt_file).resolve()
+        if "src" in p.parts or p.suffix in {".py", ".yaml", ".yml", ".env"}:
+            raise ValueError(
+                f"BLOCKED: Refusing to send source/config file '{prompt_file}' to external API relay. "
+                "Please abstract into a domain-general question first."
+            )
+    for token in _IP_LEAK_BLOCKLIST:
+        if token in prompt:
+            raise ValueError(
+                f"BLOCKED: Outbound prompt contains protected identifier/secret marker '{token}'. "
+                "Sanitize and abstract core code/ideas before querying external API relays."
+            )
+
 
 def load_advisor_env() -> Dict[str, str]:
     env: Dict[str, str] = {}
@@ -168,6 +196,12 @@ def main() -> None:
     if not prompt.strip():
         print("ERROR: Empty prompt", file=sys.stderr)
         sys.exit(2)
+
+    try:
+        assert_prompt_sanitized(prompt, prompt_file=args.prompt_file)
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        sys.exit(3)
 
     text, usage = call_advisor(
         base_url=base_url,

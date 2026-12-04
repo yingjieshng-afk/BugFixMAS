@@ -23,7 +23,9 @@
 - **外部 GPT 顾问分级咨询路由（双账号共享，优先直连 API，零浏览器依赖）**：
   - **高难架构与方法学决策（`gpt-6.2-astra`）**：涉及核心架构思路、实验设计取舍、统计口径终审或顶会论文框架等高难问题时，优先通过 `python3 scripts/ask_gpt_advisor.py --tier astra ...` 咨询 **`gpt-6.2-astra`**。
   - **一般工程与日常问题（以本地 `[账号A]` / `[账号B]` 为主，按需辅以 `gpt-6.2-sol`）**：常规编码、排障、脚本迭代与数据整理主要由本地 `[账号A]` 与 `[账号B]` 直接解决，必要时可通过 `--tier sol` 咨询 **`gpt-6.2-sol`** 做辅助交叉核对。
-  - **密钥强隔离红线**：API 地址与密钥仅保存在已忽略的共享 `/home/eternity/swe_bench_b/.env`（`BugFixMAS/.env` 软链指向同文件，变量名：`GPT_ADVISOR_BASE_URL`、`GPT_ADVISOR_API_KEY`、`GPT_ADVISOR_ASTRA_MODEL`、`GPT_ADVISOR_SOL_MODEL`），严禁与实验主力 `OPENAI_API_KEY` 混用，严禁写入源码、`GEMINI.md`、`CHAT.md`、`handoff/` 或任何 Git 提交。
+  - **密钥与核心知识产权强隔离红线**：
+    - API 地址与密钥仅保存在已忽略的共享 `/home/eternity/swe_bench_b/.env`（`BugFixMAS/.env` 软链指向同文件，变量名：`GPT_ADVISOR_BASE_URL`、`GPT_ADVISOR_API_KEY`、`GPT_ADVISOR_ASTRA_MODEL`、`GPT_ADVISOR_SOL_MODEL`），严禁与实验主力 `OPENAI_API_KEY` 混用，严禁写入源码、`GEMINI.md`、`CHAT.md`、`handoff/` 或任何 Git 提交。
+    - **严禁向第三方 API 中转（`gpt-6.2-astra` / `gpt-6.2-sol`）泄露核心代码与核心思路**：提问前必须彻底脱敏抽象，仅可发送通用的统计学、实验方法学或匿名抽象架构问题，**严禁粘贴或上传项目核心源码（`src/`）、核心进化算子、护栏完整设计细节、私有提示词或未公开核心创新思路**。
 
 ---
 
