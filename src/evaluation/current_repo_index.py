@@ -1,18 +1,25 @@
-"""Stage 3 M1: Lightweight Current-Version Structural Contract Slicer & Lexical Control.
+"""Stage 3 M1/v2: Lightweight Current-Version Structural Contract Slicer & Lexical Control.
 
-Implements the frozen Stage 3 EvidenceProvider contract using ONLY the Python standard library
-(`ast`, `configparser`, `re`, `pathlib`) + read-only sandbox helpers from `repo_search_tools.py`.
+v2 upgrades (driven directly by Step 2 G3=FIX_INDEX_FIRST forensic audit, +9.17 pp oracle_ctx gap):
+1. Nested-function AST indexing (`parent_func_uid`): recurses into nested `FunctionDef`s so edits
+   inside nested helpers (e.g. `Mod.eval -> doit`, `tree_cse -> _find_repeated`, `_scan -> f`)
+   immediately retrieve their enclosing outer function header, local imports, and call context
+   (`relation="enclosing_scope"`).
+2. Import-block recovery (`relation="module_imports"`): when `feedback_ctx` reports `NameError`,
+   `ImportError`, or `UnboundLocalError`, includes the target file's top-level import block.
+3. Same-file contract priority BEFORE any cross-file noise:
+   - Out-of-window same-file symbols referenced in `loc_report` (`relation="same_file_symbol"`),
+   - Full head/tail of long edited functions exceeding `radius=35` (`relation="enclosing_scope"`),
+   - Same-file callers, callees, subclasses, and overrides (`caller`, `callee`, `override`).
+4. IDF-filtered attribute relations demoted to LAST priority (`MAX_ATTR_DF = 5`): drops ubiquitous
+   generic attributes (e.g., SymPy `.args`, `.func`, `.shape`, `.expr`) that previously saturated
+   the 1200-token cap on 34/40 tasks.
 
-Hard invariants:
-1. Current-version only: NEVER calls `git log`, `git blame`, or accesses `.git` history.
-2. Per-task lifetime: built fresh inside `wt_dir` and discarded after the call (zero cross-task state).
-3. Zero test leakage: strictly filters `is_test_path(...)`, `_bugfixmas_repro.py`, paths escaping
-   `wt_dir`, and any snippet/identifier containing `blocked_terms` (hidden test function names).
-4. Explicit uncertainty: static ambiguity caps at 3 candidates per relation (`ambiguous(n=...)`,
-   `n_ambiguous += 1`) and missing static targets increment `n_unknown` (never equating "edge not
-   found" with "no coupling").
-5. Equal-budget comparability: `build_structural_slice` and `build_lexical_slice` share the exact
-   same callable signature, `token_cap`, per-item budget cap, and `EvidencePack` return schema.
+Hard invariants (unchanged from v1):
+- Current-version only (zero `git log`/`git blame`), per-task lifetime, pure stdlib (`ast`+`configparser`).
+- Zero test leakage (`is_test_path`, `safe_repo_path`, `_bugfixmas_repro.py`, `blocked_terms`).
+- Explicit uncertainty (`MAX_AMBIGUOUS_CANDIDATES = 3`, `n_ambiguous`, `n_unknown`).
+- Strict `token_cap` enforcement and equal-budget `build_lexical_slice` control.
 """
 
 from __future__ import annotations
@@ -46,8 +53,9 @@ __all__ = [
 ]
 
 MAX_AMBIGUOUS_CANDIDATES = 3
+MAX_ATTR_DF = 5  # Drop ubiquitous attributes appearing in > 5 indexed symbols (IDF filter)
 DEFAULT_MAX_INDEXED_FILES = 180
-DEFAULT_ITEM_TOKEN_CAP = 320
+DEFAULT_ITEM_TOKEN_CAP = 360
 _SKIP_DIR_PARTS = {
     ".git",
     "__pycache__",
@@ -70,6 +78,9 @@ _TRIVIAL_ATTRS = {
     "close", "open", "exists", "is_file", "is_dir", "resolve", "relative_to",
     "group", "groups", "match", "search", "findall", "sub", "compile",
     "info", "debug", "warning", "error", "exception",
+    # Ubiquitous AST/math/container properties across sympy/sqlfluff/astropy
+    "args", "func", "expr", "free_symbols", "shape", "dtype", "size", "raw",
+    "segments", "parent", "children", "name", "value", "type", "data",
 }
 _TRIVIAL_CALLS = _TRIVIAL_ATTRS | {
     "len", "str", "int", "float", "bool", "list", "dict", "set", "tuple", "frozenset",
@@ -110,7 +121,7 @@ def _contains_blocked(text: str, blocked_low: Sequence[str]) -> bool:
 class EvidenceItem:
     """Single provenance-tagged evidence slice from the current repository worktree."""
 
-    relation: str  # traceback_frame | attr_producer | attr_consumer | config_producer | config_consumer | caller | override | base_class | callee | lexical
+    relation: str  # enclosing_scope | module_imports | same_file_symbol | traceback_frame | caller | callee | override | base_class | config_producer | config_consumer | attr_producer | attr_consumer | lexical
     src: str
     dst: str
     file: str
@@ -132,16 +143,17 @@ class EvidencePack:
 
 @dataclass
 class SymbolDef:
-    """Indexed Python class / function / method definition in the current worktree."""
+    """Indexed Python class / function / method / nested-function definition."""
 
     relpath: str
     name: str
     qualname: str
-    kind: str  # class | function | method
+    kind: str  # class | function | method | nested_function
     start_line: int
     end_line: int
     signature: str
     class_name: str | None = None
+    parent_func_uid: str | None = None
     bases: tuple[str, ...] = ()
     attrs_written: set[str] = field(default_factory=set)
     attrs_read: set[str] = field(default_factory=set)
@@ -189,7 +201,6 @@ def _extract_str_constants(node: ast.AST) -> list[str]:
 
 
 def _normalize_tb_path(wt_dir: Path, raw_path: str) -> str | None:
-    """Resolve a traceback file path into a safe non-test worktree-relative POSIX path."""
     p = str(raw_path or "").strip().replace("\\", "/")
     if not p or p.startswith("<") or "site-packages" in p or "/lib/python" in p:
         return None
@@ -201,7 +212,6 @@ def _normalize_tb_path(wt_dir: Path, raw_path: str) -> str | None:
     root_posix = root.as_posix().rstrip("/") + "/"
     if p.startswith(root_posix):
         candidates.append(p[len(root_posix):])
-    # Handle frozen snapshot paths from another temporary worktree (/tmp/dag_llm_wt_.../wt/<rel>)
     for marker in ("/wt/", "/repo/"):
         if marker in p:
             candidates.append(p.split(marker, 1)[1])
@@ -224,7 +234,6 @@ def _normalize_tb_path(wt_dir: Path, raw_path: str) -> str | None:
 
 
 def _parse_traceback_frames(wt_dir: Path, feedback_ctx: str) -> list[tuple[str, int, str]]:
-    """Extract ordered, deduplicated in-repo non-test traceback frames from feedback_ctx."""
     frames: list[tuple[str, int, str]] = []
     seen: set[tuple[str, int, str]] = set()
     for m in _TRACEBACK_FRAME_RE.finditer(feedback_ctx or ""):
@@ -237,7 +246,6 @@ def _parse_traceback_frames(wt_dir: Path, feedback_ctx: str) -> list[tuple[str, 
         if key not in seen:
             seen.add(key)
             frames.append(key)
-    # Innermost (most recent) frames are typically closest to the fault; inspect deepest first
     frames.reverse()
     return frames
 
@@ -245,7 +253,6 @@ def _parse_traceback_frames(wt_dir: Path, feedback_ctx: str) -> list[tuple[str, 
 def _parse_patch_hunks_and_tokens(
     wt_dir: Path, patch_text: str
 ) -> tuple[dict[str, list[tuple[int, int]]], set[str], set[str]]:
-    """Parse modified files, original-file hunk spans, touched attrs, and string keys from a diff."""
     hunks: dict[str, list[tuple[int, int]]] = defaultdict(list)
     touched_attrs: set[str] = set()
     touched_keys: set[str] = set()
@@ -317,7 +324,6 @@ def _extract_anchor_files(wt_dir: Path, snap: Any) -> list[str]:
 
 
 def _resolve_import_to_relpath(wt_dir: Path, importer_rel: str, module: str | None, level: int) -> list[str]:
-    """Resolve a Python import statement to existing non-test .py file(s) inside wt_dir."""
     root = wt_dir.resolve()
     imp_parts = Path(importer_rel).parts[:-1]
     candidates: list[Path] = []
@@ -350,7 +356,7 @@ def _resolve_import_to_relpath(wt_dir: Path, importer_rel: str, module: str | No
 
 
 class CurrentRepoIndex:
-    """Per-task, in-memory AST & config structural index over the current worktree state."""
+    """Per-task, in-memory AST & config structural index over the current worktree state (v2)."""
 
     def __init__(
         self,
@@ -363,6 +369,7 @@ class CurrentRepoIndex:
         self.max_indexed_files = max(10, int(max_indexed_files))
         self.indexed_files: list[str] = []
         self.file_lines: dict[str, list[str]] = {}
+        self.file_import_end_line: dict[str, int] = {}
         self.symbols: dict[str, SymbolDef] = {}
         self.symbols_by_file: dict[str, list[SymbolDef]] = defaultdict(list)
         self.symbols_by_name: dict[str, list[SymbolDef]] = defaultdict(list)
@@ -400,7 +407,7 @@ class CurrentRepoIndex:
         for rel in anchor_files:
             _push(str(rel))
 
-        # 1-hop import closure from anchor files (always prioritized)
+        # 1-hop import closure from anchor files
         for rel in list(selected):
             try:
                 src = (root / rel).read_text(encoding="utf-8", errors="ignore")
@@ -415,14 +422,12 @@ class CurrentRepoIndex:
                 elif isinstance(node, ast.ImportFrom):
                     for target in _resolve_import_to_relpath(root, rel, node.module, int(node.level or 0)):
                         _push(target)
-                    # Also resolve `from pkg import submod`
                     for alias in node.names:
                         if alias.name != "*":
                             sub_mod = f"{node.module}.{alias.name}" if node.module else alias.name
                             for target in _resolve_import_to_relpath(root, rel, sub_mod, int(node.level or 0)):
                                 _push(target)
 
-        # Package neighborhood: same dir, then parent dir (up to 1 level above anchor package)
         search_dirs: list[Path] = []
         for rel in anchor_files:
             try:
@@ -441,12 +446,10 @@ class CurrentRepoIndex:
         for sdir in search_dirs:
             if len(selected) >= self.max_indexed_files:
                 break
-            py_files = sorted(p for p in sdir.rglob("*.py") if p.is_file())
-            for fp in py_files:
+            for fp in sorted(p for p in sdir.rglob("*.py") if p.is_file()):
                 if len(selected) >= self.max_indexed_files:
                     break
-                rel = fp.relative_to(root).as_posix()
-                _push(rel)
+                _push(fp.relative_to(root).as_posix())
 
         return selected[: self.max_indexed_files]
 
@@ -478,7 +481,6 @@ class CurrentRepoIndex:
             seen_cfg.add(fp)
             cfg_candidates.append(fp)
 
-        # Always check default_config.cfg anywhere in non-test repo tree first (e.g. sqlfluff/core/default_config.cfg)
         for fp in sorted(root.rglob("default_config.cfg")):
             _register_cfg(fp)
         for sr in search_roots:
@@ -502,7 +504,6 @@ class CurrentRepoIndex:
                 continue
             for section in parser.sections():
                 sec_low = section.strip().lower()
-                # Find section line
                 sec_ln = 1
                 for idx, ln in enumerate(raw_lines, start=1):
                     if ln.strip().lower() == f"[{sec_low}]":
@@ -541,16 +542,19 @@ class CurrentRepoIndex:
             self.parse_errors += 1
             return
 
-        # Record import aliases for base-class / call disambiguation
+        last_imp_ln = 0
         for node in tree.body:
             if isinstance(node, ast.Import):
+                last_imp_ln = max(last_imp_ln, int(getattr(node, "end_lineno", node.lineno) or node.lineno))
                 for al in node.names:
                     self.import_aliases[rel][al.asname or al.name.split(".")[0]] = al.name
             elif isinstance(node, ast.ImportFrom):
+                last_imp_ln = max(last_imp_ln, int(getattr(node, "end_lineno", node.lineno) or node.lineno))
                 mod = node.module or ""
                 for al in node.names:
                     if al.name != "*":
                         self.import_aliases[rel][al.asname or al.name] = f"{mod}.{al.name}" if mod else al.name
+        self.file_import_end_line[rel] = last_imp_ln
 
         def _extract_body_relations(body: Sequence[ast.AST], sym: SymbolDef, is_class: bool = False) -> None:
             all_nodes = list(ast.walk(ast.Module(body=list(body), type_ignores=[])))
@@ -559,7 +563,6 @@ class CurrentRepoIndex:
             }
             for sub in all_nodes:
                 if isinstance(sub, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and is_class:
-                    # Class-level pass skips nested method bodies (methods are indexed separately)
                     continue
                 if isinstance(sub, ast.Assign):
                     for tgt in sub.targets:
@@ -614,7 +617,13 @@ class CurrentRepoIndex:
                             for tag_s in _extract_str_constants(arg):
                                 sym.type_tags.add(tag_s)
 
-        def _visit_block(stmts: Sequence[ast.AST], cls_prefix: str | None = None) -> None:
+        def _visit_block(
+            stmts: Sequence[ast.AST],
+            *,
+            cls_prefix: str | None = None,
+            parent_func: SymbolDef | None = None,
+            depth: int = 0,
+        ) -> None:
             for node in stmts:
                 if isinstance(node, ast.ClassDef):
                     dec_starts = [getattr(d, "lineno", node.lineno) for d in (node.decorator_list or ())]
@@ -634,31 +643,42 @@ class CurrentRepoIndex:
                         class_name=cls_prefix,
                         bases=bases,
                     )
-                    # Only inspect direct class-level statements (avoid swallowing method bodies)
                     direct_stmts = [
                         st for st in node.body if not isinstance(st, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
                     ]
                     _extract_body_relations(direct_stmts, csym, is_class=True)
                     self._register_symbol(csym)
-                    _visit_block(node.body, cls_prefix=qual)
+                    _visit_block(node.body, cls_prefix=qual, parent_func=None, depth=depth + 1)
                 elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                     dec_starts = [getattr(d, "lineno", node.lineno) for d in (node.decorator_list or ())]
                     s_ln = min([node.lineno, *dec_starts])
                     e_ln = int(getattr(node, "end_lineno", node.lineno) or node.lineno)
-                    qual = f"{cls_prefix}.{node.name}" if cls_prefix else node.name
+                    if parent_func is not None:
+                        qual = f"{parent_func.qualname}.{node.name}"
+                        kind = "nested_function"
+                    elif cls_prefix:
+                        qual = f"{cls_prefix}.{node.name}"
+                        kind = "method"
+                    else:
+                        qual = node.name
+                        kind = "function"
                     sig = lines[node.lineno - 1].strip() if 1 <= node.lineno <= len(lines) else f"def {node.name}(...):"
                     fsym = SymbolDef(
                         relpath=rel,
                         name=node.name,
                         qualname=qual,
-                        kind="method" if cls_prefix else "function",
+                        kind=kind,
                         start_line=s_ln,
                         end_line=e_ln,
                         signature=sig,
                         class_name=cls_prefix,
+                        parent_func_uid=parent_func.uid if parent_func is not None else None,
                     )
                     _extract_body_relations(node.body, fsym, is_class=False)
                     self._register_symbol(fsym)
+                    # Recurse up to 2 levels into nested functions (captures Mod.eval->doit, tree_cse->_find_repeated, etc.)
+                    if depth < 3:
+                        _visit_block(node.body, cls_prefix=cls_prefix, parent_func=fsym, depth=depth + 1)
 
         _visit_block(tree.body)
 
@@ -698,19 +718,24 @@ class CurrentRepoIndex:
         sym: SymbolDef,
         *,
         focus_line: int | None = None,
-        max_lines: int = 28,
+        max_lines: int = 32,
+        head_only: bool = False,
     ) -> str:
         lines = self.file_lines.get(sym.relpath, [])
         if not lines:
             return sym.signature
         s = max(1, sym.start_line)
         e = min(len(lines), sym.end_line)
+        if head_only:
+            cap_e = min(e, s + max_lines - 1)
+            body = "\n".join(f"{i}: {lines[i - 1]}" for i in range(s, cap_e + 1))
+            return body + ("\n# ..." if cap_e < e else "")
         if e - s + 1 <= max_lines:
             return "\n".join(f"{i}: {lines[i - 1]}" for i in range(s, e + 1))
         if focus_line is not None and s <= focus_line <= e:
-            head_e = min(e, s + 4)
-            win_s = max(head_e + 1, focus_line - (max_lines - 8) // 2)
-            win_e = min(e, win_s + (max_lines - 8))
+            head_e = min(e, s + 6)
+            win_s = max(head_e + 1, focus_line - (max_lines - 10) // 2)
+            win_e = min(e, win_s + (max_lines - 10))
             parts = [f"{i}: {lines[i - 1]}" for i in range(s, head_e + 1)]
             if win_s > head_e + 1:
                 parts.append("# ...")
@@ -749,13 +774,14 @@ class CurrentRepoIndex:
     ) -> EvidencePack:
         blocked_low = [str(t).lower() for t in (blocked_terms or ()) if t]
         anchor_files = _extract_anchor_files(self.wt_dir, snap)
-        tb_frames = _parse_traceback_frames(self.wt_dir, str(getattr(snap, "feedback_ctx", "") or ""))
+        fb_ctx = str(getattr(snap, "feedback_ctx", "") or "")
+        loc_rep = str(getattr(snap, "loc_report", "") or "")
+        tb_frames = _parse_traceback_frames(self.wt_dir, fb_ctx)
         patch_hunks, patch_attrs, patch_keys = _parse_patch_hunks_and_tokens(
             self.wt_dir, str(getattr(snap, "att0_patch", "") or "")
         )
-        loc_syms = extract_symbol_hints_from_text(str(getattr(snap, "loc_report", "") or ""), max_terms=6)
+        loc_syms = extract_symbol_hints_from_text(loc_rep, max_terms=10)
 
-        # Build approximate already-visible windows around edited hunks
         visible_windows: dict[str, list[tuple[int, int]]] = defaultdict(list)
         for rel, spans in patch_hunks.items():
             for s_ln, e_ln in spans:
@@ -768,7 +794,7 @@ class CurrentRepoIndex:
                     return True
             return False
 
-        # Collect anchor SymbolDefs (edited symbols first, then traceback, then exact loc_report hints)
+        # Collect anchor SymbolDefs: edited inner symbols + their outer parent functions + traceback + loc hints
         anchor_syms: list[SymbolDef] = []
         anchor_uids: set[str] = set()
 
@@ -778,34 +804,48 @@ class CurrentRepoIndex:
                 anchor_syms.append(sym)
 
         edited_files = set(patch_hunks.keys())
+        primary_files = list(edited_files) if edited_files else list(anchor_files[:1])
         edited_func_uids: set[str] = set()
+        outer_parent_syms: list[SymbolDef] = []
+
         for rel, spans in patch_hunks.items():
             for s_ln, e_ln in spans:
                 enc = self.enclosing_symbol(rel, (s_ln + e_ln) // 2)
                 if enc is not None:
                     edited_func_uids.add(enc.uid)
                     _add_anchor(enc)
+                    # Walk up enclosing parent functions (e.g., doit -> Mod.eval, _find_repeated -> tree_cse)
+                    p_uid = enc.parent_func_uid
+                    while p_uid and p_uid in self.symbols:
+                        psym = self.symbols[p_uid]
+                        if psym not in outer_parent_syms:
+                            outer_parent_syms.append(psym)
+                        _add_anchor(psym)
+                        p_uid = psym.parent_func_uid
+
         for rel, ln, _ in tb_frames:
             _add_anchor(self.enclosing_symbol(rel, ln))
-        # Match loc_report hints: prefer exact qualname and anchor/edited files so sibling overrides stay outside
+
+        # Match loc_report hints: exact qualname first, then same-file symbols
+        same_file_hint_syms: list[SymbolDef] = []
         for hint in loc_syms:
             exact_q = [s for s in self.symbols.values() if s.qualname == hint]
             if exact_q:
                 for sym in self._rank_candidates(exact_q, anchor_files)[:1]:
                     _add_anchor(sym)
+                    if sym.relpath in primary_files and sym.uid not in edited_func_uids:
+                        same_file_hint_syms.append(sym)
                 continue
-            if not edited_func_uids:
-                name_cands = [
-                    s
-                    for s in self.symbols_by_name.get(hint, ())
-                    if (not edited_files or s.relpath in edited_files)
-                ]
-                for sym in self._rank_candidates(name_cands, anchor_files)[:1]:
-                    _add_anchor(sym)
+            sf_cands = [s for s in self.symbols_by_name.get(hint, ()) if s.relpath in primary_files]
+            if sf_cands:
+                for sym in self._rank_candidates(sf_cands, anchor_files)[:2]:
+                    if sym.uid not in edited_func_uids and sym not in same_file_hint_syms:
+                        same_file_hint_syms.append(sym)
+                    if not edited_func_uids:
+                        _add_anchor(sym)
 
         exclude_uids = edited_func_uids or anchor_uids
 
-        # Pre-decision geometry & unresolved relation counters (for Router Featurizer)
         tb_in_edited_file = any(rel in edited_files for rel, _, _ in tb_frames)
         tb_in_edited_func = any(
             (enc := self.enclosing_symbol(rel, ln)) is not None and enc.uid in edited_func_uids
@@ -825,7 +865,6 @@ class CurrentRepoIndex:
         n_unknown = 0
         n_ambiguous = 0
         used_tokens = 0
-        # Reserve ~40 tokens for summary footer
         effective_cap = max(120, int(token_cap) - 40)
         item_tok_cap = min(DEFAULT_ITEM_TOKEN_CAP, max(100, effective_cap // 3))
 
@@ -843,7 +882,6 @@ class CurrentRepoIndex:
             if dedup_k in seen_item_keys:
                 return False
 
-            # Cap single snippet size so multiple contract links fit
             snip = item.snippet.strip()
             max_chars = item_tok_cap * 4
             if len(snip) > max_chars:
@@ -891,7 +929,77 @@ class CurrentRepoIndex:
                 return ranked[:MAX_AMBIGUOUS_CANDIDATES], f"ambiguous(n={len(ranked)})"
             return ranked, ""
 
-        # Priority 1: Traceback frames (especially out-of-window frames!)
+        # =====================================================================
+        # PRIORITY 1: Enclosing outer function scope & missing-name module imports
+        # (Closes Mod.eval->doit, tree_cse->_find_repeated, _scan_iterable_shape->f)
+        # =====================================================================
+        if any(err in fb_ctx for err in ("NameError", "ImportError", "UnboundLocalError")):
+            for rel in primary_files[:1]:
+                imp_end = self.file_import_end_line.get(rel, 0)
+                flines = self.file_lines.get(rel, [])
+                if imp_end >= 1 and flines and not _is_inside_visible(rel, 1):
+                    end_l = min(imp_end, 30, len(flines))
+                    snip = "\n".join(f"{i}: {flines[i - 1]}" for i in range(1, end_l + 1))
+                    _try_add_item(
+                        EvidenceItem(
+                            relation="module_imports",
+                            src=rel,
+                            dst="top_level_imports",
+                            file=rel,
+                            line=1,
+                            snippet=snip,
+                        )
+                    )
+
+        for psym in outer_parent_syms:
+            if not _is_inside_visible(psym.relpath, psym.start_line):
+                _try_add_item(
+                    EvidenceItem(
+                        relation="enclosing_scope",
+                        src="outer_function",
+                        dst=psym.qualname,
+                        file=psym.relpath,
+                        line=psym.start_line,
+                        snippet=self.format_symbol_snippet(psym, max_lines=30, head_only=True),
+                    )
+                )
+
+        # Also recover truncated head of long edited functions (> 71 lines) whose def/imports scrolled out
+        for uid in sorted(edited_func_uids):
+            esym = self.symbols.get(uid)
+            if esym is not None and (esym.end_line - esym.start_line + 1) > (window_radius * 2):
+                if not _is_inside_visible(esym.relpath, esym.start_line):
+                    _try_add_item(
+                        EvidenceItem(
+                            relation="enclosing_scope",
+                            src=esym.qualname,
+                            dst=f"{esym.qualname}:header",
+                            file=esym.relpath,
+                            line=esym.start_line,
+                            snippet=self.format_symbol_snippet(esym, max_lines=22, head_only=True),
+                        )
+                    )
+
+        # =====================================================================
+        # PRIORITY 2: Out-of-window SAME-FILE symbols from loc_report + same-file call/class links
+        # (Closes SymPyPrinter in pycode.py, NDimArray.__new__, disable_warnings_logging)
+        # =====================================================================
+        for ssym in same_file_hint_syms:
+            if not _is_inside_visible(ssym.relpath, ssym.start_line):
+                _try_add_item(
+                    EvidenceItem(
+                        relation="same_file_symbol",
+                        src="localization_hint",
+                        dst=ssym.qualname,
+                        file=ssym.relpath,
+                        line=ssym.start_line,
+                        snippet=self.format_symbol_snippet(ssym, max_lines=26),
+                    )
+                )
+
+        # =====================================================================
+        # PRIORITY 3: Out-of-window Traceback Frames (repo code only)
+        # =====================================================================
         if not tb_frames and getattr(snap, "att0_failed", True):
             n_unknown += 1
         for rel, ln, fn in tb_frames:
@@ -907,7 +1015,6 @@ class CurrentRepoIndex:
                 snip = "\n".join(f"{i}: {flines[i - 1]}" for i in range(s, e + 1))
                 dst_lbl = fn
                 line_num = ln
-            # Always include out-of-window traceback frames; include in-window only if nothing else yet
             if not _is_inside_visible(rel, ln) or not visible_windows:
                 _try_add_item(
                     EvidenceItem(
@@ -920,7 +1027,135 @@ class CurrentRepoIndex:
                     )
                 )
 
-        # Gather touched attributes, config keys, and type tags from anchors + att0_patch
+        # =====================================================================
+        # PRIORITY 4: Structural Callers, Callees, Overrides, Base Classes (same-file ranked first!)
+        # =====================================================================
+        for asym in anchor_syms:
+            if asym.kind == "class":
+                continue
+            callers = [
+                c
+                for c in self.callers_by_callee.get(asym.name, ())
+                if c.uid not in exclude_uids and c.uid != asym.uid and not _is_inside_visible(c.relpath, c.start_line)
+            ]
+            for c in callers:
+                callers_outside_uids.add(c.uid)
+            if callers:
+                picked, tag = _cap_ambiguous(callers)
+                for c in picked:
+                    _try_add_item(
+                        EvidenceItem(
+                            relation="caller",
+                            src=asym.qualname,
+                            dst=c.qualname,
+                            file=c.relpath,
+                            line=c.start_line,
+                            snippet=self.format_symbol_snippet(c, max_lines=24),
+                        ),
+                        note_tag=tag,
+                    )
+            else:
+                n_unknown += 1
+
+        for asym in anchor_syms:
+            cls_name = asym.name if asym.kind == "class" else asym.class_name
+            if not cls_name:
+                continue
+            base_cls_objs = self.classes_by_name.get(cls_name.split(".")[-1], ())
+            for cobj in base_cls_objs:
+                aliases = self.import_aliases.get(cobj.relpath, {})
+                for bname in cobj.bases:
+                    canonical_bname = aliases.get(bname, bname).split(".")[-1]
+                    bdefs = [b for b in self.classes_by_name.get(canonical_bname, ()) if b.uid not in exclude_uids]
+                    if not bdefs and canonical_bname != bname:
+                        bdefs = [b for b in self.classes_by_name.get(bname, ()) if b.uid not in exclude_uids]
+                    if not bdefs:
+                        n_unknown += 1
+                        continue
+                    picked, tag = _cap_ambiguous(bdefs)
+                    for bdef in picked:
+                        if asym.kind == "method":
+                            meth = next(
+                                (
+                                    m
+                                    for m in self.symbols_by_file.get(bdef.relpath, ())
+                                    if m.kind == "method" and m.class_name == bdef.qualname and m.name == asym.name
+                                ),
+                                None,
+                            )
+                            target_sym = meth or bdef
+                            rel_lbl = "override" if meth is not None else "base_class"
+                        else:
+                            target_sym = bdef
+                            rel_lbl = "base_class"
+                        if not _is_inside_visible(target_sym.relpath, target_sym.start_line):
+                            overrides_outside_uids.add(target_sym.uid)
+                            _try_add_item(
+                                EvidenceItem(
+                                    relation=rel_lbl,
+                                    src=asym.qualname,
+                                    dst=target_sym.qualname,
+                                    file=target_sym.relpath,
+                                    line=target_sym.start_line,
+                                    snippet=self.format_symbol_snippet(target_sym, max_lines=22),
+                                ),
+                                note_tag=tag,
+                            )
+            if asym.kind == "method":
+                sub_overrides: list[SymbolDef] = []
+                for sub_cls in self.subclasses_by_base.get(cls_name.split(".")[-1], ()):
+                    for m in self.symbols_by_file.get(sub_cls.relpath, ()):
+                        if m.kind == "method" and m.class_name == sub_cls.qualname and m.name == asym.name and m.uid not in exclude_uids:
+                            sub_overrides.append(m)
+                for m in sub_overrides:
+                    if not _is_inside_visible(m.relpath, m.start_line):
+                        overrides_outside_uids.add(m.uid)
+                if sub_overrides:
+                    picked, tag = _cap_ambiguous(sub_overrides)
+                    for m in picked:
+                        if not _is_inside_visible(m.relpath, m.start_line):
+                            _try_add_item(
+                                EvidenceItem(
+                                    relation="override",
+                                    src=asym.qualname,
+                                    dst=m.qualname,
+                                    file=m.relpath,
+                                    line=m.start_line,
+                                    snippet=self.format_symbol_snippet(m, max_lines=22),
+                                ),
+                                note_tag=tag,
+                            )
+
+        for asym in anchor_syms:
+            for callee_name in sorted(asym.calls):
+                cdefs = [
+                    d
+                    for d in self.symbols_by_name.get(callee_name, ())
+                    if d.uid not in exclude_uids and d.uid != asym.uid and not _is_inside_visible(d.relpath, d.start_line)
+                ]
+                if not cdefs:
+                    if callee_name not in self.symbols_by_name:
+                        n_unknown += 1
+                    continue
+                for d in cdefs:
+                    callees_outside_uids.add(d.uid)
+                picked, tag = _cap_ambiguous(cdefs)
+                for d in picked:
+                    _try_add_item(
+                        EvidenceItem(
+                            relation="callee",
+                            src=asym.qualname,
+                            dst=d.qualname,
+                            file=d.relpath,
+                            line=d.start_line,
+                            snippet=self.format_symbol_snippet(d, max_lines=22),
+                        ),
+                        note_tag=tag,
+                    )
+
+        # =====================================================================
+        # PRIORITY 5: Config keys & segment/type tags
+        # =====================================================================
         target_attrs: set[str] = set(patch_attrs)
         target_cfg_keys: set[str] = {k.lower() for k in patch_keys}
         target_type_tags: set[str] = set()
@@ -931,42 +1166,6 @@ class CurrentRepoIndex:
             target_cfg_keys.update(sym.config_keys_written)
             target_type_tags.update(sym.type_tags)
 
-        # Priority 2: Attribute producers & consumers (outside visible window)
-        for attr in sorted(target_attrs):
-            prods = [s for s in self.attr_producers.get(attr, ()) if s.uid not in exclude_uids and not _is_inside_visible(s.relpath, s.start_line)]
-            cons = [s for s in self.attr_consumers.get(attr, ()) if s.uid not in exclude_uids and not _is_inside_visible(s.relpath, s.start_line)]
-            for c in cons:
-                attr_consumers_outside_uids.add(c.uid)
-            if prods:
-                picked, tag = _cap_ambiguous(prods)
-                for s in picked:
-                    _try_add_item(
-                        EvidenceItem(
-                            relation="attr_producer",
-                            src=f"attr:{attr}",
-                            dst=s.qualname,
-                            file=s.relpath,
-                            line=s.start_line,
-                            snippet=self.format_symbol_snippet(s, max_lines=22),
-                        ),
-                        note_tag=tag,
-                    )
-            if cons:
-                picked, tag = _cap_ambiguous(cons)
-                for s in picked:
-                    _try_add_item(
-                        EvidenceItem(
-                            relation="attr_consumer",
-                            src=f"attr:{attr}",
-                            dst=s.qualname,
-                            file=s.relpath,
-                            line=s.start_line,
-                            snippet=self.format_symbol_snippet(s, max_lines=22),
-                        ),
-                        note_tag=tag,
-                    )
-
-        # Priority 3: Config keys & segment/type tags (producers & consumers)
         for ck in sorted(target_cfg_keys):
             cprods = self.config_producers.get(ck, ())
             ccons = [s for s in self.config_consumers.get(ck, ()) if s.uid not in exclude_uids and not _is_inside_visible(s.relpath, s.start_line)]
@@ -998,7 +1197,7 @@ class CurrentRepoIndex:
                             dst=s.qualname,
                             file=s.relpath,
                             line=s.start_line,
-                            snippet=self.format_symbol_snippet(s, max_lines=22),
+                            snippet=self.format_symbol_snippet(s, max_lines=20),
                         ),
                         note_tag=tag,
                     )
@@ -1021,140 +1220,47 @@ class CurrentRepoIndex:
                         note_tag=tag,
                     )
 
-        # Priority 4: Callers of anchor symbols (outside anchor window)
-        for asym in anchor_syms:
-            if asym.kind == "class":
+        # =====================================================================
+        # PRIORITY 6 (LAST + IDF-filtered): Low-DF Attribute Producers & Consumers
+        # =====================================================================
+        for attr in sorted(target_attrs):
+            total_df = len(self.attr_producers.get(attr, ())) + len(self.attr_consumers.get(attr, ()))
+            if total_df > MAX_ATTR_DF * 2:
+                # Skip ubiquitous generic attributes (IDF filter)
                 continue
-            callers = [
-                c
-                for c in self.callers_by_callee.get(asym.name, ())
-                if c.uid not in exclude_uids and c.uid != asym.uid and not _is_inside_visible(c.relpath, c.start_line)
-            ]
-            for c in callers:
-                callers_outside_uids.add(c.uid)
-            if callers:
-                picked, tag = _cap_ambiguous(callers)
-                for c in picked:
+            prods = [s for s in self.attr_producers.get(attr, ()) if s.uid not in exclude_uids and not _is_inside_visible(s.relpath, s.start_line)]
+            cons = [s for s in self.attr_consumers.get(attr, ()) if s.uid not in exclude_uids and not _is_inside_visible(s.relpath, s.start_line)]
+            for c in cons:
+                attr_consumers_outside_uids.add(c.uid)
+            if prods and len(prods) <= MAX_ATTR_DF:
+                picked, tag = _cap_ambiguous(prods)
+                for s in picked:
                     _try_add_item(
                         EvidenceItem(
-                            relation="caller",
-                            src=asym.qualname,
-                            dst=c.qualname,
-                            file=c.relpath,
-                            line=c.start_line,
-                            snippet=self.format_symbol_snippet(c, max_lines=22),
+                            relation="attr_producer",
+                            src=f"attr:{attr}",
+                            dst=s.qualname,
+                            file=s.relpath,
+                            line=s.start_line,
+                            snippet=self.format_symbol_snippet(s, max_lines=20),
                         ),
                         note_tag=tag,
                     )
-            else:
-                n_unknown += 1
-
-        # Priority 5: Base classes & method overrides
-        for asym in anchor_syms:
-            cls_name = asym.name if asym.kind == "class" else asym.class_name
-            if not cls_name:
-                continue
-            base_cls_objs = self.classes_by_name.get(cls_name.split(".")[-1], ())
-            # Base classes of anchor's class
-            for cobj in base_cls_objs:
-                aliases = self.import_aliases.get(cobj.relpath, {})
-                for bname in cobj.bases:
-                    canonical_bname = aliases.get(bname, bname).split(".")[-1]
-                    bdefs = [
-                        b
-                        for b in self.classes_by_name.get(canonical_bname, ())
-                        if b.uid not in exclude_uids
-                    ]
-                    if not bdefs and canonical_bname != bname:
-                        bdefs = [b for b in self.classes_by_name.get(bname, ()) if b.uid not in exclude_uids]
-                    if not bdefs:
-                        n_unknown += 1
-                        continue
-                    picked, tag = _cap_ambiguous(bdefs)
-                    for bdef in picked:
-                        # Prefer matching overridden method on base class if asym is a method
-                        if asym.kind == "method":
-                            meth = next(
-                                (
-                                    m
-                                    for m in self.symbols_by_file.get(bdef.relpath, ())
-                                    if m.kind == "method" and m.class_name == bdef.qualname and m.name == asym.name
-                                ),
-                                None,
-                            )
-                            target_sym = meth or bdef
-                            rel_lbl = "override" if meth is not None else "base_class"
-                        else:
-                            target_sym = bdef
-                            rel_lbl = "base_class"
-                        if not _is_inside_visible(target_sym.relpath, target_sym.start_line):
-                            overrides_outside_uids.add(target_sym.uid)
-                            _try_add_item(
-                                EvidenceItem(
-                                    relation=rel_lbl,
-                                    src=asym.qualname,
-                                    dst=target_sym.qualname,
-                                    file=target_sym.relpath,
-                                    line=target_sym.start_line,
-                                    snippet=self.format_symbol_snippet(target_sym, max_lines=22),
-                                ),
-                                note_tag=tag,
-                            )
-            # Subclass overrides of anchor's method
-            if asym.kind == "method":
-                sub_overrides: list[SymbolDef] = []
-                for sub_cls in self.subclasses_by_base.get(cls_name.split(".")[-1], ()):
-                    for m in self.symbols_by_file.get(sub_cls.relpath, ()):
-                        if m.kind == "method" and m.class_name == sub_cls.qualname and m.name == asym.name and m.uid not in exclude_uids:
-                            sub_overrides.append(m)
-                for m in sub_overrides:
-                    if not _is_inside_visible(m.relpath, m.start_line):
-                        overrides_outside_uids.add(m.uid)
-                if sub_overrides:
-                    picked, tag = _cap_ambiguous(sub_overrides)
-                    for m in picked:
-                        if not _is_inside_visible(m.relpath, m.start_line):
-                            _try_add_item(
-                                EvidenceItem(
-                                    relation="override",
-                                    src=asym.qualname,
-                                    dst=m.qualname,
-                                    file=m.relpath,
-                                    line=m.start_line,
-                                    snippet=self.format_symbol_snippet(m, max_lines=22),
-                                ),
-                                note_tag=tag,
-                            )
-
-        # Priority 6: Callees invoked by anchor symbols (outside anchor window)
-        for asym in anchor_syms:
-            for callee_name in sorted(asym.calls):
-                cdefs = [
-                    d
-                    for d in self.symbols_by_name.get(callee_name, ())
-                    if d.uid not in exclude_uids and d.uid != asym.uid and not _is_inside_visible(d.relpath, d.start_line)
-                ]
-                if not cdefs:
-                    if callee_name not in self.symbols_by_name:
-                        n_unknown += 1
-                    continue
-                for d in cdefs:
-                    callees_outside_uids.add(d.uid)
-                picked, tag = _cap_ambiguous(cdefs)
-                for d in picked:
+            if cons and len(cons) <= MAX_ATTR_DF:
+                picked, tag = _cap_ambiguous(cons)
+                for s in picked:
                     _try_add_item(
                         EvidenceItem(
-                            relation="callee",
-                            src=asym.qualname,
-                            dst=d.qualname,
-                            file=d.relpath,
-                            line=d.start_line,
-                            snippet=self.format_symbol_snippet(d, max_lines=20),
+                            relation="attr_consumer",
+                            src=f"attr:{attr}",
+                            dst=s.qualname,
+                            file=s.relpath,
+                            line=s.start_line,
+                            snippet=self.format_symbol_snippet(s, max_lines=20),
                         ),
                         note_tag=tag,
                     )
 
-        # Compute min AST hop distance between traceback frames and edited functions
         if not tb_frames:
             min_hops = -1
         elif tb_in_edited_func:
@@ -1190,7 +1296,7 @@ class CurrentRepoIndex:
             for it, tag in zip(items, item_tags)
         ]
         footer = (
-            f"\n\n[index_meta: mode=structural items={len(items)} "
+            f"\n\n[index_meta: mode=structural_v2 items={len(items)} "
             f"unknown={n_unknown} ambiguous={n_ambiguous}]"
         )
         if rendered_blocks:
@@ -1201,7 +1307,7 @@ class CurrentRepoIndex:
             full_text = body_text + footer
         else:
             full_text = (
-                f"[index_meta: mode=structural items=0 unknown={n_unknown} ambiguous={n_ambiguous} "
+                f"[index_meta: mode=structural_v2 items=0 unknown={n_unknown} ambiguous={n_ambiguous} "
                 "(no additional out-of-window structural contract links resolved)]"
             )
 
@@ -1221,7 +1327,7 @@ def build_structural_slice(
     token_cap: int = 1200,
     blocked_terms: Sequence[str] = (),
 ) -> EvidencePack:
-    """Primary Stage 3 structural EvidenceProvider (per-task, zero-leakage, token-capped)."""
+    """Primary Stage 3 structural EvidenceProvider (v2, per-task, zero-leakage, token-capped)."""
     root = Path(wt_dir).resolve()
     anchor_files = _extract_anchor_files(root, snap)
     idx = CurrentRepoIndex(root, anchor_files=anchor_files)
@@ -1235,7 +1341,6 @@ def _fallback_lexical_search(
     max_hits: int = 25,
     blocked_low: Sequence[str] = (),
 ) -> list[str]:
-    """Pure-Python lexical search fallback when wt_dir is not a git repo (e.g., synthetic tests)."""
     hits: list[str] = []
     pat = str(pattern or "").strip()
     if len(pat) < 2 or _contains_blocked(pat, blocked_low):

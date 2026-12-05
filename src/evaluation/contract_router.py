@@ -45,8 +45,11 @@ __all__ = [
 D1_PROD_ACTIONS: tuple[str, ...] = (
     "A_STOP_keep_att0",
     "A0_cheap_stack",
+    "A1_cheap_nostack",
     "A2_cheap_lexical",
     "A3_cheap_struct",
+    "A3v2_cheap_struct_stack",
+    "A3v2_cheap_struct_nostack",
     "A4_strong_stack",
     "A5_strong_struct",
 )

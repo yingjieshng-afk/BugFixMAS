@@ -81,6 +81,8 @@ D1_ALL_ARMS: tuple[str, ...] = (
     "A1_cheap_nostack",
     "A2_cheap_lexical",
     "A3_cheap_struct",
+    "A3v2_cheap_struct_stack",
+    "A3v2_cheap_struct_nostack",
     "A4_strong_stack",
     "A5_strong_struct",
     "A6_oracle_ctx_diag",
@@ -508,7 +510,10 @@ def main() -> None:
         d2_arms = [a.strip() for a in args.d2_arms.split(",") if a.strip()]
 
     lex_provider, struct_provider = _load_slice_providers()
-    needs_slice = any(a in {"A2_cheap_lexical", "A3_cheap_struct", "A5_strong_struct"} for a in d1_arms)
+    needs_slice = any(
+        a in {"A2_cheap_lexical", "A3_cheap_struct", "A3v2_cheap_struct_stack", "A3v2_cheap_struct_nostack", "A5_strong_struct"}
+        for a in d1_arms
+    )
     if needs_slice and (lex_provider is None or struct_provider is None):
         raise RuntimeError(
             "Requested lexical/structural slice arms, but src/evaluation/current_repo_index.py "
@@ -675,13 +680,13 @@ def main() -> None:
             else:
                 t_item = time.perf_counter()
                 temp = 0.0 if arm == "A0_cheap_stack_T0" else float(args.temperature)
-                fb_mode = "withheld" if arm == "A1_cheap_nostack" else "full"
+                fb_mode = "withheld" if arm in {"A1_cheap_nostack", "A3v2_cheap_struct_nostack"} else "full"
                 esc_model = "Qwen-Max" if arm in {"A4_strong_stack", "A5_strong_struct"} else None
                 pack_meta_sink: dict[str, Any] = {}
                 ev_prov: Callable[..., Any] | None = None
                 if arm == "A2_cheap_lexical" and lex_provider is not None:
                     ev_prov = _wrap_capturing_provider(lex_provider, pack_meta_sink)
-                elif arm in {"A3_cheap_struct", "A5_strong_struct"} and struct_provider is not None:
+                elif arm in {"A3_cheap_struct", "A3v2_cheap_struct_stack", "A3v2_cheap_struct_nostack", "A5_strong_struct"} and struct_provider is not None:
                     ev_prov = _wrap_capturing_provider(struct_provider, pack_meta_sink)
                 elif arm == "A6_oracle_ctx_diag":
                     ev_prov = oracle_diag_provider

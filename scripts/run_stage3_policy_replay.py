@@ -377,6 +377,12 @@ def analyze_step2_diagnostics(
         ("D1", "A0_cheap_stack", "A1_cheap_nostack", "traceback_causal_value"),
         ("D1", "A3_cheap_struct", "A2_cheap_lexical", "struct_vs_lexical_same_budget"),
         ("D1", "A3_cheap_struct", "A0_cheap_stack", "struct_vs_default_stack"),
+        ("D1", "A3v2_cheap_struct_stack", "A2_cheap_lexical", "struct_v2_vs_lexical_same_budget"),
+        ("D1", "A3v2_cheap_struct_stack", "A0_cheap_stack", "struct_v2_vs_default_stack"),
+        ("D1", "A3v2_cheap_struct_stack", "A3_cheap_struct", "struct_v2_vs_struct_v1"),
+        ("D1", "A3v2_cheap_struct_nostack", "A1_cheap_nostack", "struct_v2_nostack_vs_nostack"),
+        ("D1", "A3v2_cheap_struct_nostack", "A0_cheap_stack", "struct_v2_nostack_vs_default_stack"),
+        ("D1", "A6_oracle_ctx_diag", "A3v2_cheap_struct_stack", "retrieval_ceiling_gap_v2"),
         ("D1", "A4_strong_stack", "A0_cheap_stack", "compute_escalation_value"),
         ("D1", "A5_strong_struct", "A3_cheap_struct", "strong_given_struct"),
         ("D1", "A6_oracle_ctx_diag", "A3_cheap_struct", "retrieval_ceiling_gap"),
@@ -508,7 +514,18 @@ def analyze_step2_diagnostics(
 
     # Per-stage breakdown on D1: A_STOP_keep_att0 vs A0_cheap_stack vs A3_cheap_struct vs A4_strong_stack
     d1_by_stage: dict[str, dict[str, Any]] = {}
-    stage_arms = ("A_STOP_keep_att0", "A0_cheap_stack", "A1_cheap_nostack", "A2_cheap_lexical", "A3_cheap_struct", "A4_strong_stack", "A5_strong_struct", "A6_oracle_ctx_diag")
+    stage_arms = (
+        "A_STOP_keep_att0",
+        "A0_cheap_stack",
+        "A1_cheap_nostack",
+        "A2_cheap_lexical",
+        "A3_cheap_struct",
+        "A3v2_cheap_struct_stack",
+        "A3v2_cheap_struct_nostack",
+        "A4_strong_stack",
+        "A5_strong_struct",
+        "A6_oracle_ctx_diag",
+    )
     for s in d1_snaps:
         sid = str(s["snapshot_id"])
         st = str(s.get("att0_stage") or "other")
@@ -1149,6 +1166,8 @@ def render_task_arm_heatmap_svg(out_path: Path, diag: Mapping[str, Any]) -> None
         "A1_cheap_nostack",
         "A2_cheap_lexical",
         "A3_cheap_struct",
+        "A3v2_cheap_struct_stack",
+        "A3v2_cheap_struct_nostack",
         "A4_strong_stack",
         "A5_strong_struct",
         "A6_oracle_ctx_diag",

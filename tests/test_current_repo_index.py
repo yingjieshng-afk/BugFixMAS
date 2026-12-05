@@ -368,6 +368,92 @@ class TestCurrentRepoIndex(unittest.TestCase):
             self.assertEqual(override_items[0].dst, "AbstractRule.check_node")
             self.assertEqual(override_items[0].file, "pkg/base.py")
 
+    def test_v2_nested_function_enclosing_scope_and_nameerror_imports(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pkg = root / "pkg"
+            pkg.mkdir()
+            (pkg / "__init__.py").write_text("", encoding="utf-8")
+            # Build a long file (> 160 lines) with top-level imports, outer func, nested inner func, and distant class
+            padding = "\n".join(f"    # pad line {i}" for i in range(95))
+            tail_padding = "\n".join(f"# tail pad line {i}" for i in range(55))
+            (pkg / "mod.py").write_text(
+                "from pkg.errors import CustomError\n"
+                "import math\n\n"
+                "class Mod:\n"
+                "    @classmethod\n"
+                "    def eval(cls, p, q):\n"
+                "        from pkg.helpers import gcd\n"
+                f"{padding}\n"
+                "        def doit(a, b):\n"
+                "            return gcd(a, b)\n"
+                "        return doit(p, q)\n\n"
+                f"{tail_padding}\n"
+                "class SymPyPrinter:\n"
+                "    def _print_Not(self, e):\n"
+                "        return f'not ({e})'\n",
+                encoding="utf-8",
+            )
+            # att0 edited nested function `doit` around line 104 (far below L1 imports and L6 Mod.eval header!)
+            snap = _StubSnapshot(
+                loc_report="Root cause in pkg/mod.py: Mod.eval and SymPyPrinter",
+                att0_patch=(
+                    "diff --git a/pkg/mod.py b/pkg/mod.py\n"
+                    "--- a/pkg/mod.py\n"
+                    "+++ b/pkg/mod.py\n"
+                    "@@ -103,2 +103,2 @@\n"
+                    "-        def doit(a, b):\n"
+                    "-            return gcd(a, b)\n"
+                    "+        def doit(a, b):\n"
+                    "+            return PolynomialError\n"
+                ),
+                feedback_ctx="NameError: name 'PolynomialError' is not defined",
+            )
+            pack = build_structural_slice(root, snap, token_cap=1200)
+            rels = {it.relation for it in pack.items}
+            self.assertIn("module_imports", rels)
+            self.assertIn("enclosing_scope", rels)
+            self.assertIn("same_file_symbol", rels)
+            self.assertIn("from pkg.helpers import gcd", pack.text)
+            self.assertIn("class SymPyPrinter", pack.text)
+
+    def test_v2_idf_filters_ubiquitous_attributes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pkg = root / "pkg"
+            pkg.mkdir()
+            (pkg / "__init__.py").write_text("", encoding="utf-8")
+            (pkg / "anchor.py").write_text(
+                "def compute(x):\n"
+                "    return (x.common_prop, x.rare_contract_field)\n",
+                encoding="utf-8",
+            )
+            (pkg / "rare_prod.py").write_text(
+                "class Holder:\n"
+                "    def __init__(self):\n"
+                "        self.rare_contract_field = 42\n",
+                encoding="utf-8",
+            )
+            # 12 noisy readers of `common_prop` -> must be IDF-filtered out so `rare_contract_field` survives!
+            for i in range(12):
+                (pkg / f"noise_{i}.py").write_text(
+                    f"def noise_{i}(obj):\n    return obj.common_prop\n",
+                    encoding="utf-8",
+                )
+            snap = _StubSnapshot(
+                att0_patch=(
+                    "diff --git a/pkg/anchor.py b/pkg/anchor.py\n"
+                    "--- a/pkg/anchor.py\n"
+                    "+++ b/pkg/anchor.py\n"
+                    "@@ -1,2 +1,2 @@\n"
+                    "-    return (x.common_prop, x.rare_contract_field)\n"
+                    "+    return (x.common_prop, x.rare_contract_field + 1)\n"
+                ),
+            )
+            pack = build_structural_slice(root, snap, token_cap=1200)
+            self.assertIn("rare_contract_field", pack.text)
+            self.assertNotIn("attr:common_prop", pack.text)
+
 
 if __name__ == "__main__":
     unittest.main()
