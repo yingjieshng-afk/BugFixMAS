@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" viewBox="0 0 980 470">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Inter,DejaVu Sans,Arial,sans-serif;fill:#1f2937;}.title{font-size:16px;font-weight:700;}.sub{font-size:12px;font-weight:600;fill:#374151;}.lbl{font-size:11px;fill:#374151;}.val{font-size:10px;font-weight:600;}.small{font-size:10px;fill:#6b7280;}</style>
+<text x="24" y="30" class="title">Stage 2 &amp; Dev-99 Zero-Cost Evidence Audit: Verifier Distortion &amp; sqlfluff Overlap</text>
+<text x="24" y="48" class="small">Left: Bidirectional verifier distortion (Stage 2 v2 FP + Dev-99 native55 FN/FP)  |  Right: sqlfluff Task x Arm resolved counts (t&gt;=2)</text>
+<rect x="36" y="76" width="420" height="345" rx="6" fill="#f9fafb" stroke="#e5e7eb"/>
+<text x="50" y="100" class="sub">Panel A: Internal Verifier Distortion Rates</text>
+<text x="193" y="142" text-anchor="end" class="lbl">Stage2 v2 FP (sqlfluff)</text>
+<rect x="201" y="128" width="195" height="20" rx="3" fill="#e5e7eb"/>
+<rect x="201" y="128" width="171.4" height="20" rx="3" fill="#dc2626"/>
+<text x="402" y="142" class="val">87.9% (29/33)</text>
+<text x="193" y="180" text-anchor="end" class="lbl">Stage2 v2 FP (sympy)</text>
+<rect x="201" y="166" width="195" height="20" rx="3" fill="#e5e7eb"/>
+<rect x="201" y="166" width="5.1" height="20" rx="3" fill="#f97316"/>
+<text x="402" y="180" class="val">2.6% (1/38)</text>
+<text x="193" y="218" text-anchor="end" class="lbl">Stage2 v2 FP (requests)</text>
+<rect x="201" y="204" width="195" height="20" rx="3" fill="#e5e7eb"/>
+<rect x="201" y="204" width="2.0" height="20" rx="3" fill="#10b981"/>
+<text x="402" y="218" class="val">0.0% (0/8)</text>
+<text x="193" y="256" text-anchor="end" class="lbl">Dev99 native FP|vis_pass</text>
+<rect x="201" y="242" width="195" height="20" rx="3" fill="#e5e7eb"/>
+<rect x="201" y="242" width="41.8" height="20" rx="3" fill="#b91c1c"/>
+<text x="402" y="256" class="val">21.4% (3/14)</text>
+<text x="193" y="294" text-anchor="end" class="lbl">Dev99 native FN|vis_fail</text>
+<rect x="201" y="280" width="195" height="20" rx="3" fill="#e5e7eb"/>
+<rect x="201" y="280" width="76.1" height="20" rx="3" fill="#2563eb"/>
+<text x="402" y="294" class="val">39.0% (16/41)</text>
+<text x="193" y="332" text-anchor="end" class="lbl">Dev99 FN (repro_fail)</text>
+<rect x="201" y="318" width="195" height="20" rx="3" fill="#e5e7eb"/>
+<rect x="201" y="318" width="78.0" height="20" rx="3" fill="#3b82f6"/>
+<text x="402" y="332" class="val">40.0% (10/25)</text>
+<text x="193" y="370" text-anchor="end" class="lbl">Dev99 FN (reg_fail)</text>
+<rect x="201" y="356" width="195" height="20" rx="3" fill="#e5e7eb"/>
+<rect x="201" y="356" width="97.5" height="20" rx="3" fill="#6366f1"/>
+<text x="402" y="370" class="val">50.0% (6/12)</text>
+<rect x="486" y="76" width="468" height="345" rx="6" fill="#f9fafb" stroke="#e5e7eb"/>
+<text x="500" y="100" class="sub">Panel B: sqlfluff Per-Task x Arm Matrix (6/10 Always-0 Locked)</text>
+<text x="696.0" y="122" text-anchor="middle" class="sub">R0</text>
+<text x="760.0" y="122" text-anchor="middle" class="sub">R1</text>
+<text x="824.0" y="122" text-anchor="middle" class="sub">R2</text>
+<text x="888.0" y="122" text-anchor="middle" class="sub">R3</text>
+<text x="654" y="149" text-anchor="end" class="lbl">sqlfluff-8624</text>
+<rect x="668" y="132" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="696.0" y="147" text-anchor="middle" class="val" style="fill:#991b1b">0/3</text>
+<rect x="732" y="132" width="56" height="22" rx="4" fill="#bbf7d0" stroke="#d1d5db"/>
+<text x="760.0" y="147" text-anchor="middle" class="val" style="fill:#166534">2/3</text>
+<rect x="796" y="132" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="824.0" y="147" text-anchor="middle" class="val" style="fill:#991b1b">0/3</text>
+<rect x="860" y="132" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="888.0" y="147" text-anchor="middle" class="val" style="fill:#991b1b">0/3</text>
+<text x="654" y="175" text-anchor="end" class="lbl">sqlfluff-8834 [0]</text>
+<rect x="668" y="158" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="696.0" y="173" text-anchor="middle" class="val" style="fill:#991b1b">0/3</text>
+<rect x="732" y="158" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="760.0" y="173" text-anchor="middle" class="val" style="fill:#991b1b">0/3</text>
+<rect x="796" y="158" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="824.0" y="173" text-anchor="middle" class="val" style="fill:#991b1b">0/3</text>
+<rect x="860" y="158" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="888.0" y="173" text-anchor="middle" class="val" style="fill:#991b1b">0/3</text>
+<text x="654" y="201" text-anchor="end" class="lbl">sqlfluff-8871</text>
+<rect x="668" y="184" width="56" height="22" rx="4" fill="#16a34a" stroke="#d1d5db"/>
+<text x="696.0" y="199" text-anchor="middle" class="val" style="fill:#ffffff">3/3</text>
+<rect x="732" y="184" width="56" height="22" rx="4" fill="#fef3c7" stroke="#d1d5db"/>
+<text x="760.0" y="199" text-anchor="middle" class="val" style="fill:#92400e">1/3</text>
+<rect x="796" y="184" width="56" height="22" rx="4" fill="#bbf7d0" stroke="#d1d5db"/>
+<text x="824.0" y="199" text-anchor="middle" class="val" style="fill:#166534">2/3</text>
+<rect x="860" y="184" width="56" height="22" rx="4" fill="#bbf7d0" stroke="#d1d5db"/>
+<text x="888.0" y="199" text-anchor="middle" class="val" style="fill:#166534">2/3</text>
+<text x="654" y="227" text-anchor="end" class="lbl">sqlfluff-8944 [0]</text>
+<rect x="668" y="210" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="696.0" y="225" text-anchor="middle" class="val" style="fill:#991b1b">0/3</text>
+<rect x="732" y="210" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="760.0" y="225" text-anchor="middle" class="val" style="fill:#991b1b">0/3</text>
+<rect x="796" y="210" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="824.0" y="225" text-anchor="middle" class="val" style="fill:#991b1b">0/3</text>
+<rect x="860" y="210" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="888.0" y="225" text-anchor="middle" class="val" style="fill:#991b1b">0/3</text>
+<text x="654" y="253" text-anchor="end" class="lbl">sqlfluff-9066 [0]</text>
+<rect x="668" y="236" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="696.0" y="251" text-anchor="middle" class="val" style="fill:#991b1b">0/3</text>
+<rect x="732" y="236" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="760.0" y="251" text-anchor="middle" class="val" style="fill:#991b1b">0/3</text>
+<rect x="796" y="236" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="824.0" y="251" text-anchor="middle" class="val" style="fill:#991b1b">0/3</text>
+<rect x="860" y="236" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="888.0" y="251" text-anchor="middle" class="val" style="fill:#991b1b">0/3</text>
+<text x="654" y="279" text-anchor="end" class="lbl">sqlfluff-9077 [0]</text>
+<rect x="668" y="262" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="696.0" y="277" text-anchor="middle" class="val" style="fill:#991b1b">0/3</text>
+<rect x="732" y="262" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="760.0" y="277" text-anchor="middle" class="val" style="fill:#991b1b">0/3</text>
+<rect x="796" y="262" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="824.0" y="277" text-anchor="middle" class="val" style="fill:#991b1b">0/3</text>
+<rect x="860" y="262" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="888.0" y="277" text-anchor="middle" class="val" style="fill:#991b1b">0/3</text>
+<text x="654" y="305" text-anchor="end" class="lbl">sqlfluff-9084 [0]</text>
+<rect x="668" y="288" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="696.0" y="303" text-anchor="middle" class="val" style="fill:#991b1b">0/2</text>
+<rect x="732" y="288" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="760.0" y="303" text-anchor="middle" class="val" style="fill:#991b1b">0/2</text>
+<rect x="796" y="288" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="824.0" y="303" text-anchor="middle" class="val" style="fill:#991b1b">0/2</text>
+<rect x="860" y="288" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="888.0" y="303" text-anchor="middle" class="val" style="fill:#991b1b">0/2</text>
+<text x="654" y="331" text-anchor="end" class="lbl">sqlfluff-9231</text>
+<rect x="668" y="314" width="56" height="22" rx="4" fill="#fef3c7" stroke="#d1d5db"/>
+<text x="696.0" y="329" text-anchor="middle" class="val" style="fill:#92400e">1/2</text>
+<rect x="732" y="314" width="56" height="22" rx="4" fill="#fef3c7" stroke="#d1d5db"/>
+<text x="760.0" y="329" text-anchor="middle" class="val" style="fill:#92400e">1/2</text>
+<rect x="796" y="314" width="56" height="22" rx="4" fill="#16a34a" stroke="#d1d5db"/>
+<text x="824.0" y="329" text-anchor="middle" class="val" style="fill:#ffffff">2/2</text>
+<rect x="860" y="314" width="56" height="22" rx="4" fill="#fef3c7" stroke="#d1d5db"/>
+<text x="888.0" y="329" text-anchor="middle" class="val" style="fill:#92400e">1/2</text>
+<text x="654" y="357" text-anchor="end" class="lbl">sqlfluff-9244 [0]</text>
+<rect x="668" y="340" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="696.0" y="355" text-anchor="middle" class="val" style="fill:#991b1b">0/3</text>
+<rect x="732" y="340" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="760.0" y="355" text-anchor="middle" class="val" style="fill:#991b1b">0/3</text>
+<rect x="796" y="340" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="824.0" y="355" text-anchor="middle" class="val" style="fill:#991b1b">0/3</text>
+<rect x="860" y="340" width="56" height="22" rx="4" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="888.0" y="355" text-anchor="middle" class="val" style="fill:#991b1b">0/3</text>
+<text x="654" y="383" text-anchor="end" class="lbl">sqlfluff-9259</text>
+<rect x="668" y="366" width="56" height="22" rx="4" fill="#16a34a" stroke="#d1d5db"/>
+<text x="696.0" y="381" text-anchor="middle" class="val" style="fill:#ffffff">2/2</text>
+<rect x="732" y="366" width="56" height="22" rx="4" fill="#16a34a" stroke="#d1d5db"/>
+<text x="760.0" y="381" text-anchor="middle" class="val" style="fill:#ffffff">2/2</text>
+<rect x="796" y="366" width="56" height="22" rx="4" fill="#16a34a" stroke="#d1d5db"/>
+<text x="824.0" y="381" text-anchor="middle" class="val" style="fill:#ffffff">2/2</text>
+<rect x="860" y="366" width="56" height="22" rx="4" fill="#16a34a" stroke="#d1d5db"/>
+<text x="888.0" y="381" text-anchor="middle" class="val" style="fill:#ffffff">2/2</text>
+<text x="24" y="450" class="small">Generated deterministically by scripts/audit_stage2_evidence.py (zero LLM calls, zero schema.py changes).</text>
+</svg>

@@ -1,0 +1,2217 @@
+{
+  "generated_at_utc": "2026-12-05T03:13:05.266832+00:00",
+  "schema_sha256": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
+  "sesoi_pp": 0.05,
+  "stage2_v2": {
+    "denominators_t_ge2": {
+      "R0": {
+        "n_total": 72,
+        "att0_internal_pass": 18,
+        "att0_direct_resolved": 11,
+        "att0_internal_false_pass": 7,
+        "att0_internal_failed": 54,
+        "att0_true_failed": 61,
+        "rescued_on_retry": 25,
+        "rescue_rate_given_internal_fail": 0.463,
+        "rescue_rate_given_true_fail": 0.4098,
+        "end_to_end_resolved": 36,
+        "end_to_end_rate": 0.5,
+        "false_pass_tasks": [
+          [
+            "sqlfluff__sqlfluff-8944",
+            1
+          ],
+          [
+            "sqlfluff__sqlfluff-9077",
+            2
+          ],
+          [
+            "sqlfluff__sqlfluff-9231",
+            1
+          ],
+          [
+            "sqlfluff__sqlfluff-9244",
+            3
+          ]
+        ]
+      },
+      "R1": {
+        "n_total": 72,
+        "att0_internal_pass": 22,
+        "att0_direct_resolved": 13,
+        "att0_internal_false_pass": 9,
+        "att0_internal_failed": 50,
+        "att0_true_failed": 59,
+        "rescued_on_retry": 22,
+        "rescue_rate_given_internal_fail": 0.44,
+        "rescue_rate_given_true_fail": 0.3729,
+        "end_to_end_resolved": 35,
+        "end_to_end_rate": 0.4861,
+        "false_pass_tasks": [
+          [
+            "sqlfluff__sqlfluff-8944",
+            1
+          ],
+          [
+            "sqlfluff__sqlfluff-9066",
+            3
+          ],
+          [
+            "sqlfluff__sqlfluff-9077",
+            2
+          ],
+          [
+            "sqlfluff__sqlfluff-9244",
+            2
+          ],
+          [
+            "sympy__sympy-31181",
+            1
+          ]
+        ]
+      },
+      "R2": {
+        "n_total": 72,
+        "att0_internal_pass": 20,
+        "att0_direct_resolved": 12,
+        "att0_internal_false_pass": 8,
+        "att0_internal_failed": 52,
+        "att0_true_failed": 60,
+        "rescued_on_retry": 23,
+        "rescue_rate_given_internal_fail": 0.4423,
+        "rescue_rate_given_true_fail": 0.3833,
+        "end_to_end_resolved": 35,
+        "end_to_end_rate": 0.4861,
+        "false_pass_tasks": [
+          [
+            "sqlfluff__sqlfluff-9066",
+            3
+          ],
+          [
+            "sqlfluff__sqlfluff-9077",
+            2
+          ],
+          [
+            "sqlfluff__sqlfluff-9244",
+            3
+          ]
+        ]
+      },
+      "R3": {
+        "n_total": 72,
+        "att0_internal_pass": 19,
+        "att0_direct_resolved": 13,
+        "att0_internal_false_pass": 6,
+        "att0_internal_failed": 53,
+        "att0_true_failed": 59,
+        "rescued_on_retry": 18,
+        "rescue_rate_given_internal_fail": 0.3396,
+        "rescue_rate_given_true_fail": 0.3051,
+        "end_to_end_resolved": 31,
+        "end_to_end_rate": 0.4306,
+        "false_pass_tasks": [
+          [
+            "sqlfluff__sqlfluff-8834",
+            1
+          ],
+          [
+            "sqlfluff__sqlfluff-9066",
+            2
+          ],
+          [
+            "sqlfluff__sqlfluff-9244",
+            3
+          ]
+        ]
+      }
+    },
+    "false_pass_by_repo": {
+      "sympy": {
+        "internal_pass": 38,
+        "hidden_resolved": 37,
+        "false_pass": 1,
+        "false_pass_rate": 0.0263
+      },
+      "sqlfluff": {
+        "internal_pass": 33,
+        "hidden_resolved": 4,
+        "false_pass": 29,
+        "false_pass_rate": 0.8788
+      },
+      "requests": {
+        "internal_pass": 8,
+        "hidden_resolved": 8,
+        "false_pass": 0,
+        "false_pass_rate": 0.0
+      }
+    },
+    "false_pass_stratified": {
+      "sqlfluff|deg=False|repro_valid=False": 17,
+      "sqlfluff|deg=True|repro_valid=False": 1,
+      "sqlfluff|deg=True|repro_valid=True": 11,
+      "sympy|deg=False|repro_valid=False": 1
+    },
+    "false_pass_by_task": {
+      "sqlfluff__sqlfluff-8834|deg=False|repro_valid=False": 1,
+      "sqlfluff__sqlfluff-8944|deg=False|repro_valid=False": 2,
+      "sqlfluff__sqlfluff-9066|deg=False|repro_valid=False": 8,
+      "sqlfluff__sqlfluff-9077|deg=False|repro_valid=False": 6,
+      "sqlfluff__sqlfluff-9231|deg=True|repro_valid=False": 1,
+      "sqlfluff__sqlfluff-9244|deg=True|repro_valid=True": 11,
+      "sympy__sympy-31181|deg=False|repro_valid=False": 1
+    },
+    "sqlfluff_task_matrix": {
+      "sqlfluff__sqlfluff-8624": {
+        "R0": "0/3",
+        "R1": "2/3",
+        "R2": "0/3",
+        "R3": "0/3",
+        "total_resolved_across_4arms": 2,
+        "always_zero": false
+      },
+      "sqlfluff__sqlfluff-8834": {
+        "R0": "0/3",
+        "R1": "0/3",
+        "R2": "0/3",
+        "R3": "0/3",
+        "total_resolved_across_4arms": 0,
+        "always_zero": true
+      },
+      "sqlfluff__sqlfluff-8871": {
+        "R0": "3/3",
+        "R1": "1/3",
+        "R2": "2/3",
+        "R3": "2/3",
+        "total_resolved_across_4arms": 8,
+        "always_zero": false
+      },
+      "sqlfluff__sqlfluff-8944": {
+        "R0": "0/3",
+        "R1": "0/3",
+        "R2": "0/3",
+        "R3": "0/3",
+        "total_resolved_across_4arms": 0,
+        "always_zero": true
+      },
+      "sqlfluff__sqlfluff-9066": {
+        "R0": "0/3",
+        "R1": "0/3",
+        "R2": "0/3",
+        "R3": "0/3",
+        "total_resolved_across_4arms": 0,
+        "always_zero": true
+      },
+      "sqlfluff__sqlfluff-9077": {
+        "R0": "0/3",
+        "R1": "0/3",
+        "R2": "0/3",
+        "R3": "0/3",
+        "total_resolved_across_4arms": 0,
+        "always_zero": true
+      },
+      "sqlfluff__sqlfluff-9084": {
+        "R0": "0/2",
+        "R1": "0/2",
+        "R2": "0/2",
+        "R3": "0/2",
+        "total_resolved_across_4arms": 0,
+        "always_zero": true
+      },
+      "sqlfluff__sqlfluff-9231": {
+        "R0": "1/2",
+        "R1": "1/2",
+        "R2": "2/2",
+        "R3": "1/2",
+        "total_resolved_across_4arms": 5,
+        "always_zero": false
+      },
+      "sqlfluff__sqlfluff-9244": {
+        "R0": "0/3",
+        "R1": "0/3",
+        "R2": "0/3",
+        "R3": "0/3",
+        "total_resolved_across_4arms": 0,
+        "always_zero": true
+      },
+      "sqlfluff__sqlfluff-9259": {
+        "R0": "2/2",
+        "R1": "2/2",
+        "R2": "2/2",
+        "R3": "2/2",
+        "total_resolved_across_4arms": 8,
+        "always_zero": false
+      }
+    },
+    "pairwise_overlap_2x2": {
+      "ALL": {
+        "R1_vs_R0": {
+          "n_cells": 72,
+          "n11": 28,
+          "n10_a_only": 7,
+          "n01_b_only": 8,
+          "n00": 29,
+          "discordance_q": 0.2083,
+          "net_delta_pp": -1.39
+        },
+        "R2_vs_R0": {
+          "n_cells": 72,
+          "n11": 34,
+          "n10_a_only": 1,
+          "n01_b_only": 2,
+          "n00": 35,
+          "discordance_q": 0.0417,
+          "net_delta_pp": -1.39
+        },
+        "R3_vs_R0": {
+          "n_cells": 72,
+          "n11": 27,
+          "n10_a_only": 4,
+          "n01_b_only": 9,
+          "n00": 32,
+          "discordance_q": 0.1806,
+          "net_delta_pp": -6.94
+        },
+        "R2_vs_R1": {
+          "n_cells": 72,
+          "n11": 28,
+          "n10_a_only": 7,
+          "n01_b_only": 7,
+          "n00": 30,
+          "discordance_q": 0.1944,
+          "net_delta_pp": 0.0
+        }
+      },
+      "sqlfluff": {
+        "R1_vs_R0": {
+          "n_cells": 27,
+          "n11": 3,
+          "n10_a_only": 3,
+          "n01_b_only": 3,
+          "n00": 18,
+          "discordance_q": 0.2222,
+          "net_delta_pp": 0.0
+        },
+        "R2_vs_R0": {
+          "n_cells": 27,
+          "n11": 5,
+          "n10_a_only": 1,
+          "n01_b_only": 1,
+          "n00": 20,
+          "discordance_q": 0.0741,
+          "net_delta_pp": 0.0
+        },
+        "R3_vs_R0": {
+          "n_cells": 27,
+          "n11": 4,
+          "n10_a_only": 1,
+          "n01_b_only": 2,
+          "n00": 20,
+          "discordance_q": 0.1111,
+          "net_delta_pp": -3.7
+        },
+        "R2_vs_R1": {
+          "n_cells": 27,
+          "n11": 4,
+          "n10_a_only": 2,
+          "n01_b_only": 2,
+          "n00": 19,
+          "discordance_q": 0.1481,
+          "net_delta_pp": 0.0
+        }
+      },
+      "sympy": {
+        "R1_vs_R0": {
+          "n_cells": 27,
+          "n11": 15,
+          "n10_a_only": 3,
+          "n01_b_only": 2,
+          "n00": 7,
+          "discordance_q": 0.1852,
+          "net_delta_pp": 3.7
+        },
+        "R2_vs_R0": {
+          "n_cells": 27,
+          "n11": 17,
+          "n10_a_only": 0,
+          "n01_b_only": 0,
+          "n00": 10,
+          "discordance_q": 0.0,
+          "net_delta_pp": 0.0
+        },
+        "R3_vs_R0": {
+          "n_cells": 27,
+          "n11": 12,
+          "n10_a_only": 1,
+          "n01_b_only": 5,
+          "n00": 9,
+          "discordance_q": 0.2222,
+          "net_delta_pp": -14.81
+        },
+        "R2_vs_R1": {
+          "n_cells": 27,
+          "n11": 15,
+          "n10_a_only": 2,
+          "n01_b_only": 3,
+          "n00": 7,
+          "discordance_q": 0.1852,
+          "net_delta_pp": -3.7
+        }
+      },
+      "requests": {
+        "R1_vs_R0": {
+          "n_cells": 18,
+          "n11": 10,
+          "n10_a_only": 1,
+          "n01_b_only": 3,
+          "n00": 4,
+          "discordance_q": 0.2222,
+          "net_delta_pp": -11.11
+        },
+        "R2_vs_R0": {
+          "n_cells": 18,
+          "n11": 12,
+          "n10_a_only": 0,
+          "n01_b_only": 1,
+          "n00": 5,
+          "discordance_q": 0.0556,
+          "net_delta_pp": -5.56
+        },
+        "R3_vs_R0": {
+          "n_cells": 18,
+          "n11": 11,
+          "n10_a_only": 2,
+          "n01_b_only": 2,
+          "n00": 3,
+          "discordance_q": 0.2222,
+          "net_delta_pp": 0.0
+        },
+        "R2_vs_R1": {
+          "n_cells": 18,
+          "n11": 9,
+          "n10_a_only": 3,
+          "n01_b_only": 2,
+          "n00": 4,
+          "discordance_q": 0.2778,
+          "net_delta_pp": 5.56
+        }
+      }
+    },
+    "apparent_oracle_vs_best_fixed": {
+      "ALL": {
+        "n_cells": 72,
+        "any_arm_resolved": 46,
+        "all_arms_resolved": 23,
+        "best_fixed_resolved": 36,
+        "apparent_oracle_gain_pp": 13.89
+      },
+      "sqlfluff": {
+        "n_cells": 27,
+        "any_arm_resolved": 9,
+        "all_arms_resolved": 3,
+        "best_fixed_resolved": 6,
+        "apparent_oracle_gain_pp": 11.11
+      },
+      "sympy": {
+        "n_cells": 27,
+        "any_arm_resolved": 21,
+        "all_arms_resolved": 12,
+        "best_fixed_resolved": 18,
+        "apparent_oracle_gain_pp": 11.11
+      },
+      "requests": {
+        "n_cells": 18,
+        "any_arm_resolved": 16,
+        "all_arms_resolved": 8,
+        "best_fixed_resolved": 13,
+        "apparent_oracle_gain_pp": 16.67
+      }
+    },
+    "r0_cross_seed_variability": {
+      "n_tasks_multi_seed": 27,
+      "inconsistent_tasks_count": 2,
+      "r0_task_mean_rate": 0.5185,
+      "r0_any_seed_pass_rate": 0.5556,
+      "pure_seed_noise_gap_pp": 3.7
+    },
+    "tost_cluster_tests": {
+      "R1_vs_R0__resolved": {
+        "m_clusters": 27,
+        "mean_diff": -0.018519,
+        "p_two_sided": 0.8281,
+        "p_upper_lt_sesoi": 0.1128,
+        "p_lower_gt_neg_sesoi": 0.2912,
+        "p_tost": 0.2912,
+        "ci95": [
+          -0.117284,
+          0.092593
+        ],
+        "ci90": [
+          -0.104938,
+          0.067901
+        ],
+        "sesoi": 0.05,
+        "verdict": "Inconclusive (CI spans 0 and +5pp)"
+      },
+      "R2_vs_R0__resolved": {
+        "m_clusters": 27,
+        "mean_diff": -0.006173,
+        "p_two_sided": 1.0,
+        "p_upper_lt_sesoi": 0.0183,
+        "p_lower_gt_neg_sesoi": 0.0548,
+        "p_tost": 0.0548,
+        "ci95": [
+          -0.055556,
+          0.04321
+        ],
+        "ci90": [
+          -0.049383,
+          0.037037
+        ],
+        "sesoi": 0.05,
+        "verdict": "Practical Gain Ruled Out (Upper < +5pp)"
+      },
+      "R3_vs_R0__resolved": {
+        "m_clusters": 27,
+        "mean_diff": -0.080247,
+        "p_two_sided": 0.2812,
+        "p_upper_lt_sesoi": 0.0237,
+        "p_lower_gt_neg_sesoi": 0.6759,
+        "p_tost": 0.6759,
+        "ci95": [
+          -0.240741,
+          0.024691
+        ],
+        "ci90": [
+          -0.216049,
+          -0.0
+        ],
+        "sesoi": 0.05,
+        "verdict": "Practical Gain Ruled Out (Upper < +5pp)"
+      }
+    }
+  },
+  "stage2_v1": {
+    "step_count_reconciliation": {
+      "G0": {
+        "n_records": 57,
+        "m_clusters": 24,
+        "record_weighted_mean_tool_calls": 3.7018,
+        "cluster_equal_weighted_mean_tool_calls": 3.6458
+      },
+      "G1": {
+        "n_records": 57,
+        "m_clusters": 24,
+        "record_weighted_mean_tool_calls": 3.5088,
+        "cluster_equal_weighted_mean_tool_calls": 3.5486
+      },
+      "G2": {
+        "n_records": 57,
+        "m_clusters": 24,
+        "record_weighted_mean_tool_calls": 3.4737,
+        "cluster_equal_weighted_mean_tool_calls": 3.4444
+      },
+      "G3": {
+        "n_records": 57,
+        "m_clusters": 24,
+        "record_weighted_mean_tool_calls": 3.5965,
+        "cluster_equal_weighted_mean_tool_calls": 3.6042
+      }
+    },
+    "g3_vs_g0_raw_diff": -0.1053,
+    "g3_vs_g0_cluster_diff": -0.0416,
+    "cluster_multiplicity_dist": {
+      "1x": 4,
+      "2x": 7,
+      "3x": 13
+    },
+    "necessary_file_recall": {
+      "G0": {
+        "n_records": 57,
+        "top1_any_gold_file_rate": 0.9825,
+        "top2_all_necessary_files_rate": 0.9649,
+        "top3_all_necessary_files_rate": 0.9825,
+        "multi_file_records": 2,
+        "multi_file_top2_all_recall": "0/2",
+        "multi_file_top3_all_recall": "1/2"
+      },
+      "G1": {
+        "n_records": 57,
+        "top1_any_gold_file_rate": 0.9825,
+        "top2_all_necessary_files_rate": 0.9649,
+        "top3_all_necessary_files_rate": 0.9825,
+        "multi_file_records": 2,
+        "multi_file_top2_all_recall": "0/2",
+        "multi_file_top3_all_recall": "1/2"
+      },
+      "G2": {
+        "n_records": 57,
+        "top1_any_gold_file_rate": 0.9825,
+        "top2_all_necessary_files_rate": 0.9474,
+        "top3_all_necessary_files_rate": 0.9825,
+        "multi_file_records": 2,
+        "multi_file_top2_all_recall": "0/2",
+        "multi_file_top3_all_recall": "2/2"
+      },
+      "G3": {
+        "n_records": 57,
+        "top1_any_gold_file_rate": 0.9825,
+        "top2_all_necessary_files_rate": 0.9649,
+        "top3_all_necessary_files_rate": 0.9649,
+        "multi_file_records": 2,
+        "multi_file_top2_all_recall": "0/2",
+        "multi_file_top3_all_recall": "0/2"
+      }
+    },
+    "tost_cluster_tests": {
+      "G1_vs_G0__resolved": {
+        "m_clusters": 24,
+        "mean_diff": -0.055556,
+        "p_two_sided": 0.5469,
+        "p_upper_lt_sesoi": 0.0924,
+        "p_lower_gt_neg_sesoi": 0.5309,
+        "p_tost": 0.5309,
+        "ci95": [
+          -0.222222,
+          0.069444
+        ],
+        "ci90": [
+          -0.201389,
+          0.048611
+        ],
+        "sesoi": 0.05,
+        "verdict": "Inconclusive (CI spans 0 and +5pp)"
+      },
+      "G2_vs_G0__resolved": {
+        "m_clusters": 24,
+        "mean_diff": -0.048611,
+        "p_two_sided": 0.5,
+        "p_upper_lt_sesoi": 0.0514,
+        "p_lower_gt_neg_sesoi": 0.5003,
+        "p_tost": 0.5003,
+        "ci95": [
+          -0.208333,
+          0.034722
+        ],
+        "ci90": [
+          -0.173611,
+          0.020833
+        ],
+        "sesoi": 0.05,
+        "verdict": "Practical Gain Ruled Out (Upper < +5pp)"
+      },
+      "G3_vs_G0__resolved": {
+        "m_clusters": 24,
+        "mean_diff": -0.041667,
+        "p_two_sided": 0.6172,
+        "p_upper_lt_sesoi": 0.0935,
+        "p_lower_gt_neg_sesoi": 0.4591,
+        "p_tost": 0.4591,
+        "ci95": [
+          -0.201389,
+          0.0625
+        ],
+        "ci90": [
+          -0.159722,
+          0.048611
+        ],
+        "sesoi": 0.05,
+        "verdict": "Inconclusive (CI spans 0 and +5pp)"
+      }
+    }
+  },
+  "exp10": {
+    "m_tasks": 35,
+    "any_regime_resolved": 19,
+    "all_regimes_resolved": 8,
+    "best_fixed_resolved": 15,
+    "apparent_oracle_gain_pp": 11.43,
+    "pairwise_vs_E0": {
+      "E1_Escalate_Plus_vs_E0": {
+        "n_tasks": 35,
+        "n11": 10,
+        "n10_a_only": 5,
+        "n01_b_only": 4,
+        "n00": 16,
+        "discordance_q": 0.2571,
+        "net_delta_pp": 2.86
+      },
+      "E2_Escalate_Max_vs_E0": {
+        "n_tasks": 35,
+        "n11": 11,
+        "n10_a_only": 4,
+        "n01_b_only": 3,
+        "n00": 17,
+        "discordance_q": 0.2,
+        "net_delta_pp": 2.86
+      },
+      "E3_AllMax_Repair_vs_E0": {
+        "n_tasks": 35,
+        "n11": 10,
+        "n10_a_only": 4,
+        "n01_b_only": 4,
+        "n00": 17,
+        "discordance_q": 0.2286,
+        "net_delta_pp": 0.0
+      }
+    },
+    "tost_cluster_tests": {
+      "E1_Escalate_Plus_vs_E0__resolved": {
+        "m_clusters": 35,
+        "mean_diff": 0.028571,
+        "p_two_sided": 1.0,
+        "p_upper_lt_sesoi": 0.4615,
+        "p_lower_gt_neg_sesoi": 0.234,
+        "p_tost": 0.4615,
+        "ci95": [
+          -0.142857,
+          0.171429
+        ],
+        "ci90": [
+          -0.142857,
+          0.142857
+        ],
+        "sesoi": 0.05,
+        "verdict": "Inconclusive (CI spans 0 and +5pp)"
+      },
+      "E2_Escalate_Max_vs_E0__resolved": {
+        "m_clusters": 35,
+        "mean_diff": 0.028571,
+        "p_two_sided": 1.0,
+        "p_upper_lt_sesoi": 0.4545,
+        "p_lower_gt_neg_sesoi": 0.205,
+        "p_tost": 0.4545,
+        "ci95": [
+          -0.142857,
+          0.142857
+        ],
+        "ci90": [
+          -0.114286,
+          0.142857
+        ],
+        "sesoi": 0.05,
+        "verdict": "Inconclusive (CI spans 0 and +5pp)"
+      },
+      "E3_AllMax_Repair_vs_E0__resolved": {
+        "m_clusters": 35,
+        "mean_diff": 0.0,
+        "p_two_sided": 1.0,
+        "p_upper_lt_sesoi": 0.331,
+        "p_lower_gt_neg_sesoi": 0.3303,
+        "p_tost": 0.331,
+        "ci95": [
+          -0.2,
+          0.142857
+        ],
+        "ci90": [
+          -0.171429,
+          0.114286
+        ],
+        "sesoi": 0.05,
+        "verdict": "Inconclusive (CI spans 0 and +5pp)"
+      }
+    }
+  },
+  "gold_expressibility": {
+    "n_native_tasks": 55,
+    "n_multi_file": 1,
+    "n_exceeds_r35_single_window": 11,
+    "pct_exceeds_r35": 20.0,
+    "n_exceeds_r140_single_window": 7,
+    "n_regression_degenerate": 2,
+    "by_repo": {
+      "astropy": {
+        "n": 5,
+        "multi_file": 0,
+        "exceeds_r35_71lines": 1,
+        "exceeds_r140_281lines": 1,
+        "regression_degenerate": 0,
+        "missing_gold_file_in_spec": 0
+      },
+      "requests": {
+        "n": 7,
+        "multi_file": 0,
+        "exceeds_r35_71lines": 0,
+        "exceeds_r140_281lines": 0,
+        "regression_degenerate": 0,
+        "missing_gold_file_in_spec": 0
+      },
+      "sqlfluff": {
+        "n": 13,
+        "multi_file": 1,
+        "exceeds_r35_71lines": 4,
+        "exceeds_r140_281lines": 3,
+        "regression_degenerate": 2,
+        "missing_gold_file_in_spec": 0
+      },
+      "sympy": {
+        "n": 30,
+        "multi_file": 0,
+        "exceeds_r35_71lines": 6,
+        "exceeds_r140_281lines": 3,
+        "regression_degenerate": 0,
+        "missing_gold_file_in_spec": 0
+      }
+    },
+    "exceeds_r35_tasks": [
+      {
+        "task_id": "astropy__astropy-20224",
+        "repo": "astropy",
+        "n_files": 1,
+        "n_hunks": 2,
+        "max_intrafile_span_lines": 1577,
+        "in_stage2_stream": false
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-8624",
+        "repo": "sqlfluff",
+        "n_files": 1,
+        "n_hunks": 2,
+        "max_intrafile_span_lines": 322,
+        "in_stage2_stream": true
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-8911",
+        "repo": "sqlfluff",
+        "n_files": 1,
+        "n_hunks": 2,
+        "max_intrafile_span_lines": 87,
+        "in_stage2_stream": false
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-9066",
+        "repo": "sqlfluff",
+        "n_files": 1,
+        "n_hunks": 3,
+        "max_intrafile_span_lines": 2056,
+        "in_stage2_stream": true
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-9084",
+        "repo": "sqlfluff",
+        "n_files": 3,
+        "n_hunks": 6,
+        "max_intrafile_span_lines": 600,
+        "in_stage2_stream": true
+      },
+      {
+        "task_id": "sympy__sympy-21379",
+        "repo": "sympy",
+        "n_files": 1,
+        "n_hunks": 2,
+        "max_intrafile_span_lines": 136,
+        "in_stage2_stream": false
+      },
+      {
+        "task_id": "sympy__sympy-23117",
+        "repo": "sympy",
+        "n_files": 1,
+        "n_hunks": 3,
+        "max_intrafile_span_lines": 433,
+        "in_stage2_stream": false
+      },
+      {
+        "task_id": "sympy__sympy-24909",
+        "repo": "sympy",
+        "n_files": 1,
+        "n_hunks": 3,
+        "max_intrafile_span_lines": 104,
+        "in_stage2_stream": false
+      },
+      {
+        "task_id": "sympy__sympy-31087",
+        "repo": "sympy",
+        "n_files": 1,
+        "n_hunks": 3,
+        "max_intrafile_span_lines": 185,
+        "in_stage2_stream": false
+      },
+      {
+        "task_id": "sympy__sympy-31197",
+        "repo": "sympy",
+        "n_files": 1,
+        "n_hunks": 2,
+        "max_intrafile_span_lines": 6728,
+        "in_stage2_stream": false
+      },
+      {
+        "task_id": "sympy__sympy-ca1cc8de",
+        "repo": "sympy",
+        "n_files": 1,
+        "n_hunks": 2,
+        "max_intrafile_span_lines": 393,
+        "in_stage2_stream": true
+      }
+    ],
+    "per_task": {
+      "astropy__astropy-19106": {
+        "repo": "astropy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "astropy/units/quantity_helper/function_helpers.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 2,
+        "added_lines": 7,
+        "deleted_lines": 2,
+        "max_intrafile_span_lines": 15,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "astropy__astropy-19351": {
+        "repo": "astropy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "astropy/utils/shapes.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 1,
+        "deleted_lines": 1,
+        "max_intrafile_span_lines": 7,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "astropy__astropy-20174": {
+        "repo": "astropy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "astropy/units/cds.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 2,
+        "added_lines": 2,
+        "deleted_lines": 2,
+        "max_intrafile_span_lines": 32,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "astropy__astropy-20224": {
+        "repo": "astropy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "astropy/units/core.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 2,
+        "added_lines": 9,
+        "deleted_lines": 1,
+        "max_intrafile_span_lines": 1577,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": false,
+        "fits_single_r140": false
+      },
+      "astropy__astropy-20538": {
+        "repo": "astropy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "astropy/logger.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 19,
+        "deleted_lines": 3,
+        "max_intrafile_span_lines": 11,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "requests__requests-6592": {
+        "repo": "requests",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "src/requests/status_codes.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 1,
+        "deleted_lines": 1,
+        "max_intrafile_span_lines": 7,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "requests__requests-6628": {
+        "repo": "requests",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "src/requests/exceptions.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 10,
+        "deleted_lines": 0,
+        "max_intrafile_span_lines": 6,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "requests__requests-7205": {
+        "repo": "requests",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "src/requests/utils.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 1,
+        "deleted_lines": 1,
+        "max_intrafile_span_lines": 7,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "requests__requests-7309": {
+        "repo": "requests",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "src/requests/utils.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 6,
+        "deleted_lines": 9,
+        "max_intrafile_span_lines": 26,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "requests__requests-7315": {
+        "repo": "requests",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "src/requests/adapters.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 0,
+        "deleted_lines": 2,
+        "max_intrafile_span_lines": 8,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "requests__requests-7427": {
+        "repo": "requests",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "src/requests/utils.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 4,
+        "deleted_lines": 2,
+        "max_intrafile_span_lines": 9,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "requests__requests-c74ea7cf": {
+        "repo": "requests",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "requests/sessions.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 3,
+        "deleted_lines": 1,
+        "max_intrafile_span_lines": 7,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sqlfluff__sqlfluff-8624": {
+        "repo": "sqlfluff",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "src/sqlfluff/rules/layout/LT09.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 2,
+        "added_lines": 49,
+        "deleted_lines": 1,
+        "max_intrafile_span_lines": 322,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": false,
+        "fits_single_r140": false
+      },
+      "sqlfluff__sqlfluff-8834": {
+        "repo": "sqlfluff",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "src/sqlfluff/core/rules/noqa.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 1,
+        "deleted_lines": 1,
+        "max_intrafile_span_lines": 7,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sqlfluff__sqlfluff-8852": {
+        "repo": "sqlfluff",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "src/sqlfluff/rules/capitalisation/CP03.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 3,
+        "added_lines": 12,
+        "deleted_lines": 0,
+        "max_intrafile_span_lines": 60,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sqlfluff__sqlfluff-8871": {
+        "repo": "sqlfluff",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "src/sqlfluff/core/templaters/placeholder.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 7,
+        "deleted_lines": 7,
+        "max_intrafile_span_lines": 17,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sqlfluff__sqlfluff-8907": {
+        "repo": "sqlfluff",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "src/sqlfluff/rules/references/RF02.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 2,
+        "deleted_lines": 0,
+        "max_intrafile_span_lines": 6,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sqlfluff__sqlfluff-8911": {
+        "repo": "sqlfluff",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "src/sqlfluff/rules/convention/CV06.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 2,
+        "added_lines": 4,
+        "deleted_lines": 0,
+        "max_intrafile_span_lines": 87,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": false,
+        "fits_single_r140": true
+      },
+      "sqlfluff__sqlfluff-8944": {
+        "repo": "sqlfluff",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "src/sqlfluff/utils/reflow/reindent.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 2,
+        "added_lines": 15,
+        "deleted_lines": 2,
+        "max_intrafile_span_lines": 15,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sqlfluff__sqlfluff-9066": {
+        "repo": "sqlfluff",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "src/sqlfluff/cli/commands.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 3,
+        "added_lines": 29,
+        "deleted_lines": 1,
+        "max_intrafile_span_lines": 2056,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": false,
+        "fits_single_r140": false
+      },
+      "sqlfluff__sqlfluff-9077": {
+        "repo": "sqlfluff",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "src/sqlfluff/utils/reflow/respace.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 6,
+        "deleted_lines": 3,
+        "max_intrafile_span_lines": 10,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sqlfluff__sqlfluff-9084": {
+        "repo": "sqlfluff",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "src/sqlfluff/core/errors.py",
+          "src/sqlfluff/core/linter/linter.py",
+          "src/sqlfluff/core/rules/base.py"
+        ],
+        "n_files": 3,
+        "n_hunks": 6,
+        "added_lines": 9,
+        "deleted_lines": 4,
+        "max_intrafile_span_lines": 600,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": false,
+        "fits_single_r140": false
+      },
+      "sqlfluff__sqlfluff-9231": {
+        "repo": "sqlfluff",
+        "in_stage2_stream": true,
+        "regression_degenerate": true,
+        "new_test_files": [
+          "test/rules/std_LT12_test.py"
+        ],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "src/sqlfluff/rules/layout/LT12.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 5,
+        "deleted_lines": 0,
+        "max_intrafile_span_lines": 6,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sqlfluff__sqlfluff-9244": {
+        "repo": "sqlfluff",
+        "in_stage2_stream": true,
+        "regression_degenerate": true,
+        "new_test_files": [
+          "test/core/config/set_value_types_test.py"
+        ],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "src/sqlfluff/core/config/fluffconfig.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 2,
+        "added_lines": 9,
+        "deleted_lines": 3,
+        "max_intrafile_span_lines": 22,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sqlfluff__sqlfluff-9259": {
+        "repo": "sqlfluff",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "src/sqlfluff/utils/reflow/respace.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 4,
+        "deleted_lines": 2,
+        "max_intrafile_span_lines": 7,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-20801": {
+        "repo": "sympy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/core/numbers.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 2,
+        "added_lines": 2,
+        "deleted_lines": 2,
+        "max_intrafile_span_lines": 28,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-21171": {
+        "repo": "sympy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/printing/latex.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 3,
+        "deleted_lines": 1,
+        "max_intrafile_span_lines": 10,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-21379": {
+        "repo": "sympy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/core/mod.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 2,
+        "added_lines": 8,
+        "deleted_lines": 4,
+        "max_intrafile_span_lines": 136,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": false,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-21612": {
+        "repo": "sympy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/printing/str.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 1,
+        "deleted_lines": 1,
+        "max_intrafile_span_lines": 7,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-21614": {
+        "repo": "sympy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/core/function.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 4,
+        "deleted_lines": 0,
+        "max_intrafile_span_lines": 6,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-21847": {
+        "repo": "sympy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/polys/monomials.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 2,
+        "added_lines": 2,
+        "deleted_lines": 2,
+        "max_intrafile_span_lines": 19,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-22005": {
+        "repo": "sympy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/solvers/polysys.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 6,
+        "deleted_lines": 0,
+        "max_intrafile_span_lines": 6,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-22714": {
+        "repo": "sympy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/geometry/point.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 1,
+        "deleted_lines": 1,
+        "max_intrafile_span_lines": 7,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-22840": {
+        "repo": "sympy",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/simplify/cse_main.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 2,
+        "added_lines": 5,
+        "deleted_lines": 1,
+        "max_intrafile_span_lines": 26,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-22914": {
+        "repo": "sympy",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/printing/pycode.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 2,
+        "deleted_lines": 0,
+        "max_intrafile_span_lines": 6,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-23117": {
+        "repo": "sympy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/tensor/array/ndim_array.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 3,
+        "added_lines": 10,
+        "deleted_lines": 5,
+        "max_intrafile_span_lines": 433,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": false,
+        "fits_single_r140": false
+      },
+      "sympy__sympy-23191": {
+        "repo": "sympy",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/printing/pretty/pretty.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 13,
+        "deleted_lines": 11,
+        "max_intrafile_span_lines": 22,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-23262": {
+        "repo": "sympy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/utilities/lambdify.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 2,
+        "deleted_lines": 2,
+        "max_intrafile_span_lines": 9,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-23413": {
+        "repo": "sympy",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/polys/matrices/normalforms.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 7,
+        "deleted_lines": 4,
+        "max_intrafile_span_lines": 16,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-23534": {
+        "repo": "sympy",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/core/symbol.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 1,
+        "deleted_lines": 1,
+        "max_intrafile_span_lines": 7,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-24066": {
+        "repo": "sympy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/physics/units/unitsystem.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 3,
+        "deleted_lines": 4,
+        "max_intrafile_span_lines": 10,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-24152": {
+        "repo": "sympy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/physics/quantum/tensorproduct.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 6,
+        "deleted_lines": 3,
+        "max_intrafile_span_lines": 9,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-24213": {
+        "repo": "sympy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/physics/units/unitsystem.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 1,
+        "deleted_lines": 1,
+        "max_intrafile_span_lines": 7,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-24443": {
+        "repo": "sympy",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/combinatorics/homomorphisms.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 22,
+        "deleted_lines": 33,
+        "max_intrafile_span_lines": 42,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-24909": {
+        "repo": "sympy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/physics/units/prefixes.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 3,
+        "added_lines": 5,
+        "deleted_lines": 5,
+        "max_intrafile_span_lines": 104,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": false,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-31087": {
+        "repo": "sympy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/core/function.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 3,
+        "added_lines": 14,
+        "deleted_lines": 5,
+        "max_intrafile_span_lines": 185,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": false,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-31134": {
+        "repo": "sympy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/sets/handlers/union.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 2,
+        "deleted_lines": 2,
+        "max_intrafile_span_lines": 8,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-31175": {
+        "repo": "sympy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/printing/mathml.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 7,
+        "deleted_lines": 9,
+        "max_intrafile_span_lines": 17,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-31181": {
+        "repo": "sympy",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/ntheory/modular.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 3,
+        "added_lines": 19,
+        "deleted_lines": 14,
+        "max_intrafile_span_lines": 69,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-31197": {
+        "repo": "sympy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/polys/polytools.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 2,
+        "added_lines": 3,
+        "deleted_lines": 2,
+        "max_intrafile_span_lines": 6728,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": false,
+        "fits_single_r140": false
+      },
+      "sympy__sympy-c181b216": {
+        "repo": "sympy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/algebras/quaternion.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 13,
+        "deleted_lines": 3,
+        "max_intrafile_span_lines": 9,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-c76869de": {
+        "repo": "sympy",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/matrices/sparse.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 1,
+        "deleted_lines": 1,
+        "max_intrafile_span_lines": 7,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-c78db9ed": {
+        "repo": "sympy",
+        "in_stage2_stream": false,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/matrices/expressions/blockmatrix.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 1,
+        "deleted_lines": 1,
+        "max_intrafile_span_lines": 7,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      },
+      "sympy__sympy-ca1cc8de": {
+        "repo": "sympy",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/printing/pycode.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 2,
+        "added_lines": 4,
+        "deleted_lines": 4,
+        "max_intrafile_span_lines": 393,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": false,
+        "fits_single_r140": false
+      },
+      "sympy__sympy-cb1e66de": {
+        "repo": "sympy",
+        "in_stage2_stream": true,
+        "regression_degenerate": false,
+        "new_test_files": [],
+        "missing_gold_files_from_spec": [],
+        "files": [
+          "sympy/matrices/sparse.py"
+        ],
+        "n_files": 1,
+        "n_hunks": 1,
+        "added_lines": 0,
+        "deleted_lines": 32,
+        "max_intrafile_span_lines": 38,
+        "creates_file": false,
+        "deletes_file": false,
+        "fits_single_r35": true,
+        "fits_single_r140": true
+      }
+    }
+  },
+  "dev99_snapshots": {
+    "n_total_snapshots": 99,
+    "n_native_snapshots": 55,
+    "native_confusion": {
+      "TP": 11,
+      "FP": 3,
+      "FN": 16,
+      "TN": 25
+    },
+    "native_fp_rate_given_internal_pass": 0.2143,
+    "native_fn_rate_given_internal_fail": 0.3902,
+    "native_att0_hidden_resolve_rate": 0.4909,
+    "by_stage": {
+      "empty_delta": {
+        "n": 3,
+        "hidden_resolved": 0,
+        "hidden_resolve_rate": 0.0
+      },
+      "internal_pass": {
+        "n": 14,
+        "hidden_resolved": 11,
+        "hidden_resolve_rate": 0.7857
+      },
+      "patch_apply": {
+        "n": 1,
+        "hidden_resolved": 0,
+        "hidden_resolve_rate": 0.0
+      },
+      "regression_fail": {
+        "n": 12,
+        "hidden_resolved": 6,
+        "hidden_resolve_rate": 0.5
+      },
+      "repro_fail": {
+        "n": 25,
+        "hidden_resolved": 10,
+        "hidden_resolve_rate": 0.4
+      }
+    },
+    "by_repo": {
+      "sympy": {
+        "n": 30,
+        "internal_pass": 9,
+        "fp": 1,
+        "att0_failed": 21,
+        "fn": 7
+      },
+      "requests": {
+        "n": 7,
+        "internal_pass": 0,
+        "fp": 0,
+        "att0_failed": 7,
+        "fn": 5
+      },
+      "sqlfluff": {
+        "n": 13,
+        "internal_pass": 2,
+        "fp": 2,
+        "att0_failed": 11,
+        "fn": 4
+      },
+      "astropy": {
+        "n": 5,
+        "internal_pass": 3,
+        "fp": 0,
+        "att0_failed": 2,
+        "fn": 0
+      }
+    },
+    "fn_cause_distribution": {
+      "repro_script_overstrict_or_wrong_assertion": 7,
+      "regression_preexisting_base_failure": 2,
+      "regression_env_missing_fixture": 2,
+      "repro_script_api_or_type_bug": 2,
+      "regression_old_behavior_assertion": 1,
+      "repro_script_missing_config_arg": 1,
+      "regression_true_sibling_breakage": 1
+    },
+    "fn_cases": [
+      {
+        "task_id": "requests__requests-6592",
+        "repo": "requests",
+        "att0_stage": "regression_fail",
+        "repro_valid": true,
+        "cause": "regression_env_missing_fixture",
+        "feedback_preview": "unit_test:ry, tmpdir, tmpdir_factory\n>       use 'pytest --fixtures [testpath]' for help on them.\n\n/tmp/dag_llm_wt_A_1mhoc60e/wt/tests/conft"
+      },
+      {
+        "task_id": "requests__requests-6628",
+        "repo": "requests",
+        "att0_stage": "regression_fail",
+        "repro_valid": true,
+        "cause": "regression_env_missing_fixture",
+        "feedback_preview": "unit_test:ry, tmpdir, tmpdir_factory\n>       use 'pytest --fixtures [testpath]' for help on them.\n\n/tmp/dag_llm_wt_A_vnil50t5/wt/tests/conft"
+      },
+      {
+        "task_id": "requests__requests-7205",
+        "repo": "requests",
+        "att0_stage": "repro_fail",
+        "repro_valid": true,
+        "cause": "repro_script_overstrict_or_wrong_assertion",
+        "feedback_preview": "unit_test:repro_test_failed (exit=1): t_A_a42e1nz_/wt/_bugfixmas_repro.py\", line 42, in <module>\n    sys.exit(main())\n             ^^^^^^\n  "
+      },
+      {
+        "task_id": "requests__requests-7309",
+        "repo": "requests",
+        "att0_stage": "repro_fail",
+        "repro_valid": true,
+        "cause": "repro_script_overstrict_or_wrong_assertion",
+        "feedback_preview": "unit_test:repro_test_failed (exit=1): Traceback (most recent call last):\n  File \"/tmp/dag_llm_wt_A_hi9ykt3g/wt/_bugfixmas_repro.py\", line 12"
+      },
+      {
+        "task_id": "requests__requests-7315",
+        "repo": "requests",
+        "att0_stage": "regression_fail",
+        "repro_valid": true,
+        "cause": "regression_old_behavior_assertion",
+        "feedback_preview": "unit_test:_separators\n    assert \"/v:h\" == a.request_url(p, {})\nE   AssertionError: assert '/v:h' == '//v:h'\nE     \nE     - //v:h\nE     ? -\n"
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-8624",
+        "repo": "sqlfluff",
+        "att0_stage": "regression_fail",
+        "repro_valid": true,
+        "cause": "regression_true_sibling_breakage",
+        "feedback_preview": "unit_test:t):\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Rule_LT09' object has no attribute '_would_exceed_line_length'\n========"
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-8871",
+        "repo": "sqlfluff",
+        "att0_stage": "repro_fail",
+        "repro_valid": true,
+        "cause": "repro_script_missing_config_arg",
+        "feedback_preview": "unit_test:repro_test_failed (exit=1):  dialect or specify one on the command line using --dialect after the command. Available dialects:\nans"
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-8907",
+        "repo": "sqlfluff",
+        "att0_stage": "repro_fail",
+        "repro_valid": true,
+        "cause": "repro_script_overstrict_or_wrong_assertion",
+        "feedback_preview": "unit_test:repro_test_failed (exit=1):  main()\n    ~~~~^^\n  File \"/tmp/dag_llm_wt_A_stt7_eho/wt/_bugfixmas_repro.py\", line 54, in main\n    as"
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-9259",
+        "repo": "sqlfluff",
+        "att0_stage": "repro_fail",
+        "repro_valid": true,
+        "cause": "repro_script_api_or_type_bug",
+        "feedback_preview": "unit_test:repro_test_failed (exit=1): , line 22, in main\n    handle_respace__inline_without_space(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^"
+      },
+      {
+        "task_id": "sympy__sympy-20801",
+        "repo": "sympy",
+        "att0_stage": "regression_fail",
+        "repro_valid": true,
+        "cause": "regression_preexisting_base_failure",
+        "feedback_preview": "unit_test:table/how-to/capture-warnings.html\n                                DO *NOT* COMMIT!                                \n=============="
+      },
+      {
+        "task_id": "sympy__sympy-23262",
+        "repo": "sympy",
+        "att0_stage": "regression_fail",
+        "repro_valid": true,
+        "cause": "regression_preexisting_base_failure",
+        "feedback_preview": "unit_test:to/capture-warnings.html\n                                DO *NOT* COMMIT!                                \n========================"
+      },
+      {
+        "task_id": "sympy__sympy-23534",
+        "repo": "sympy",
+        "att0_stage": "repro_fail",
+        "repro_valid": true,
+        "cause": "repro_script_overstrict_or_wrong_assertion",
+        "feedback_preview": "unit_test:repro_test_failed (exit=1): Traceback (most recent call last):\n  File \"/tmp/dag_llm_wt_A_cs0835gp/wt/_bugfixmas_repro.py\", line 11"
+      },
+      {
+        "task_id": "sympy__sympy-24066",
+        "repo": "sympy",
+        "att0_stage": "repro_fail",
+        "repro_valid": true,
+        "cause": "repro_script_overstrict_or_wrong_assertion",
+        "feedback_preview": "unit_test:repro_test_failed (exit=1): _wt_A_87xyhgo5/wt/_bugfixmas_repro.py\", line 42, in <module>\n    sys.exit(main())\n             ~~~~^^\n"
+      },
+      {
+        "task_id": "sympy__sympy-24213",
+        "repo": "sympy",
+        "att0_stage": "repro_fail",
+        "repro_valid": true,
+        "cause": "repro_script_overstrict_or_wrong_assertion",
+        "feedback_preview": "unit_test:repro_test_failed (exit=1): BUG REPRODUCED: ValueError raised: Dimension of \"A1*T1*Dimension(acceleration)\" is Dimension(accelerat"
+      },
+      {
+        "task_id": "sympy__sympy-c76869de",
+        "repo": "sympy",
+        "att0_stage": "repro_fail",
+        "repro_valid": true,
+        "cause": "repro_script_api_or_type_bug",
+        "feedback_preview": "unit_test:repro_test_failed (exit=1): Traceback (most recent call last):\n  File \"/tmp/dag_llm_wt_A_m0z7vgh9/wt/_bugfixmas_repro.py\", line 13"
+      },
+      {
+        "task_id": "sympy__sympy-ca1cc8de",
+        "repo": "sympy",
+        "att0_stage": "repro_fail",
+        "repro_valid": true,
+        "cause": "repro_script_overstrict_or_wrong_assertion",
+        "feedback_preview": "unit_test:repro_test_failed (exit=1): Traceback (most recent call last):\n  File \"/tmp/dag_llm_wt_A_kfd_neuu/wt/_bugfixmas_repro.py\", line 14"
+      }
+    ],
+    "fp_cases": [
+      {
+        "task_id": "sqlfluff__sqlfluff-9231",
+        "repo": "sqlfluff",
+        "repro_valid": false,
+        "regression_degenerate": true,
+        "repro_status_on_buggy": "passed"
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-9244",
+        "repo": "sqlfluff",
+        "repro_valid": true,
+        "regression_degenerate": true,
+        "repro_status_on_buggy": "failed"
+      },
+      {
+        "task_id": "sympy__sympy-c181b216",
+        "repo": "sympy",
+        "repro_valid": true,
+        "regression_degenerate": false,
+        "repro_status_on_buggy": "failed"
+      }
+    ]
+  },
+  "locked_sqlfluff_taxonomy": [
+    {
+      "task_id": "sqlfluff__sqlfluff-8834",
+      "subsystem": "noqa / directive range matching",
+      "n_trials_t_ge2": 12,
+      "gold_files": 1,
+      "gold_hunks": 1,
+      "gold_max_span_lines": 7,
+      "fits_single_r35": true,
+      "regression_degenerate": false,
+      "att0_false_pass_count": 1,
+      "repro_valid_count": 5,
+      "empty_patch_count": 6,
+      "primary_bottleneck": "patch_apply_empty_delta_and_format"
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8944",
+      "subsystem": "reflow / reindent empty inline templates",
+      "n_trials_t_ge2": 12,
+      "gold_files": 1,
+      "gold_hunks": 2,
+      "gold_max_span_lines": 15,
+      "fits_single_r35": true,
+      "regression_degenerate": false,
+      "att0_false_pass_count": 2,
+      "repro_valid_count": 1,
+      "empty_patch_count": 0,
+      "primary_bottleneck": "semantic_generation_or_weak_repro"
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-9066",
+      "subsystem": "cli / commands render large-file skip",
+      "n_trials_t_ge2": 12,
+      "gold_files": 1,
+      "gold_hunks": 3,
+      "gold_max_span_lines": 2056,
+      "fits_single_r35": false,
+      "regression_degenerate": false,
+      "att0_false_pass_count": 8,
+      "repro_valid_count": 4,
+      "empty_patch_count": 0,
+      "primary_bottleneck": "window_span_overflow_and_verifier_fp"
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-9077",
+      "subsystem": "reflow / respace templated whitespace",
+      "n_trials_t_ge2": 12,
+      "gold_files": 1,
+      "gold_hunks": 1,
+      "gold_max_span_lines": 10,
+      "fits_single_r35": true,
+      "regression_degenerate": false,
+      "att0_false_pass_count": 6,
+      "repro_valid_count": 6,
+      "empty_patch_count": 0,
+      "primary_bottleneck": "verifier_false_pass_truncation"
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-9084",
+      "subsystem": "cross-module errors + linter + BaseRule",
+      "n_trials_t_ge2": 8,
+      "gold_files": 3,
+      "gold_hunks": 6,
+      "gold_max_span_lines": 600,
+      "fits_single_r35": false,
+      "regression_degenerate": false,
+      "att0_false_pass_count": 0,
+      "repro_valid_count": 8,
+      "empty_patch_count": 0,
+      "primary_bottleneck": "multi_file_contract_and_window_overflow"
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-9244",
+      "subsystem": "config / FluffConfig.set_value scalar types",
+      "n_trials_t_ge2": 12,
+      "gold_files": 1,
+      "gold_hunks": 2,
+      "gold_max_span_lines": 22,
+      "fits_single_r35": true,
+      "regression_degenerate": true,
+      "att0_false_pass_count": 11,
+      "repro_valid_count": 12,
+      "empty_patch_count": 0,
+      "primary_bottleneck": "verifier_false_pass_truncation"
+    }
+  ]
+}
