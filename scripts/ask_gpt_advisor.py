@@ -87,11 +87,54 @@ def _post_json(url: str, api_key: str, payload: Dict[str, Any], timeout: int) ->
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
-            "User-Agent": "BugFixMAS-Advisor/1.0",
+            "User-Agent": "SE-Advisor/1.0",
         },
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+def _post_sse_chat(url: str, api_key: str, payload: Dict[str, Any], timeout: int) -> tuple[str, Dict[str, Any]]:
+    data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=data,
+        method="POST",
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "Accept": "text/event-stream",
+            "User-Agent": "SE-Advisor/1.0",
+        },
+    )
+    chunks: list[str] = []
+    usage: Dict[str, Any] = {}
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        for raw_line in resp:
+            line = raw_line.decode("utf-8", errors="replace").strip()
+            if not line or not line.startswith("data:"):
+                continue
+            body = line[5:].strip()
+            if body == "[DONE]":
+                break
+            try:
+                evt = json.loads(body)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(evt.get("usage"), dict) and evt["usage"]:
+                usage = dict(evt["usage"])
+            choices = evt.get("choices") or []
+            if not choices:
+                continue
+            delta = choices[0].get("delta") or {}
+            piece = delta.get("content")
+            if isinstance(piece, str) and piece:
+                chunks.append(piece)
+            elif isinstance(piece, list):
+                for part in piece:
+                    if isinstance(part, dict) and part.get("text"):
+                        chunks.append(str(part["text"]))
+    return "".join(chunks).strip(), usage
 
 
 def _extract_responses_text(resp: Dict[str, Any]) -> str:
@@ -115,6 +158,7 @@ def call_advisor(
     system_prompt: str = "",
     max_tokens: int = 4096,
     timeout: int = 180,
+    stream: bool = False,
 ) -> tuple[str, Dict[str, Any]]:
     base = base_url.rstrip("/")
     messages = []
@@ -127,18 +171,25 @@ def call_advisor(
         "messages": messages,
         "max_completion_tokens": max_tokens,
     }
+    if stream:
+        chat_payload["stream"] = True
     try:
-        raw = _post_json(f"{base}/chat/completions", api_key, chat_payload, timeout=timeout)
-        choices = raw.get("choices") or []
-        if choices:
-            msg = choices[0].get("message") or {}
-            content = msg.get("content") or ""
-            if isinstance(content, list):
-                content = "".join(
-                    str(part.get("text", "")) for part in content if isinstance(part, dict)
-                )
-            if content.strip():
-                return content.strip(), dict(raw.get("usage") or {})
+        if stream:
+            txt, usage = _post_sse_chat(f"{base}/chat/completions", api_key, chat_payload, timeout=timeout)
+            if txt:
+                return txt, usage
+        else:
+            raw = _post_json(f"{base}/chat/completions", api_key, chat_payload, timeout=timeout)
+            choices = raw.get("choices") or []
+            if choices:
+                msg = choices[0].get("message") or {}
+                content = msg.get("content") or ""
+                if isinstance(content, list):
+                    content = "".join(
+                        str(part.get("text", "")) for part in content if isinstance(part, dict)
+                    )
+                if content.strip():
+                    return content.strip(), dict(raw.get("usage") or {})
     except urllib.error.HTTPError as e:
         err_body = e.read().decode("utf-8", errors="replace")
         # Fallback to /responses API if relay requires responses endpoint or rejects max_completion_tokens
@@ -169,6 +220,7 @@ def main() -> None:
     parser.add_argument("--system", default="You are a rigorous senior ML/SE systems architect and top-venue reviewer. Be direct, concise, mathematically honest, and actionable.")
     parser.add_argument("--max-tokens", type=int, default=4096)
     parser.add_argument("--timeout", type=int, default=240)
+    parser.add_argument("--stream", action="store_true", help="Use SSE streaming to avoid reverse-proxy 524 timeouts on long outputs")
     parser.add_argument("--out", default="", help="Optional path to save the Markdown reply")
     args = parser.parse_args()
 
@@ -211,6 +263,7 @@ def main() -> None:
         system_prompt=args.system,
         max_tokens=args.max_tokens,
         timeout=args.timeout,
+        stream=args.stream,
     )
     if args.out:
         out_path = Path(args.out)
