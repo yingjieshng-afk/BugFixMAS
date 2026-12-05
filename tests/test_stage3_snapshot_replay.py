@@ -281,6 +281,7 @@ def test_golden_replay_att1_prompt_byte_identical_and_info_flow_invariant(tmp_pa
     assert snap.att0_failed is True
     assert snap.repro_valid is True
     assert snap.repro_status_on_buggy == "failed"
+    assert "AssertionError" in snap.repro_out_on_buggy
     assert snap.regression_degenerate is False
     assert snap.n_regression_files == 1
     assert snap.att0_out_tokens == 100
@@ -516,3 +517,70 @@ def test_replay_snapshot_task_id_mismatch_raises(tmp_path: Path) -> None:
     )
     with pytest.raises(ValueError, match="task_id mismatch"):
         ev._run_task_in_worktree(wf, wf.nodes, spec, DummyClient())
+
+
+def test_import_guard_runtime_error_converts_to_compile_feedback_and_allows_retry(tmp_path: Path) -> None:
+    repos_dir, base_commit = _init_mini_repo(tmp_path, with_existing_test=True)
+    # Make minilib/__init__.py eagerly import calc (mirrors sqlfluff/__init__.py -> errors.py)
+    repo = repos_dir / "minilib"
+    (repo / "minilib" / "__init__.py").write_text("from minilib.calc import add_one\n", encoding="utf-8")
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-m", "eager import calc in __init__")
+    base_commit = _git(repo, "rev-parse", "HEAD")
+
+    spec = F2PTaskSpec(
+        task_id="minilib__import_guard_crash",
+        repo_name="minilib",
+        target_relpath="minilib/calc.py",
+        anchor_hint="def add_one",
+        bug_patch="",
+        test_patch=_hidden_test_patch(new_file=False),
+        pytest_args=["tests/test_calc.py", "-k", "test_hidden_add_one"],
+        problem_statement="add_one(3) should return 4.",
+        base_commit=base_commit,
+        python_executable=sys.executable,
+    )
+    f2p = F2PPatchEvaluator(repos_dir=repos_dir, tasks={spec.task_id: spec}, timeout_sec=30)
+    wf = _make_workflow(max_outer_retries=1)
+
+    # att0 breaks top-level import (NameError at class/module load time -> passes py_compile, fails import guard);
+    # att1 fixes it cleanly.
+    broken_import_edit = "<<<OLD\ndef add_one(x: int) -> int:\n===\nBROKEN_SENTINEL = UNDEFINED_BASE_NAME\ndef add_one(x: int) -> int:\n>>>NEW"
+    good_edit = "<<<OLD\n    return x + 2\n===\n    return x + 1\n>>>NEW"
+
+    class ImportCrashThenFixClient:
+        def __init__(self) -> None:
+            self.fix_prompts: list[str] = []
+
+        def chat(self, messages, model=None, max_tokens=None, **kwargs):
+            if kwargs.get("node_id") == "test_1":
+                # Invalid repro so execution proceeds directly into _run_worktree_check -> _run_pytest
+                return {"content": "```python\nassert True\n```", "input_tokens": 40, "output_tokens": 20}
+            self.fix_prompts.append(messages[0]["content"])
+            if len(self.fix_prompts) == 1:
+                return {"content": broken_import_edit, "input_tokens": 100, "output_tokens": 30}
+            return {"content": good_edit, "input_tokens": 110, "output_tokens": 30}
+
+    snaps: list[Att0Snapshot] = []
+    client = ImportCrashThenFixClient()
+    ev = MultiAgentDAGEvaluator(
+        f2p_evaluator=f2p,
+        llm_client=client,
+        enable_repro_test=True,
+        att0_snapshot_sink=snaps.append,
+    )
+    res = ev.evaluate(wf, [spec.task_id])
+    assert res[0].resolved is True
+    assert len(snaps) == 1
+    assert snaps[0].att0_stage == "compile"
+    assert snaps[0].att0_failed is True
+    assert "import_guard_failed:" in snaps[0].feedback_ctx
+    assert "UNDEFINED_BASE_NAME" in snaps[0].feedback_ctx
+    assert len(client.fix_prompts) == 2
+    assert "import_guard_failed:" in client.fix_prompts[1]
+
+    # Backward compatibility: snapshots serialized before repro_out_on_buggy default cleanly to ""
+    raw = snaps[0].to_dict()
+    raw.pop("repro_out_on_buggy", None)
+    restored = Att0Snapshot.from_dict(raw)
+    assert restored.repro_out_on_buggy == ""

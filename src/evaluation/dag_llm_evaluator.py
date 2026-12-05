@@ -1013,16 +1013,19 @@ class MultiAgentDAGEvaluator:
 
         run_pytest = self.f2p_evaluator._run_pytest
         try:
-            sig = inspect.signature(run_pytest)
-            params = sig.parameters
-            if "python_executable" in params and "repo_name" in params:
-                rc, out = run_pytest(wt_dir, effective_args, spec.repo_name, python_executable=py_exec)
-            elif "repo_name" in params:
-                rc, out = run_pytest(wt_dir, effective_args, spec.repo_name)
-            else:
+            try:
+                sig = inspect.signature(run_pytest)
+                params = sig.parameters
+                if "python_executable" in params and "repo_name" in params:
+                    rc, out = run_pytest(wt_dir, effective_args, spec.repo_name, python_executable=py_exec)
+                elif "repo_name" in params:
+                    rc, out = run_pytest(wt_dir, effective_args, spec.repo_name)
+                else:
+                    rc, out = run_pytest(wt_dir, effective_args)
+            except TypeError:
                 rc, out = run_pytest(wt_dir, effective_args)
-        except TypeError:
-            rc, out = run_pytest(wt_dir, effective_args)
+        except RuntimeError as exc:
+            return False, "compile", f"import_guard_failed: {str(exc)[-350:]}"
 
         if rc == 0 or (has_hidden_test and rc == 5):
             return True, "resolved", ""
@@ -1331,6 +1334,7 @@ class MultiAgentDAGEvaluator:
             repro_synthesized = False
             repro_valid = False
             repro_script = ""
+            repro_out_on_buggy = ""
             if use_repro:
                 self.repro_telemetry[tel_key] = {
                     "task_id": spec.task_id,
@@ -1420,6 +1424,7 @@ class MultiAgentDAGEvaluator:
                     repro_script=repro_script,
                     repro_valid=bool(repro_valid),
                     repro_status_on_buggy=repro_status,
+                    repro_out_on_buggy=repro_out_on_buggy,
                     regression_degenerate=bool(att0_reg_degenerate),
                     n_regression_files=int(att0_n_reg_files),
                     att0_tokens_by_model=tokens_by_model_dict,
@@ -1461,6 +1466,7 @@ class MultiAgentDAGEvaluator:
                 )
                 repro_valid = bool(snap.repro_valid)
                 repro_script = str(snap.repro_script or "")
+                repro_out_on_buggy = str(snap.repro_out_on_buggy or "")
                 if tel_key in self.repro_telemetry:
                     self.repro_telemetry[tel_key]["attempted"] = repro_synthesized
                     self.repro_telemetry[tel_key]["valid_repro"] = repro_valid
@@ -2011,6 +2017,7 @@ class MultiAgentDAGEvaluator:
                                 rc_bug, out_bug, status_bug = self._run_repro_script(
                                     wt_dir, spec, cand_script, timeout_sec=10.0
                                 )
+                                repro_out_on_buggy = (out_bug or "")[-400:]
                                 rtel = self.repro_telemetry[tel_key]
                                 rtel["attempted"] = True
                                 rtel["exit_on_buggy"] = rc_bug
@@ -2118,7 +2125,7 @@ class MultiAgentDAGEvaluator:
                                     [a for a in raw_pytest_args if str(a).endswith(".py")]
                                 )
                                 att0_reg_degenerate = False
-                            if not compile_ok:
+                            if not compile_ok or stage == "compile":
                                 att0_stage_tag = "compile"
                             elif repro_checked and not repro_ok:
                                 att0_stage_tag = "repro_fail"

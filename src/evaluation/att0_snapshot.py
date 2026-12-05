@@ -138,6 +138,7 @@ class Att0Snapshot:
     repro_script: str = ""
     repro_valid: bool = False
     repro_status_on_buggy: str = "not_run"
+    repro_out_on_buggy: str = ""
     regression_degenerate: bool = False
     n_regression_files: int = 0
 
