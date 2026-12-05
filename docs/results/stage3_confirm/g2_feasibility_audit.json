@@ -1,0 +1,1299 @@
+{
+  "generated_at": "2026-12-05T11:33:40.301642+00:00",
+  "dev": {
+    "dataset": "Dev_native55",
+    "n_all": 55,
+    "n_d1": 41,
+    "n_d2": 14,
+    "d2_audit": {
+      "n_all": 55,
+      "n_d2": 14,
+      "d2_tp": 11,
+      "d2_fp": 3,
+      "d2_fdp": 0.2143,
+      "false_deliveries_per_incoming_task": 0.0545,
+      "true_deliveries_per_incoming_task": 0.2,
+      "d1_fn": 16,
+      "d1_tn": 25
+    },
+    "slates": {
+      "Slate_A0_k3__first_retry": {
+        "slate": "Slate_A0_k3",
+        "affordable": true,
+        "fallback": "first_retry",
+        "n_all": 55,
+        "n_d1": 41,
+        "n_d2": 14,
+        "p0_correct": 27,
+        "p0_rate": 0.490909,
+        "oracle_correct": 29,
+        "oracle_rate": 0.527273,
+        "ceiling_delta_tasks": 2,
+        "ceiling_delta_all_pp": 3.64,
+        "ceiling_delta_d1_pp": 4.88,
+        "ceiling_ci95_all_pp": [
+          0.0,
+          9.09
+        ],
+        "q_max_discordance": 0.036364,
+        "n_d1_with_any_hidden_in_slate": 18,
+        "n_d1_with_any_vis_pass": 0,
+        "mean_full_slate_usd_per_task": 0.001279,
+        "recoverable_breakdown": {
+          "both_att0_and_retry_correct_but_p0_picked_wrong": 2
+        },
+        "recoverable_tasks": [
+          {
+            "task_id": "sqlfluff__sqlfluff-9259",
+            "repo": "sqlfluff",
+            "att0_ok": true,
+            "p0_src": "fallback_retry_#0",
+            "reason": "both_att0_and_retry_correct_but_p0_picked_wrong",
+            "n_retry_hid_ok": 2,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-ca1cc8de",
+            "repo": "sympy",
+            "att0_ok": true,
+            "p0_src": "fallback_retry_#0",
+            "reason": "both_att0_and_retry_correct_but_p0_picked_wrong",
+            "n_retry_hid_ok": 2,
+            "n_retry_vis_ok": 0
+          }
+        ]
+      },
+      "Slate_A0_k3__keep_att0": {
+        "slate": "Slate_A0_k3",
+        "affordable": true,
+        "fallback": "keep_att0",
+        "n_all": 55,
+        "n_d1": 41,
+        "n_d2": 14,
+        "p0_correct": 27,
+        "p0_rate": 0.490909,
+        "oracle_correct": 29,
+        "oracle_rate": 0.527273,
+        "ceiling_delta_tasks": 2,
+        "ceiling_delta_all_pp": 3.64,
+        "ceiling_delta_d1_pp": 4.88,
+        "ceiling_ci95_all_pp": [
+          0.0,
+          9.09
+        ],
+        "q_max_discordance": 0.036364,
+        "n_d1_with_any_hidden_in_slate": 18,
+        "n_d1_with_any_vis_pass": 0,
+        "mean_full_slate_usd_per_task": 0.001279,
+        "recoverable_breakdown": {
+          "frozen_check_fn_all_retries_failed_vis": 2
+        },
+        "recoverable_tasks": [
+          {
+            "task_id": "astropy__astropy-20538",
+            "repo": "astropy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 2,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-21612",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 3,
+            "n_retry_vis_ok": 0
+          }
+        ]
+      },
+      "Slate_A2_k3__first_retry": {
+        "slate": "Slate_A2_k3",
+        "affordable": true,
+        "fallback": "first_retry",
+        "n_all": 55,
+        "n_d1": 41,
+        "n_d2": 14,
+        "p0_correct": 30,
+        "p0_rate": 0.545455,
+        "oracle_correct": 30,
+        "oracle_rate": 0.545455,
+        "ceiling_delta_tasks": 0,
+        "ceiling_delta_all_pp": 0.0,
+        "ceiling_delta_d1_pp": 0.0,
+        "ceiling_ci95_all_pp": [
+          0.0,
+          0.0
+        ],
+        "q_max_discordance": 0.0,
+        "n_d1_with_any_hidden_in_slate": 19,
+        "n_d1_with_any_vis_pass": 3,
+        "mean_full_slate_usd_per_task": 0.001693,
+        "recoverable_breakdown": {},
+        "recoverable_tasks": []
+      },
+      "Slate_A2_k3__keep_att0": {
+        "slate": "Slate_A2_k3",
+        "affordable": true,
+        "fallback": "keep_att0",
+        "n_all": 55,
+        "n_d1": 41,
+        "n_d2": 14,
+        "p0_correct": 28,
+        "p0_rate": 0.509091,
+        "oracle_correct": 30,
+        "oracle_rate": 0.545455,
+        "ceiling_delta_tasks": 2,
+        "ceiling_delta_all_pp": 3.64,
+        "ceiling_delta_d1_pp": 4.88,
+        "ceiling_ci95_all_pp": [
+          0.0,
+          9.09
+        ],
+        "q_max_discordance": 0.036364,
+        "n_d1_with_any_hidden_in_slate": 19,
+        "n_d1_with_any_vis_pass": 3,
+        "mean_full_slate_usd_per_task": 0.001693,
+        "recoverable_breakdown": {
+          "frozen_check_fn_all_retries_failed_vis": 2
+        },
+        "recoverable_tasks": [
+          {
+            "task_id": "astropy__astropy-20538",
+            "repo": "astropy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-21612",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 2,
+            "n_retry_vis_ok": 0
+          }
+        ]
+      },
+      "Slate_A3v3_k3__first_retry": {
+        "slate": "Slate_A3v3_k3",
+        "affordable": true,
+        "fallback": "first_retry",
+        "n_all": 55,
+        "n_d1": 41,
+        "n_d2": 14,
+        "p0_correct": 30,
+        "p0_rate": 0.545455,
+        "oracle_correct": 32,
+        "oracle_rate": 0.581818,
+        "ceiling_delta_tasks": 2,
+        "ceiling_delta_all_pp": 3.64,
+        "ceiling_delta_d1_pp": 4.88,
+        "ceiling_ci95_all_pp": [
+          0.0,
+          9.09
+        ],
+        "q_max_discordance": 0.036364,
+        "n_d1_with_any_hidden_in_slate": 21,
+        "n_d1_with_any_vis_pass": 4,
+        "mean_full_slate_usd_per_task": 0.001436,
+        "recoverable_breakdown": {
+          "both_att0_and_retry_correct_but_p0_picked_wrong": 2
+        },
+        "recoverable_tasks": [
+          {
+            "task_id": "sqlfluff__sqlfluff-8624",
+            "repo": "sqlfluff",
+            "att0_ok": true,
+            "p0_src": "fallback_retry_#0",
+            "reason": "both_att0_and_retry_correct_but_p0_picked_wrong",
+            "n_retry_hid_ok": 2,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-ca1cc8de",
+            "repo": "sympy",
+            "att0_ok": true,
+            "p0_src": "fallback_retry_#0",
+            "reason": "both_att0_and_retry_correct_but_p0_picked_wrong",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          }
+        ]
+      },
+      "Slate_A3v3_k3__keep_att0": {
+        "slate": "Slate_A3v3_k3",
+        "affordable": true,
+        "fallback": "keep_att0",
+        "n_all": 55,
+        "n_d1": 41,
+        "n_d2": 14,
+        "p0_correct": 30,
+        "p0_rate": 0.545455,
+        "oracle_correct": 32,
+        "oracle_rate": 0.581818,
+        "ceiling_delta_tasks": 2,
+        "ceiling_delta_all_pp": 3.64,
+        "ceiling_delta_d1_pp": 4.88,
+        "ceiling_ci95_all_pp": [
+          0.0,
+          9.09
+        ],
+        "q_max_discordance": 0.036364,
+        "n_d1_with_any_hidden_in_slate": 21,
+        "n_d1_with_any_vis_pass": 4,
+        "mean_full_slate_usd_per_task": 0.001436,
+        "recoverable_breakdown": {
+          "frozen_check_fn_all_retries_failed_vis": 2
+        },
+        "recoverable_tasks": [
+          {
+            "task_id": "astropy__astropy-20538",
+            "repo": "astropy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 3,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-21612",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 3,
+            "n_retry_vis_ok": 0
+          }
+        ]
+      },
+      "Slate_A3v3_k1__first_retry": {
+        "slate": "Slate_A3v3_k1",
+        "affordable": true,
+        "fallback": "first_retry",
+        "n_all": 55,
+        "n_d1": 41,
+        "n_d2": 14,
+        "p0_correct": 30,
+        "p0_rate": 0.545455,
+        "oracle_correct": 32,
+        "oracle_rate": 0.581818,
+        "ceiling_delta_tasks": 2,
+        "ceiling_delta_all_pp": 3.64,
+        "ceiling_delta_d1_pp": 4.88,
+        "ceiling_ci95_all_pp": [
+          0.0,
+          9.09
+        ],
+        "q_max_discordance": 0.036364,
+        "n_d1_with_any_hidden_in_slate": 21,
+        "n_d1_with_any_vis_pass": 4,
+        "mean_full_slate_usd_per_task": 0.000987,
+        "recoverable_breakdown": {
+          "att0_only_correct_regressed_by_retry": 2
+        },
+        "recoverable_tasks": [
+          {
+            "task_id": "sqlfluff__sqlfluff-8624",
+            "repo": "sqlfluff",
+            "att0_ok": true,
+            "p0_src": "fallback_retry_#0",
+            "reason": "att0_only_correct_regressed_by_retry",
+            "n_retry_hid_ok": 0,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-ca1cc8de",
+            "repo": "sympy",
+            "att0_ok": true,
+            "p0_src": "fallback_retry_#0",
+            "reason": "att0_only_correct_regressed_by_retry",
+            "n_retry_hid_ok": 0,
+            "n_retry_vis_ok": 0
+          }
+        ]
+      },
+      "Slate_A3v3_k1__keep_att0": {
+        "slate": "Slate_A3v3_k1",
+        "affordable": true,
+        "fallback": "keep_att0",
+        "n_all": 55,
+        "n_d1": 41,
+        "n_d2": 14,
+        "p0_correct": 30,
+        "p0_rate": 0.545455,
+        "oracle_correct": 32,
+        "oracle_rate": 0.581818,
+        "ceiling_delta_tasks": 2,
+        "ceiling_delta_all_pp": 3.64,
+        "ceiling_delta_d1_pp": 4.88,
+        "ceiling_ci95_all_pp": [
+          0.0,
+          9.09
+        ],
+        "q_max_discordance": 0.036364,
+        "n_d1_with_any_hidden_in_slate": 21,
+        "n_d1_with_any_vis_pass": 4,
+        "mean_full_slate_usd_per_task": 0.000987,
+        "recoverable_breakdown": {
+          "frozen_check_fn_all_retries_failed_vis": 2
+        },
+        "recoverable_tasks": [
+          {
+            "task_id": "astropy__astropy-20538",
+            "repo": "astropy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-21612",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          }
+        ]
+      },
+      "Slate_Pooled9_Diag_NonAffordable__first_retry": {
+        "slate": "Slate_Pooled9_Diag_NonAffordable",
+        "affordable": false,
+        "fallback": "first_retry",
+        "n_all": 55,
+        "n_d1": 41,
+        "n_d2": 14,
+        "p0_correct": 30,
+        "p0_rate": 0.545455,
+        "oracle_correct": 32,
+        "oracle_rate": 0.581818,
+        "ceiling_delta_tasks": 2,
+        "ceiling_delta_all_pp": 3.64,
+        "ceiling_delta_d1_pp": 4.88,
+        "ceiling_ci95_all_pp": [
+          0.0,
+          9.09
+        ],
+        "q_max_discordance": 0.036364,
+        "n_d1_with_any_hidden_in_slate": 21,
+        "n_d1_with_any_vis_pass": 6,
+        "mean_full_slate_usd_per_task": 0.002878,
+        "recoverable_breakdown": {
+          "both_att0_and_retry_correct_but_p0_picked_wrong": 2
+        },
+        "recoverable_tasks": [
+          {
+            "task_id": "sqlfluff__sqlfluff-9259",
+            "repo": "sqlfluff",
+            "att0_ok": true,
+            "p0_src": "fallback_retry_#0",
+            "reason": "both_att0_and_retry_correct_but_p0_picked_wrong",
+            "n_retry_hid_ok": 7,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-ca1cc8de",
+            "repo": "sympy",
+            "att0_ok": true,
+            "p0_src": "fallback_retry_#0",
+            "reason": "both_att0_and_retry_correct_but_p0_picked_wrong",
+            "n_retry_hid_ok": 4,
+            "n_retry_vis_ok": 0
+          }
+        ]
+      },
+      "Slate_Pooled9_Diag_NonAffordable__keep_att0": {
+        "slate": "Slate_Pooled9_Diag_NonAffordable",
+        "affordable": false,
+        "fallback": "keep_att0",
+        "n_all": 55,
+        "n_d1": 41,
+        "n_d2": 14,
+        "p0_correct": 30,
+        "p0_rate": 0.545455,
+        "oracle_correct": 32,
+        "oracle_rate": 0.581818,
+        "ceiling_delta_tasks": 2,
+        "ceiling_delta_all_pp": 3.64,
+        "ceiling_delta_d1_pp": 4.88,
+        "ceiling_ci95_all_pp": [
+          0.0,
+          9.09
+        ],
+        "q_max_discordance": 0.036364,
+        "n_d1_with_any_hidden_in_slate": 21,
+        "n_d1_with_any_vis_pass": 6,
+        "mean_full_slate_usd_per_task": 0.002878,
+        "recoverable_breakdown": {
+          "frozen_check_fn_all_retries_failed_vis": 2
+        },
+        "recoverable_tasks": [
+          {
+            "task_id": "astropy__astropy-20538",
+            "repo": "astropy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 6,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-21612",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 8,
+            "n_retry_vis_ok": 0
+          }
+        ]
+      }
+    }
+  },
+  "confirm": {
+    "dataset": "Confirm_196_seen_diagnostic",
+    "n_all": 196,
+    "n_d1": 146,
+    "n_d2": 50,
+    "d2_audit": {
+      "n_all": 196,
+      "n_d2": 50,
+      "d2_tp": 21,
+      "d2_fp": 29,
+      "d2_fdp": 0.58,
+      "false_deliveries_per_incoming_task": 0.148,
+      "true_deliveries_per_incoming_task": 0.1071,
+      "d1_fn": 13,
+      "d1_tn": 133
+    },
+    "slates": {
+      "Slate_A0_k3__first_retry": {
+        "slate": "Slate_A0_k3",
+        "affordable": true,
+        "fallback": "first_retry",
+        "n_all": 196,
+        "n_d1": 146,
+        "n_d2": 50,
+        "p0_correct": 36,
+        "p0_rate": 0.183673,
+        "oracle_correct": 41,
+        "oracle_rate": 0.209184,
+        "ceiling_delta_tasks": 5,
+        "ceiling_delta_all_pp": 2.55,
+        "ceiling_delta_d1_pp": 3.42,
+        "ceiling_ci95_all_pp": [
+          0.51,
+          4.59
+        ],
+        "q_max_discordance": 0.02551,
+        "n_d1_with_any_hidden_in_slate": 20,
+        "n_d1_with_any_vis_pass": 21,
+        "mean_full_slate_usd_per_task": 0.001497,
+        "recoverable_breakdown": {
+          "both_att0_and_retry_correct_but_p0_picked_wrong": 2,
+          "frozen_check_fn_all_retries_failed_vis": 3
+        },
+        "recoverable_tasks": [
+          {
+            "task_id": "sympy__sympy-30473",
+            "repo": "sympy",
+            "att0_ok": true,
+            "p0_src": "fallback_retry_#0",
+            "reason": "both_att0_and_retry_correct_but_p0_picked_wrong",
+            "n_retry_hid_ok": 2,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-31063",
+            "repo": "sympy",
+            "att0_ok": true,
+            "p0_src": "fallback_retry_#0",
+            "reason": "both_att0_and_retry_correct_but_p0_picked_wrong",
+            "n_retry_hid_ok": 2,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-c7de10299",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_retry_#0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-caa1004e2",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_retry_#0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-cbfddca3c",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_retry_#0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 2,
+            "n_retry_vis_ok": 0
+          }
+        ]
+      },
+      "Slate_A0_k3__keep_att0": {
+        "slate": "Slate_A0_k3",
+        "affordable": true,
+        "fallback": "keep_att0",
+        "n_all": 196,
+        "n_d1": 146,
+        "n_d2": 50,
+        "p0_correct": 38,
+        "p0_rate": 0.193878,
+        "oracle_correct": 41,
+        "oracle_rate": 0.209184,
+        "ceiling_delta_tasks": 3,
+        "ceiling_delta_all_pp": 1.53,
+        "ceiling_delta_d1_pp": 2.05,
+        "ceiling_ci95_all_pp": [
+          0.0,
+          3.57
+        ],
+        "q_max_discordance": 0.015306,
+        "n_d1_with_any_hidden_in_slate": 20,
+        "n_d1_with_any_vis_pass": 21,
+        "mean_full_slate_usd_per_task": 0.001497,
+        "recoverable_breakdown": {
+          "frozen_check_fn_all_retries_failed_vis": 3
+        },
+        "recoverable_tasks": [
+          {
+            "task_id": "sympy__sympy-c7de10299",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-caa1004e2",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-cbfddca3c",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 2,
+            "n_retry_vis_ok": 0
+          }
+        ]
+      },
+      "Slate_A2_k3__first_retry": {
+        "slate": "Slate_A2_k3",
+        "affordable": true,
+        "fallback": "first_retry",
+        "n_all": 196,
+        "n_d1": 146,
+        "n_d2": 50,
+        "p0_correct": 40,
+        "p0_rate": 0.204082,
+        "oracle_correct": 43,
+        "oracle_rate": 0.219388,
+        "ceiling_delta_tasks": 3,
+        "ceiling_delta_all_pp": 1.53,
+        "ceiling_delta_d1_pp": 2.05,
+        "ceiling_ci95_all_pp": [
+          0.0,
+          3.57
+        ],
+        "q_max_discordance": 0.015306,
+        "n_d1_with_any_hidden_in_slate": 22,
+        "n_d1_with_any_vis_pass": 27,
+        "mean_full_slate_usd_per_task": 0.001927,
+        "recoverable_breakdown": {
+          "both_att0_and_retry_correct_but_p0_picked_wrong": 3
+        },
+        "recoverable_tasks": [
+          {
+            "task_id": "astropy__astropy-c987d44ff",
+            "repo": "astropy",
+            "att0_ok": true,
+            "p0_src": "fallback_retry_#0",
+            "reason": "both_att0_and_retry_correct_but_p0_picked_wrong",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sqlfluff__sqlfluff-8464",
+            "repo": "sqlfluff",
+            "att0_ok": true,
+            "p0_src": "fallback_retry_#0",
+            "reason": "both_att0_and_retry_correct_but_p0_picked_wrong",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-31063",
+            "repo": "sympy",
+            "att0_ok": true,
+            "p0_src": "fallback_retry_#0",
+            "reason": "both_att0_and_retry_correct_but_p0_picked_wrong",
+            "n_retry_hid_ok": 2,
+            "n_retry_vis_ok": 0
+          }
+        ]
+      },
+      "Slate_A2_k3__keep_att0": {
+        "slate": "Slate_A2_k3",
+        "affordable": true,
+        "fallback": "keep_att0",
+        "n_all": 196,
+        "n_d1": 146,
+        "n_d2": 50,
+        "p0_correct": 39,
+        "p0_rate": 0.19898,
+        "oracle_correct": 43,
+        "oracle_rate": 0.219388,
+        "ceiling_delta_tasks": 4,
+        "ceiling_delta_all_pp": 2.04,
+        "ceiling_delta_d1_pp": 2.74,
+        "ceiling_ci95_all_pp": [
+          0.51,
+          4.08
+        ],
+        "q_max_discordance": 0.020408,
+        "n_d1_with_any_hidden_in_slate": 22,
+        "n_d1_with_any_vis_pass": 27,
+        "mean_full_slate_usd_per_task": 0.001927,
+        "recoverable_breakdown": {
+          "frozen_check_fn_all_retries_failed_vis": 4
+        },
+        "recoverable_tasks": [
+          {
+            "task_id": "sympy__sympy-c167a6a97",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-caa1004e2",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-cb07fce58",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-cbfddca3c",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 3,
+            "n_retry_vis_ok": 0
+          }
+        ]
+      },
+      "Slate_A3v3_k3__first_retry": {
+        "slate": "Slate_A3v3_k3",
+        "affordable": true,
+        "fallback": "first_retry",
+        "n_all": 196,
+        "n_d1": 146,
+        "n_d2": 50,
+        "p0_correct": 39,
+        "p0_rate": 0.19898,
+        "oracle_correct": 42,
+        "oracle_rate": 0.214286,
+        "ceiling_delta_tasks": 3,
+        "ceiling_delta_all_pp": 1.53,
+        "ceiling_delta_d1_pp": 2.05,
+        "ceiling_ci95_all_pp": [
+          0.0,
+          3.57
+        ],
+        "q_max_discordance": 0.015306,
+        "n_d1_with_any_hidden_in_slate": 21,
+        "n_d1_with_any_vis_pass": 29,
+        "mean_full_slate_usd_per_task": 0.001722,
+        "recoverable_breakdown": {
+          "both_att0_and_retry_correct_but_p0_picked_wrong": 2,
+          "visible_false_pass_beat_hidden_correct_retry": 1
+        },
+        "recoverable_tasks": [
+          {
+            "task_id": "astropy__astropy-c987d44ff",
+            "repo": "astropy",
+            "att0_ok": true,
+            "p0_src": "fallback_retry_#0",
+            "reason": "both_att0_and_retry_correct_but_p0_picked_wrong",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-31063",
+            "repo": "sympy",
+            "att0_ok": true,
+            "p0_src": "fallback_retry_#0",
+            "reason": "both_att0_and_retry_correct_but_p0_picked_wrong",
+            "n_retry_hid_ok": 2,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-c228ef305",
+            "repo": "sympy",
+            "att0_ok": true,
+            "p0_src": "vis_pass_#1",
+            "reason": "visible_false_pass_beat_hidden_correct_retry",
+            "n_retry_hid_ok": 2,
+            "n_retry_vis_ok": 1
+          }
+        ]
+      },
+      "Slate_A3v3_k3__keep_att0": {
+        "slate": "Slate_A3v3_k3",
+        "affordable": true,
+        "fallback": "keep_att0",
+        "n_all": 196,
+        "n_d1": 146,
+        "n_d2": 50,
+        "p0_correct": 39,
+        "p0_rate": 0.19898,
+        "oracle_correct": 42,
+        "oracle_rate": 0.214286,
+        "ceiling_delta_tasks": 3,
+        "ceiling_delta_all_pp": 1.53,
+        "ceiling_delta_d1_pp": 2.05,
+        "ceiling_ci95_all_pp": [
+          0.0,
+          3.06
+        ],
+        "q_max_discordance": 0.015306,
+        "n_d1_with_any_hidden_in_slate": 21,
+        "n_d1_with_any_vis_pass": 29,
+        "mean_full_slate_usd_per_task": 0.001722,
+        "recoverable_breakdown": {
+          "visible_false_pass_beat_hidden_correct_retry": 1,
+          "frozen_check_fn_all_retries_failed_vis": 2
+        },
+        "recoverable_tasks": [
+          {
+            "task_id": "sympy__sympy-c228ef305",
+            "repo": "sympy",
+            "att0_ok": true,
+            "p0_src": "vis_pass_#1",
+            "reason": "visible_false_pass_beat_hidden_correct_retry",
+            "n_retry_hid_ok": 2,
+            "n_retry_vis_ok": 1
+          },
+          {
+            "task_id": "sympy__sympy-caa1004e2",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-cbfddca3c",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          }
+        ]
+      },
+      "Slate_A3v3_k1__first_retry": {
+        "slate": "Slate_A3v3_k1",
+        "affordable": true,
+        "fallback": "first_retry",
+        "n_all": 196,
+        "n_d1": 146,
+        "n_d2": 50,
+        "p0_correct": 39,
+        "p0_rate": 0.19898,
+        "oracle_correct": 41,
+        "oracle_rate": 0.209184,
+        "ceiling_delta_tasks": 2,
+        "ceiling_delta_all_pp": 1.02,
+        "ceiling_delta_d1_pp": 1.37,
+        "ceiling_ci95_all_pp": [
+          0.0,
+          2.55
+        ],
+        "q_max_discordance": 0.010204,
+        "n_d1_with_any_hidden_in_slate": 20,
+        "n_d1_with_any_vis_pass": 16,
+        "mean_full_slate_usd_per_task": 0.001133,
+        "recoverable_breakdown": {
+          "att0_only_correct_regressed_by_retry": 2
+        },
+        "recoverable_tasks": [
+          {
+            "task_id": "astropy__astropy-c987d44ff",
+            "repo": "astropy",
+            "att0_ok": true,
+            "p0_src": "fallback_retry_#0",
+            "reason": "att0_only_correct_regressed_by_retry",
+            "n_retry_hid_ok": 0,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-31063",
+            "repo": "sympy",
+            "att0_ok": true,
+            "p0_src": "fallback_retry_#0",
+            "reason": "att0_only_correct_regressed_by_retry",
+            "n_retry_hid_ok": 0,
+            "n_retry_vis_ok": 0
+          }
+        ]
+      },
+      "Slate_A3v3_k1__keep_att0": {
+        "slate": "Slate_A3v3_k1",
+        "affordable": true,
+        "fallback": "keep_att0",
+        "n_all": 196,
+        "n_d1": 146,
+        "n_d2": 50,
+        "p0_correct": 39,
+        "p0_rate": 0.19898,
+        "oracle_correct": 41,
+        "oracle_rate": 0.209184,
+        "ceiling_delta_tasks": 2,
+        "ceiling_delta_all_pp": 1.02,
+        "ceiling_delta_d1_pp": 1.37,
+        "ceiling_ci95_all_pp": [
+          0.0,
+          2.55
+        ],
+        "q_max_discordance": 0.010204,
+        "n_d1_with_any_hidden_in_slate": 20,
+        "n_d1_with_any_vis_pass": 16,
+        "mean_full_slate_usd_per_task": 0.001133,
+        "recoverable_breakdown": {
+          "frozen_check_fn_all_retries_failed_vis": 2
+        },
+        "recoverable_tasks": [
+          {
+            "task_id": "sympy__sympy-caa1004e2",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-cbfddca3c",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          }
+        ]
+      },
+      "Slate_Pooled9_Diag_NonAffordable__first_retry": {
+        "slate": "Slate_Pooled9_Diag_NonAffordable",
+        "affordable": false,
+        "fallback": "first_retry",
+        "n_all": 196,
+        "n_d1": 146,
+        "n_d2": 50,
+        "p0_correct": 38,
+        "p0_rate": 0.193878,
+        "oracle_correct": 46,
+        "oracle_rate": 0.234694,
+        "ceiling_delta_tasks": 8,
+        "ceiling_delta_all_pp": 4.08,
+        "ceiling_delta_d1_pp": 5.48,
+        "ceiling_ci95_all_pp": [
+          1.53,
+          7.14
+        ],
+        "q_max_discordance": 0.040816,
+        "n_d1_with_any_hidden_in_slate": 25,
+        "n_d1_with_any_vis_pass": 38,
+        "mean_full_slate_usd_per_task": 0.00349,
+        "recoverable_breakdown": {
+          "both_att0_and_retry_correct_but_p0_picked_wrong": 1,
+          "frozen_check_fn_all_retries_failed_vis": 5,
+          "visible_false_pass_beat_hidden_correct_retry": 1,
+          "tiebreak_lost_to_visible_false_pass": 1
+        },
+        "recoverable_tasks": [
+          {
+            "task_id": "sympy__sympy-31063",
+            "repo": "sympy",
+            "att0_ok": true,
+            "p0_src": "fallback_retry_#0",
+            "reason": "both_att0_and_retry_correct_but_p0_picked_wrong",
+            "n_retry_hid_ok": 6,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-c167a6a97",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_retry_#0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-c228ef305",
+            "repo": "sympy",
+            "att0_ok": true,
+            "p0_src": "vis_pass_#1",
+            "reason": "visible_false_pass_beat_hidden_correct_retry",
+            "n_retry_hid_ok": 8,
+            "n_retry_vis_ok": 1
+          },
+          {
+            "task_id": "sympy__sympy-c7de10299",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_retry_#0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-caa1004e2",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_retry_#0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 3,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-cb07fce58",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_retry_#0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-cbfddca3c",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_retry_#0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 6,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-cc025c219",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "vis_pass_#0",
+            "reason": "tiebreak_lost_to_visible_false_pass",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 2
+          }
+        ]
+      },
+      "Slate_Pooled9_Diag_NonAffordable__keep_att0": {
+        "slate": "Slate_Pooled9_Diag_NonAffordable",
+        "affordable": false,
+        "fallback": "keep_att0",
+        "n_all": 196,
+        "n_d1": 146,
+        "n_d2": 50,
+        "p0_correct": 39,
+        "p0_rate": 0.19898,
+        "oracle_correct": 46,
+        "oracle_rate": 0.234694,
+        "ceiling_delta_tasks": 7,
+        "ceiling_delta_all_pp": 3.57,
+        "ceiling_delta_d1_pp": 4.79,
+        "ceiling_ci95_all_pp": [
+          1.02,
+          6.12
+        ],
+        "q_max_discordance": 0.035714,
+        "n_d1_with_any_hidden_in_slate": 25,
+        "n_d1_with_any_vis_pass": 38,
+        "mean_full_slate_usd_per_task": 0.00349,
+        "recoverable_breakdown": {
+          "frozen_check_fn_all_retries_failed_vis": 5,
+          "visible_false_pass_beat_hidden_correct_retry": 1,
+          "tiebreak_lost_to_visible_false_pass": 1
+        },
+        "recoverable_tasks": [
+          {
+            "task_id": "sympy__sympy-c167a6a97",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-c228ef305",
+            "repo": "sympy",
+            "att0_ok": true,
+            "p0_src": "vis_pass_#1",
+            "reason": "visible_false_pass_beat_hidden_correct_retry",
+            "n_retry_hid_ok": 8,
+            "n_retry_vis_ok": 1
+          },
+          {
+            "task_id": "sympy__sympy-c7de10299",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-caa1004e2",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 3,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-cb07fce58",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-cbfddca3c",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "fallback_att0",
+            "reason": "frozen_check_fn_all_retries_failed_vis",
+            "n_retry_hid_ok": 6,
+            "n_retry_vis_ok": 0
+          },
+          {
+            "task_id": "sympy__sympy-cc025c219",
+            "repo": "sympy",
+            "att0_ok": false,
+            "p0_src": "vis_pass_#0",
+            "reason": "tiebreak_lost_to_visible_false_pass",
+            "n_retry_hid_ok": 1,
+            "n_retry_vis_ok": 2
+          }
+        ]
+      }
+    }
+  },
+  "power_confirm_A3v3_k3_first_retry": [
+    {
+      "scenario": "Optimistic (80% ceiling capture, 0.2pp regression)",
+      "p10_gain_pp": 1.22,
+      "p01_loss_pp": 0.2,
+      "net_delta_pp": 1.02,
+      "q_discordance": 0.0142,
+      "n_80pct_gt_0pp": 834,
+      "usd_gt_0pp": 1.94,
+      "n_80pct_gt_1pp": 1517211,
+      "usd_gt_1pp": 3522.96
+    },
+    {
+      "scenario": "Strong realistic (60% ceiling capture, 0.3pp regression)",
+      "p10_gain_pp": 0.92,
+      "p01_loss_pp": 0.3,
+      "net_delta_pp": 0.62,
+      "q_discordance": 0.0122,
+      "n_80pct_gt_0pp": 1966,
+      "usd_gt_0pp": 4.57,
+      "n_80pct_gt_1pp": null,
+      "usd_gt_1pp": null
+    },
+    {
+      "scenario": "Moderate realistic (50% ceiling capture, 0.5pp regression)",
+      "p10_gain_pp": 0.77,
+      "p01_loss_pp": 0.5,
+      "net_delta_pp": 0.27,
+      "q_discordance": 0.0127,
+      "n_80pct_gt_0pp": 11131,
+      "usd_gt_0pp": 25.85,
+      "n_80pct_gt_1pp": null,
+      "usd_gt_1pp": null
+    },
+    {
+      "scenario": "Conservative (40% ceiling capture, 0.5pp regression)",
+      "p10_gain_pp": 0.61,
+      "p01_loss_pp": 0.5,
+      "net_delta_pp": 0.11,
+      "q_discordance": 0.0111,
+      "n_80pct_gt_0pp": 54801,
+      "usd_gt_0pp": 127.25,
+      "n_80pct_gt_1pp": null,
+      "usd_gt_1pp": null
+    },
+    {
+      "scenario": "Perfect Oracle Upper Bound (100% capture, 0pp regression)",
+      "p10_gain_pp": 1.53,
+      "p01_loss_pp": 0.0,
+      "net_delta_pp": 1.53,
+      "q_discordance": 0.0153,
+      "n_80pct_gt_0pp": 398,
+      "usd_gt_0pp": 0.92,
+      "n_80pct_gt_1pp": 3316,
+      "usd_gt_1pp": 7.7
+    }
+  ],
+  "power_confirm_A3v3_k3_keep_att0": [
+    {
+      "scenario": "Optimistic (80% ceiling capture, 0.2pp regression)",
+      "p10_gain_pp": 1.22,
+      "p01_loss_pp": 0.2,
+      "net_delta_pp": 1.02,
+      "q_discordance": 0.0142,
+      "n_80pct_gt_0pp": 834,
+      "usd_gt_0pp": 1.94,
+      "n_80pct_gt_1pp": 1517211,
+      "usd_gt_1pp": 3522.96
+    },
+    {
+      "scenario": "Strong realistic (60% ceiling capture, 0.3pp regression)",
+      "p10_gain_pp": 0.92,
+      "p01_loss_pp": 0.3,
+      "net_delta_pp": 0.62,
+      "q_discordance": 0.0122,
+      "n_80pct_gt_0pp": 1966,
+      "usd_gt_0pp": 4.57,
+      "n_80pct_gt_1pp": null,
+      "usd_gt_1pp": null
+    },
+    {
+      "scenario": "Moderate realistic (50% ceiling capture, 0.5pp regression)",
+      "p10_gain_pp": 0.77,
+      "p01_loss_pp": 0.5,
+      "net_delta_pp": 0.27,
+      "q_discordance": 0.0127,
+      "n_80pct_gt_0pp": 11131,
+      "usd_gt_0pp": 25.85,
+      "n_80pct_gt_1pp": null,
+      "usd_gt_1pp": null
+    },
+    {
+      "scenario": "Conservative (40% ceiling capture, 0.5pp regression)",
+      "p10_gain_pp": 0.61,
+      "p01_loss_pp": 0.5,
+      "net_delta_pp": 0.11,
+      "q_discordance": 0.0111,
+      "n_80pct_gt_0pp": 54801,
+      "usd_gt_0pp": 127.25,
+      "n_80pct_gt_1pp": null,
+      "usd_gt_1pp": null
+    },
+    {
+      "scenario": "Perfect Oracle Upper Bound (100% capture, 0pp regression)",
+      "p10_gain_pp": 1.53,
+      "p01_loss_pp": 0.0,
+      "net_delta_pp": 1.53,
+      "q_discordance": 0.0153,
+      "n_80pct_gt_0pp": 398,
+      "usd_gt_0pp": 0.92,
+      "n_80pct_gt_1pp": 3316,
+      "usd_gt_1pp": 7.7
+    }
+  ],
+  "power_dev_A3v3_k3_first_retry": [
+    {
+      "scenario": "Optimistic (80% ceiling capture, 0.2pp regression)",
+      "p10_gain_pp": 2.91,
+      "p01_loss_pp": 0.2,
+      "net_delta_pp": 2.71,
+      "q_discordance": 0.0311,
+      "n_80pct_gt_0pp": 256,
+      "usd_gt_0pp": 0.52,
+      "n_80pct_gt_1pp": 641,
+      "usd_gt_1pp": 1.31
+    },
+    {
+      "scenario": "Strong realistic (60% ceiling capture, 0.3pp regression)",
+      "p10_gain_pp": 2.18,
+      "p01_loss_pp": 0.3,
+      "net_delta_pp": 1.88,
+      "q_discordance": 0.0248,
+      "n_80pct_gt_0pp": 427,
+      "usd_gt_0pp": 0.87,
+      "n_80pct_gt_1pp": 1938,
+      "usd_gt_1pp": 3.95
+    },
+    {
+      "scenario": "Moderate realistic (50% ceiling capture, 0.5pp regression)",
+      "p10_gain_pp": 1.82,
+      "p01_loss_pp": 0.5,
+      "net_delta_pp": 1.32,
+      "q_discordance": 0.0232,
+      "n_80pct_gt_0pp": 818,
+      "usd_gt_0pp": 1.67,
+      "n_80pct_gt_1pp": 13903,
+      "usd_gt_1pp": 28.31
+    },
+    {
+      "scenario": "Conservative (40% ceiling capture, 0.5pp regression)",
+      "p10_gain_pp": 1.46,
+      "p01_loss_pp": 0.5,
+      "net_delta_pp": 0.96,
+      "q_discordance": 0.0196,
+      "n_80pct_gt_0pp": 1318,
+      "usd_gt_0pp": 2.68,
+      "n_80pct_gt_1pp": null,
+      "usd_gt_1pp": null
+    },
+    {
+      "scenario": "Perfect Oracle Upper Bound (100% capture, 0pp regression)",
+      "p10_gain_pp": 3.64,
+      "p01_loss_pp": 0.0,
+      "net_delta_pp": 3.64,
+      "q_discordance": 0.0364,
+      "n_80pct_gt_0pp": 164,
+      "usd_gt_0pp": 0.33,
+      "n_80pct_gt_1pp": 312,
+      "usd_gt_1pp": 0.64
+    }
+  ]
+}

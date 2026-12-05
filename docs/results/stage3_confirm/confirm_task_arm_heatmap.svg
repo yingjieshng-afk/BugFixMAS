@@ -1,0 +1,1821 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="3663" viewBox="0 0 560 3663">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Inter,DejaVu Sans,Arial,sans-serif;fill:#1f2937;}.t{font-size:15px;font-weight:700;}.lbl{font-size:10px;}.hdr{font-size:9px;font-weight:600;}.val{font-size:9px;font-weight:600;}</style>
+<text x="16" y="26" class="t">Step 2 Shared-Snapshot Task x Intervention Complementary Heatmap</text>
+<text x="16" y="44" class="lbl" fill="#6b7280">Sorted by repo &amp; att0_stage | Cell = mean hidden resolve rate across k samples | G1=STOP (Oracle Upper < +5pp)</text>
+<text x="242.0" y="83" text-anchor="middle" class="hdr">A_STOP</text>
+<text x="306.0" y="83" text-anchor="middle" class="hdr">A0_c_stack</text>
+<text x="370.0" y="83" text-anchor="middle" class="hdr">A2_c_lexical</text>
+<text x="434.0" y="83" text-anchor="middle" class="hdr">A3v3_scope_c</text>
+<text x="498.0" y="83" text-anchor="middle" class="hdr">V0_accept</text>
+<text x="202" y="108" text-anchor="end" class="lbl">astropy-c83ac6576 [intern]</text>
+<rect x="212" y="96" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="96" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="96" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="96" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="96" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="498.0" y="107" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<text x="202" y="126" text-anchor="end" class="lbl">astropy-cb3753236 [intern]</text>
+<rect x="212" y="114" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="114" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="114" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="114" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="114" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="125" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="144" text-anchor="end" class="lbl">astropy-c106b194c [repro_]</text>
+<rect x="212" y="132" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="143" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="132" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="143" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="132" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="143" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="132" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="143" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="132" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="162" text-anchor="end" class="lbl">astropy-c278a6870 [repro_]</text>
+<rect x="212" y="150" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="161" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="150" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="161" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="150" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="161" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="150" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="161" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="150" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="180" text-anchor="end" class="lbl">astropy-c28ab34da [repro_]</text>
+<rect x="212" y="168" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="179" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="168" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="179" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="168" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="179" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="168" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="179" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="168" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="198" text-anchor="end" class="lbl">astropy-c987d44ff [repro_]</text>
+<rect x="212" y="186" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="242.0" y="197" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="276" y="186" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="306.0" y="197" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="340" y="186" width="60" height="15" rx="2" fill="#fef3c7" stroke="#d1d5db"/>
+<text x="370.0" y="197" text-anchor="middle" class="val" style="fill:#92400e">0.33</text>
+<rect x="404" y="186" width="60" height="15" rx="2" fill="#fef3c7" stroke="#d1d5db"/>
+<text x="434.0" y="197" text-anchor="middle" class="val" style="fill:#92400e">0.33</text>
+<rect x="468" y="186" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="216" text-anchor="end" class="lbl">astropy-cd26c6412 [repro_]</text>
+<rect x="212" y="204" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="215" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="204" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="215" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="204" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="215" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="204" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="215" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="204" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="234" text-anchor="end" class="lbl">astropy-ce6180fef [repro_]</text>
+<rect x="212" y="222" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="233" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="222" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="233" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="222" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="233" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="222" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="233" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="222" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="252" text-anchor="end" class="lbl">requests-c60389df6 [empty_]</text>
+<rect x="212" y="240" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="251" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="240" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="251" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="240" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="251" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="240" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="251" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="240" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="270" text-anchor="end" class="lbl">sqlfluff-9005 [compil]</text>
+<rect x="212" y="258" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="269" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="258" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="269" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="258" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="269" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="258" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="269" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="258" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="288" text-anchor="end" class="lbl">sqlfluff-6430 [empty_]</text>
+<rect x="212" y="276" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="287" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="276" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="287" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="276" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="287" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="276" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="287" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="276" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="306" text-anchor="end" class="lbl">sqlfluff-8841 [empty_]</text>
+<rect x="212" y="294" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="305" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="294" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="305" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="294" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="305" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="294" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="305" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="294" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="324" text-anchor="end" class="lbl">sqlfluff-8295 [intern]</text>
+<rect x="212" y="312" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="312" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="312" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="312" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="312" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="323" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="342" text-anchor="end" class="lbl">sqlfluff-8411 [intern]</text>
+<rect x="212" y="330" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="330" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="330" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="330" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="330" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="341" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="360" text-anchor="end" class="lbl">sqlfluff-8460 [intern]</text>
+<rect x="212" y="348" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="348" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="348" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="348" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="348" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="498.0" y="359" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<text x="202" y="378" text-anchor="end" class="lbl">sqlfluff-8477 [intern]</text>
+<rect x="212" y="366" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="366" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="366" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="366" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="366" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="377" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="396" text-anchor="end" class="lbl">sqlfluff-8562 [intern]</text>
+<rect x="212" y="384" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="384" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="384" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="384" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="384" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="395" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="414" text-anchor="end" class="lbl">sqlfluff-8753 [intern]</text>
+<rect x="212" y="402" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="402" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="402" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="402" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="402" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="413" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="432" text-anchor="end" class="lbl">sqlfluff-8697 [patch_]</text>
+<rect x="212" y="420" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="431" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="420" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="431" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="420" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="431" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="420" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="431" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="420" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="450" text-anchor="end" class="lbl">sqlfluff-8615 [regres]</text>
+<rect x="212" y="438" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="449" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="438" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="449" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="438" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="449" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="438" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="449" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="438" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="468" text-anchor="end" class="lbl">sqlfluff-8380 [repro_]</text>
+<rect x="212" y="456" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="242.0" y="467" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="276" y="456" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="306.0" y="467" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="340" y="456" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="370.0" y="467" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="404" y="456" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="434.0" y="467" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="468" y="456" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="486" text-anchor="end" class="lbl">sqlfluff-8464 [repro_]</text>
+<rect x="212" y="474" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="242.0" y="485" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="276" y="474" width="60" height="15" rx="2" fill="#bbf7d0" stroke="#d1d5db"/>
+<text x="306.0" y="485" text-anchor="middle" class="val" style="fill:#166534">0.67</text>
+<rect x="340" y="474" width="60" height="15" rx="2" fill="#fef3c7" stroke="#d1d5db"/>
+<text x="370.0" y="485" text-anchor="middle" class="val" style="fill:#92400e">0.33</text>
+<rect x="404" y="474" width="60" height="15" rx="2" fill="#bbf7d0" stroke="#d1d5db"/>
+<text x="434.0" y="485" text-anchor="middle" class="val" style="fill:#166534">0.67</text>
+<rect x="468" y="474" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="504" text-anchor="end" class="lbl">sqlfluff-8529 [repro_]</text>
+<rect x="212" y="492" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="503" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="492" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="503" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="492" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="503" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="492" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="503" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="492" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="522" text-anchor="end" class="lbl">sqlfluff-8620 [repro_]</text>
+<rect x="212" y="510" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="521" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="510" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="521" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="510" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="521" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="510" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="521" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="510" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="540" text-anchor="end" class="lbl">sqlfluff-8631 [repro_]</text>
+<rect x="212" y="528" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="242.0" y="539" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="276" y="528" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="306.0" y="539" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="340" y="528" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="370.0" y="539" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="404" y="528" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="434.0" y="539" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="468" y="528" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="558" text-anchor="end" class="lbl">sqlfluff-8682 [repro_]</text>
+<rect x="212" y="546" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="557" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="546" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="557" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="546" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="557" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="546" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="557" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="546" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="576" text-anchor="end" class="lbl">sqlfluff-8789 [repro_]</text>
+<rect x="212" y="564" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="575" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="564" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="575" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="564" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="575" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="564" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="575" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="564" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="594" text-anchor="end" class="lbl">sqlfluff-8796 [repro_]</text>
+<rect x="212" y="582" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="593" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="582" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="593" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="582" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="593" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="582" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="593" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="582" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="612" text-anchor="end" class="lbl">sqlfluff-8849 [repro_]</text>
+<rect x="212" y="600" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="611" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="600" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="611" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="600" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="611" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="600" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="611" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="600" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="630" text-anchor="end" class="lbl">sqlfluff-9037 [repro_]</text>
+<rect x="212" y="618" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="629" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="618" width="60" height="15" rx="2" fill="#fef3c7" stroke="#d1d5db"/>
+<text x="306.0" y="629" text-anchor="middle" class="val" style="fill:#92400e">0.33</text>
+<rect x="340" y="618" width="60" height="15" rx="2" fill="#fef3c7" stroke="#d1d5db"/>
+<text x="370.0" y="629" text-anchor="middle" class="val" style="fill:#92400e">0.33</text>
+<rect x="404" y="618" width="60" height="15" rx="2" fill="#bbf7d0" stroke="#d1d5db"/>
+<text x="434.0" y="629" text-anchor="middle" class="val" style="fill:#166534">0.67</text>
+<rect x="468" y="618" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="648" text-anchor="end" class="lbl">sqlfluff-9098 [repro_]</text>
+<rect x="212" y="636" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="647" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="636" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="647" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="636" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="647" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="636" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="647" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="636" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="666" text-anchor="end" class="lbl">sympy-c0428b779 [compil]</text>
+<rect x="212" y="654" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="665" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="654" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="306.0" y="665" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="340" y="654" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="370.0" y="665" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="404" y="654" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="434.0" y="665" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="468" y="654" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="684" text-anchor="end" class="lbl">sympy-c2f23e7d9 [compil]</text>
+<rect x="212" y="672" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="683" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="672" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="683" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="672" width="60" height="15" rx="2" fill="#bbf7d0" stroke="#d1d5db"/>
+<text x="370.0" y="683" text-anchor="middle" class="val" style="fill:#166534">0.67</text>
+<rect x="404" y="672" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="434.0" y="683" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="468" y="672" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="702" text-anchor="end" class="lbl">sympy-c7d16ea06 [compil]</text>
+<rect x="212" y="690" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="701" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="690" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="701" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="690" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="701" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="690" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="701" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="690" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="720" text-anchor="end" class="lbl">sympy-c7de10299 [compil]</text>
+<rect x="212" y="708" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="719" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="708" width="60" height="15" rx="2" fill="#fef3c7" stroke="#d1d5db"/>
+<text x="306.0" y="719" text-anchor="middle" class="val" style="fill:#92400e">0.33</text>
+<rect x="340" y="708" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="719" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="708" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="719" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="708" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="738" text-anchor="end" class="lbl">sympy-30563 [empty_]</text>
+<rect x="212" y="726" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="737" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="726" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="737" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="726" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="737" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="726" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="737" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="726" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="756" text-anchor="end" class="lbl">sympy-30575 [empty_]</text>
+<rect x="212" y="744" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="755" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="744" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="755" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="744" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="755" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="744" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="755" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="744" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="774" text-anchor="end" class="lbl">sympy-30605 [empty_]</text>
+<rect x="212" y="762" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="773" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="762" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="773" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="762" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="773" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="762" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="773" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="762" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="792" text-anchor="end" class="lbl">sympy-30711 [empty_]</text>
+<rect x="212" y="780" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="791" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="780" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="791" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="780" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="791" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="780" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="791" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="780" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="810" text-anchor="end" class="lbl">sympy-31191 [empty_]</text>
+<rect x="212" y="798" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="809" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="798" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="809" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="798" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="809" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="798" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="809" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="798" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="828" text-anchor="end" class="lbl">sympy-31215 [empty_]</text>
+<rect x="212" y="816" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="827" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="816" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="827" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="816" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="827" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="816" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="827" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="816" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="846" text-anchor="end" class="lbl">sympy-c00f100ca [empty_]</text>
+<rect x="212" y="834" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="845" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="834" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="845" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="834" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="845" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="834" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="845" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="834" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="864" text-anchor="end" class="lbl">sympy-c07aa2346 [empty_]</text>
+<rect x="212" y="852" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="863" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="852" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="863" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="852" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="863" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="852" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="863" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="852" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="882" text-anchor="end" class="lbl">sympy-c243a440b [empty_]</text>
+<rect x="212" y="870" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="881" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="870" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="881" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="870" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="881" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="870" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="881" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="870" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="900" text-anchor="end" class="lbl">sympy-c4407e4fd [empty_]</text>
+<rect x="212" y="888" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="899" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="888" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="899" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="888" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="899" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="888" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="899" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="888" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="918" text-anchor="end" class="lbl">sympy-c496d7fe2 [empty_]</text>
+<rect x="212" y="906" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="917" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="906" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="917" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="906" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="917" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="906" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="917" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="906" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="936" text-anchor="end" class="lbl">sympy-c58b1641f [empty_]</text>
+<rect x="212" y="924" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="935" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="924" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="935" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="924" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="935" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="924" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="935" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="924" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="954" text-anchor="end" class="lbl">sympy-c6bc5cbb1 [empty_]</text>
+<rect x="212" y="942" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="953" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="942" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="953" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="942" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="953" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="942" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="953" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="942" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="972" text-anchor="end" class="lbl">sympy-c6c27595d [empty_]</text>
+<rect x="212" y="960" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="971" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="960" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="971" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="960" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="971" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="960" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="971" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="960" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="990" text-anchor="end" class="lbl">sympy-c90079275 [empty_]</text>
+<rect x="212" y="978" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="989" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="978" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="989" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="978" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="989" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="978" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="989" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="978" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="1008" text-anchor="end" class="lbl">sympy-cc025c219 [empty_]</text>
+<rect x="212" y="996" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="1007" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="996" width="60" height="15" rx="2" fill="#fef3c7" stroke="#d1d5db"/>
+<text x="306.0" y="1007" text-anchor="middle" class="val" style="fill:#92400e">0.33</text>
+<rect x="340" y="996" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="1007" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="996" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="1007" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="996" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="1026" text-anchor="end" class="lbl">sympy-cd9c4af96 [empty_]</text>
+<rect x="212" y="1014" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="1025" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="1014" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="1025" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="1014" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="1025" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="1014" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="1025" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="1014" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="1044" text-anchor="end" class="lbl">sympy-ce35a7875 [empty_]</text>
+<rect x="212" y="1032" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="1043" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="1032" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="1043" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="1032" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="1043" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="1032" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="1043" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="1032" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="1062" text-anchor="end" class="lbl">sympy-cef9356ec [empty_]</text>
+<rect x="212" y="1050" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="1061" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="1050" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="1061" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="1050" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="1061" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="1050" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="1061" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="1050" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="1080" text-anchor="end" class="lbl">sympy-cf888c67d [empty_]</text>
+<rect x="212" y="1068" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="1079" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="1068" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="1079" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="1068" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="1079" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="1068" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="1079" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="1068" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="1098" text-anchor="end" class="lbl">sympy-23912 [intern]</text>
+<rect x="212" y="1086" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1086" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1086" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1086" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1086" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="498.0" y="1097" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<text x="202" y="1116" text-anchor="end" class="lbl">sympy-30141 [intern]</text>
+<rect x="212" y="1104" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1104" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1104" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1104" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1104" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="1115" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="1134" text-anchor="end" class="lbl">sympy-30511 [intern]</text>
+<rect x="212" y="1122" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1122" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1122" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1122" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1122" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="1133" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="1152" text-anchor="end" class="lbl">sympy-30642 [intern]</text>
+<rect x="212" y="1140" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1140" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1140" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1140" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1140" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="1151" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="1170" text-anchor="end" class="lbl">sympy-30754 [intern]</text>
+<rect x="212" y="1158" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1158" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1158" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1158" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1158" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="1169" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="1188" text-anchor="end" class="lbl">sympy-30815 [intern]</text>
+<rect x="212" y="1176" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1176" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1176" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1176" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1176" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="498.0" y="1187" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<text x="202" y="1206" text-anchor="end" class="lbl">sympy-30882 [intern]</text>
+<rect x="212" y="1194" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1194" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1194" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1194" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1194" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="1205" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="1224" text-anchor="end" class="lbl">sympy-30895 [intern]</text>
+<rect x="212" y="1212" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1212" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1212" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1212" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1212" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="1223" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="1242" text-anchor="end" class="lbl">sympy-30932 [intern]</text>
+<rect x="212" y="1230" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1230" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1230" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1230" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1230" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="1241" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="1260" text-anchor="end" class="lbl">sympy-30952 [intern]</text>
+<rect x="212" y="1248" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1248" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1248" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1248" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1248" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="1259" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="1278" text-anchor="end" class="lbl">sympy-30957 [intern]</text>
+<rect x="212" y="1266" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1266" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1266" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1266" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1266" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="1277" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="1296" text-anchor="end" class="lbl">sympy-31001 [intern]</text>
+<rect x="212" y="1284" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1284" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1284" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1284" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1284" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="498.0" y="1295" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<text x="202" y="1314" text-anchor="end" class="lbl">sympy-31012 [intern]</text>
+<rect x="212" y="1302" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1302" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1302" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1302" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1302" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="498.0" y="1313" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<text x="202" y="1332" text-anchor="end" class="lbl">sympy-31019 [intern]</text>
+<rect x="212" y="1320" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1320" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1320" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1320" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1320" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="1331" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="1350" text-anchor="end" class="lbl">sympy-31032 [intern]</text>
+<rect x="212" y="1338" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1338" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1338" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1338" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1338" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="1349" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="1368" text-anchor="end" class="lbl">sympy-31066 [intern]</text>
+<rect x="212" y="1356" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1356" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1356" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1356" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1356" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="498.0" y="1367" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<text x="202" y="1386" text-anchor="end" class="lbl">sympy-31140 [intern]</text>
+<rect x="212" y="1374" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1374" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1374" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1374" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1374" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="1385" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="1404" text-anchor="end" class="lbl">sympy-31165 [intern]</text>
+<rect x="212" y="1392" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1392" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1392" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1392" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1392" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="498.0" y="1403" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<text x="202" y="1422" text-anchor="end" class="lbl">sympy-31166 [intern]</text>
+<rect x="212" y="1410" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1410" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1410" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1410" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1410" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="1421" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="1440" text-anchor="end" class="lbl">sympy-c094da855 [intern]</text>
+<rect x="212" y="1428" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1428" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1428" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1428" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1428" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="498.0" y="1439" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<text x="202" y="1458" text-anchor="end" class="lbl">sympy-c1b69a934 [intern]</text>
+<rect x="212" y="1446" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1446" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1446" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1446" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1446" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="498.0" y="1457" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<text x="202" y="1476" text-anchor="end" class="lbl">sympy-c1fc784dc [intern]</text>
+<rect x="212" y="1464" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1464" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1464" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1464" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1464" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="1475" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="1494" text-anchor="end" class="lbl">sympy-c34d402c2 [intern]</text>
+<rect x="212" y="1482" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1482" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1482" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1482" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1482" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="498.0" y="1493" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<text x="202" y="1512" text-anchor="end" class="lbl">sympy-c3e21eaf1 [intern]</text>
+<rect x="212" y="1500" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1500" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1500" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1500" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1500" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="1511" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="1530" text-anchor="end" class="lbl">sympy-c430cb25d [intern]</text>
+<rect x="212" y="1518" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1518" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1518" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1518" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1518" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="498.0" y="1529" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<text x="202" y="1548" text-anchor="end" class="lbl">sympy-c4ae9d76a [intern]</text>
+<rect x="212" y="1536" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1536" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1536" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1536" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1536" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="498.0" y="1547" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<text x="202" y="1566" text-anchor="end" class="lbl">sympy-c59a5eaaf [intern]</text>
+<rect x="212" y="1554" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1554" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1554" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1554" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1554" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="498.0" y="1565" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<text x="202" y="1584" text-anchor="end" class="lbl">sympy-c5ab528a6 [intern]</text>
+<rect x="212" y="1572" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1572" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1572" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1572" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1572" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="498.0" y="1583" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<text x="202" y="1602" text-anchor="end" class="lbl">sympy-c6b05e5b5 [intern]</text>
+<rect x="212" y="1590" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1590" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1590" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1590" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1590" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="498.0" y="1601" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<text x="202" y="1620" text-anchor="end" class="lbl">sympy-c736d3156 [intern]</text>
+<rect x="212" y="1608" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1608" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1608" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1608" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1608" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="1619" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="1638" text-anchor="end" class="lbl">sympy-c8df4e695 [intern]</text>
+<rect x="212" y="1626" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1626" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1626" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1626" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1626" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="498.0" y="1637" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<text x="202" y="1656" text-anchor="end" class="lbl">sympy-c977e3e82 [intern]</text>
+<rect x="212" y="1644" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1644" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1644" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1644" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1644" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="1655" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="1674" text-anchor="end" class="lbl">sympy-ca237204a [intern]</text>
+<rect x="212" y="1662" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1662" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1662" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1662" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1662" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="1673" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="1692" text-anchor="end" class="lbl">sympy-cb9d3e057 [intern]</text>
+<rect x="212" y="1680" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1680" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1680" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1680" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1680" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="1691" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="1710" text-anchor="end" class="lbl">sympy-cc28a4dfc [intern]</text>
+<rect x="212" y="1698" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1698" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1698" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1698" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1698" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="1709" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="1728" text-anchor="end" class="lbl">sympy-cc8863f69 [intern]</text>
+<rect x="212" y="1716" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1716" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1716" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1716" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1716" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="1727" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="1746" text-anchor="end" class="lbl">sympy-cda45ad17 [intern]</text>
+<rect x="212" y="1734" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1734" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1734" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1734" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1734" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="498.0" y="1745" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<text x="202" y="1764" text-anchor="end" class="lbl">sympy-ce2ca4e6b [intern]</text>
+<rect x="212" y="1752" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1752" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1752" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1752" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1752" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="498.0" y="1763" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<text x="202" y="1782" text-anchor="end" class="lbl">sympy-ce743b723 [intern]</text>
+<rect x="212" y="1770" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1770" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1770" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1770" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1770" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="1781" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="1800" text-anchor="end" class="lbl">sympy-cf181c657 [intern]</text>
+<rect x="212" y="1788" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1788" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1788" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1788" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1788" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="498.0" y="1799" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<text x="202" y="1818" text-anchor="end" class="lbl">sympy-cf2c39cb8 [intern]</text>
+<rect x="212" y="1806" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1806" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1806" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1806" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1806" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="498.0" y="1817" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<text x="202" y="1836" text-anchor="end" class="lbl">sympy-cf6929b52 [intern]</text>
+<rect x="212" y="1824" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="276" y="1824" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="340" y="1824" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="404" y="1824" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<rect x="468" y="1824" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="498.0" y="1835" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<text x="202" y="1854" text-anchor="end" class="lbl">sympy-30646 [patch_]</text>
+<rect x="212" y="1842" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="1853" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="1842" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="1853" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="1842" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="1853" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="1842" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="1853" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="1842" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="1872" text-anchor="end" class="lbl">sympy-30841 [patch_]</text>
+<rect x="212" y="1860" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="1871" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="1860" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="1871" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="1860" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="1871" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="1860" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="1871" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="1860" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="1890" text-anchor="end" class="lbl">sympy-30982 [patch_]</text>
+<rect x="212" y="1878" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="1889" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="1878" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="1889" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="1878" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="1889" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="1878" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="1889" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="1878" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="1908" text-anchor="end" class="lbl">sympy-30984 [patch_]</text>
+<rect x="212" y="1896" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="1907" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="1896" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="1907" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="1896" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="1907" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="1896" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="1907" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="1896" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="1926" text-anchor="end" class="lbl">sympy-31022 [patch_]</text>
+<rect x="212" y="1914" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="1925" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="1914" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="1925" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="1914" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="1925" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="1914" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="1925" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="1914" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="1944" text-anchor="end" class="lbl">sympy-31061 [patch_]</text>
+<rect x="212" y="1932" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="1943" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="1932" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="1943" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="1932" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="1943" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="1932" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="1943" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="1932" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="1962" text-anchor="end" class="lbl">sympy-c45f1e8c1 [patch_]</text>
+<rect x="212" y="1950" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="1961" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="1950" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="1961" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="1950" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="1961" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="1950" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="434.0" y="1961" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="468" y="1950" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="1980" text-anchor="end" class="lbl">sympy-c834bd8e4 [patch_]</text>
+<rect x="212" y="1968" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="1979" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="1968" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="1979" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="1968" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="1979" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="1968" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="1979" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="1968" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="1998" text-anchor="end" class="lbl">sympy-cbb515afe [patch_]</text>
+<rect x="212" y="1986" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="1997" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="1986" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="1997" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="1986" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="1997" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="1986" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="1997" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="1986" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2016" text-anchor="end" class="lbl">sympy-cbde8a69c [patch_]</text>
+<rect x="212" y="2004" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2015" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2004" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2015" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2004" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2015" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2004" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2015" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2004" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2034" text-anchor="end" class="lbl">sympy-cc7661ed2 [patch_]</text>
+<rect x="212" y="2022" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2033" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2022" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2033" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2022" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2033" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2022" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2033" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2022" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2052" text-anchor="end" class="lbl">sympy-ce55b95f2 [patch_]</text>
+<rect x="212" y="2040" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2051" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2040" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2051" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2040" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2051" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2040" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2051" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2040" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2070" text-anchor="end" class="lbl">sympy-ce8ddd537 [patch_]</text>
+<rect x="212" y="2058" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2069" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2058" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2069" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2058" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2069" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2058" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2069" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2058" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2088" text-anchor="end" class="lbl">sympy-cea3a078c [patch_]</text>
+<rect x="212" y="2076" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2087" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2076" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2087" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2076" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2087" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2076" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2087" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2076" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2106" text-anchor="end" class="lbl">sympy-cf8a90c6b [patch_]</text>
+<rect x="212" y="2094" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2105" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2094" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2105" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2094" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2105" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2094" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2105" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2094" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2124" text-anchor="end" class="lbl">sympy-30534 [regres]</text>
+<rect x="212" y="2112" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2123" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2112" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2123" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2112" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2123" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2112" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2123" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2112" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2142" text-anchor="end" class="lbl">sympy-30590 [regres]</text>
+<rect x="212" y="2130" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2141" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2130" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2141" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2130" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2141" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2130" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2141" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2130" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2160" text-anchor="end" class="lbl">sympy-30716 [regres]</text>
+<rect x="212" y="2148" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2159" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2148" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2159" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2148" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2159" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2148" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2159" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2148" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2178" text-anchor="end" class="lbl">sympy-30807 [regres]</text>
+<rect x="212" y="2166" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2177" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2166" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2177" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2166" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2177" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2166" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2177" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2166" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2196" text-anchor="end" class="lbl">sympy-30954 [regres]</text>
+<rect x="212" y="2184" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2195" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2184" width="60" height="15" rx="2" fill="#fef3c7" stroke="#d1d5db"/>
+<text x="306.0" y="2195" text-anchor="middle" class="val" style="fill:#92400e">0.33</text>
+<rect x="340" y="2184" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="370.0" y="2195" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="404" y="2184" width="60" height="15" rx="2" fill="#bbf7d0" stroke="#d1d5db"/>
+<text x="434.0" y="2195" text-anchor="middle" class="val" style="fill:#166534">0.67</text>
+<rect x="468" y="2184" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2214" text-anchor="end" class="lbl">sympy-31042 [regres]</text>
+<rect x="212" y="2202" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2213" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2202" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2213" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2202" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2213" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2202" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2213" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2202" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2232" text-anchor="end" class="lbl">sympy-31063 [regres]</text>
+<rect x="212" y="2220" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="242.0" y="2231" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="276" y="2220" width="60" height="15" rx="2" fill="#bbf7d0" stroke="#d1d5db"/>
+<text x="306.0" y="2231" text-anchor="middle" class="val" style="fill:#166534">0.67</text>
+<rect x="340" y="2220" width="60" height="15" rx="2" fill="#bbf7d0" stroke="#d1d5db"/>
+<text x="370.0" y="2231" text-anchor="middle" class="val" style="fill:#166534">0.67</text>
+<rect x="404" y="2220" width="60" height="15" rx="2" fill="#bbf7d0" stroke="#d1d5db"/>
+<text x="434.0" y="2231" text-anchor="middle" class="val" style="fill:#166534">0.67</text>
+<rect x="468" y="2220" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2250" text-anchor="end" class="lbl">sympy-c19f17866 [regres]</text>
+<rect x="212" y="2238" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2249" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2238" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2249" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2238" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2249" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2238" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2249" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2238" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2268" text-anchor="end" class="lbl">sympy-c2056b30d [regres]</text>
+<rect x="212" y="2256" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2267" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2256" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2267" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2256" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2267" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2256" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2267" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2256" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2286" text-anchor="end" class="lbl">sympy-c228ef305 [regres]</text>
+<rect x="212" y="2274" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="242.0" y="2285" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="276" y="2274" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="306.0" y="2285" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="340" y="2274" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="370.0" y="2285" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="404" y="2274" width="60" height="15" rx="2" fill="#bbf7d0" stroke="#d1d5db"/>
+<text x="434.0" y="2285" text-anchor="middle" class="val" style="fill:#166534">0.67</text>
+<rect x="468" y="2274" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2304" text-anchor="end" class="lbl">sympy-c361db994 [regres]</text>
+<rect x="212" y="2292" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2303" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2292" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2303" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2292" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2303" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2292" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2303" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2292" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2322" text-anchor="end" class="lbl">sympy-c4b47962d [regres]</text>
+<rect x="212" y="2310" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2321" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2310" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2321" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2310" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2321" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2310" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2321" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2310" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2340" text-anchor="end" class="lbl">sympy-c5af7d066 [regres]</text>
+<rect x="212" y="2328" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="242.0" y="2339" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="276" y="2328" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="306.0" y="2339" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="340" y="2328" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="370.0" y="2339" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="404" y="2328" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="434.0" y="2339" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="468" y="2328" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2358" text-anchor="end" class="lbl">sympy-c796bb9aa [regres]</text>
+<rect x="212" y="2346" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2357" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2346" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2357" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2346" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2357" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2346" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2357" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2346" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2376" text-anchor="end" class="lbl">sympy-c89435729 [regres]</text>
+<rect x="212" y="2364" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2375" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2364" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2375" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2364" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2375" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2364" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2375" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2364" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2394" text-anchor="end" class="lbl">sympy-c9fa6372f [regres]</text>
+<rect x="212" y="2382" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2393" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2382" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2393" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2382" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2393" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2382" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2393" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2382" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2412" text-anchor="end" class="lbl">sympy-caa1004e2 [regres]</text>
+<rect x="212" y="2400" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2411" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2400" width="60" height="15" rx="2" fill="#fef3c7" stroke="#d1d5db"/>
+<text x="306.0" y="2411" text-anchor="middle" class="val" style="fill:#92400e">0.33</text>
+<rect x="340" y="2400" width="60" height="15" rx="2" fill="#fef3c7" stroke="#d1d5db"/>
+<text x="370.0" y="2411" text-anchor="middle" class="val" style="fill:#92400e">0.33</text>
+<rect x="404" y="2400" width="60" height="15" rx="2" fill="#fef3c7" stroke="#d1d5db"/>
+<text x="434.0" y="2411" text-anchor="middle" class="val" style="fill:#92400e">0.33</text>
+<rect x="468" y="2400" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2430" text-anchor="end" class="lbl">sympy-ce23b86c9 [regres]</text>
+<rect x="212" y="2418" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2429" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2418" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2429" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2418" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2429" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2418" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2429" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2418" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2448" text-anchor="end" class="lbl">sympy-ce95b4156 [regres]</text>
+<rect x="212" y="2436" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2447" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2436" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2447" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2436" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2447" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2436" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2447" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2436" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2466" text-anchor="end" class="lbl">sympy-ced5e2f9b [regres]</text>
+<rect x="212" y="2454" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2465" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2454" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2465" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2454" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2465" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2454" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2465" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2454" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2484" text-anchor="end" class="lbl">sympy-30453 [repro_]</text>
+<rect x="212" y="2472" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2483" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2472" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2483" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2472" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2483" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2472" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2483" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2472" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2502" text-anchor="end" class="lbl">sympy-30473 [repro_]</text>
+<rect x="212" y="2490" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="242.0" y="2501" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="276" y="2490" width="60" height="15" rx="2" fill="#bbf7d0" stroke="#d1d5db"/>
+<text x="306.0" y="2501" text-anchor="middle" class="val" style="fill:#166534">0.67</text>
+<rect x="340" y="2490" width="60" height="15" rx="2" fill="#bbf7d0" stroke="#d1d5db"/>
+<text x="370.0" y="2501" text-anchor="middle" class="val" style="fill:#166534">0.67</text>
+<rect x="404" y="2490" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="434.0" y="2501" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="468" y="2490" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2520" text-anchor="end" class="lbl">sympy-30514 [repro_]</text>
+<rect x="212" y="2508" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2519" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2508" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2519" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2508" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2519" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2508" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2519" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2508" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2538" text-anchor="end" class="lbl">sympy-30569 [repro_]</text>
+<rect x="212" y="2526" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2537" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2526" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2537" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2526" width="60" height="15" rx="2" fill="#fef3c7" stroke="#d1d5db"/>
+<text x="370.0" y="2537" text-anchor="middle" class="val" style="fill:#92400e">0.33</text>
+<rect x="404" y="2526" width="60" height="15" rx="2" fill="#fef3c7" stroke="#d1d5db"/>
+<text x="434.0" y="2537" text-anchor="middle" class="val" style="fill:#92400e">0.33</text>
+<rect x="468" y="2526" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2556" text-anchor="end" class="lbl">sympy-30591 [repro_]</text>
+<rect x="212" y="2544" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2555" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2544" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2555" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2544" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2555" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2544" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2555" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2544" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2574" text-anchor="end" class="lbl">sympy-30596 [repro_]</text>
+<rect x="212" y="2562" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2573" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2562" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2573" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2562" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2573" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2562" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2573" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2562" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2592" text-anchor="end" class="lbl">sympy-30680 [repro_]</text>
+<rect x="212" y="2580" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2591" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2580" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2591" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2580" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2591" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2580" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2591" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2580" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2610" text-anchor="end" class="lbl">sympy-30768 [repro_]</text>
+<rect x="212" y="2598" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2609" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2598" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2609" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2598" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2609" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2598" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2609" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2598" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2628" text-anchor="end" class="lbl">sympy-30775 [repro_]</text>
+<rect x="212" y="2616" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2627" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2616" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2627" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2616" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2627" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2616" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2627" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2616" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2646" text-anchor="end" class="lbl">sympy-30776 [repro_]</text>
+<rect x="212" y="2634" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2645" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2634" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2645" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2634" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2645" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2634" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2645" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2634" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2664" text-anchor="end" class="lbl">sympy-30805 [repro_]</text>
+<rect x="212" y="2652" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2663" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2652" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2663" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2652" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2663" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2652" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2663" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2652" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2682" text-anchor="end" class="lbl">sympy-30866 [repro_]</text>
+<rect x="212" y="2670" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2681" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2670" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2681" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2670" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2681" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2670" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2681" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2670" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2700" text-anchor="end" class="lbl">sympy-30886 [repro_]</text>
+<rect x="212" y="2688" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2699" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2688" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2699" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2688" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2699" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2688" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2699" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2688" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2718" text-anchor="end" class="lbl">sympy-30905 [repro_]</text>
+<rect x="212" y="2706" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2717" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2706" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2717" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2706" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2717" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2706" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2717" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2706" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2736" text-anchor="end" class="lbl">sympy-30950 [repro_]</text>
+<rect x="212" y="2724" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2735" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2724" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2735" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2724" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2735" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2724" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2735" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2724" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2754" text-anchor="end" class="lbl">sympy-30955 [repro_]</text>
+<rect x="212" y="2742" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2753" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2742" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2753" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2742" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2753" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2742" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2753" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2742" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2772" text-anchor="end" class="lbl">sympy-30959 [repro_]</text>
+<rect x="212" y="2760" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2771" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2760" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2771" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2760" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2771" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2760" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2771" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2760" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2790" text-anchor="end" class="lbl">sympy-30961 [repro_]</text>
+<rect x="212" y="2778" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2789" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2778" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2789" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2778" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2789" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2778" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2789" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2778" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2808" text-anchor="end" class="lbl">sympy-30993 [repro_]</text>
+<rect x="212" y="2796" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2807" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2796" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2807" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2796" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2807" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2796" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2807" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2796" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2826" text-anchor="end" class="lbl">sympy-31007 [repro_]</text>
+<rect x="212" y="2814" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2825" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2814" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2825" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2814" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2825" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2814" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2825" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2814" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2844" text-anchor="end" class="lbl">sympy-31043 [repro_]</text>
+<rect x="212" y="2832" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2843" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2832" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2843" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2832" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2843" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2832" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2843" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2832" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2862" text-anchor="end" class="lbl">sympy-31044 [repro_]</text>
+<rect x="212" y="2850" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2861" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2850" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2861" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2850" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2861" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2850" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2861" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2850" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2880" text-anchor="end" class="lbl">sympy-31147 [repro_]</text>
+<rect x="212" y="2868" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2879" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2868" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2879" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2868" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2879" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2868" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2879" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2868" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2898" text-anchor="end" class="lbl">sympy-31157 [repro_]</text>
+<rect x="212" y="2886" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2897" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2886" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2897" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2886" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2897" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2886" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2897" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2886" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2916" text-anchor="end" class="lbl">sympy-c060f7ce5 [repro_]</text>
+<rect x="212" y="2904" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="242.0" y="2915" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="276" y="2904" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="306.0" y="2915" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="340" y="2904" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="370.0" y="2915" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="404" y="2904" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="434.0" y="2915" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="468" y="2904" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2934" text-anchor="end" class="lbl">sympy-c167a6a97 [repro_]</text>
+<rect x="212" y="2922" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2933" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2922" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2933" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2922" width="60" height="15" rx="2" fill="#fef3c7" stroke="#d1d5db"/>
+<text x="370.0" y="2933" text-anchor="middle" class="val" style="fill:#92400e">0.33</text>
+<rect x="404" y="2922" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2933" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2922" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2952" text-anchor="end" class="lbl">sympy-c1837fd2a [repro_]</text>
+<rect x="212" y="2940" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2951" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2940" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2951" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2940" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2951" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2940" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2951" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2940" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2970" text-anchor="end" class="lbl">sympy-c1f6f0575 [repro_]</text>
+<rect x="212" y="2958" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2969" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2958" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2969" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2958" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2969" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2958" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2969" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2958" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="2988" text-anchor="end" class="lbl">sympy-c20e9f839 [repro_]</text>
+<rect x="212" y="2976" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="2987" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2976" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="2987" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2976" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="2987" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2976" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="2987" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2976" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3006" text-anchor="end" class="lbl">sympy-c2ca624ce [repro_]</text>
+<rect x="212" y="2994" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3005" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="2994" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3005" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="2994" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3005" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="2994" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3005" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="2994" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3024" text-anchor="end" class="lbl">sympy-c2cc09add [repro_]</text>
+<rect x="212" y="3012" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3023" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3012" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3023" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3012" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3023" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3012" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3023" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3012" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3042" text-anchor="end" class="lbl">sympy-c3218cb5c [repro_]</text>
+<rect x="212" y="3030" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3041" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3030" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3041" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3030" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3041" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3030" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3041" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3030" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3060" text-anchor="end" class="lbl">sympy-c3a236f84 [repro_]</text>
+<rect x="212" y="3048" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3059" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3048" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3059" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3048" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3059" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3048" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3059" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3048" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3078" text-anchor="end" class="lbl">sympy-c4cb36bb9 [repro_]</text>
+<rect x="212" y="3066" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="242.0" y="3077" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="276" y="3066" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="306.0" y="3077" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="340" y="3066" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="370.0" y="3077" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="404" y="3066" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="434.0" y="3077" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="468" y="3066" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3096" text-anchor="end" class="lbl">sympy-c4e0321ae [repro_]</text>
+<rect x="212" y="3084" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3095" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3084" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3095" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3084" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3095" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3084" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3095" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3084" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3114" text-anchor="end" class="lbl">sympy-c5418d737 [repro_]</text>
+<rect x="212" y="3102" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3113" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3102" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3113" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3102" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3113" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3102" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3113" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3102" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3132" text-anchor="end" class="lbl">sympy-c55d8ac89 [repro_]</text>
+<rect x="212" y="3120" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3131" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3120" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3131" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3120" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3131" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3120" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3131" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3120" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3150" text-anchor="end" class="lbl">sympy-c5d5c2469 [repro_]</text>
+<rect x="212" y="3138" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="242.0" y="3149" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="276" y="3138" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="306.0" y="3149" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="340" y="3138" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="370.0" y="3149" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="404" y="3138" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="434.0" y="3149" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="468" y="3138" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3168" text-anchor="end" class="lbl">sympy-c66eccd54 [repro_]</text>
+<rect x="212" y="3156" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3167" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3156" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3167" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3156" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3167" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3156" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3167" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3156" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3186" text-anchor="end" class="lbl">sympy-c694151f9 [repro_]</text>
+<rect x="212" y="3174" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3185" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3174" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3185" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3174" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3185" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3174" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3185" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3174" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3204" text-anchor="end" class="lbl">sympy-c695279b8 [repro_]</text>
+<rect x="212" y="3192" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3203" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3192" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3203" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3192" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3203" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3192" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3203" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3192" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3222" text-anchor="end" class="lbl">sympy-c6becb1d7 [repro_]</text>
+<rect x="212" y="3210" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3221" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3210" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3221" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3210" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3221" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3210" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3221" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3210" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3240" text-anchor="end" class="lbl">sympy-c7397c7fc [repro_]</text>
+<rect x="212" y="3228" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3239" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3228" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3239" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3228" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3239" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3228" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3239" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3228" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3258" text-anchor="end" class="lbl">sympy-c74975569 [repro_]</text>
+<rect x="212" y="3246" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3257" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3246" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3257" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3246" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3257" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3246" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3257" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3246" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3276" text-anchor="end" class="lbl">sympy-c8051d13e [repro_]</text>
+<rect x="212" y="3264" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3275" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3264" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3275" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3264" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3275" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3264" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3275" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3264" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3294" text-anchor="end" class="lbl">sympy-c836d8879 [repro_]</text>
+<rect x="212" y="3282" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3293" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3282" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3293" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3282" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3293" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3282" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3293" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3282" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3312" text-anchor="end" class="lbl">sympy-c88749310 [repro_]</text>
+<rect x="212" y="3300" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3311" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3300" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3311" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3300" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3311" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3300" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3311" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3300" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3330" text-anchor="end" class="lbl">sympy-c933d3a07 [repro_]</text>
+<rect x="212" y="3318" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3329" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3318" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3329" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3318" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3329" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3318" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3329" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3318" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3348" text-anchor="end" class="lbl">sympy-c94fb6e6c [repro_]</text>
+<rect x="212" y="3336" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3347" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3336" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3347" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3336" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3347" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3336" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3347" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3336" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3366" text-anchor="end" class="lbl">sympy-c957269ef [repro_]</text>
+<rect x="212" y="3354" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3365" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3354" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3365" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3354" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3365" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3354" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3365" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3354" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3384" text-anchor="end" class="lbl">sympy-c96198e27 [repro_]</text>
+<rect x="212" y="3372" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3383" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3372" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3383" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3372" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3383" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3372" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3383" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3372" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3402" text-anchor="end" class="lbl">sympy-c9ae1d006 [repro_]</text>
+<rect x="212" y="3390" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3401" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3390" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3401" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3390" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3401" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3390" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3401" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3390" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3420" text-anchor="end" class="lbl">sympy-ca1d4179b [repro_]</text>
+<rect x="212" y="3408" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3419" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3408" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3419" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3408" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3419" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3408" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3419" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3408" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3438" text-anchor="end" class="lbl">sympy-cadfdae0b [repro_]</text>
+<rect x="212" y="3426" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3437" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3426" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3437" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3426" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3437" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3426" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3437" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3426" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3456" text-anchor="end" class="lbl">sympy-cb07fce58 [repro_]</text>
+<rect x="212" y="3444" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3455" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3444" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3455" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3444" width="60" height="15" rx="2" fill="#fef3c7" stroke="#d1d5db"/>
+<text x="370.0" y="3455" text-anchor="middle" class="val" style="fill:#92400e">0.33</text>
+<rect x="404" y="3444" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3455" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3444" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3474" text-anchor="end" class="lbl">sympy-cbfddca3c [repro_]</text>
+<rect x="212" y="3462" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3473" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3462" width="60" height="15" rx="2" fill="#bbf7d0" stroke="#d1d5db"/>
+<text x="306.0" y="3473" text-anchor="middle" class="val" style="fill:#166534">0.67</text>
+<rect x="340" y="3462" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="370.0" y="3473" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="404" y="3462" width="60" height="15" rx="2" fill="#fef3c7" stroke="#d1d5db"/>
+<text x="434.0" y="3473" text-anchor="middle" class="val" style="fill:#92400e">0.33</text>
+<rect x="468" y="3462" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3492" text-anchor="end" class="lbl">sympy-cd1fcb436 [repro_]</text>
+<rect x="212" y="3480" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3491" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3480" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3491" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3480" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3491" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3480" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3491" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3480" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3510" text-anchor="end" class="lbl">sympy-ce332ddfe [repro_]</text>
+<rect x="212" y="3498" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="242.0" y="3509" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="276" y="3498" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="306.0" y="3509" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="340" y="3498" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="370.0" y="3509" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="404" y="3498" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="434.0" y="3509" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="468" y="3498" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3528" text-anchor="end" class="lbl">sympy-ce8fe1d1b [repro_]</text>
+<rect x="212" y="3516" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3527" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3516" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3527" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3516" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3527" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3516" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3527" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3516" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3546" text-anchor="end" class="lbl">sympy-cebff5004 [repro_]</text>
+<rect x="212" y="3534" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3545" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3534" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3545" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3534" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3545" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3534" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3545" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3534" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3564" text-anchor="end" class="lbl">sympy-cee5150f9 [repro_]</text>
+<rect x="212" y="3552" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3563" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3552" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3563" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3552" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3563" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3552" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3563" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3552" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3582" text-anchor="end" class="lbl">sympy-cf28b6da3 [repro_]</text>
+<rect x="212" y="3570" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3581" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3570" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3581" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3570" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3581" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3570" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3581" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3570" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3600" text-anchor="end" class="lbl">sympy-cf35ab5b0 [repro_]</text>
+<rect x="212" y="3588" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="242.0" y="3599" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="276" y="3588" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="306.0" y="3599" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="340" y="3588" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="370.0" y="3599" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="404" y="3588" width="60" height="15" rx="2" fill="#15803d" stroke="#d1d5db"/>
+<text x="434.0" y="3599" text-anchor="middle" class="val" style="fill:#ffffff">1.00</text>
+<rect x="468" y="3588" width="60" height="15" rx="2" fill="#f3f4f6"/>
+<text x="202" y="3618" text-anchor="end" class="lbl">sympy-cfbb63340 [repro_]</text>
+<rect x="212" y="3606" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="242.0" y="3617" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="276" y="3606" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="306.0" y="3617" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="340" y="3606" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="370.0" y="3617" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="404" y="3606" width="60" height="15" rx="2" fill="#fee2e2" stroke="#d1d5db"/>
+<text x="434.0" y="3617" text-anchor="middle" class="val" style="fill:#991b1b">0.00</text>
+<rect x="468" y="3606" width="60" height="15" rx="2" fill="#f3f4f6"/>
+</svg>

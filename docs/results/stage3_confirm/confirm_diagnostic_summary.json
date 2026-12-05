@@ -1,0 +1,3107 @@
+{
+  "n_active_snapshots": 196,
+  "n_d1_failed": 146,
+  "n_d2_internal_pass": 50,
+  "best_fixed_d1": "A2_cheap_lexical",
+  "best_fixed_d2": "V0_accept",
+  "arms": {
+    "D1::A0_cheap_stack": {
+      "decision_point": "D1",
+      "action": "A0_cheap_stack",
+      "n_tasks": 146,
+      "trials": 438,
+      "task_mean_resolve_rate": 0.105,
+      "oracle_pass_at_k": 0.137,
+      "selected_pass_at_1": 0.1027,
+      "oracle_minus_selected_pp": 3.42,
+      "visible_pass_rate": 0.0753,
+      "visible_false_pass_rate": 0.8182,
+      "mean_retry_usd": 0.000299,
+      "mean_e2e_usd": 0.00113,
+      "usd_per_fix": 0.010759,
+      "wall_p50_s": 6.971,
+      "wall_p95_s": 14.899,
+      "by_repo": {
+        "astropy": {
+          "n_tasks": 6,
+          "mean_rate": 0.1667,
+          "oracle_pass_k": 0.1667
+        },
+        "requests": {
+          "n_tasks": 1,
+          "mean_rate": 0.0,
+          "oracle_pass_k": 0.0
+        },
+        "sqlfluff": {
+          "n_tasks": 16,
+          "mean_rate": 0.1875,
+          "oracle_pass_k": 0.25
+        },
+        "sympy": {
+          "n_tasks": 123,
+          "mean_rate": 0.0921,
+          "oracle_pass_k": 0.122
+        }
+      }
+    },
+    "D1::A2_cheap_lexical": {
+      "decision_point": "D1",
+      "action": "A2_cheap_lexical",
+      "n_tasks": 146,
+      "trials": 438,
+      "task_mean_resolve_rate": 0.1119,
+      "oracle_pass_at_k": 0.1507,
+      "selected_pass_at_1": 0.1301,
+      "oracle_minus_selected_pp": 2.05,
+      "visible_pass_rate": 0.105,
+      "visible_false_pass_rate": 0.7609,
+      "mean_retry_usd": 0.000492,
+      "mean_e2e_usd": 0.001322,
+      "usd_per_fix": 0.011821,
+      "wall_p50_s": 7.482,
+      "wall_p95_s": 17.026,
+      "by_repo": {
+        "astropy": {
+          "n_tasks": 6,
+          "mean_rate": 0.0556,
+          "oracle_pass_k": 0.1667
+        },
+        "requests": {
+          "n_tasks": 1,
+          "mean_rate": 0.0,
+          "oracle_pass_k": 0.0
+        },
+        "sqlfluff": {
+          "n_tasks": 16,
+          "mean_rate": 0.1667,
+          "oracle_pass_k": 0.25
+        },
+        "sympy": {
+          "n_tasks": 123,
+          "mean_rate": 0.1084,
+          "oracle_pass_k": 0.1382
+        }
+      }
+    },
+    "D1::A3v3_scope_complete_stack": {
+      "decision_point": "D1",
+      "action": "A3v3_scope_complete_stack",
+      "n_tasks": 146,
+      "trials": 438,
+      "task_mean_resolve_rate": 0.1142,
+      "oracle_pass_at_k": 0.1438,
+      "selected_pass_at_1": 0.1233,
+      "oracle_minus_selected_pp": 2.05,
+      "visible_pass_rate": 0.1233,
+      "visible_false_pass_rate": 0.7222,
+      "mean_retry_usd": 0.0004,
+      "mean_e2e_usd": 0.001231,
+      "usd_per_fix": 0.010781,
+      "wall_p50_s": 8.125,
+      "wall_p95_s": 17.113,
+      "by_repo": {
+        "astropy": {
+          "n_tasks": 6,
+          "mean_rate": 0.0556,
+          "oracle_pass_k": 0.1667
+        },
+        "requests": {
+          "n_tasks": 1,
+          "mean_rate": 0.0,
+          "oracle_pass_k": 0.0
+        },
+        "sqlfluff": {
+          "n_tasks": 16,
+          "mean_rate": 0.2083,
+          "oracle_pass_k": 0.25
+        },
+        "sympy": {
+          "n_tasks": 123,
+          "mean_rate": 0.1057,
+          "oracle_pass_k": 0.1301
+        }
+      }
+    },
+    "D1::A_STOP_keep_att0": {
+      "decision_point": "D1",
+      "action": "A_STOP_keep_att0",
+      "n_tasks": 146,
+      "trials": 146,
+      "task_mean_resolve_rate": 0.089,
+      "oracle_pass_at_k": 0.089,
+      "selected_pass_at_1": 0.089,
+      "oracle_minus_selected_pp": 0.0,
+      "visible_pass_rate": 0.0,
+      "visible_false_pass_rate": 0.0,
+      "mean_retry_usd": 0.0,
+      "mean_e2e_usd": 0.000831,
+      "usd_per_fix": 0.009329,
+      "wall_p50_s": 0.0,
+      "wall_p95_s": 0.0,
+      "by_repo": {
+        "astropy": {
+          "n_tasks": 6,
+          "mean_rate": 0.1667,
+          "oracle_pass_k": 0.1667
+        },
+        "requests": {
+          "n_tasks": 1,
+          "mean_rate": 0.0,
+          "oracle_pass_k": 0.0
+        },
+        "sqlfluff": {
+          "n_tasks": 16,
+          "mean_rate": 0.1875,
+          "oracle_pass_k": 0.1875
+        },
+        "sympy": {
+          "n_tasks": 123,
+          "mean_rate": 0.0732,
+          "oracle_pass_k": 0.0732
+        }
+      }
+    },
+    "D2::V0_accept": {
+      "decision_point": "D2",
+      "action": "V0_accept",
+      "n_tasks": 50,
+      "trials": 50,
+      "task_mean_resolve_rate": 0.42,
+      "oracle_pass_at_k": 0.42,
+      "selected_pass_at_1": 0.42,
+      "oracle_minus_selected_pp": 0.0,
+      "visible_pass_rate": 1.0,
+      "visible_false_pass_rate": 0.58,
+      "mean_retry_usd": 0.0,
+      "mean_e2e_usd": 0.000821,
+      "usd_per_fix": 0.001955,
+      "wall_p50_s": 0.0,
+      "wall_p95_s": 0.0,
+      "by_repo": {
+        "astropy": {
+          "n_tasks": 2,
+          "mean_rate": 0.5,
+          "oracle_pass_k": 0.5
+        },
+        "sqlfluff": {
+          "n_tasks": 6,
+          "mean_rate": 0.1667,
+          "oracle_pass_k": 0.1667
+        },
+        "sympy": {
+          "n_tasks": 42,
+          "mean_rate": 0.4524,
+          "oracle_pass_k": 0.4524
+        }
+      }
+    }
+  },
+  "verifier_rates_astra": {
+    "TP": 21,
+    "FP": 29,
+    "FN": 13,
+    "TN": 133,
+    "FDP_false_discovery_among_vis_pass": 0.58,
+    "FOR_false_omission_among_vis_fail": 0.089,
+    "FPR_conventional": 0.179,
+    "FNR_conventional": 0.3824
+  },
+  "rescues_and_regressions_vs_stop": {
+    "A0_cheap_stack": {
+      "n_tasks": 146,
+      "expected_rescues": 3.333,
+      "expected_regressions": 1.0,
+      "net_tasks": 2.333,
+      "net_pp": 1.6
+    },
+    "A2_cheap_lexical": {
+      "n_tasks": 146,
+      "expected_rescues": 5.333,
+      "expected_regressions": 2.0,
+      "net_tasks": 3.333,
+      "net_pp": 2.28
+    },
+    "A3v3_scope_complete_stack": {
+      "n_tasks": 146,
+      "expected_rescues": 5.333,
+      "expected_regressions": 1.667,
+      "net_tasks": 3.667,
+      "net_pp": 2.51
+    }
+  },
+  "dev_graduation_checks": {
+    "v3_stack": {
+      "candidate": "A3v3_scope_complete_stack",
+      "vs_default": "A0_cheap_stack",
+      "vs_lexical": "A2_cheap_lexical",
+      "delta_vs_default_pp": 0.91,
+      "delta_vs_lexical_pp": 0.23,
+      "min_loro_vs_default_pp": -1.45,
+      "min_loro_vs_lexical_pp": -0.26,
+      "per_repo_delta_vs_default_pp": {
+        "astropy": -11.11,
+        "requests": 0.0,
+        "sqlfluff": 2.08,
+        "sympy": 1.36
+      },
+      "per_repo_delta_vs_lexical_pp": {
+        "astropy": 0.0,
+        "requests": 0.0,
+        "sqlfluff": 4.17,
+        "sympy": -0.27
+      },
+      "mean_slice_est_tokens": 519.9,
+      "sd_vs_default": 0.151342,
+      "sd_vs_lexical": 0.126833,
+      "confirm_d1_n_needed_default": 57,
+      "confirm_d1_n_needed_lexical": 40,
+      "graduates_5pp_rule": false
+    }
+  },
+  "option_a_conjunction": {
+    "candidate": "A3v3_scope_complete_stack",
+    "vs_default": {
+      "m": 146,
+      "mean_diff": 0.009132,
+      "sd_diff": 0.151342,
+      "confirm_d1_n_80pct_power_5pp": 57,
+      "p_one_sided_gt0": 0.3003,
+      "p_two_sided": 0.6006,
+      "p_upper_lt_sesoi": 0.0001,
+      "p_tost": 0.0001,
+      "ci95": [
+        -0.011416,
+        0.038813
+      ],
+      "ci90": [
+        -0.009132,
+        0.031963
+      ],
+      "verdict": "Equivalent within +/-5pp (TOST)"
+    },
+    "vs_lexical": {
+      "m": 146,
+      "mean_diff": 0.002283,
+      "sd_diff": 0.126833,
+      "confirm_d1_n_80pct_power_5pp": 40,
+      "p_one_sided_gt0": 0.5,
+      "p_two_sided": 1.0,
+      "p_upper_lt_sesoi": 0.0,
+      "p_tost": 0.0,
+      "ci95": [
+        -0.015982,
+        0.025114
+      ],
+      "ci90": [
+        -0.013699,
+        0.020548
+      ],
+      "verdict": "Equivalent within +/-5pp (TOST)"
+    },
+    "sample0_vs_default": {
+      "m": 146,
+      "mean_diff": 0.034247,
+      "sd_diff": 0.217014,
+      "confirm_d1_n_80pct_power_5pp": 117,
+      "p_one_sided_gt0": 0.0625,
+      "p_two_sided": 0.125,
+      "p_upper_lt_sesoi": 0.2073,
+      "p_tost": 0.2073,
+      "ci95": [
+        0.0,
+        0.068493
+      ],
+      "ci90": [
+        0.006849,
+        0.061644
+      ],
+      "verdict": "Inconclusive (CI spans 0 and +5pp)"
+    },
+    "sample0_vs_lexical": {
+      "m": 146,
+      "mean_diff": 0.013699,
+      "sd_diff": 0.202954,
+      "confirm_d1_n_80pct_power_5pp": 102,
+      "p_one_sided_gt0": 0.3438,
+      "p_two_sided": 0.6875,
+      "p_upper_lt_sesoi": 0.0146,
+      "p_tost": 0.0146,
+      "ci95": [
+        -0.020548,
+        0.041096
+      ],
+      "ci90": [
+        -0.020548,
+        0.034247
+      ],
+      "verdict": "Equivalent within +/-5pp (TOST)"
+    },
+    "iut_p_one_sided": 0.5,
+    "iut_p_two_sided": 1.0,
+    "both_ge_5pp": false,
+    "verdict": "PRACTICAL_SUPERIORITY_RULED_OUT (at least one 95% CI upper < +5pp)"
+  },
+  "d1_by_stage": {
+    "compile": {
+      "n_tasks": 5,
+      "arm_rates": {
+        "A_STOP_keep_att0": 0.0,
+        "A0_cheap_stack": 0.2667,
+        "A2_cheap_lexical": 0.3333,
+        "A3v3_scope_complete_stack": 0.4
+      }
+    },
+    "empty_delta": {
+      "n_tasks": 23,
+      "arm_rates": {
+        "A_STOP_keep_att0": 0.0,
+        "A0_cheap_stack": 0.0145,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0
+      }
+    },
+    "patch_apply": {
+      "n_tasks": 16,
+      "arm_rates": {
+        "A_STOP_keep_att0": 0.0,
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0625
+      }
+    },
+    "regression_fail": {
+      "n_tasks": 21,
+      "arm_rates": {
+        "A_STOP_keep_att0": 0.1429,
+        "A0_cheap_stack": 0.1587,
+        "A2_cheap_lexical": 0.1905,
+        "A3v3_scope_complete_stack": 0.1587
+      }
+    },
+    "repro_fail": {
+      "n_tasks": 81,
+      "arm_rates": {
+        "A_STOP_keep_att0": 0.1235,
+        "A0_cheap_stack": 0.1276,
+        "A2_cheap_lexical": 0.1317,
+        "A3v3_scope_complete_stack": 0.1276
+      }
+    }
+  },
+  "d2_stratified": {
+    "deg=False|repro_valid=False": {
+      "n_tasks": 21,
+      "v0_sum": 6.0,
+      "v1_sum": 0.0,
+      "v1_caught_fp": 0,
+      "v1_trials": 0,
+      "v0_rate": 0.2857,
+      "v1_rate": 0.0,
+      "delta_pp": -28.57
+    },
+    "deg=True|repro_valid=False": {
+      "n_tasks": 2,
+      "v0_sum": 0.0,
+      "v1_sum": 0.0,
+      "v1_caught_fp": 0,
+      "v1_trials": 0,
+      "v0_rate": 0.0,
+      "v1_rate": 0.0,
+      "delta_pp": 0.0
+    },
+    "deg=False|repro_valid=True": {
+      "n_tasks": 27,
+      "v0_sum": 15.0,
+      "v1_sum": 0.0,
+      "v1_caught_fp": 0,
+      "v1_trials": 0,
+      "v0_rate": 0.5556,
+      "v1_rate": 0.0,
+      "delta_pp": -55.56
+    }
+  },
+  "contrasts": {
+    "scope_v3_stack_vs_default_stack": {
+      "dp": "D1",
+      "arm_a": "A3v3_scope_complete_stack",
+      "arm_b": "A0_cheap_stack",
+      "m": 146,
+      "mean_diff": 0.009132,
+      "sd_diff": 0.151342,
+      "confirm_d1_n_80pct_power_5pp": 57,
+      "p_one_sided_gt0": 0.3003,
+      "p_two_sided": 0.6006,
+      "p_upper_lt_sesoi": 0.0001,
+      "p_tost": 0.0001,
+      "ci95": [
+        -0.011416,
+        0.038813
+      ],
+      "ci90": [
+        -0.009132,
+        0.031963
+      ],
+      "verdict": "Equivalent within +/-5pp (TOST)"
+    },
+    "scope_v3_stack_vs_lexical_stack": {
+      "dp": "D1",
+      "arm_a": "A3v3_scope_complete_stack",
+      "arm_b": "A2_cheap_lexical",
+      "m": 146,
+      "mean_diff": 0.002283,
+      "sd_diff": 0.126833,
+      "confirm_d1_n_80pct_power_5pp": 40,
+      "p_one_sided_gt0": 0.5,
+      "p_two_sided": 1.0,
+      "p_upper_lt_sesoi": 0.0,
+      "p_tost": 0.0,
+      "ci95": [
+        -0.015982,
+        0.025114
+      ],
+      "ci90": [
+        -0.013699,
+        0.020548
+      ],
+      "verdict": "Equivalent within +/-5pp (TOST)"
+    },
+    "retry_vs_keep_att0": {
+      "dp": "D1",
+      "arm_a": "A0_cheap_stack",
+      "arm_b": "A_STOP_keep_att0",
+      "m": 146,
+      "mean_diff": 0.015982,
+      "sd_diff": 0.125836,
+      "confirm_d1_n_80pct_power_5pp": 40,
+      "p_one_sided_gt0": 0.1006,
+      "p_two_sided": 0.2012,
+      "p_upper_lt_sesoi": 0.0001,
+      "p_tost": 0.0001,
+      "ci95": [
+        -0.002283,
+        0.041096
+      ],
+      "ci90": [
+        -0.0,
+        0.034247
+      ],
+      "verdict": "Equivalent within +/-5pp (TOST)"
+    }
+  },
+  "denoised_e2e_oracle": {
+    "m": 196,
+    "mean_diff": 0.013605,
+    "sd_diff": 0.081557,
+    "confirm_d1_n_80pct_power_5pp": 17,
+    "p_one_sided_gt0": 0.0156,
+    "p_two_sided": 0.0312,
+    "p_upper_lt_sesoi": 0.0,
+    "p_tost": 0.0,
+    "ci95": [
+      0.003401,
+      0.028912
+    ],
+    "ci90": [
+      0.005102,
+      0.02551
+    ],
+    "verdict": "Statistically Positive (< +5pp)"
+  },
+  "a0_same_action_noise_floor_pp": 3.2,
+  "cross_fitted_learnable_gain": {
+    "m": 196,
+    "mean_diff": -0.001701,
+    "sd_diff": 0.079151,
+    "confirm_d1_n_80pct_power_5pp": 16,
+    "p_one_sided_gt0": 0.7188,
+    "p_two_sided": 1.0,
+    "p_upper_lt_sesoi": 0.0,
+    "p_tost": 0.0,
+    "ci95": [
+      -0.011905,
+      0.010204
+    ],
+    "ci90": [
+      -0.010204,
+      0.006803
+    ],
+    "verdict": "Equivalent within +/-5pp (TOST)"
+  },
+  "gates": {
+    "G1_routing_headroom": {
+      "status": "STOP (Oracle Upper < +5pp)",
+      "denoised_e2e_oracle_pp": 1.36,
+      "denoised_e2e_ci95_pp": [
+        0.34,
+        2.89
+      ],
+      "learnable_crossfit_pp": -0.17
+    },
+    "G2_verifier_selection_priority": {
+      "status": "TRIGGERED (Verifier/Selection Priority #1)",
+      "d1_stop_fn_rate": 0.089,
+      "d2_v0_fp_rate": 0.58,
+      "max_oracle_minus_selected_pp": 3.42
+    },
+    "G3_structural_index": {
+      "status": "OPTIONAL_OR_PRUNE_STRUCT",
+      "struct_vs_lexical_pp": null,
+      "oracle_ctx_minus_struct_pp": null
+    },
+    "G4_model_escalation": {
+      "status": "PRUNE_STRONG_MODEL",
+      "strong_vs_cheap_pp": null,
+      "strong_struct_vs_cheap_struct_pp": null
+    }
+  },
+  "task_arm_matrix": [
+    {
+      "task_id": "astropy__astropy-c83ac6576",
+      "repo": "astropy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 1.0
+      }
+    },
+    {
+      "task_id": "astropy__astropy-cb3753236",
+      "repo": "astropy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "astropy__astropy-c106b194c",
+      "repo": "astropy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "astropy__astropy-c278a6870",
+      "repo": "astropy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "astropy__astropy-c28ab34da",
+      "repo": "astropy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "astropy__astropy-c987d44ff",
+      "repo": "astropy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 1.0,
+        "A2_cheap_lexical": 0.333,
+        "A3v3_scope_complete_stack": 0.333,
+        "A_STOP_keep_att0": 1.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "astropy__astropy-cd26c6412",
+      "repo": "astropy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "astropy__astropy-ce6180fef",
+      "repo": "astropy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "requests__requests-c60389df6",
+      "repo": "requests",
+      "att0_stage": "empty_delta",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-9005",
+      "repo": "sqlfluff",
+      "att0_stage": "compile",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-6430",
+      "repo": "sqlfluff",
+      "att0_stage": "empty_delta",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8841",
+      "repo": "sqlfluff",
+      "att0_stage": "empty_delta",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8295",
+      "repo": "sqlfluff",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8411",
+      "repo": "sqlfluff",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8460",
+      "repo": "sqlfluff",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 1.0
+      }
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8477",
+      "repo": "sqlfluff",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8562",
+      "repo": "sqlfluff",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8753",
+      "repo": "sqlfluff",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8697",
+      "repo": "sqlfluff",
+      "att0_stage": "patch_apply",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8615",
+      "repo": "sqlfluff",
+      "att0_stage": "regression_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8380",
+      "repo": "sqlfluff",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 1.0,
+        "A2_cheap_lexical": 1.0,
+        "A3v3_scope_complete_stack": 1.0,
+        "A_STOP_keep_att0": 1.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8464",
+      "repo": "sqlfluff",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.667,
+        "A2_cheap_lexical": 0.333,
+        "A3v3_scope_complete_stack": 0.667,
+        "A_STOP_keep_att0": 1.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8529",
+      "repo": "sqlfluff",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8620",
+      "repo": "sqlfluff",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8631",
+      "repo": "sqlfluff",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 1.0,
+        "A2_cheap_lexical": 1.0,
+        "A3v3_scope_complete_stack": 1.0,
+        "A_STOP_keep_att0": 1.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8682",
+      "repo": "sqlfluff",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8789",
+      "repo": "sqlfluff",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8796",
+      "repo": "sqlfluff",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8849",
+      "repo": "sqlfluff",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-9037",
+      "repo": "sqlfluff",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.333,
+        "A2_cheap_lexical": 0.333,
+        "A3v3_scope_complete_stack": 0.667,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-9098",
+      "repo": "sqlfluff",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c0428b779",
+      "repo": "sympy",
+      "att0_stage": "compile",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 1.0,
+        "A2_cheap_lexical": 1.0,
+        "A3v3_scope_complete_stack": 1.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c2f23e7d9",
+      "repo": "sympy",
+      "att0_stage": "compile",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.667,
+        "A3v3_scope_complete_stack": 1.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c7d16ea06",
+      "repo": "sympy",
+      "att0_stage": "compile",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c7de10299",
+      "repo": "sympy",
+      "att0_stage": "compile",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.333,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30563",
+      "repo": "sympy",
+      "att0_stage": "empty_delta",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30575",
+      "repo": "sympy",
+      "att0_stage": "empty_delta",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30605",
+      "repo": "sympy",
+      "att0_stage": "empty_delta",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30711",
+      "repo": "sympy",
+      "att0_stage": "empty_delta",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-31191",
+      "repo": "sympy",
+      "att0_stage": "empty_delta",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-31215",
+      "repo": "sympy",
+      "att0_stage": "empty_delta",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c00f100ca",
+      "repo": "sympy",
+      "att0_stage": "empty_delta",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c07aa2346",
+      "repo": "sympy",
+      "att0_stage": "empty_delta",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c243a440b",
+      "repo": "sympy",
+      "att0_stage": "empty_delta",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c4407e4fd",
+      "repo": "sympy",
+      "att0_stage": "empty_delta",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c496d7fe2",
+      "repo": "sympy",
+      "att0_stage": "empty_delta",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c58b1641f",
+      "repo": "sympy",
+      "att0_stage": "empty_delta",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c6bc5cbb1",
+      "repo": "sympy",
+      "att0_stage": "empty_delta",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c6c27595d",
+      "repo": "sympy",
+      "att0_stage": "empty_delta",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c90079275",
+      "repo": "sympy",
+      "att0_stage": "empty_delta",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cc025c219",
+      "repo": "sympy",
+      "att0_stage": "empty_delta",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.333,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cd9c4af96",
+      "repo": "sympy",
+      "att0_stage": "empty_delta",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-ce35a7875",
+      "repo": "sympy",
+      "att0_stage": "empty_delta",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cef9356ec",
+      "repo": "sympy",
+      "att0_stage": "empty_delta",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cf888c67d",
+      "repo": "sympy",
+      "att0_stage": "empty_delta",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-23912",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 1.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30141",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30511",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30642",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30754",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30815",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 1.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30882",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30895",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30932",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30952",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30957",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-31001",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 1.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-31012",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 1.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-31019",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-31032",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-31066",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 1.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-31140",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-31165",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 1.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-31166",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c094da855",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 1.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c1b69a934",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 1.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c1fc784dc",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c34d402c2",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 1.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c3e21eaf1",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c430cb25d",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 1.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c4ae9d76a",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 1.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c59a5eaaf",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 1.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c5ab528a6",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 1.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c6b05e5b5",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 1.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c736d3156",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c8df4e695",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 1.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c977e3e82",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-ca237204a",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cb9d3e057",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cc28a4dfc",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cc8863f69",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cda45ad17",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 1.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-ce2ca4e6b",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 1.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-ce743b723",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cf181c657",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 0.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cf2c39cb8",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 1.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cf6929b52",
+      "repo": "sympy",
+      "att0_stage": "internal_pass",
+      "dp": "D2",
+      "cells": {
+        "A0_cheap_stack": null,
+        "A2_cheap_lexical": null,
+        "A3v3_scope_complete_stack": null,
+        "A_STOP_keep_att0": null,
+        "V0_accept": 1.0
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30646",
+      "repo": "sympy",
+      "att0_stage": "patch_apply",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30841",
+      "repo": "sympy",
+      "att0_stage": "patch_apply",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30982",
+      "repo": "sympy",
+      "att0_stage": "patch_apply",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30984",
+      "repo": "sympy",
+      "att0_stage": "patch_apply",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-31022",
+      "repo": "sympy",
+      "att0_stage": "patch_apply",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-31061",
+      "repo": "sympy",
+      "att0_stage": "patch_apply",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c45f1e8c1",
+      "repo": "sympy",
+      "att0_stage": "patch_apply",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 1.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c834bd8e4",
+      "repo": "sympy",
+      "att0_stage": "patch_apply",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cbb515afe",
+      "repo": "sympy",
+      "att0_stage": "patch_apply",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cbde8a69c",
+      "repo": "sympy",
+      "att0_stage": "patch_apply",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cc7661ed2",
+      "repo": "sympy",
+      "att0_stage": "patch_apply",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-ce55b95f2",
+      "repo": "sympy",
+      "att0_stage": "patch_apply",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-ce8ddd537",
+      "repo": "sympy",
+      "att0_stage": "patch_apply",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cea3a078c",
+      "repo": "sympy",
+      "att0_stage": "patch_apply",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cf8a90c6b",
+      "repo": "sympy",
+      "att0_stage": "patch_apply",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30534",
+      "repo": "sympy",
+      "att0_stage": "regression_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30590",
+      "repo": "sympy",
+      "att0_stage": "regression_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30716",
+      "repo": "sympy",
+      "att0_stage": "regression_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30807",
+      "repo": "sympy",
+      "att0_stage": "regression_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30954",
+      "repo": "sympy",
+      "att0_stage": "regression_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.333,
+        "A2_cheap_lexical": 1.0,
+        "A3v3_scope_complete_stack": 0.667,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-31042",
+      "repo": "sympy",
+      "att0_stage": "regression_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-31063",
+      "repo": "sympy",
+      "att0_stage": "regression_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.667,
+        "A2_cheap_lexical": 0.667,
+        "A3v3_scope_complete_stack": 0.667,
+        "A_STOP_keep_att0": 1.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c19f17866",
+      "repo": "sympy",
+      "att0_stage": "regression_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c2056b30d",
+      "repo": "sympy",
+      "att0_stage": "regression_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c228ef305",
+      "repo": "sympy",
+      "att0_stage": "regression_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 1.0,
+        "A2_cheap_lexical": 1.0,
+        "A3v3_scope_complete_stack": 0.667,
+        "A_STOP_keep_att0": 1.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c361db994",
+      "repo": "sympy",
+      "att0_stage": "regression_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c4b47962d",
+      "repo": "sympy",
+      "att0_stage": "regression_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c5af7d066",
+      "repo": "sympy",
+      "att0_stage": "regression_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 1.0,
+        "A2_cheap_lexical": 1.0,
+        "A3v3_scope_complete_stack": 1.0,
+        "A_STOP_keep_att0": 1.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c796bb9aa",
+      "repo": "sympy",
+      "att0_stage": "regression_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c89435729",
+      "repo": "sympy",
+      "att0_stage": "regression_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c9fa6372f",
+      "repo": "sympy",
+      "att0_stage": "regression_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-caa1004e2",
+      "repo": "sympy",
+      "att0_stage": "regression_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.333,
+        "A2_cheap_lexical": 0.333,
+        "A3v3_scope_complete_stack": 0.333,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-ce23b86c9",
+      "repo": "sympy",
+      "att0_stage": "regression_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-ce95b4156",
+      "repo": "sympy",
+      "att0_stage": "regression_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-ced5e2f9b",
+      "repo": "sympy",
+      "att0_stage": "regression_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30453",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30473",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.667,
+        "A2_cheap_lexical": 0.667,
+        "A3v3_scope_complete_stack": 1.0,
+        "A_STOP_keep_att0": 1.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30514",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30569",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.333,
+        "A3v3_scope_complete_stack": 0.333,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30591",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30596",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30680",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30768",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30775",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30776",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30805",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30866",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30886",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30905",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30950",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30955",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30959",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30961",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-30993",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-31007",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-31043",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-31044",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-31147",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-31157",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c060f7ce5",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 1.0,
+        "A2_cheap_lexical": 1.0,
+        "A3v3_scope_complete_stack": 1.0,
+        "A_STOP_keep_att0": 1.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c167a6a97",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.333,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c1837fd2a",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c1f6f0575",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c20e9f839",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c2ca624ce",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c2cc09add",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c3218cb5c",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c3a236f84",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c4cb36bb9",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 1.0,
+        "A2_cheap_lexical": 1.0,
+        "A3v3_scope_complete_stack": 1.0,
+        "A_STOP_keep_att0": 1.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c4e0321ae",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c5418d737",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c55d8ac89",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c5d5c2469",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 1.0,
+        "A2_cheap_lexical": 1.0,
+        "A3v3_scope_complete_stack": 1.0,
+        "A_STOP_keep_att0": 1.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c66eccd54",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c694151f9",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c695279b8",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c6becb1d7",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c7397c7fc",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c74975569",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c8051d13e",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c836d8879",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c88749310",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c933d3a07",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c94fb6e6c",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c957269ef",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c96198e27",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-c9ae1d006",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-ca1d4179b",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cadfdae0b",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cb07fce58",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.333,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cbfddca3c",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.667,
+        "A2_cheap_lexical": 1.0,
+        "A3v3_scope_complete_stack": 0.333,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cd1fcb436",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-ce332ddfe",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 1.0,
+        "A2_cheap_lexical": 1.0,
+        "A3v3_scope_complete_stack": 1.0,
+        "A_STOP_keep_att0": 1.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-ce8fe1d1b",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cebff5004",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cee5150f9",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cf28b6da3",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cf35ab5b0",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 1.0,
+        "A2_cheap_lexical": 1.0,
+        "A3v3_scope_complete_stack": 1.0,
+        "A_STOP_keep_att0": 1.0,
+        "V0_accept": null
+      }
+    },
+    {
+      "task_id": "sympy__sympy-cfbb63340",
+      "repo": "sympy",
+      "att0_stage": "repro_fail",
+      "dp": "D1",
+      "cells": {
+        "A0_cheap_stack": 0.0,
+        "A2_cheap_lexical": 0.0,
+        "A3v3_scope_complete_stack": 0.0,
+        "A_STOP_keep_att0": 0.0,
+        "V0_accept": null
+      }
+    }
+  ]
+}
