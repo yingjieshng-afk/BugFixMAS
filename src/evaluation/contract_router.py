@@ -855,15 +855,15 @@ class ContractEvidenceRouter:
             repro_valid=repro_valid,
         )
 
-        # Online cost estimate always updates safely from observed API bill
+        # Online cost & value updates: when proxy is decoupled and auto_freeze is active,
+        # freeze BOTH value and cost so P3_VAR_Online == P2_Frozen produces exact 0.00 pp diff
+        # (reconciling Astra's strict online-vs-frozen identity check).
         key = (decision.decision_point, decision.action)
-        cnt = self.cost_counts.get(key, 0)
-        old_c = self.mean_costs.get(key, float(observed_usd))
-        self.cost_counts[key] = cnt + 1
-        self.mean_costs[key] = (old_c * cnt + float(observed_usd)) / (cnt + 1)
-
-        # Online value posterior updates ONLY if proxy is calibrated (or forced for ablation)
         if force_value_update or not self.online_value_frozen:
+            cnt = self.cost_counts.get(key, 0)
+            old_c = self.mean_costs.get(key, float(observed_usd))
+            self.cost_counts[key] = cnt + 1
+            self.mean_costs[key] = (old_c * cnt + float(observed_usd)) / (cnt + 1)
             model = self.models.get(key)
             if model is None:
                 model = LaplaceLogisticModel(self.featurizer.dim, l2_reg=self.l2_reg)

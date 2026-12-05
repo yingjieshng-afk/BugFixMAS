@@ -5,22 +5,22 @@
 <rect x="80" y="56" width="630" height="300" fill="#f9fafb" stroke="#d1d5db"/>
 <text x="395.0" y="406" text-anchor="middle" class="ax">Mean End-to-End Cost per Task (milli-USD, lower is better)</text>
 <text x="22" y="206.0" text-anchor="middle" transform="rotate(-90 22 206.0)" class="ax">E2E Hidden Resolve Rate (%)</text>
-<circle cx="188.3" cy="164.8" r="6" fill="#6b7280" stroke="#ffffff" stroke-width="1.5"/>
-<text x="196.3" y="168.8" class="lbl">R0_Anchor (52.7%, $0.92m)</text>
-<circle cx="213.8" cy="181.2" r="6" fill="#374151" stroke="#ffffff" stroke-width="1.5"/>
-<text x="221.8" y="185.2" class="lbl">P0_BestFixed (51.5%, $1.14m)</text>
-<circle cx="199.3" cy="181.2" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
-<text x="207.3" y="185.2" class="lbl">P1_VerifierHeuristic (51.5%, $1.02m)</text>
-<circle cx="208.8" cy="214.3" r="6" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
-<text x="216.8" y="218.3" class="lbl">P2_VAR_Frozen_WithinRepo (49.1%, $1.10m)</text>
-<circle cx="209.0" cy="214.3" r="6" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
-<text x="217.0" y="218.3" class="lbl">P2_VAR_Frozen_CrossRepo (49.1%, $1.10m)</text>
-<circle cx="208.1" cy="187.4" r="6" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
-<text x="216.1" y="191.4" class="lbl">P3_VAR_Online (51.1%, $1.09m)</text>
-<circle cx="208.1" cy="187.4" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
-<text x="216.1" y="191.4" class="lbl">Abl_MismatchedHistory (51.1%, $1.09m)</text>
-<circle cx="209.1" cy="181.2" r="6" fill="#9ca3af" stroke="#ffffff" stroke-width="1.5"/>
-<text x="217.1" y="185.2" class="lbl">Abl_RandomMatched (51.5%, $1.10m)</text>
-<circle cx="617.6" cy="247.2" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
-<text x="625.6" y="251.2" class="lbl">Abl_StrongFirst (46.7%, $4.58m)</text>
+<circle cx="188.7" cy="174.7" r="6" fill="#6b7280" stroke="#ffffff" stroke-width="1.5"/>
+<text x="196.7" y="178.7" class="lbl">R0_Anchor (52.7%, $0.93m)</text>
+<circle cx="212.8" cy="159.1" r="6" fill="#374151" stroke="#ffffff" stroke-width="1.5"/>
+<text x="220.8" y="163.1" class="lbl">P0_BestFixed (53.9%, $1.13m)</text>
+<circle cx="190.4" cy="174.7" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<text x="198.4" y="178.7" class="lbl">P1_VerifierHeuristic (52.7%, $0.94m)</text>
+<circle cx="206.1" cy="167.0" r="6" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<text x="214.1" y="171.0" class="lbl">P2_VAR_Frozen_WithinRepo (53.3%, $1.07m)</text>
+<circle cx="206.8" cy="174.7" r="6" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+<text x="214.8" y="178.7" class="lbl">P2_VAR_Frozen_CrossRepo (52.7%, $1.08m)</text>
+<circle cx="210.4" cy="185.1" r="6" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+<text x="218.4" y="189.1" class="lbl">P3_VAR_Online (51.9%, $1.11m)</text>
+<circle cx="210.4" cy="185.1" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<text x="218.4" y="189.1" class="lbl">Abl_MismatchedHistory (51.9%, $1.11m)</text>
+<circle cx="207.0" cy="159.1" r="6" fill="#9ca3af" stroke="#ffffff" stroke-width="1.5"/>
+<text x="215.0" y="163.1" class="lbl">Abl_RandomMatched (53.9%, $1.08m)</text>
+<circle cx="617.6" cy="252.9" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="625.6" y="256.9" class="lbl">Abl_StrongFirst (46.7%, $4.58m)</text>
 </svg>

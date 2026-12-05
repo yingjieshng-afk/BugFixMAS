@@ -212,11 +212,12 @@ def summarize_harvest(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Harvest Dev-99 att0 snapshots (DashScope only)")
+    parser = argparse.ArgumentParser(description="Harvest Dev-99 or sealed Confirm att0 snapshots (DashScope only)")
+    parser.add_argument("--dataset", choices=("dev99", "confirm"), default="dev99")
     parser.add_argument("--pool", choices=("native55", "dev99"), default="dev99")
     parser.add_argument("--sample-idx", type=int, default=0)
     parser.add_argument("--timeout-sec", type=int, default=45)
-    parser.add_argument("--out-dir", type=str, default=str(OUT_DIR))
+    parser.add_argument("--out-dir", type=str, default="")
     parser.add_argument("--no-strip-prefix", action="store_true")
     parser.add_argument("--limit", type=int, default=0, help="Optional cap for smoke testing")
     args = parser.parse_args()
@@ -228,24 +229,35 @@ def main() -> None:
     assert_dashscope_only_channel(client)
 
     wf = load_frozen_evolved_tester_workflow()
-    f2p = build_f2p_evaluator_with_native_55(timeout_sec=args.timeout_sec)
-
-    if args.pool == "native55":
-        all_tids = list(NATIVE_HISTORICAL_55_TASKS.keys())
+    if args.dataset == "confirm":
+        from src.dataset.native_mined_confirm_tasks import (  # type: ignore
+            NATIVE_MINED_CONFIRM_IDS,
+            build_f2p_evaluator_with_confirm,
+        )
+        f2p = build_f2p_evaluator_with_confirm(timeout_sec=args.timeout_sec)
+        all_tids = list(NATIVE_MINED_CONFIRM_IDS)
+        file_prefix = "confirm"
+        out_dir = Path(args.out_dir) if args.out_dir else (PROJECT_ROOT / "outputs" / "stage3_confirm")
+        mirror_dir = Path("/home/eternity/swe_bench_b/stage3_b_work/inputs/outputs/stage3_confirm")
     else:
-        # Order native_55 first, then synthetic_44
-        native_list = [tid for tid in f2p.tasks if tid in NATIVE55_SET]
-        synth_list = [tid for tid in f2p.tasks if tid not in NATIVE55_SET]
-        all_tids = native_list + synth_list
+        f2p = build_f2p_evaluator_with_native_55(timeout_sec=args.timeout_sec)
+        if args.pool == "native55":
+            all_tids = list(NATIVE_HISTORICAL_55_TASKS.keys())
+        else:
+            native_list = [tid for tid in f2p.tasks if tid in NATIVE55_SET]
+            synth_list = [tid for tid in f2p.tasks if tid not in NATIVE55_SET]
+            all_tids = native_list + synth_list
+        file_prefix = args.pool
+        out_dir = Path(args.out_dir) if args.out_dir else OUT_DIR
+        mirror_dir = B_MIRROR_DIR
 
     if args.limit > 0:
         all_tids = all_tids[: args.limit]
 
-    out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    snap_path = out_dir / f"{args.pool}_att0_snapshots.jsonl"
-    eval_path = out_dir / f"{args.pool}_att0_hidden_eval.jsonl"
-    summary_path = out_dir / f"{args.pool}_harvest_summary.json"
+    snap_path = out_dir / f"{file_prefix}_att0_snapshots.jsonl"
+    eval_path = out_dir / f"{file_prefix}_att0_hidden_eval.jsonl"
+    summary_path = out_dir / f"{file_prefix}_harvest_summary.json"
 
     existing_snaps = {
         s.task_id: s
@@ -308,8 +320,8 @@ def main() -> None:
                 "snapshot_id": snap.snapshot_id,
                 "task_id": snap.task_id,
                 "repo": snap.repo,
-                "pool": task_pool_label(snap.task_id),
-                "is_native_hidden": snap.task_id in NATIVE55_SET,
+                "pool": "confirm_sealed" if args.dataset == "confirm" else task_pool_label(snap.task_id),
+                "is_native_hidden": True if args.dataset == "confirm" else (snap.task_id in NATIVE55_SET),
                 "att0_stage": snap.att0_stage,
                 "att0_failed": snap.att0_failed,
                 "repro_valid": snap.repro_valid,
@@ -366,18 +378,25 @@ def main() -> None:
     summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # Mirror pure Att0Snapshot JSONL + aggregate summary for Account B (skip on smoke --limit runs)
-    if args.limit == 0 and B_MIRROR_DIR.parent.exists():
-        B_MIRROR_DIR.mkdir(parents=True, exist_ok=True)
-        (B_MIRROR_DIR / snap_path.name).write_text(snap_path.read_text(encoding="utf-8"), encoding="utf-8")
-        (B_MIRROR_DIR / eval_path.name).write_text(eval_path.read_text(encoding="utf-8"), encoding="utf-8")
-        (B_MIRROR_DIR / summary_path.name).write_text(summary_path.read_text(encoding="utf-8"), encoding="utf-8")
+    if args.limit == 0 and mirror_dir.parent.exists():
+        mirror_dir.mkdir(parents=True, exist_ok=True)
+        (mirror_dir / snap_path.name).write_text(snap_path.read_text(encoding="utf-8"), encoding="utf-8")
+        (mirror_dir / eval_path.name).write_text(eval_path.read_text(encoding="utf-8"), encoding="utf-8")
+        (mirror_dir / summary_path.name).write_text(summary_path.read_text(encoding="utf-8"), encoding="utf-8")
 
     print(
         f"\n[DONE] Harvested {len(ordered_snaps)}/{len(all_tids)} snapshots | "
         f"USD=${summary['total_usd']:.5f} | wall={summary['elapsed_wall_s']}s | errors={len(errors)}",
         flush=True,
     )
-    print(json.dumps(summary["native55_by_repo"], ensure_ascii=False, indent=2), flush=True)
+    print(
+        json.dumps(
+            summary["by_repo_all"] if args.dataset == "confirm" else summary["native55_by_repo"],
+            ensure_ascii=False,
+            indent=2,
+        ),
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

@@ -463,7 +463,8 @@ def _run_d2_verify_more(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Stage 3 Step 2 D1/D2 Counterfactual Diagnostic Runner")
+    parser = argparse.ArgumentParser(description="Stage 3 Step 2/Confirm D1/D2 Counterfactual Diagnostic Runner")
+    parser.add_argument("--dataset", choices=("dev99", "confirm"), default="dev99")
     parser.add_argument(
         "--snapshots",
         type=str,
@@ -534,7 +535,12 @@ def main() -> None:
             "is not yet integrated."
         )
 
-    oracle_diag_provider = make_oracle_context_diag_provider(NATIVE_HISTORICAL_55_GOLD_PATCHES)
+    if args.dataset == "confirm":
+        if "A6_oracle_ctx_diag" in d1_arms:
+            raise RuntimeError("BLOCKED: A6_oracle_ctx_diag is forbidden on sealed Confirm dataset.")
+        oracle_diag_provider = None
+    else:
+        oracle_diag_provider = make_oracle_context_diag_provider(NATIVE_HISTORICAL_55_GOLD_PATCHES)
 
     snaps = load_snapshots_jsonl(args.snapshots)
     if args.pool_filter == "native55":
@@ -553,7 +559,15 @@ def main() -> None:
                 hidden_eval_map[str(row["snapshot_id"])] = row
 
     wf = load_frozen_evolved_tester_workflow()
-    f2p = build_f2p_evaluator_with_native_55(timeout_sec=args.timeout_sec)
+    if args.dataset == "confirm":
+        from src.dataset.native_mined_confirm_tasks import (  # type: ignore
+            build_f2p_evaluator_with_confirm,
+        )
+        f2p = build_f2p_evaluator_with_confirm(timeout_sec=args.timeout_sec)
+        mirror_dir = Path("/home/eternity/swe_bench_b/stage3_b_work/inputs/outputs/stage3_confirm")
+    else:
+        f2p = build_f2p_evaluator_with_native_55(timeout_sec=args.timeout_sec)
+        mirror_dir = B_MIRROR_DIR
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -616,7 +630,7 @@ def main() -> None:
                     "snapshot_id": snap.snapshot_id,
                     "task_id": snap.task_id,
                     "repo": snap.repo,
-                    "pool": task_pool_label(snap.task_id),
+                    "pool": "confirm_sealed" if args.dataset == "confirm" else task_pool_label(snap.task_id),
                     "decision_point": "D1",
                     "action": "A_STOP_keep_att0",
                     "sample_idx": sidx,
@@ -641,7 +655,7 @@ def main() -> None:
                     "snapshot_id": snap.snapshot_id,
                     "task_id": snap.task_id,
                     "repo": snap.repo,
-                    "pool": task_pool_label(snap.task_id),
+                    "pool": "confirm_sealed" if args.dataset == "confirm" else task_pool_label(snap.task_id),
                     "decision_point": "D2",
                     "action": "V0_accept",
                     "sample_idx": sidx,
@@ -677,7 +691,7 @@ def main() -> None:
                     "snapshot_id": snap.snapshot_id,
                     "task_id": snap.task_id,
                     "repo": snap.repo,
-                    "pool": task_pool_label(snap.task_id),
+                    "pool": "confirm_sealed" if args.dataset == "confirm" else task_pool_label(snap.task_id),
                     "decision_point": "D2",
                     "action": "V1_verify_more",
                     "sample_idx": sidx,
@@ -753,7 +767,7 @@ def main() -> None:
                     "snapshot_id": snap.snapshot_id,
                     "task_id": snap.task_id,
                     "repo": snap.repo,
-                    "pool": task_pool_label(snap.task_id),
+                    "pool": "confirm_sealed" if args.dataset == "confirm" else task_pool_label(snap.task_id),
                     "decision_point": "D1",
                     "action": arm,
                     "sample_idx": sidx,
@@ -857,10 +871,10 @@ def main() -> None:
     }
     summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    if args.limit_snaps == 0 and B_MIRROR_DIR.parent.exists():
-        B_MIRROR_DIR.mkdir(parents=True, exist_ok=True)
-        (B_MIRROR_DIR / branch_path.name).write_text(branch_path.read_text(encoding="utf-8"), encoding="utf-8")
-        (B_MIRROR_DIR / summary_path.name).write_text(summary_path.read_text(encoding="utf-8"), encoding="utf-8")
+    if args.limit_snaps == 0 and mirror_dir.parent.exists():
+        mirror_dir.mkdir(parents=True, exist_ok=True)
+        (mirror_dir / branch_path.name).write_text(branch_path.read_text(encoding="utf-8"), encoding="utf-8")
+        (mirror_dir / summary_path.name).write_text(summary_path.read_text(encoding="utf-8"), encoding="utf-8")
 
     print(json.dumps(summary["arms"], ensure_ascii=False, indent=2), flush=True)
 

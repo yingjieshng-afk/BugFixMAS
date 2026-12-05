@@ -155,7 +155,11 @@ def paired_inference(diffs: Sequence[float], *, sesoi: float = SESOI_PP, seed: i
     vals = [float(d) for d in diffs]
     m = len(vals)
     mean_d = sum(vals) / m if m else 0.0
+    sd_d = statistics.stdev(vals) if m > 1 else 0.0
+    # Astra one-sided alpha=0.05, 80% power planning formula for 5pp superiority: ((1.645+0.842)*sd/0.05)^2
+    n_req_d1_5pp = int(math.ceil(((2.487 * sd_d) / sesoi) ** 2)) if sd_d > 1e-6 else 0
     p_two = exact_sign_flip_p(vals, null_shift=0.0, alternative="two-sided", seed=seed)
+    p_one_gt0 = exact_sign_flip_p(vals, null_shift=0.0, alternative="greater", seed=seed)
     p_up = exact_sign_flip_p(vals, null_shift=sesoi, alternative="less", seed=seed + 1)
     p_lo = exact_sign_flip_p(vals, null_shift=-sesoi, alternative="greater", seed=seed + 2)
     p_tost = max(p_up, p_lo)
@@ -174,6 +178,9 @@ def paired_inference(diffs: Sequence[float], *, sesoi: float = SESOI_PP, seed: i
     return {
         "m": m,
         "mean_diff": round(mean_d, 6),
+        "sd_diff": round(sd_d, 6),
+        "confirm_d1_n_80pct_power_5pp": n_req_d1_5pp,
+        "p_one_sided_gt0": round(p_one_gt0, 4),
         "p_two_sided": round(p_two, 4),
         "p_upper_lt_sesoi": round(p_up, 4),
         "p_tost": round(p_tost, 4),
@@ -219,25 +226,24 @@ def build_branch_index(
     dict[tuple[str, str, str], list[dict[str, Any]]],
     dict[str, dict[str, Any]],
 ]:
-    """Index branch rows by (snapshot_id, decision_point, action) with first-seen sample_idx deduplication."""
+    """Index branch rows by (snapshot_id, decision_point, action) with deterministic deduplication."""
     idx: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)
-    seen_sample_keys: set[tuple[str, str, str, int]] = set()
+    seen_exact: set[tuple[str, str, str, int]] = set()
     ev_meta_by_snap: dict[str, dict[str, Any]] = {}
     for r in branch_rows:
         sid = str(r["snapshot_id"])
         dp = str(r["decision_point"])
         act = str(r["action"])
         sidx = int(r.get("sample_idx", 0))
-        dedup_k = (sid, dp, act, sidx)
-        if dedup_k in seen_sample_keys:
+        ek = (sid, dp, act, sidx)
+        if ek in seen_exact:
             continue
-        seen_sample_keys.add(dedup_k)
+        seen_exact.add(ek)
         idx[(sid, dp, act)].append(dict(r))
         em = r.get("extra_meta") or {}
         pack_meta = em.get("evidence_pack_meta") or em.get("evidence_meta")
         if isinstance(pack_meta, Mapping) and isinstance(pack_meta.get("unresolved_counts"), Mapping):
-            # Prefer structural slice metadata over lexical
-            if sid not in ev_meta_by_snap or "struct" in act:
+            if sid not in ev_meta_by_snap or "struct" in act or "scope" in act:
                 ev_meta_by_snap[sid] = dict(pack_meta)
     for k in idx:
         idx[k].sort(key=lambda r: int(r.get("sample_idx", 0)))
@@ -388,13 +394,18 @@ def analyze_step2_diagnostics(
         ("D1", "A3v2_cheap_struct_stack", "A3_cheap_struct", "struct_v2_vs_struct_v1"),
         ("D1", "A3v2_cheap_struct_nostack", "A1_cheap_nostack", "struct_v2_nostack_vs_nostack"),
         ("D1", "A3v2_cheap_struct_nostack", "A0_cheap_stack", "struct_v2_nostack_vs_default_stack"),
-        ("D1", "A6_oracle_ctx_diag", "A3v2_cheap_struct_stack", "retrieval_ceiling_gap_v2"),
-        ("D1", "A3v3_scope_complete_stack", "A2_cheap_lexical", "scope_v3_vs_lexical_matched_stack"),
-        ("D1", "A3v3_scope_complete_stack", "A0_cheap_stack", "scope_v3_vs_default_matched_stack"),
-        ("D1", "A3v3_scope_complete_nostack", "A2_cheap_lexical_nostack", "scope_v3_vs_lexical_matched_nostack"),
-        ("D1", "A3v3_scope_complete_nostack", "A1_cheap_nostack", "scope_v3_vs_default_matched_nostack"),
+        ("D1", "A3v3_scope_complete_stack", "A0_cheap_stack", "scope_v3_stack_vs_default_stack"),
+        ("D1", "A3v3_scope_complete_stack", "A2_cheap_lexical", "scope_v3_stack_vs_lexical_stack"),
         ("D1", "A6_oracle_ctx_diag", "A3v3_scope_complete_stack", "retrieval_ceiling_gap_v3_stack"),
+        ("D1", "A3v3_scope_complete_nostack", "A1_cheap_nostack", "scope_v3_nostack_vs_default_nostack"),
+        ("D1", "A3v3_scope_complete_nostack", "A2_cheap_lexical_nostack", "scope_v3_nostack_vs_lexical_nostack"),
+        ("D1", "A3v3_scope_complete_nostack", "A0_cheap_stack", "scope_v3_nostack_vs_default_stack"),
         ("D1", "A6_oracle_ctx_diag", "A3v3_scope_complete_nostack", "retrieval_ceiling_gap_v3_nostack"),
+        ("D1", "A3v3_scope_stack", "A0_cheap_stack", "scope_v3b_stack_vs_default_stack"),
+        ("D1", "A3v3_scope_stack", "A2_cheap_lexical", "scope_v3b_stack_vs_lexical_stack"),
+        ("D1", "A3v3_scope_true_nostack", "A1_cheap_nostack", "scope_v3b_nostack_vs_default_nostack"),
+        ("D1", "A3v3_scope_true_nostack", "A2_lexical_true_nostack", "scope_v3b_nostack_vs_lexical_nostack"),
+        ("D1", "A6_oracle_ctx_diag", "A3v2_cheap_struct_stack", "retrieval_ceiling_gap_v2"),
         ("D1", "A4_strong_stack", "A0_cheap_stack", "compute_escalation_value"),
         ("D1", "A5_strong_struct", "A3_cheap_struct", "strong_given_struct"),
         ("D1", "A6_oracle_ctx_diag", "A3_cheap_struct", "retrieval_ceiling_gap"),
@@ -534,6 +545,8 @@ def analyze_step2_diagnostics(
         "A3_cheap_struct",
         "A3v2_cheap_struct_stack",
         "A3v2_cheap_struct_nostack",
+        "A3v3_scope_complete_stack",
+        "A3v3_scope_complete_nostack",
         "A4_strong_stack",
         "A5_strong_struct",
         "A6_oracle_ctx_diag",
@@ -556,6 +569,165 @@ def analyze_step2_diagnostics(
                 for a, vs in slot["arms"].items()
                 if vs
             },
+        }
+
+    # Paired rescues & regressions vs A_STOP_keep_att0 + Astra conventional FPR/FNR/FDP/FOR
+    rescues_vs_stop: dict[str, Any] = {}
+    for dp, act in arm_keys:
+        if dp != "D1" or act == "A_STOP_keep_att0":
+            continue
+        resc = 0.0
+        regr = 0.0
+        n_common = 0
+        for s in d1_snaps:
+            sid = str(s["snapshot_id"])
+            rs_a = branch_idx.get((sid, "D1", act), [])
+            rs_s = branch_idx.get((sid, "D1", "A_STOP_keep_att0"), [])
+            if rs_a and rs_s:
+                n_common += 1
+                ya = sum(1.0 for r in rs_a if r["hidden_resolved"]) / len(rs_a)
+                ys = sum(1.0 for r in rs_s if r["hidden_resolved"]) / len(rs_s)
+                if ya > ys:
+                    resc += ya - ys
+                elif ys > ya:
+                    regr += ys - ya
+        rescues_vs_stop[act] = {
+            "n_tasks": n_common,
+            "expected_rescues": round(resc, 3),
+            "expected_regressions": round(regr, 3),
+            "net_tasks": round(resc - regr, 3),
+            "net_pp": round(100.0 * (resc - regr) / n_common, 2) if n_common else 0.0,
+        }
+
+    # Exact Astra verifier terminology on frozen att0 snapshots (TP/FP/FN/TN)
+    tp_att0 = sum(
+        1
+        for s in d2_snaps
+        if branch_idx.get((str(s["snapshot_id"]), "D2", "V0_accept"), [{}])[0].get("hidden_resolved", False)
+    )
+    fp_att0 = len(d2_snaps) - tp_att0
+    fn_att0 = sum(
+        1
+        for s in d1_snaps
+        if branch_idx.get((str(s["snapshot_id"]), "D1", "A_STOP_keep_att0"), [{}])[0].get("hidden_resolved", False)
+    )
+    tn_att0 = len(d1_snaps) - fn_att0
+    verifier_rates = {
+        "TP": tp_att0,
+        "FP": fp_att0,
+        "FN": fn_att0,
+        "TN": tn_att0,
+        "FDP_false_discovery_among_vis_pass": round(fp_att0 / (tp_att0 + fp_att0), 4) if (tp_att0 + fp_att0) else 0.0,
+        "FOR_false_omission_among_vis_fail": round(fn_att0 / (fn_att0 + tn_att0), 4) if (fn_att0 + tn_att0) else 0.0,
+        "FPR_conventional": round(fp_att0 / (fp_att0 + tn_att0), 4) if (fp_att0 + tn_att0) else 0.0,
+        "FNR_conventional": round(fn_att0 / (fn_att0 + tp_att0), 4) if (fn_att0 + tp_att0) else 0.0,
+    }
+
+    # Astra Locked Dev Graduation Check (>= +5.0pp against EACH of matched Default and matched Lexical + LORO stability)
+    dev_graduation: dict[str, Any] = {}
+    for label, cand_arm, def_arm, lex_arm in (
+        ("v3_stack", "A3v3_scope_complete_stack", "A0_cheap_stack", "A2_cheap_lexical"),
+        ("v3_nostack", "A3v3_scope_complete_nostack", "A1_cheap_nostack", "A2_cheap_lexical_nostack"),
+        ("v3b_stack", "A3v3_scope_stack", "A0_cheap_stack", "A2_cheap_lexical"),
+        ("v3b_true_nostack", "A3v3_scope_true_nostack", "A1_cheap_nostack", "A2_lexical_true_nostack"),
+        ("v2_stack", "A3v2_cheap_struct_stack", "A0_cheap_stack", "A2_cheap_lexical"),
+    ):
+        c_def = _paired_contrast("D1", cand_arm, def_arm)
+        c_lex = _paired_contrast("D1", cand_arm, lex_arm)
+        if c_def is not None and c_lex is not None:
+            # Per-repo and leave-one-repo-out (LORO) stability checks per Astra
+            by_repo_def: dict[str, list[float]] = defaultdict(list)
+            by_repo_lex: dict[str, list[float]] = defaultdict(list)
+            slice_toks: list[float] = []
+            for s in d1_snaps:
+                sid = str(s["snapshot_id"])
+                rp = str(s["repo"])
+                rc = branch_idx.get((sid, "D1", cand_arm), [])
+                rd = branch_idx.get((sid, "D1", def_arm), [])
+                rl = branch_idx.get((sid, "D1", lex_arm), [])
+                if rc:
+                    mc = sum(1.0 for r in rc if r["hidden_resolved"]) / len(rc)
+                    for r in rc:
+                        em = (r.get("extra_meta") or {}).get("evidence_pack_meta") or {}
+                        if isinstance(em.get("est_tokens"), (int, float)):
+                            slice_toks.append(float(em["est_tokens"]))
+                    if rd:
+                        md_v = sum(1.0 for r in rd if r["hidden_resolved"]) / len(rd)
+                        by_repo_def[rp].append(mc - md_v)
+                    if rl:
+                        ml_v = sum(1.0 for r in rl if r["hidden_resolved"]) / len(rl)
+                        by_repo_lex[rp].append(mc - ml_v)
+            repos_all = sorted(set(by_repo_def) | set(by_repo_lex))
+            loro_def_vals = []
+            loro_lex_vals = []
+            for drop_r in repos_all:
+                rem_d = [v for rp, vs in by_repo_def.items() if rp != drop_r for v in vs]
+                rem_l = [v for rp, vs in by_repo_lex.items() if rp != drop_r for v in vs]
+                if rem_d:
+                    loro_def_vals.append(sum(rem_d) / len(rem_d))
+                if rem_l:
+                    loro_lex_vals.append(sum(rem_l) / len(rem_l))
+            min_loro_def_pp = round(min(loro_def_vals) * 100.0, 2) if loro_def_vals else 0.0
+            min_loro_lex_pp = round(min(loro_lex_vals) * 100.0, 2) if loro_lex_vals else 0.0
+            per_repo_def_pp = {rp: round((sum(vs) / len(vs)) * 100.0, 2) for rp, vs in sorted(by_repo_def.items()) if vs}
+            per_repo_lex_pp = {rp: round((sum(vs) / len(vs)) * 100.0, 2) for rp, vs in sorted(by_repo_lex.items()) if vs}
+            grad_pass = (c_def["mean_diff"] >= SESOI_PP) and (c_lex["mean_diff"] >= SESOI_PP)
+            dev_graduation[label] = {
+                "candidate": cand_arm,
+                "vs_default": def_arm,
+                "vs_lexical": lex_arm,
+                "delta_vs_default_pp": round(c_def["mean_diff"] * 100.0, 2),
+                "delta_vs_lexical_pp": round(c_lex["mean_diff"] * 100.0, 2),
+                "min_loro_vs_default_pp": min_loro_def_pp,
+                "min_loro_vs_lexical_pp": min_loro_lex_pp,
+                "per_repo_delta_vs_default_pp": per_repo_def_pp,
+                "per_repo_delta_vs_lexical_pp": per_repo_lex_pp,
+                "mean_slice_est_tokens": round(sum(slice_toks) / len(slice_toks), 1) if slice_toks else None,
+                "sd_vs_default": c_def["sd_diff"],
+                "sd_vs_lexical": c_lex["sd_diff"],
+                "confirm_d1_n_needed_default": c_def["confirm_d1_n_80pct_power_5pp"],
+                "confirm_d1_n_needed_lexical": c_lex["confirm_d1_n_80pct_power_5pp"],
+                "graduates_5pp_rule": grad_pass,
+            }
+
+    # Pre-Registered Option A Intersection-Union Conjunction Confirmation (v3_stack vs Default & Lexical)
+    option_a_conjunction: dict[str, Any] = {}
+    c_oa_def = _paired_contrast("D1", "A3v3_scope_complete_stack", "A0_cheap_stack")
+    c_oa_lex = _paired_contrast("D1", "A3v3_scope_complete_stack", "A2_cheap_lexical")
+    if c_oa_def is not None and c_oa_lex is not None:
+        # Also compute sample_idx==0 single-trial sensitivity check
+        s0_def_diffs: list[float] = []
+        s0_lex_diffs: list[float] = []
+        for s in d1_snaps:
+            sid = str(s["snapshot_id"])
+            rv = branch_idx.get((sid, "D1", "A3v3_scope_complete_stack"), [])
+            rd = branch_idx.get((sid, "D1", "A0_cheap_stack"), [])
+            rl = branch_idx.get((sid, "D1", "A2_cheap_lexical"), [])
+            if rv and rd:
+                s0_def_diffs.append((1.0 if rv[0]["hidden_resolved"] else 0.0) - (1.0 if rd[0]["hidden_resolved"] else 0.0))
+            if rv and rl:
+                s0_lex_diffs.append((1.0 if rv[0]["hidden_resolved"] else 0.0) - (1.0 if rl[0]["hidden_resolved"] else 0.0))
+        p_iut_one = max(c_oa_def["p_one_sided_gt0"], c_oa_lex["p_one_sided_gt0"])
+        p_iut_two = max(c_oa_def["p_two_sided"], c_oa_lex["p_two_sided"])
+        both_ge_5pp = (c_oa_def["mean_diff"] >= SESOI_PP) and (c_oa_lex["mean_diff"] >= SESOI_PP)
+        if p_iut_one < 0.05 and both_ge_5pp:
+            oa_verdict = "CONFIRMED_PRACTICAL_SUPERIORITY (IUT one-sided p < 0.05 & both >= +5pp)"
+        elif p_iut_one < 0.05:
+            oa_verdict = "CONFIRMED_STATISTICAL_SUPERIORITY (IUT one-sided p < 0.05)"
+        elif c_oa_def["ci95"][1] < SESOI_PP or c_oa_lex["ci95"][1] < SESOI_PP:
+            oa_verdict = "PRACTICAL_SUPERIORITY_RULED_OUT (at least one 95% CI upper < +5pp)"
+        else:
+            oa_verdict = "INCONCLUSIVE_PRECISION_LIMITED (CI spans 0 and +5pp)"
+        option_a_conjunction = {
+            "candidate": "A3v3_scope_complete_stack",
+            "vs_default": c_oa_def,
+            "vs_lexical": c_oa_lex,
+            "sample0_vs_default": paired_inference(s0_def_diffs) if s0_def_diffs else None,
+            "sample0_vs_lexical": paired_inference(s0_lex_diffs) if s0_lex_diffs else None,
+            "iut_p_one_sided": round(p_iut_one, 4),
+            "iut_p_two_sided": round(p_iut_two, 4),
+            "both_ge_5pp": both_ge_5pp,
+            "verdict": oa_verdict,
         }
 
     # Build Task x Arm matrix for heatmap rendering
@@ -587,6 +759,10 @@ def analyze_step2_diagnostics(
         "best_fixed_d1": best_d1,
         "best_fixed_d2": best_d2,
         "arms": arms_summary,
+        "verifier_rates_astra": verifier_rates,
+        "rescues_and_regressions_vs_stop": rescues_vs_stop,
+        "dev_graduation_checks": dev_graduation,
+        "option_a_conjunction": option_a_conjunction,
         "d1_by_stage": d1_by_stage_clean,
         "d2_stratified": d2_strat,
         "contrasts": contrasts,
@@ -1177,9 +1353,15 @@ def render_task_arm_heatmap_svg(out_path: Path, diag: Mapping[str, Any]) -> None
         "A0_cheap_stack",
         "A1_cheap_nostack",
         "A2_cheap_lexical",
+        "A2_cheap_lexical_nostack",
+        "A2_lexical_true_nostack",
         "A3_cheap_struct",
         "A3v2_cheap_struct_stack",
         "A3v2_cheap_struct_nostack",
+        "A3v3_scope_complete_stack",
+        "A3v3_scope_complete_nostack",
+        "A3v3_scope_stack",
+        "A3v3_scope_true_nostack",
         "A4_strong_stack",
         "A5_strong_struct",
         "A6_oracle_ctx_diag",
@@ -1334,6 +1516,53 @@ def build_step2_markdown(diag: Mapping[str, Any]) -> str:
     md.extend(
         [
             "",
+            "## 2c. Paired Rescues & Regressions vs `A_STOP_keep_att0` & Exact Verifier Rates (Astra Audit)",
+            "",
+        ]
+    )
+    vr = diag.get("verifier_rates_astra") or {}
+    if vr:
+        md.append(
+            f"> **Frozen `att0` Verifier Confusion**: `TP={vr['TP']}`, `FP={vr['FP']}`, `FN={vr['FN']}`, `TN={vr['TN']}` | "
+            f"**FDP** (FP among vis-pass) = `{vr['FDP_false_discovery_among_vis_pass']*100:.1f}%`, "
+            f"**FOR** (FN among vis-fail) = `{vr['FOR_false_omission_among_vis_fail']*100:.1f}%` | "
+            f"Conventional **FPR** = `{vr['FPR_conventional']*100:.1f}%`, **FNR** = `{vr['FNR_conventional']*100:.1f}%`."
+        )
+        md.append("")
+    md.extend(
+        [
+            "| D1 Arm | Tasks | Expected Rescues (`0->1`) | Expected Regressions (`1->0`) | Net Gain (Tasks / pp) |",
+            "| :--- | :---: | :---: | :---: | :---: |",
+        ]
+    )
+    for act, d in sorted((diag.get("rescues_and_regressions_vs_stop") or {}).items()):
+        md.append(
+            f"| `{act}` | {d['n_tasks']} | `+{d['expected_rescues']:.2f}` | `-{d['expected_regressions']:.2f}` | **`{d['net_tasks']:+.2f}` (`{d['net_pp']:+.2f} pp`)** |"
+        )
+
+    dg = diag.get("dev_graduation_checks") or {}
+    if dg:
+        md.extend(
+            [
+                "",
+                "## 2d. Astra Locked Dev Graduation Gate (`>= +5.0 pp` vs EACH of Matched Default & Lexical + LORO)",
+                "",
+                "| Candidate Setting | Δ vs Def | Δ vs Lex | Min LORO (Def/Lex) | Mean Slice Tok | Paired SD (Def/Lex) | Confirm D1 `n` (80%@5pp) | Graduates? |",
+                "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+            ]
+        )
+        for lbl, d in sorted(dg.items()):
+            tok_s = f"{d['mean_slice_est_tokens']:.0f}" if d.get("mean_slice_est_tokens") is not None else "n/a"
+            md.append(
+                f"| `{lbl}` (`{d['candidate']}`) | **`{d['delta_vs_default_pp']:+.2f} pp`** | **`{d['delta_vs_lexical_pp']:+.2f} pp`** | "
+                f"`{d['min_loro_vs_default_pp']:+.2f} / {d['min_loro_vs_lexical_pp']:+.2f}` | `{tok_s}` | "
+                f"`{d['sd_vs_default']:.3f} / {d['sd_vs_lexical']:.3f}` | `{d['confirm_d1_n_needed_default']} / {d['confirm_d1_n_needed_lexical']}` | "
+                f"{'**PASS**' if d['graduates_5pp_rule'] else 'FAIL'} |"
+            )
+
+    md.extend(
+        [
+            "",
             "## 3. Stratified D2 Verification (`regression_degenerate` × `orig_repro_valid`)",
             "",
             "| Stratum | Tasks | `V0_accept` | `V1_verify_more` | Δ (pp) | `V1` Caught FP Trials |",
@@ -1359,6 +1588,34 @@ def build_step2_markdown(diag: Mapping[str, Any]) -> str:
         md.append(
             f"| `{label}` | `{c['arm_a']}` vs `{c['arm_b']}` | {c['m']} | **`{c['mean_diff']*100:+.2f} pp`** | "
             f"`{c['p_two_sided']:.4f}` | `[{c['ci95'][0]*100:+.1f}, {c['ci95'][1]*100:+.1f}]` | {c['verdict']} |"
+        )
+    oa = diag.get("option_a_conjunction") or {}
+    if oa:
+        cd = oa["vs_default"]
+        cl = oa["vs_lexical"]
+        md.extend(
+            [
+                "",
+                "## 5. Pre-Registered Option A Intersection-Union Conjunction Test (`A3v3_scope_complete_stack`)",
+                "",
+                f"> **Intersection-Union Conjunction Verdict**: `{oa['verdict']}`  ",
+                f"> **Joint IUT `p_one_sided` = `{oa['iut_p_one_sided']:.4f}`** (exact FWER $\\alpha=0.05$ with zero multiplicity penalty) | Joint `p_two_sided` = `{oa['iut_p_two_sided']:.4f}`",
+                "",
+                "| Conjunction Component | `m` (D1) | Mean Δ | One-Sided `p` | Two-Sided `p` | BCa 95% CI | Sample-0 Δ (`p_1s`) |",
+                "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
+            ]
+        )
+        s0d = oa.get("sample0_vs_default")
+        s0l = oa.get("sample0_vs_lexical")
+        s0d_s = f"`{s0d['mean_diff']*100:+.2f} pp` (`{s0d['p_one_sided_gt0']:.4f}`)" if s0d else "n/a"
+        s0l_s = f"`{s0l['mean_diff']*100:+.2f} pp` (`{s0l['p_one_sided_gt0']:.4f}`)" if s0l else "n/a"
+        md.append(
+            f"| **C1: `A3v3_scope_complete_stack` vs `A0_cheap_stack`** | {cd['m']} | **`{cd['mean_diff']*100:+.2f} pp`** | "
+            f"`{cd['p_one_sided_gt0']:.4f}` | `{cd['p_two_sided']:.4f}` | `[{cd['ci95'][0]*100:+.1f}, {cd['ci95'][1]*100:+.1f}]` | {s0d_s} |"
+        )
+        md.append(
+            f"| **C2: `A3v3_scope_complete_stack` vs `A2_cheap_lexical`** | {cl['m']} | **`{cl['mean_diff']*100:+.2f} pp`** | "
+            f"`{cl['p_one_sided_gt0']:.4f}` | `{cl['p_two_sided']:.4f}` | `[{cl['ci95'][0]*100:+.1f}, {cl['ci95'][1]*100:+.1f}]` | {s0l_s} |"
         )
     md.extend(["", "![Step 2 Task x Intervention Heatmap](step2_task_arm_heatmap.svg)", ""])
     return "\n".join(md)
@@ -1454,6 +1711,11 @@ def main() -> None:
 
     confirm_rows = load_jsonl(Path(args.confirm_branch_table)) if args.confirm_branch_table else None
     confirm_snaps = load_jsonl(Path(args.confirm_snapshots)) if args.confirm_snapshots else None
+    if confirm_rows and confirm_snaps:
+        cdiag = analyze_step2_diagnostics(confirm_rows, confirm_snaps)
+        (out_dir / "confirm_diagnostic_summary.json").write_text(json.dumps(cdiag, indent=2) + "\n", encoding="utf-8")
+        render_task_arm_heatmap_svg(out_dir / "confirm_task_arm_heatmap.svg", cdiag)
+        (out_dir / "confirm_diagnostic_report.md").write_text(build_step2_markdown(cdiag), encoding="utf-8")
 
     replay = run_step3_policy_replay(
         dev_branch_rows=dev_rows,
