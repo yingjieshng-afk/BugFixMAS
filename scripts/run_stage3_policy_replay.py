@@ -219,13 +219,19 @@ def build_branch_index(
     dict[tuple[str, str, str], list[dict[str, Any]]],
     dict[str, dict[str, Any]],
 ]:
-    """Index branch rows by (snapshot_id, decision_point, action) and extract structural evidence_meta per snapshot."""
+    """Index branch rows by (snapshot_id, decision_point, action) with first-seen sample_idx deduplication."""
     idx: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)
+    seen_sample_keys: set[tuple[str, str, str, int]] = set()
     ev_meta_by_snap: dict[str, dict[str, Any]] = {}
     for r in branch_rows:
         sid = str(r["snapshot_id"])
         dp = str(r["decision_point"])
         act = str(r["action"])
+        sidx = int(r.get("sample_idx", 0))
+        dedup_k = (sid, dp, act, sidx)
+        if dedup_k in seen_sample_keys:
+            continue
+        seen_sample_keys.add(dedup_k)
         idx[(sid, dp, act)].append(dict(r))
         em = r.get("extra_meta") or {}
         pack_meta = em.get("evidence_pack_meta") or em.get("evidence_meta")
@@ -383,6 +389,12 @@ def analyze_step2_diagnostics(
         ("D1", "A3v2_cheap_struct_nostack", "A1_cheap_nostack", "struct_v2_nostack_vs_nostack"),
         ("D1", "A3v2_cheap_struct_nostack", "A0_cheap_stack", "struct_v2_nostack_vs_default_stack"),
         ("D1", "A6_oracle_ctx_diag", "A3v2_cheap_struct_stack", "retrieval_ceiling_gap_v2"),
+        ("D1", "A3v3_scope_complete_stack", "A2_cheap_lexical", "scope_v3_vs_lexical_matched_stack"),
+        ("D1", "A3v3_scope_complete_stack", "A0_cheap_stack", "scope_v3_vs_default_matched_stack"),
+        ("D1", "A3v3_scope_complete_nostack", "A2_cheap_lexical_nostack", "scope_v3_vs_lexical_matched_nostack"),
+        ("D1", "A3v3_scope_complete_nostack", "A1_cheap_nostack", "scope_v3_vs_default_matched_nostack"),
+        ("D1", "A6_oracle_ctx_diag", "A3v3_scope_complete_stack", "retrieval_ceiling_gap_v3_stack"),
+        ("D1", "A6_oracle_ctx_diag", "A3v3_scope_complete_nostack", "retrieval_ceiling_gap_v3_nostack"),
         ("D1", "A4_strong_stack", "A0_cheap_stack", "compute_escalation_value"),
         ("D1", "A5_strong_struct", "A3_cheap_struct", "strong_given_struct"),
         ("D1", "A6_oracle_ctx_diag", "A3_cheap_struct", "retrieval_ceiling_gap"),

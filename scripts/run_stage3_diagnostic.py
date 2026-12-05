@@ -80,9 +80,12 @@ D1_ALL_ARMS: tuple[str, ...] = (
     "A0_cheap_stack",
     "A1_cheap_nostack",
     "A2_cheap_lexical",
+    "A2_cheap_lexical_nostack",
     "A3_cheap_struct",
     "A3v2_cheap_struct_stack",
     "A3v2_cheap_struct_nostack",
+    "A3v3_scope_complete_stack",
+    "A3v3_scope_complete_nostack",
     "A4_strong_stack",
     "A5_strong_struct",
     "A6_oracle_ctx_diag",
@@ -98,15 +101,16 @@ D1_NO_SLICE_ARMS: tuple[str, ...] = (
 D2_ALL_ARMS: tuple[str, ...] = ("V0_accept", "V1_verify_more")
 
 
-def _load_slice_providers() -> tuple[Callable[..., Any] | None, Callable[..., Any] | None]:
+def _load_slice_providers() -> tuple[Callable[..., Any] | None, Callable[..., Any] | None, Callable[..., Any] | None]:
     try:
         from src.evaluation.current_repo_index import (  # type: ignore
             build_lexical_slice,
+            build_scope_complete_slice,
             build_structural_slice,
         )
-        return build_lexical_slice, build_structural_slice
+        return build_lexical_slice, build_structural_slice, build_scope_complete_slice
     except ImportError:
-        return None, None
+        return None, None, None
 
 
 def _wrap_capturing_provider(
@@ -509,14 +513,24 @@ def main() -> None:
     elif args.d2_arms.strip().lower() not in ("", "none"):
         d2_arms = [a.strip() for a in args.d2_arms.split(",") if a.strip()]
 
-    lex_provider, struct_provider = _load_slice_providers()
+    lex_provider, struct_provider, scope_v3_provider = _load_slice_providers()
     needs_slice = any(
-        a in {"A2_cheap_lexical", "A3_cheap_struct", "A3v2_cheap_struct_stack", "A3v2_cheap_struct_nostack", "A5_strong_struct"}
+        a
+        in {
+            "A2_cheap_lexical",
+            "A2_cheap_lexical_nostack",
+            "A3_cheap_struct",
+            "A3v2_cheap_struct_stack",
+            "A3v2_cheap_struct_nostack",
+            "A3v3_scope_complete_stack",
+            "A3v3_scope_complete_nostack",
+            "A5_strong_struct",
+        }
         for a in d1_arms
     )
-    if needs_slice and (lex_provider is None or struct_provider is None):
+    if needs_slice and (lex_provider is None or struct_provider is None or scope_v3_provider is None):
         raise RuntimeError(
-            "Requested lexical/structural slice arms, but src/evaluation/current_repo_index.py "
+            "Requested lexical/structural/v3 slice arms, but src/evaluation/current_repo_index.py "
             "is not yet integrated."
         )
 
@@ -680,14 +694,26 @@ def main() -> None:
             else:
                 t_item = time.perf_counter()
                 temp = 0.0 if arm == "A0_cheap_stack_T0" else float(args.temperature)
-                fb_mode = "withheld" if arm in {"A1_cheap_nostack", "A3v2_cheap_struct_nostack"} else "full"
+                fb_mode = (
+                    "withheld"
+                    if arm
+                    in {
+                        "A1_cheap_nostack",
+                        "A2_cheap_lexical_nostack",
+                        "A3v2_cheap_struct_nostack",
+                        "A3v3_scope_complete_nostack",
+                    }
+                    else "full"
+                )
                 esc_model = "Qwen-Max" if arm in {"A4_strong_stack", "A5_strong_struct"} else None
                 pack_meta_sink: dict[str, Any] = {}
                 ev_prov: Callable[..., Any] | None = None
-                if arm == "A2_cheap_lexical" and lex_provider is not None:
+                if arm in {"A2_cheap_lexical", "A2_cheap_lexical_nostack"} and lex_provider is not None:
                     ev_prov = _wrap_capturing_provider(lex_provider, pack_meta_sink)
                 elif arm in {"A3_cheap_struct", "A3v2_cheap_struct_stack", "A3v2_cheap_struct_nostack", "A5_strong_struct"} and struct_provider is not None:
                     ev_prov = _wrap_capturing_provider(struct_provider, pack_meta_sink)
+                elif arm in {"A3v3_scope_complete_stack", "A3v3_scope_complete_nostack"} and scope_v3_provider is not None:
+                    ev_prov = _wrap_capturing_provider(scope_v3_provider, pack_meta_sink)
                 elif arm == "A6_oracle_ctx_diag":
                     ev_prov = oracle_diag_provider
 

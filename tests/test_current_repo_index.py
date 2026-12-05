@@ -15,6 +15,7 @@ from src.evaluation.current_repo_index import (
     EvidenceItem,
     EvidencePack,
     build_lexical_slice,
+    build_scope_complete_slice,
     build_structural_slice,
     estimate_tokens,
 )
@@ -453,6 +454,71 @@ class TestCurrentRepoIndex(unittest.TestCase):
             pack = build_structural_slice(root, snap, token_cap=1200)
             self.assertIn("rare_contract_field", pack.text)
             self.assertNotIn("attr:common_prop", pack.text)
+
+    def test_v3_scope_complete_promotes_nested_and_omits_filler(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pkg = root / "pkg"
+            pkg.mkdir()
+            (pkg / "__init__.py").write_text("", encoding="utf-8")
+            (pkg / "core.py").write_text(
+                "import math\n\n"
+                "def outer_solver(x):\n"
+                "    local_scale = 2\n"
+                "    def inner_step(v):\n"
+                "        return v * local_scale\n"
+                "    return inner_step(x)\n",
+                encoding="utf-8",
+            )
+            (pkg / "distractor.py").write_text(
+                "from pkg.core import outer_solver\n"
+                "def unrelated_caller(z):\n"
+                "    return outer_solver(z)\n",
+                encoding="utf-8",
+            )
+            snap = _StubSnapshot(
+                search_candidate_files=["pkg/core.py"],
+                att0_patch=(
+                    "diff --git a/pkg/core.py b/pkg/core.py\n"
+                    "--- a/pkg/core.py\n"
+                    "+++ b/pkg/core.py\n"
+                    "@@ -5,2 +5,2 @@\n"
+                    "-        return v * local_scale\n"
+                    "+        return v + local_scale\n"
+                ),
+                feedback_ctx="NameError: name 'math' is not defined",
+            )
+            pack = build_scope_complete_slice(root, snap, token_cap=1200)
+            self.assertIn("def outer_solver(x):", pack.text)
+            self.assertIn("def inner_step(v):", pack.text)
+            self.assertIn("import math", pack.text)
+            self.assertNotIn("3: def outer_solver", pack.text)
+            self.assertNotIn("unrelated_caller", pack.text)
+            self.assertLessEqual(pack.est_tokens, 1200)
+
+    def test_v3_scope_complete_zero_leakage(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            outer = Path(tmp)
+            wt = outer / "wt"
+            wt.mkdir()
+            (outer / "secret_outside.py").write_text("SECRET_OUTSIDE = 1\n", encoding="utf-8")
+            (wt / "pkg").mkdir()
+            (wt / "tests").mkdir()
+            (wt / "pkg" / "mod.py").write_text(
+                "def clean_fn(x):\n    return x + 1\n\n"
+                "def poisoned_fn(x):\n    # test_hidden_secret_case\n    return x\n",
+                encoding="utf-8",
+            )
+            (wt / "tests" / "test_mod.py").write_text("def test_hidden_secret_case(): assert True\n", encoding="utf-8")
+            snap = _StubSnapshot(
+                search_candidate_files=["../secret_outside.py", "tests/test_mod.py", "pkg/mod.py"],
+                loc_report="LINE: 5",
+                feedback_ctx='File "tests/test_mod.py", line 1, in test_hidden_secret_case\nAssertionError',
+            )
+            pack = build_scope_complete_slice(wt, snap, token_cap=1200, blocked_terms=["test_hidden_secret_case"])
+            self.assertNotIn("SECRET_OUTSIDE", pack.text)
+            self.assertNotIn("test_hidden_secret_case", pack.text)
+            self.assertNotIn("tests/test_mod.py", pack.text)
 
 
 if __name__ == "__main__":

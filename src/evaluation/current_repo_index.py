@@ -1503,3 +1503,210 @@ def build_lexical_slice(
         n_ambiguous=0,
         unresolved_counts={"lexical_matched_files": len(file_score)},
     )
+
+
+def _extract_loc_line_anchors(loc_report: str) -> list[int]:
+    lines_out: list[int] = []
+    for m in re.finditer(r"(?:\bLINE\s*:\s*|\.py\s*:\s*)(\d+)", loc_report or "", flags=re.IGNORECASE):
+        ln = int(m.group(1))
+        if ln > 0 and ln not in lines_out:
+            lines_out.append(ln)
+    return lines_out[:6]
+
+
+def build_scope_complete_slice(
+    wt_dir: Path,
+    snap: Any,
+    token_cap: int = 1200,
+    blocked_terms: Sequence[str] = (),
+) -> EvidencePack:
+    """v3 Zero-Filler AST Enclosing-Scope Completion slicer (strictly zero-leakage).
+
+    Design principle (motivated by Step 2 forensic evidence that budget-saturating
+    1-hop caller/callee/attribute expansion distracts small LLMs while leaving the
+    active function truncated):
+      1. Emit the COMPLETE, raw (unnumbered, copy-ready for <<<OLD) AST enclosing
+         function body covering attempt-0 hunks and localization anchors, promoting
+         nested helpers to their outer enclosing function (or outer header + inner
+         body when the outer function exceeds token_cap).
+      2. Conditionally emit top-level imports on NameError / ImportError / UnboundLocalError.
+      3. Emit any non-test repository traceback frame enclosing function not yet included.
+      4. STOP EARLY — never pad unused token budget with speculative callers/callees/attrs.
+    """
+    root = Path(wt_dir).resolve()
+    blocked_low = [str(t).lower() for t in (blocked_terms or ()) if t]
+    fb_ctx = str(getattr(snap, "feedback_ctx", "") or "")
+    loc_rep = str(getattr(snap, "loc_report", "") or "")
+    att0_patch = str(getattr(snap, "att0_patch", "") or "")
+
+    anchor_files = _extract_anchor_files(root, snap)
+    patch_hunks, _, _ = _parse_patch_hunks_and_tokens(root, att0_patch)
+    tb_frames = _parse_traceback_frames(root, fb_ctx)
+    loc_lines = _extract_loc_line_anchors(loc_rep)
+    loc_syms = extract_symbol_hints_from_text(loc_rep, max_terms=6)
+
+    # Index only the primary/traceback files (fast, zero cross-file filler)
+    target_files: list[str] = []
+    for rel in [*patch_hunks.keys(), *anchor_files, *(f for f, _, _ in tb_frames)]:
+        if rel and rel not in target_files and not is_test_path(rel) and not _is_skipped_rel(rel):
+            if (root / rel).is_file():
+                target_files.append(rel)
+
+    idx = CurrentRepoIndex(root, anchor_files=())
+    for rel in target_files[:8]:
+        idx._index_py_file(rel)
+
+    char_cap = max(480, int(token_cap) * 4)
+    items: list[EvidenceItem] = []
+    seen_spans: set[tuple[str, int, int]] = set()
+    used_chars = 0
+    n_unknown = 0
+
+    def _raw_lines(rel: str, s_ln: int, e_ln: int) -> str:
+        flines = idx.file_lines.get(rel, [])
+        if not flines:
+            return ""
+        s = max(1, s_ln)
+        e = min(len(flines), e_ln)
+        return "\n".join(flines[s - 1 : e])
+
+    def _add_raw_block(relation: str, src_lbl: str, dst_lbl: str, rel: str, s_ln: int, e_ln: int) -> bool:
+        nonlocal used_chars
+        if is_test_path(rel) or _is_skipped_rel(rel):
+            return False
+        if (rel, s_ln, e_ln) in seen_spans:
+            return False
+        # Skip if strictly enclosed inside an already emitted span in the same file
+        if any(f == rel and ps <= s_ln and e_ln <= pe for f, ps, pe in seen_spans):
+            return False
+        snippet = _raw_lines(rel, s_ln, e_ln)
+        if not snippet.strip():
+            return False
+        if _contains_blocked(snippet, blocked_low) or _contains_blocked(rel, blocked_low):
+            return False
+        header = f"[{relation} {rel}:{s_ln}-{e_ln} ({dst_lbl})]\n"
+        piece = header + snippet
+        if used_chars + len(piece) > char_cap:
+            rem = char_cap - used_chars
+            if not items and rem > 200:
+                clipped = snippet[: max(120, rem - len(header) - 24)].rstrip() + "\n# ... [truncated]"
+                items.append(
+                    EvidenceItem(
+                        relation=relation,
+                        src=src_lbl,
+                        dst=dst_lbl,
+                        file=rel,
+                        line=s_ln,
+                        snippet=clipped,
+                    )
+                )
+                seen_spans.add((rel, s_ln, e_ln))
+                used_chars += len(header) + len(clipped) + 2
+                return True
+            return False
+        items.append(
+            EvidenceItem(
+                relation=relation,
+                src=src_lbl,
+                dst=dst_lbl,
+                file=rel,
+                line=s_ln,
+                snippet=snippet,
+            )
+        )
+        seen_spans.add((rel, s_ln, e_ln))
+        used_chars += len(piece) + 2
+        return True
+
+    def _emit_promoted_symbol(sym: SymbolDef, src_lbl: str, focus_line: int | None = None) -> None:
+        # Promote nested functions to their outermost enclosing function when feasible
+        outer = sym
+        while outer.parent_func_uid and outer.parent_func_uid in idx.symbols:
+            outer = idx.symbols[outer.parent_func_uid]
+        outer_text = _raw_lines(outer.relpath, outer.start_line, outer.end_line)
+        # If the full outer function fits comfortably within remaining budget (or is the first item and <= cap), emit it whole!
+        if outer_text and (used_chars + len(outer_text) + 80 <= char_cap or (not items and len(outer_text) + 80 <= char_cap)):
+            _add_raw_block("enclosing_complete", src_lbl, outer.qualname, outer.relpath, outer.start_line, outer.end_line)
+            return
+        # Outer function is larger than token_cap: emit outer header (def + local imports) + full inner function
+        if outer.uid != sym.uid:
+            head_end = min(outer.end_line, outer.start_line + 28)
+            _add_raw_block("enclosing_header", src_lbl, f"{outer.qualname}:header", outer.relpath, outer.start_line, head_end)
+            _add_raw_block("enclosing_complete", src_lbl, sym.qualname, sym.relpath, sym.start_line, sym.end_line)
+            return
+        # Single very long function > token_cap: emit header + focused window around hunk/anchor (raw unnumbered)
+        head_end = min(outer.end_line, outer.start_line + 24)
+        _add_raw_block("enclosing_header", src_lbl, f"{outer.qualname}:header", outer.relpath, outer.start_line, head_end)
+        if focus_line is not None and outer.start_line <= focus_line <= outer.end_line:
+            w_s = max(head_end + 1, focus_line - 35)
+            w_e = min(outer.end_line, focus_line + 45)
+            if w_s <= w_e:
+                _add_raw_block("enclosing_window", src_lbl, f"{outer.qualname}:focus", outer.relpath, w_s, w_e)
+
+    # Tier 1a: Active enclosing function(s) of attempt-0 hunks
+    primary_files = list(patch_hunks.keys()) if patch_hunks else list(anchor_files[:1])
+    for rel, spans in patch_hunks.items():
+        for s_ln, e_ln in spans:
+            mid = (s_ln + e_ln) // 2
+            enc = idx.enclosing_symbol(rel, mid)
+            if enc is not None and enc.kind != "class":
+                _emit_promoted_symbol(enc, "att0_hunk", focus_line=mid)
+            elif enc is not None:
+                # Class-level edit: include concise window around hunk
+                _add_raw_block("enclosing_window", "att0_hunk", enc.qualname, rel, max(1, s_ln - 15), e_ln + 20)
+
+    # Tier 1b: Explicit LINE anchors in loc_report on primary file(s)
+    for rel in primary_files[:2]:
+        for ln in loc_lines:
+            enc = idx.enclosing_symbol(rel, ln)
+            if enc is not None and enc.kind != "class":
+                _emit_promoted_symbol(enc, "loc_line", focus_line=ln)
+
+    # Tier 1c: If still empty (e.g. empty_delta/patch_apply without LINE:), match primary-file symbol from loc_report
+    if not items:
+        for hint in loc_syms:
+            cands = [
+                s
+                for s in idx.symbols.values()
+                if s.relpath in primary_files and s.kind != "class" and (s.qualname == hint or s.name == hint)
+            ]
+            for sym in sorted(cands, key=lambda x: (x.relpath, x.start_line))[:2]:
+                _emit_promoted_symbol(sym, "loc_symbol")
+            if items:
+                break
+
+    # Tier 2: Conditional top-level imports ONLY on NameError / ImportError / UnboundLocalError
+    if any(err in fb_ctx for err in ("NameError", "ImportError", "UnboundLocalError")):
+        for rel in primary_files[:1]:
+            imp_end = idx.file_import_end_line.get(rel, 0)
+            if imp_end >= 1:
+                _add_raw_block("module_imports", rel, "top_level_imports", rel, 1, min(imp_end, 25))
+
+    # Tier 3: Out-of-scope repo traceback frames (strictly non-test repo files only)
+    for rel, ln, fn in tb_frames:
+        enc = idx.enclosing_symbol(rel, ln)
+        if enc is not None and enc.kind != "class":
+            _emit_promoted_symbol(enc, "traceback", focus_line=ln)
+        elif rel in idx.file_lines:
+            _add_raw_block("traceback_window", "traceback", fn, rel, max(1, ln - 10), ln + 12)
+
+    if not items:
+        n_unknown += 1
+
+    blocks = [
+        f"[{it.relation} {it.file}:{it.line} ({it.dst})]\n{it.snippet}"
+        for it in items
+    ]
+    full_text = "\n\n".join(blocks)
+    return EvidencePack(
+        text=full_text,
+        items=items,
+        est_tokens=estimate_tokens(full_text),
+        n_unknown=n_unknown,
+        n_ambiguous=0,
+        unresolved_counts={
+            "indexed_files": len(idx.file_lines),
+            "scope_complete_items": len(items),
+            "traceback_frames_in_repo": len(tb_frames),
+        },
+    )
