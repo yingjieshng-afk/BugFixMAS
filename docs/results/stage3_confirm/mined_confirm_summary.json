@@ -1,0 +1,14 @@
+{
+  "generated_at_utc": "2026-12-05T07:03:08.358281+00:00",
+  "total_mined": 196,
+  "by_repo": {
+    "astropy": 8,
+    "requests": 1,
+    "sqlfluff": 22,
+    "sympy": 165
+  },
+  "multi_file_count": 33,
+  "exceeds_r35_count": 88,
+  "regression_degenerate_count": 6,
+  "export_py": "/home/eternity/ai_projects/BugFixMAS/src/dataset/native_mined_confirm_tasks.py"
+}

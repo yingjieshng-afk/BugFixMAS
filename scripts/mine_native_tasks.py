@@ -580,7 +580,11 @@ def mine_single_repo(
         if task_id in exclusions["task_ids"] or any(a["task_id"] == task_id for a in accepted):
             task_id = f"{repo_name}__{repo_name}-c{fix_sha[:8]}"
 
-        pytest_args = [*test_files, "-k", " or ".join(test_names)]
+        pytest_args = (
+            ["-c", "/dev/null", "--noconftest", *test_files, "-k", " or ".join(test_names)]
+            if repo_name == "astropy"
+            else [*test_files, "-k", " or ".join(test_names)]
+        )
         ok, reason, diag = verify_candidate_in_worktree(
             repo_dir=repo_dir,
             repo_name=repo_name,
