@@ -1,0 +1,168 @@
+{
+  "generated_at": "2026-12-05T12:22:18.582287+00:00",
+  "elapsed_wall_s": 335.77,
+  "total_usd": 0.018581,
+  "prompt_provenance": {
+    "dev55": {
+      "name": "Dev-55 (historical)",
+      "n": 55,
+      "min_chars": 103,
+      "p25_chars": 154,
+      "median_chars": 233,
+      "p75_chars": 293,
+      "max_chars": 501,
+      "median_lines": 1,
+      "has_code_n": 0,
+      "has_code_pct": 0.0,
+      "has_issue_ref_n": 31,
+      "has_issue_ref_pct": 56.4,
+      "has_trace_n": 3,
+      "has_trace_pct": 5.5,
+      "by_bucket": {
+        "<150ch": {
+          "n": 10,
+          "solved": 5,
+          "rate": 50.0
+        },
+        "150-400ch": {
+          "n": 42,
+          "solved": 22,
+          "rate": 52.4
+        },
+        ">=400ch": {
+          "n": 3,
+          "solved": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "dev35_rich": {
+      "name": "Dev-35 (Train20+Orig15 SWE-bench/PR)",
+      "n": 35,
+      "min_chars": 124,
+      "p25_chars": 216,
+      "median_chars": 263,
+      "p75_chars": 304,
+      "max_chars": 426,
+      "median_lines": 1,
+      "has_code_n": 0,
+      "has_code_pct": 0.0,
+      "has_issue_ref_n": 16,
+      "has_issue_ref_pct": 45.7,
+      "has_trace_n": 3,
+      "has_trace_pct": 8.6,
+      "by_bucket": {
+        "<150ch": {
+          "n": 1,
+          "solved": 1,
+          "rate": 100.0
+        },
+        "150-400ch": {
+          "n": 32,
+          "solved": 19,
+          "rate": 59.4
+        },
+        ">=400ch": {
+          "n": 2,
+          "solved": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "dev20_ext20": {
+      "name": "Dev-20 (EXT20 commit-mined)",
+      "n": 20,
+      "min_chars": 103,
+      "p25_chars": 122,
+      "median_chars": 150,
+      "p75_chars": 214,
+      "max_chars": 501,
+      "median_lines": 1.0,
+      "has_code_n": 0,
+      "has_code_pct": 0.0,
+      "has_issue_ref_n": 15,
+      "has_issue_ref_pct": 75.0,
+      "has_trace_n": 0,
+      "has_trace_pct": 0.0,
+      "by_bucket": {
+        "<150ch": {
+          "n": 9,
+          "solved": 4,
+          "rate": 44.4
+        },
+        "150-400ch": {
+          "n": 10,
+          "solved": 3,
+          "rate": 30.0
+        },
+        ">=400ch": {
+          "n": 1,
+          "solved": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "confirm196": {
+      "name": "Confirm-196 (mined 2026)",
+      "n": 196,
+      "min_chars": 48,
+      "p25_chars": 86,
+      "median_chars": 104,
+      "p75_chars": 226,
+      "max_chars": 380,
+      "median_lines": 1.0,
+      "has_code_n": 0,
+      "has_code_pct": 0.0,
+      "has_issue_ref_n": 92,
+      "has_issue_ref_pct": 46.9,
+      "has_trace_n": 0,
+      "has_trace_pct": 0.0,
+      "by_bucket": {
+        "<150ch": {
+          "n": 127,
+          "solved": 20,
+          "rate": 15.7
+        },
+        "150-400ch": {
+          "n": 69,
+          "solved": 14,
+          "rate": 20.3
+        },
+        ">=400ch": {
+          "n": 0,
+          "solved": 0,
+          "rate": 0.0
+        }
+      }
+    }
+  },
+  "audit1_d2_hidden_passes_21": {
+    "n_tasks": 21,
+    "n_valid_probes": 35,
+    "probe_level": {
+      "fail_att0_AND_fail_gold__PROBE_WRONG_OR_UNSTATED": 21,
+      "pass_att0_AND_pass_gold__CONSISTENT_PASS": 14
+    },
+    "task_level": {
+      "vetoed_AND_gold_ALSO_FAILED__OVER_SPECIFIED_PROBE": 15,
+      "unknown_no_valid_probe": 1,
+      "accepted_all_probes_passed": 5
+    }
+  },
+  "audit1_d2_hidden_failures_10_ctrl": {
+    "n_tasks": 10,
+    "n_valid_probes": 14,
+    "probe_level": {
+      "fail_att0_AND_fail_gold__PROBE_WRONG_OR_UNSTATED": 6,
+      "pass_att0_AND_pass_gold__CONSISTENT_PASS": 6,
+      "pass_att0_BUT_fail_gold__DIVERGENT_CONTRACT": 1,
+      "fail_att0_BUT_pass_gold__REAL_DEFECT_MISSED_BY_HIDDEN": 1
+    },
+    "task_level": {
+      "unknown_no_valid_probe": 2,
+      "vetoed_AND_gold_ALSO_FAILED__OVER_SPECIFIED_PROBE": 4,
+      "accepted_all_probes_passed": 3,
+      "vetoed_AND_gold_PASSED__DEFENSIBLE_OR_REAL_GAP": 1
+    }
+  }
+}
