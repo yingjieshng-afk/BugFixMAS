@@ -9,13 +9,22 @@ import subprocess
 import sys
 import tempfile
 import textwrap
+import time as _time
 from collections import defaultdict, deque
 from dataclasses import dataclass, field
 from datetime import datetime as _datetime
 from pathlib import Path
-from typing import Any, Literal, Sequence
+from typing import Any, Callable, Literal, Sequence
 
 from src.dataset.f2p_patch_evaluator import F2PPatchEvaluator
+from src.evaluation.att0_snapshot import (
+    Att0Snapshot,
+    compute_schema_sha256,
+    estimate_tokens_usd,
+    get_code_git_sha,
+    make_snapshot_id,
+    sha256_text,
+)
 from src.evaluation.repo_search_tools import (
     RepoSearchError,
     execute_tool_call,
@@ -122,7 +131,7 @@ except ImportError:
             payload: dict[str, Any] = {
                 "model": target_model,
                 "messages": messages,
-                "temperature": 0.0,
+                "temperature": float(kwargs.get("temperature", 0.0)),
             }
             if max_tokens is not None and int(max_tokens) > 0:
                 payload["max_tokens"] = int(max_tokens)
@@ -876,6 +885,15 @@ class MultiAgentDAGEvaluator:
     repro_guard_v2: bool = False                  # Guard v2（云端协同评审优化）：仅锁定 Tier>=2 + Tier4 短路剥夺 reviewer 否决 + ImportError/NameError 脏脚本拦截
     repro_guard_min_remaining_tokens: int = 900   # Exp 11 预算守卫阈值：剩余输出预算不足时中止注定截断的重试并返回最佳已验证补丁
     strip_synthetic_path_prefix: bool = False     # Exp 18 可选零先验盲测清洗开关：仅剥离 EXT20 构造期人工路径模板前缀（默认关闭，保持历史兼容）
+    # Stage 3 可选共享 att0 快照与配对干预钩子（默认全部关闭，保持现行为字节级不变）
+    att0_snapshot_sink: Callable[[Att0Snapshot], None] | None = None
+    stop_after_att0: bool = False
+    replay_snapshot: Att0Snapshot | None = None
+    retry_feedback_mode: Literal["full", "withheld"] = "full"
+    retry_evidence_provider: Callable[..., Any] | None = None
+    retry_evidence_token_cap: int = 1200
+    retry_temperature: float | None = None
+    snapshot_sample_idx: int = 0
     last_context_bus: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
     repro_telemetry: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
     localization_telemetry: dict[str, dict[str, Any]] = field(default_factory=dict, init=False, repr=False)
@@ -891,6 +909,7 @@ class MultiAgentDAGEvaluator:
         node: Any,
         remaining_budget: int,
         model_override: str | None = None,
+        temperature: float | None = None,
     ) -> tuple[str, int, int]:
         nid = _nid(node) or "node"
         node_cap = int(getattr(node, "max_tokens", 4096) or 4096)
@@ -907,6 +926,12 @@ class MultiAgentDAGEvaluator:
                 kwargs["model"] = model_id
             if "max_tokens" in sig.parameters:
                 kwargs["max_tokens"] = effective_max
+            if temperature is not None:
+                has_var_kw = any(
+                    p.kind == inspect.Parameter.VAR_KEYWORD for p in sig.parameters.values()
+                )
+                if "temperature" in sig.parameters or has_var_kw:
+                    kwargs["temperature"] = float(temperature)
         except (TypeError, ValueError):
             pass
 
@@ -1206,10 +1231,13 @@ class MultiAgentDAGEvaluator:
     ) -> tuple[str, int, int, list[str], int]:
         repos_dir = Path(getattr(self.f2p_evaluator, "repos_dir", "dataset/repos")).resolve()
         repo_dir = repos_dir / spec.repo_name
-        tmp_parent = Path(tempfile.mkdtemp(prefix="dag_llm_wt_"))
+        wt_prefix = os.getenv("BUGFIX_WT_PREFIX") or "dag_llm_wt_"
+        tmp_parent = Path(tempfile.mkdtemp(prefix=wt_prefix))
         wt_dir = tmp_parent / "wt"
+        task_t0 = _time.perf_counter()
         total_in = 0
         total_out = 0
+        att0_out_offset = 0
         loc_in_tokens = 0
         loc_out_tokens = 0
         loc_react_steps = 0
@@ -1217,6 +1245,13 @@ class MultiAgentDAGEvaluator:
         triggered_rule_ids: list[str] = []
         att0_failed = False
         att0_failure_reason = ""
+        att0_stage_tag = ""
+        att0_apply_info_dict: dict[str, Any] = {}
+        att0_patch_diff = ""
+        att0_reg_degenerate = False
+        att0_n_reg_files = 0
+        att0_snapshot_emitted = False
+        last_evidence_meta: dict[str, Any] | None = None
         retry_injected = False
         triggered_repair_rule_ids: list[str] = []
         escalated_on_retry = False
@@ -1271,7 +1306,7 @@ class MultiAgentDAGEvaluator:
                 prob, _ = strip_synthetic_path_prefix(prob)
 
             precheck_err = ""
-            if not has_hidden_test and not zero_oracle:
+            if self.replay_snapshot is None and not has_hidden_test and not zero_oracle:
                 try:
                     ok_pre, _, pre_msg = self._run_worktree_check(wt_dir, spec)
                     if not ok_pre:
@@ -1329,10 +1364,126 @@ class MultiAgentDAGEvaluator:
             loc_report = ""
             feedback_ctx = ""
             route_target = "repair"
+            start_attempt = 0
 
-            for attempt in range(rounds):
+            def _resolve_att0_model_label() -> str:
+                raw_mid = ""
+                for _n in ordered_nodes:
+                    if _has_write_repo(_n):
+                        raw_mid = str(getattr(_n, "model_id", "") or "")
+                        break
+                if not raw_mid and ordered_nodes:
+                    raw_mid = str(getattr(ordered_nodes[0], "model_id", "") or "")
+                if self.model_map and raw_mid in self.model_map:
+                    return str(self.model_map[raw_mid])
+                return raw_mid or "default"
+
+            def _build_att0_snapshot(stage_override: str, failed_flag: bool) -> Att0Snapshot:
+                att0_model_label = _resolve_att0_model_label()
+                spans_serialized = [
+                    {"file": rel, "start": int(s), "end": int(e)}
+                    for rel, spans in sorted(inspected_spans.items())
+                    for (s, e) in spans
+                ]
+                tokens_by_model_dict = {
+                    str(k): {"input": int(v[0]), "output": int(v[1])}
+                    for k, v in token_ledger.items()
+                }
+                rtel_cur = self.repro_telemetry.get(tel_key) or {}
+                repro_status = str(rtel_cur.get("status_on_buggy", "not_run") or "not_run")
+                return Att0Snapshot(
+                    snapshot_id=make_snapshot_id(
+                        str(spec.task_id),
+                        str(wf.workflow_id),
+                        att0_model_label,
+                        int(self.snapshot_sample_idx),
+                    ),
+                    task_id=str(spec.task_id),
+                    repo=str(spec.repo_name),
+                    base_commit=str(base_ref),
+                    bug_patch_sha256=sha256_text(str(getattr(spec, "bug_patch", "") or "")),
+                    workflow_id=str(wf.workflow_id),
+                    localization_mode=str(self.localization_mode),
+                    att0_model=att0_model_label,
+                    sample_idx=int(self.snapshot_sample_idx),
+                    code_git_sha=get_code_git_sha(),
+                    schema_sha256=compute_schema_sha256(),
+                    loc_report=loc_report,
+                    search_candidate_files=list(search_candidate_files),
+                    inspected_spans=spans_serialized,
+                    precheck_err=precheck_err,
+                    att0_patch=att0_patch_diff or last_valid_diff,
+                    att0_apply_info=dict(att0_apply_info_dict),
+                    att0_stage=stage_override,
+                    feedback_ctx=feedback_ctx,
+                    att0_failed=bool(failed_flag),
+                    repro_script=repro_script,
+                    repro_valid=bool(repro_valid),
+                    repro_status_on_buggy=repro_status,
+                    regression_degenerate=bool(att0_reg_degenerate),
+                    n_regression_files=int(att0_n_reg_files),
+                    att0_tokens_by_model=tokens_by_model_dict,
+                    att0_usd=estimate_tokens_usd(tokens_by_model_dict, model_map=self.model_map),
+                    att0_wall_s=round(max(0.0, _time.perf_counter() - task_t0), 4),
+                    att0_in_tokens=int(total_in),
+                    att0_out_tokens=int(total_out),
+                    route_target=str(route_target or "repair"),
+                    search_observations=list(search_observations),
+                    search_seed_ctx=search_seed_ctx,
+                )
+
+            def _emit_att0_snapshot(stage_override: str, failed_flag: bool) -> None:
+                nonlocal att0_snapshot_emitted
+                if att0_snapshot_emitted or self.att0_snapshot_sink is None:
+                    return
+                att0_snapshot_emitted = True
+                self.att0_snapshot_sink(_build_att0_snapshot(stage_override, failed_flag))
+
+            if self.replay_snapshot is not None:
+                snap = self.replay_snapshot
+                if str(snap.task_id) != str(spec.task_id):
+                    raise ValueError(
+                        f"replay_snapshot task_id mismatch: snapshot={snap.task_id!r} vs spec={spec.task_id!r}"
+                    )
+                loc_report = str(snap.loc_report or "")
+                precheck_err = str(snap.precheck_err or "")
+                search_candidate_files = list(snap.search_candidate_files or [])
+                search_observations = list(snap.search_observations or [])
+                search_seed_ctx = str(snap.search_seed_ctx or "")
+                inspected_spans = defaultdict(list)
+                for sp_item in snap.inspected_spans or []:
+                    if isinstance(sp_item, dict) and sp_item.get("file"):
+                        inspected_spans[str(sp_item["file"])].append(
+                            (int(sp_item.get("start", 1)), int(sp_item.get("end", 1)))
+                        )
+                repro_synthesized = bool(
+                    snap.repro_script or (snap.repro_status_on_buggy and snap.repro_status_on_buggy != "not_run")
+                )
+                repro_valid = bool(snap.repro_valid)
+                repro_script = str(snap.repro_script or "")
+                if tel_key in self.repro_telemetry:
+                    self.repro_telemetry[tel_key]["attempted"] = repro_synthesized
+                    self.repro_telemetry[tel_key]["valid_repro"] = repro_valid
+                    self.repro_telemetry[tel_key]["status_on_buggy"] = str(
+                        snap.repro_status_on_buggy or "not_run"
+                    )
+                att0_failed = bool(snap.att0_failed)
+                att0_failure_reason = str(snap.feedback_ctx or "")[:360]
+                att0_patch_diff = str(snap.att0_patch or "")
+                last_valid_diff = att0_patch_diff
+                route_target = str(snap.route_target or "repair")
+                if self.retry_feedback_mode == "withheld":
+                    feedback_ctx = "verification_failed: previous candidate did not pass verification."
+                else:
+                    feedback_ctx = str(snap.feedback_ctx or "")
+                att0_out_offset = int(snap.att0_out_tokens or 0)
+                start_attempt = 1
+                rounds = max(2, rounds)
+                att0_snapshot_emitted = True
+
+            for attempt in range(start_attempt, rounds):
                 last_attempt = attempt
-                if total_out >= self.max_out_tokens:
+                if (att0_out_offset + total_out) >= self.max_out_tokens:
                     break
                 if attempt > 0:
                     self._restore_worktree_files(wt_dir, buggy_snapshots)
@@ -1364,7 +1515,7 @@ class MultiAgentDAGEvaluator:
                 modified_rels_in_round: list[str] = []
 
                 for node in ordered_nodes:
-                    remaining = self.max_out_tokens - total_out
+                    remaining = self.max_out_tokens - (att0_out_offset + total_out)
                     if remaining <= 0:
                         break
                     nid = _nid(node) or "node"
@@ -1388,7 +1539,7 @@ class MultiAgentDAGEvaluator:
                             except RepoSearchError:
                                 top_entries = "(repo listing unavailable)"
                             for react_step in range(3):
-                                step_rem = self.max_out_tokens - total_out
+                                step_rem = self.max_out_tokens - (att0_out_offset + total_out)
                                 if step_rem <= 0:
                                     break
                                 obs_block = "\n\n".join(search_observations[-6:])
@@ -1423,7 +1574,13 @@ class MultiAgentDAGEvaluator:
                                     + "`LINE: <exact line number>`, and root-cause summary."
                                 )
                                 content, in_t, out_t = self._call_client(
-                                    client, prompt, spec.task_id, wf.workflow_id, node, step_rem
+                                    client,
+                                    prompt,
+                                    spec.task_id,
+                                    wf.workflow_id,
+                                    node,
+                                    step_rem,
+                                    temperature=(self.retry_temperature if attempt >= 1 else None),
                                 )
                                 total_in += in_t
                                 total_out += out_t
@@ -1507,7 +1664,13 @@ class MultiAgentDAGEvaluator:
                                 + "Output a concise root-cause note (<= 8 lines) including exact file(s) and `LINE: <exact line number>`."
                             )
                             content, in_t, out_t = self._call_client(
-                                client, prompt, spec.task_id, wf.workflow_id, node, remaining
+                                client,
+                                prompt,
+                                spec.task_id,
+                                wf.workflow_id,
+                                node,
+                                remaining,
+                                temperature=(self.retry_temperature if attempt >= 1 else None),
                             )
                             total_in += in_t
                             total_out += out_t
@@ -1527,6 +1690,7 @@ class MultiAgentDAGEvaluator:
                     if _has_write_repo(node):
                         self._validate_node_subgraph_ports(context_bus, wf, nid, "in")
                         repair_mem_hint = ""
+                        retry_evidence_text = ""
                         if attempt >= 1:
                             if not att0_failed:
                                 att0_failed = True
@@ -1543,6 +1707,30 @@ class MultiAgentDAGEvaluator:
                                 for rrid in rep_trigs:
                                     if rrid not in triggered_repair_rule_ids:
                                         triggered_repair_rule_ids.append(rrid)
+                            if self.retry_evidence_provider is not None:
+                                ev_snap = (
+                                    self.replay_snapshot
+                                    if self.replay_snapshot is not None
+                                    else _build_att0_snapshot(att0_stage_tag or "patch_apply", True)
+                                )
+                                ev_out = self.retry_evidence_provider(
+                                    wt_dir,
+                                    ev_snap,
+                                    token_cap=int(self.retry_evidence_token_cap),
+                                    blocked_terms=blocked_terms,
+                                )
+                                if isinstance(ev_out, str):
+                                    retry_evidence_text = ev_out.strip()
+                                    last_evidence_meta = {"est_tokens": max(0, len(retry_evidence_text) // 4)}
+                                elif ev_out is not None:
+                                    retry_evidence_text = str(getattr(ev_out, "text", "") or "").strip()
+                                    last_evidence_meta = {
+                                        "est_tokens": int(getattr(ev_out, "est_tokens", 0) or 0),
+                                        "n_unknown": int(getattr(ev_out, "n_unknown", 0) or 0),
+                                        "n_ambiguous": int(getattr(ev_out, "n_ambiguous", 0) or 0),
+                                        "n_items": len(getattr(ev_out, "items", None) or ()),
+                                        "unresolved_counts": dict(getattr(ev_out, "unresolved_counts", None) or {}),
+                                    }
                         if zero_oracle:
                             if has_loc_stage:
                                 code_ctx = _build_repo_search_context(
@@ -1570,6 +1758,11 @@ class MultiAgentDAGEvaluator:
                                 + (f"Localization:\n{loc_report}\n" if loc_report else "")
                                 + (f"Previous feedback:\n{feedback_ctx}\n" if feedback_ctx else "")
                                 + (f"Failure-gated repair guidance:\n{repair_mem_hint}\n" if repair_mem_hint else "")
+                                + (
+                                    f"Structural evidence (current repo):\n{retry_evidence_text}\n"
+                                    if retry_evidence_text
+                                    else ""
+                                )
                                 + f"Retrieved repository code:\n{code_ctx or '(no code snippets retrieved)'}\n\n"
                                 + block_fmt
                             )
@@ -1595,6 +1788,11 @@ class MultiAgentDAGEvaluator:
                                 + (f"Localization:\n{loc_report}\n" if loc_report else "")
                                 + (f"Previous feedback:\n{feedback_ctx}\n" if feedback_ctx else "")
                                 + (f"Failure-gated repair guidance:\n{repair_mem_hint}\n" if repair_mem_hint else "")
+                                + (
+                                    f"Structural evidence (current repo):\n{retry_evidence_text}\n"
+                                    if retry_evidence_text
+                                    else ""
+                                )
                                 + f"Buggy code:\n{code_ctx}\n\n"
                                 + block_fmt
                             )
@@ -1617,6 +1815,7 @@ class MultiAgentDAGEvaluator:
                             node,
                             remaining,
                             model_override=esc_model,
+                            temperature=(self.retry_temperature if attempt >= 1 else None),
                         )
                         total_in += in_t
                         total_out += out_t
@@ -1648,9 +1847,14 @@ class MultiAgentDAGEvaluator:
                             else:
                                 feedback_ctx = f"patch_apply:{apply_info}"
                             route_target = getattr(policy, "route_on_compile_fail", "repair") or "repair"
-                            if attempt == 0 and not att0_failed:
-                                att0_failed = True
-                                att0_failure_reason = (feedback_ctx or "")[:360]
+                            if attempt == 0:
+                                att0_apply_info_dict = {"info": str(apply_info), "applied": False}
+                                att0_stage_tag = (
+                                    "empty_delta" if "empty_delta_diff" in str(apply_info) else "patch_apply"
+                                )
+                                if not att0_failed:
+                                    att0_failed = True
+                                    att0_failure_reason = (feedback_ctx or "")[:360]
                             round_applied = False
                             break
                         round_diff = diff
@@ -1660,6 +1864,13 @@ class MultiAgentDAGEvaluator:
                             m.group(1).strip()
                             for m in re.finditer(r"^\+\+\+\s+b/([^\n]+)$", round_diff, flags=re.M)
                         ]
+                        if attempt == 0:
+                            att0_patch_diff = round_diff
+                            att0_apply_info_dict = {
+                                "info": str(apply_info),
+                                "applied": True,
+                                "modified_files": list(modified_rels_in_round),
+                            }
                         patch_payload = {
                             "diff_patch": round_diff,
                             "candidate_files": modified_rels_in_round or active_files,
@@ -1695,7 +1906,13 @@ class MultiAgentDAGEvaluator:
                             + rev_instr
                         )
                         content, in_t, out_t = self._call_client(
-                            client, prompt, spec.task_id, wf.workflow_id, node, remaining
+                            client,
+                            prompt,
+                            spec.task_id,
+                            wf.workflow_id,
+                            node,
+                            remaining,
+                            temperature=(self.retry_temperature if attempt >= 1 else None),
                         )
                         total_in += in_t
                         total_out += out_t
@@ -1773,7 +1990,7 @@ class MultiAgentDAGEvaluator:
                                     buggy_repro_ctx = _build_multi_file_context(
                                         wt_dir, spec, radius=self.context_radius, loc_report=loc_report
                                     )
-                                repro_rem = max(384, self.max_out_tokens - total_out)
+                                repro_rem = max(384, self.max_out_tokens - (att0_out_offset + total_out))
                                 repro_prompt = (
                                     f"Role ({nid}/repro_tester): Synthesize a minimal zero-leakage bug reproduction script.\n"
                                     f"Task: {spec.task_id} | Repo: {spec.repo_name}\n"
@@ -1844,7 +2061,8 @@ class MultiAgentDAGEvaluator:
                                 repro_ok = False
                                 stage = "timeout" if status_fix == "timeout" else "unit_test"
                                 err_msg = f"repro_test_failed (exit={rc_fix}): {out_fix[-340:]}"
-                                self.repro_telemetry[tel_key]["caught_false_positive"] = True
+                                if tel_key in self.repro_telemetry:
+                                    self.repro_telemetry[tel_key]["caught_false_positive"] = True
 
                         reg_ok = False
                         if ok_test:
@@ -1886,7 +2104,36 @@ class MultiAgentDAGEvaluator:
                         self._publish_to_context_bus(context_bus, wf, nid, "test_report", test_payload)
                         self._validate_node_subgraph_ports(context_bus, wf, nid, "out", test_payload)
 
+                        if attempt == 0:
+                            if has_hidden_test:
+                                _reg_files = [
+                                    str(a)
+                                    for a in raw_pytest_args
+                                    if str(a).endswith(".py") and (wt_dir / str(a)).exists()
+                                ]
+                                att0_n_reg_files = len(_reg_files)
+                                att0_reg_degenerate = att0_n_reg_files == 0
+                            else:
+                                att0_n_reg_files = len(
+                                    [a for a in raw_pytest_args if str(a).endswith(".py")]
+                                )
+                                att0_reg_degenerate = False
+                            if not compile_ok:
+                                att0_stage_tag = "compile"
+                            elif repro_checked and not repro_ok:
+                                att0_stage_tag = "repro_fail"
+                            elif not ok_test:
+                                att0_stage_tag = "regression_fail"
+                            elif review_rejected and not (
+                                self.non_destructive_repro_guard and self.repro_guard_v2 and cur_tier == 4
+                            ):
+                                att0_stage_tag = "reviewer_reject"
+                            else:
+                                att0_stage_tag = "internal_pass"
+
                         if ok_test and (not review_rejected or (self.non_destructive_repro_guard and self.repro_guard_v2 and cur_tier == 4)):
+                            if attempt == 0:
+                                _emit_att0_snapshot("internal_pass", False)
                             self.last_context_bus = context_bus
                             return round_diff, total_in, total_out, notes, attempt
                         if not ok_test:
@@ -1907,16 +2154,27 @@ class MultiAgentDAGEvaluator:
                 self.last_context_bus = context_bus
                 last_notes = notes
                 if round_applied and not tester_failed and not review_rejected:
+                    if attempt == 0:
+                        _emit_att0_snapshot("internal_pass", False)
                     break
                 if review_rejected and not tester_failed:
                     feedback_ctx = f"reviewer_reject:{review_rejected}"
                     reg_route = getattr(policy, "route_on_regression_fail", "repair") or "repair"
                     route_target = "localizer" if reg_route == "localizer" else "repair"
+                    if attempt == 0:
+                        att0_stage_tag = "reviewer_reject"
+                if attempt == 0:
+                    _emit_att0_snapshot(att0_stage_tag or "patch_apply", True)
+                    if self.stop_after_att0:
+                        if not att0_failed:
+                            att0_failed = True
+                            att0_failure_reason = (feedback_ctx or "")[:360]
+                        break
                 if (
                     self.non_destructive_repro_guard
                     and best_guarded_diff
                     and best_guarded_tier >= 2
-                    and (self.max_out_tokens - total_out) < self.repro_guard_min_remaining_tokens
+                    and (self.max_out_tokens - (att0_out_offset + total_out)) < self.repro_guard_min_remaining_tokens
                 ):
                     budget_early_stopped = True
                     break
@@ -1957,6 +2215,9 @@ class MultiAgentDAGEvaluator:
                 "best_patch_attempt": int(best_guarded_attempt),
                 "budget_early_stopped": bool(budget_early_stopped),
                 "attempts_used": int(last_attempt + 1),
+                "replay_mode": bool(self.replay_snapshot is not None),
+                "retry_feedback_mode": str(self.retry_feedback_mode),
+                "evidence_meta": last_evidence_meta,
                 "final_resolved": False,
                 "rescued_on_retry": False,
             }
