@@ -1,0 +1,143 @@
+{
+  "pillar": "Pillar 5: Repro-Gate Root-Cause Forensics & ReproGuard v3 Efficiency Upgrade",
+  "generated_at_utc": "2026-12-08T10:20:15.894617+00:00",
+  "schema_sha256": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
+  "telemetry_corpus_n": 936,
+  "overall_valid_repro_rate": 0.8429,
+  "status_on_buggy_breakdown": {
+    "failed": 789,
+    "passed": 119,
+    "module_not_found": 25,
+    "syntax_error": 3
+  },
+  "caught_false_positives_total": 368,
+  "rescued_by_repro_total": 160,
+  "fp_intercept_conversion_rate": 0.4348,
+  "caught_fp_but_still_unresolved": 208,
+  "by_repo_status": {
+    "astropy": {
+      "failed": 130,
+      "passed": 45,
+      "syntax_error": 1
+    },
+    "requests": {
+      "failed": 142
+    },
+    "sqlfluff": {
+      "failed": 91,
+      "passed": 27,
+      "syntax_error": 1
+    },
+    "sympy": {
+      "failed": 426,
+      "passed": 47,
+      "module_not_found": 25,
+      "syntax_error": 1
+    }
+  },
+  "by_workflow_family": {
+    "compact_1stage": {
+      "attempted": 92,
+      "valid": 78,
+      "timeout": 0,
+      "syntax_or_import_err": 2,
+      "weak_passed_on_buggy": 12,
+      "caught_fp": 44,
+      "rescued": 10,
+      "resolved": 38
+    },
+    "compact_2_3stage_evolved": {
+      "attempted": 144,
+      "valid": 126,
+      "timeout": 0,
+      "syntax_or_import_err": 6,
+      "weak_passed_on_buggy": 12,
+      "caught_fp": 58,
+      "rescued": 23,
+      "resolved": 86
+    },
+    "deep_4stage_B4": {
+      "attempted": 53,
+      "valid": 46,
+      "timeout": 0,
+      "syntax_or_import_err": 0,
+      "weak_passed_on_buggy": 7,
+      "caught_fp": 25,
+      "rescued": 10,
+      "resolved": 30
+    },
+    "deep_5stage_B5": {
+      "attempted": 615,
+      "valid": 513,
+      "timeout": 0,
+      "syntax_or_import_err": 19,
+      "weak_passed_on_buggy": 83,
+      "caught_fp": 230,
+      "rescued": 113,
+      "resolved": 397
+    },
+    "other": {
+      "attempted": 32,
+      "valid": 26,
+      "timeout": 0,
+      "syntax_or_import_err": 1,
+      "weak_passed_on_buggy": 5,
+      "caught_fp": 11,
+      "rescued": 4,
+      "resolved": 15
+    }
+  },
+  "retry_structure_divergence_matrix": [
+    {
+      "workflow_family": "Group_H_EvolvedTester (Compact 1-retry)",
+      "m15_off_rate": 0.4667,
+      "m15_on_rate": 0.7333,
+      "m15_delta_pp": 26.7,
+      "m35_off_rate": 0.4286,
+      "m35_legacy_on_rate": 0.4571,
+      "m35_legacy_delta_pp": 2.86,
+      "m35_nd_guard_rate": 0.4286,
+      "m35_nd_vs_legacy_pp": -2.9,
+      "m35_nd_compile_fail": 0,
+      "m35_nd_rollbacks": 22
+    },
+    {
+      "workflow_family": "Group_B4_Standard4Stage (Deep 2-retry)",
+      "m15_off_rate": 0.5333,
+      "m15_on_rate": 0.5333,
+      "m15_delta_pp": 0.0,
+      "m35_off_rate": 0.4286,
+      "m35_legacy_on_rate": 0.3714,
+      "m35_legacy_delta_pp": -5.71,
+      "m35_nd_guard_rate": 0.4286,
+      "m35_nd_vs_legacy_pp": 5.7,
+      "m35_nd_compile_fail": 0,
+      "m35_nd_rollbacks": 28
+    },
+    {
+      "workflow_family": "Group_B5_Deep5Stage (Deep 3-retry)",
+      "m15_off_rate": 0.3333,
+      "m15_on_rate": 0.6,
+      "m15_delta_pp": 26.7,
+      "m35_off_rate": 0.4571,
+      "m35_legacy_on_rate": 0.3143,
+      "m35_legacy_delta_pp": -14.29,
+      "m35_nd_guard_rate": 0.3714,
+      "m35_nd_vs_legacy_pp": 5.7,
+      "m35_nd_compile_fail": 0,
+      "m35_nd_rollbacks": 27
+    }
+  ],
+  "best_synergy_arm_m35": {
+    "m_tasks": 35,
+    "resolved_count": 17,
+    "resolved_rate": 0.4857,
+    "compile_fail_count": 0,
+    "empty_patch_count": 1,
+    "valid_repro_rate": 0.8571,
+    "rollback_count": 22,
+    "budget_early_stop_count": 0,
+    "avg_exact_usd": 0.001428,
+    "cost_per_resolved_usd": 0.002939
+  }
+}

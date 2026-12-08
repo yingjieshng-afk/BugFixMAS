@@ -1,0 +1,108 @@
+{
+  "benchmark_suite": "BugFixMAS-Bench v1.0",
+  "verified_at_utc": "2026-12-08T12:08:22.605598+00:00",
+  "all_checks_passed": true,
+  "schema_contract": {
+    "path": "src/interfaces/schema.py",
+    "expected_sha256": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
+    "actual_sha256": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
+    "intact": true
+  },
+  "frozen_manifests": {
+    "all_present": true,
+    "items": {
+      "pillar1_swebench_lite_300": {
+        "path": "docs/results/pillar1_swebench_lite_300/swebench_lite_300_manifest.json",
+        "exists": true,
+        "bytes": 2031002,
+        "sha256": "34aa6f448b480069",
+        "keys_count": 13
+      },
+      "pillar2_multifile_verified_50": {
+        "path": "docs/results/pillar2_multifile_ast_context/multifile_verified_50_manifest.json",
+        "exists": true,
+        "bytes": 21537,
+        "sha256": "a5cb0130afe1d3da",
+        "keys_count": 11
+      },
+      "pillar2_multifile_local_33": {
+        "path": "docs/results/pillar2_multifile_ast_context/multifile_local_33_manifest.json",
+        "exists": true,
+        "bytes": 16446,
+        "sha256": "b54e7a184e84b0cf",
+        "keys_count": 10
+      },
+      "pillar3_billing_breakeven": {
+        "path": "docs/results/pillar3_billing_breakeven/pillar3_billing_breakeven_summary.json",
+        "exists": true,
+        "bytes": 35650,
+        "sha256": "17119273cdf9d573",
+        "keys_count": 7
+      },
+      "pillar4_loro_selector": {
+        "path": "docs/results/pillar4_semantic_selector/pillar4_loro_selector_summary.json",
+        "exists": true,
+        "bytes": 54909,
+        "sha256": "4d223e8262a5b65e",
+        "keys_count": 5
+      },
+      "pillar5_repro_forensics": {
+        "path": "docs/results/pillar5_repro_forensics/pillar5_repro_forensics_summary.json",
+        "exists": true,
+        "bytes": 3675,
+        "sha256": "a7c8d4c682668891",
+        "keys_count": 14
+      },
+      "stage1_frozen_frontier": {
+        "path": "docs/results/phase9_breakthroughs/frozen_frontier_manifest.json",
+        "exists": true,
+        "bytes": 117037,
+        "sha256": "1485a267373b3d72",
+        "keys_count": 12
+      },
+      "v8_blind16_escrow": {
+        "path": "docs/results/agent_evo_v8/BLIND16_ESCROW_LEDGER.json",
+        "exists": true,
+        "bytes": 4129,
+        "sha256": "62d6580f175d0fb9",
+        "keys_count": 11
+      },
+      "v9_blind16_escrow": {
+        "path": "docs/results/agent_evo_v9/BLIND16_ESCROW_LEDGER.json",
+        "exists": true,
+        "bytes": 5131,
+        "sha256": "9c371c5c20fc0f23",
+        "keys_count": 12
+      }
+    }
+  },
+  "secret_scan": {
+    "scanned_files": 517,
+    "leak_count": 0,
+    "leaks": [],
+    "clean": true
+  },
+  "codebase_metrics": {
+    "src": {
+      "py_files": 121,
+      "lines": 90814
+    },
+    "scripts": {
+      "py_files": 73,
+      "lines": 38794
+    },
+    "tests": {
+      "py_files": 45,
+      "lines": 12242
+    }
+  },
+  "pytest_regression": {
+    "returncode": 0,
+    "passed": true,
+    "summary_tail": [
+      "",
+      "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+      "254 passed, 2 warnings in 90.51s (0:01:30)"
+    ]
+  }
+}

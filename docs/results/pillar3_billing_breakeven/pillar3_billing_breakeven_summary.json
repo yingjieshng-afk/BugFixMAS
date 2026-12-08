@@ -1,0 +1,1017 @@
+{
+  "pillar": "Pillar 3: Real Per-Call Billing + Prompt-Cache Discount + Search-vs-Deploy Break-Even",
+  "generated_at_utc": "2026-12-08T09:51:18.922492+00:00",
+  "schema_sha256": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
+  "pricing_table_usd_per_1m": {
+    "deepseek-v4.1-flash": {
+      "model_id": "deepseek-v4.1-flash",
+      "input_usd_per_1m": 0.14,
+      "cached_input_usd_per_1m": 0.028,
+      "output_usd_per_1m": 0.28,
+      "cache_creation_usd_per_1m": null,
+      "provider": "dashscope",
+      "pricing_note": "DashScope compatible-mode lightweight tier; implicit cache hit 0.2x"
+    },
+    "qwen-plus": {
+      "model_id": "qwen-plus",
+      "input_usd_per_1m": 0.4,
+      "cached_input_usd_per_1m": 0.08,
+      "output_usd_per_1m": 1.2,
+      "cache_creation_usd_per_1m": null,
+      "provider": "dashscope",
+      "pricing_note": "DashScope qwen-plus; implicit cache hit 0.2x"
+    },
+    "qwen-max": {
+      "model_id": "qwen-max",
+      "input_usd_per_1m": 1.6,
+      "cached_input_usd_per_1m": 0.32,
+      "output_usd_per_1m": 6.4,
+      "cache_creation_usd_per_1m": null,
+      "provider": "dashscope",
+      "pricing_note": "DashScope qwen-max; implicit cache hit 0.2x"
+    },
+    "qwen3-coder-plus": {
+      "model_id": "qwen3-coder-plus",
+      "input_usd_per_1m": 0.5,
+      "cached_input_usd_per_1m": 0.1,
+      "output_usd_per_1m": 2.0,
+      "cache_creation_usd_per_1m": null,
+      "provider": "dashscope",
+      "pricing_note": "DashScope qwen3-coder-plus; implicit cache hit 0.2x"
+    },
+    "qwen-turbo": {
+      "model_id": "qwen-turbo",
+      "input_usd_per_1m": 0.05,
+      "cached_input_usd_per_1m": 0.01,
+      "output_usd_per_1m": 0.2,
+      "cache_creation_usd_per_1m": null,
+      "provider": "dashscope",
+      "pricing_note": "DashScope qwen-turbo; implicit cache hit 0.2x"
+    },
+    "Qwen3-8B": {
+      "model_id": "Qwen3-8B",
+      "input_usd_per_1m": 0.14,
+      "cached_input_usd_per_1m": 0.028,
+      "output_usd_per_1m": 0.28,
+      "cache_creation_usd_per_1m": null,
+      "provider": "dashscope",
+      "pricing_note": "Logical alias mapped to lightweight tier"
+    },
+    "DeepSeek-V4-Flash": {
+      "model_id": "DeepSeek-V4-Flash",
+      "input_usd_per_1m": 0.4,
+      "cached_input_usd_per_1m": 0.08,
+      "output_usd_per_1m": 1.2,
+      "cache_creation_usd_per_1m": null,
+      "provider": "dashscope",
+      "pricing_note": "Logical alias mapped to mid tier (qwen-plus)"
+    },
+    "Qwen-Max": {
+      "model_id": "Qwen-Max",
+      "input_usd_per_1m": 1.6,
+      "cached_input_usd_per_1m": 0.32,
+      "output_usd_per_1m": 6.4,
+      "cache_creation_usd_per_1m": null,
+      "provider": "dashscope",
+      "pricing_note": "Logical alias mapped to flagship tier (qwen-max)"
+    }
+  },
+  "live_dashscope_cache_probe": {
+    "status": "reused_verified_jsonl",
+    "ledger_path": "outputs/pillar3_billing_breakeven/live_cache_probe_ledger.jsonl",
+    "ledger_summary": {
+      "overall": {
+        "phase": "all",
+        "calls": 6,
+        "unique_tasks": 6,
+        "input_tokens": 25416,
+        "uncached_input_tokens": 13000,
+        "cached_input_tokens": 12416,
+        "cache_creation_input_tokens": 0,
+        "output_tokens": 413,
+        "reasoning_tokens": 0,
+        "cache_hit_rate": 0.4885,
+        "raw_usd": 0.00702414,
+        "billed_usd": 0.0048082,
+        "cache_savings_usd": 0.00221594,
+        "cache_savings_pct": 31.55,
+        "avg_billed_usd_per_task": 0.00080137,
+        "by_model": {
+          "qwen-plus": {
+            "calls": 3,
+            "input_tokens": 12369,
+            "cached_input_tokens": 3968,
+            "output_tokens": 146,
+            "raw_usd": 0.0051228,
+            "billed_usd": 0.00385304,
+            "cache_savings_usd": 0.00126976,
+            "cache_hit_rate": 0.3208
+          },
+          "deepseek-v4.1-flash": {
+            "calls": 3,
+            "input_tokens": 13047,
+            "cached_input_tokens": 8448,
+            "output_tokens": 267,
+            "raw_usd": 0.00190134,
+            "billed_usd": 0.00095516,
+            "cache_savings_usd": 0.00094618,
+            "cache_hit_rate": 0.6475
+          }
+        }
+      },
+      "offline_search_total": {
+        "calls": 0,
+        "raw_usd": 0,
+        "billed_usd": 0,
+        "cache_savings_usd": 0.0
+      },
+      "online_deploy_total": {
+        "calls": 6,
+        "unique_tasks": 6,
+        "raw_usd": 0.00702414,
+        "billed_usd": 0.0048082,
+        "cache_savings_usd": 0.00221594
+      },
+      "by_phase": {
+        "online_deploy": {
+          "phase": "online_deploy",
+          "calls": 6,
+          "unique_tasks": 6,
+          "input_tokens": 25416,
+          "uncached_input_tokens": 13000,
+          "cached_input_tokens": 12416,
+          "cache_creation_input_tokens": 0,
+          "output_tokens": 413,
+          "reasoning_tokens": 0,
+          "cache_hit_rate": 0.4885,
+          "raw_usd": 0.00702414,
+          "billed_usd": 0.0048082,
+          "cache_savings_usd": 0.00221594,
+          "cache_savings_pct": 31.55,
+          "avg_billed_usd_per_task": 0.00080137,
+          "by_model": {
+            "qwen-plus": {
+              "calls": 3,
+              "input_tokens": 12369,
+              "cached_input_tokens": 3968,
+              "output_tokens": 146,
+              "raw_usd": 0.0051228,
+              "billed_usd": 0.00385304,
+              "cache_savings_usd": 0.00126976,
+              "cache_hit_rate": 0.3208
+            },
+            "deepseek-v4.1-flash": {
+              "calls": 3,
+              "input_tokens": 13047,
+              "cached_input_tokens": 8448,
+              "output_tokens": 267,
+              "raw_usd": 0.00190134,
+              "billed_usd": 0.00095516,
+              "cache_savings_usd": 0.00094618,
+              "cache_hit_rate": 0.6475
+            }
+          }
+        }
+      }
+    },
+    "models": {
+      "qwen-plus": {
+        "status": "ok",
+        "error": "",
+        "turns": [
+          {
+            "turn": 1,
+            "provider_model": "qwen-plus",
+            "request_id": "chatcmpl-e46bed94-9038-97ba-a414-062b860f52c3",
+            "latency_ms": 1003.7,
+            "input_tokens": 4122,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 4122,
+            "output_tokens": 13,
+            "cache_hit_rate": 0.0,
+            "raw_usd": 0.0016644,
+            "billed_usd": 0.0016644,
+            "cache_savings_usd": 0.0
+          },
+          {
+            "turn": 2,
+            "provider_model": "qwen-plus",
+            "request_id": "chatcmpl-c8885e57-2ebf-9079-9af9-a6fc3387b818",
+            "latency_ms": 2054.06,
+            "input_tokens": 4123,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 4123,
+            "output_tokens": 66,
+            "cache_hit_rate": 0.0,
+            "raw_usd": 0.0017284,
+            "billed_usd": 0.0017284,
+            "cache_savings_usd": 0.0
+          },
+          {
+            "turn": 3,
+            "provider_model": "qwen-plus",
+            "request_id": "chatcmpl-766e0efc-531d-9604-864e-5ce4fcb424c0",
+            "latency_ms": 1947.95,
+            "input_tokens": 4124,
+            "cached_input_tokens": 3968,
+            "uncached_input_tokens": 156,
+            "output_tokens": 67,
+            "cache_hit_rate": 0.9622,
+            "raw_usd": 0.00173,
+            "billed_usd": 0.00046024,
+            "cache_savings_usd": 0.00126976
+          }
+        ],
+        "warm_cache_hit_rate": 0.4811,
+        "warm_cost_reduction_pct": 36.72
+      },
+      "deepseek-v4.1-flash": {
+        "status": "ok",
+        "error": "",
+        "turns": [
+          {
+            "turn": 1,
+            "provider_model": "deepseek-v4.1-flash",
+            "request_id": "chatcmpl-4c3e1e41-bc8f-9ce3-84e1-fdf360f55e4d",
+            "latency_ms": 1454.97,
+            "input_tokens": 4347,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 4347,
+            "output_tokens": 80,
+            "cache_hit_rate": 0.0,
+            "raw_usd": 0.00063098,
+            "billed_usd": 0.00063098,
+            "cache_savings_usd": 0.0
+          },
+          {
+            "turn": 2,
+            "provider_model": "deepseek-v4.1-flash",
+            "request_id": "chatcmpl-609f7fd7-4378-931e-a4e9-74725140e08f",
+            "latency_ms": 1025.39,
+            "input_tokens": 4349,
+            "cached_input_tokens": 4224,
+            "uncached_input_tokens": 125,
+            "output_tokens": 67,
+            "cache_hit_rate": 0.9713,
+            "raw_usd": 0.00062762,
+            "billed_usd": 0.00015453,
+            "cache_savings_usd": 0.00047309
+          },
+          {
+            "turn": 3,
+            "provider_model": "deepseek-v4.1-flash",
+            "request_id": "chatcmpl-3a7fbfc5-9c7a-92d1-b253-0597e3a9c660",
+            "latency_ms": 1509.22,
+            "input_tokens": 4351,
+            "cached_input_tokens": 4224,
+            "uncached_input_tokens": 127,
+            "output_tokens": 120,
+            "cache_hit_rate": 0.9708,
+            "raw_usd": 0.00064274,
+            "billed_usd": 0.00016965,
+            "cache_savings_usd": 0.00047309
+          }
+        ],
+        "warm_cache_hit_rate": 0.971,
+        "warm_cost_reduction_pct": 74.48
+      }
+    }
+  },
+  "historical_search_vs_deploy_audit": {
+    "stage1_m35_search_cost_accounting": {
+      "train_tasks_n": 20,
+      "holdout_tasks_n": 35,
+      "shared_seed_workflows_n": 4,
+      "extra_unique_workflows_per_seed": 18,
+      "shared4_train20_usd": 0.17378,
+      "avg_extra_wf_train20_usd": 0.018213,
+      "nsga2_1seed_offline_search_usd": 0.501616,
+      "nsga2_3seed_offline_search_usd": 1.504848,
+      "selected_mid_cap_workflow": {
+        "fp": "0ae23099ff8e",
+        "workflow_id": "wf_minimal_2stage__g0010",
+        "holdout35_resolved_rate": 0.514286,
+        "holdout35_deploy_raw_usd": 0.0005684,
+        "holdout35_deploy_cached_usd": 0.00020936
+      },
+      "empirical_warm_cache_hit_rate_used": 0.971
+    },
+    "stage1_m35_breakeven_raw": [
+      {
+        "evolved_name": "NSGA-II (wf_minimal_2stage__g0010)",
+        "baseline_name": "Static B-4 (wf_repair_baseline)",
+        "offline_search_usd": 0.501616,
+        "evolved_deploy_usd_per_task": 0.0005684,
+        "baseline_deploy_usd_per_task": 0.00297114,
+        "per_task_savings_usd": 0.00240273,
+        "per_task_savings_pct": 80.87,
+        "breakeven_tasks_exact": 208.77,
+        "breakeven_tasks_ceil": 209,
+        "evolved_resolved_rate": 0.5143,
+        "baseline_resolved_rate": 0.4,
+        "evolved_usd_per_fix": 0.001105,
+        "baseline_usd_per_fix": 0.007428,
+        "breakeven_fixes_ceil": 80,
+        "per_task_savings_ci95": [
+          0.00204699,
+          0.00278282
+        ],
+        "breakeven_tasks_ci95": [
+          181,
+          246
+        ],
+        "amortized_curve": {
+          "10": {
+            "evolved_total_usd": 0.5073,
+            "baseline_total_usd": 0.029711,
+            "evolved_amortized_usd_per_task": 0.05073,
+            "baseline_usd_per_task": 0.002971,
+            "net_savings_usd": -0.477589,
+            "roi_pct": -95.21
+          },
+          "25": {
+            "evolved_total_usd": 0.515826,
+            "baseline_total_usd": 0.074278,
+            "evolved_amortized_usd_per_task": 0.020633,
+            "baseline_usd_per_task": 0.002971,
+            "net_savings_usd": -0.441548,
+            "roi_pct": -88.03
+          },
+          "50": {
+            "evolved_total_usd": 0.530036,
+            "baseline_total_usd": 0.148557,
+            "evolved_amortized_usd_per_task": 0.010601,
+            "baseline_usd_per_task": 0.002971,
+            "net_savings_usd": -0.381479,
+            "roi_pct": -76.05
+          },
+          "100": {
+            "evolved_total_usd": 0.558456,
+            "baseline_total_usd": 0.297114,
+            "evolved_amortized_usd_per_task": 0.005585,
+            "baseline_usd_per_task": 0.002971,
+            "net_savings_usd": -0.261343,
+            "roi_pct": -52.1
+          },
+          "250": {
+            "evolved_total_usd": 0.643717,
+            "baseline_total_usd": 0.742784,
+            "evolved_amortized_usd_per_task": 0.002575,
+            "baseline_usd_per_task": 0.002971,
+            "net_savings_usd": 0.099067,
+            "roi_pct": 19.75
+          },
+          "500": {
+            "evolved_total_usd": 0.785818,
+            "baseline_total_usd": 1.485569,
+            "evolved_amortized_usd_per_task": 0.001572,
+            "baseline_usd_per_task": 0.002971,
+            "net_savings_usd": 0.699751,
+            "roi_pct": 139.5
+          },
+          "1000": {
+            "evolved_total_usd": 1.07002,
+            "baseline_total_usd": 2.971137,
+            "evolved_amortized_usd_per_task": 0.00107,
+            "baseline_usd_per_task": 0.002971,
+            "net_savings_usd": 1.901117,
+            "roi_pct": 379.0
+          },
+          "2500": {
+            "evolved_total_usd": 1.922626,
+            "baseline_total_usd": 7.427843,
+            "evolved_amortized_usd_per_task": 0.000769,
+            "baseline_usd_per_task": 0.002971,
+            "net_savings_usd": 5.505217,
+            "roi_pct": 1097.5
+          }
+        }
+      },
+      {
+        "evolved_name": "NSGA-II (wf_minimal_2stage__g0010)",
+        "baseline_name": "Static B-5 (wf_deep_5stage)",
+        "offline_search_usd": 0.501616,
+        "evolved_deploy_usd_per_task": 0.0005684,
+        "baseline_deploy_usd_per_task": 0.00484414,
+        "per_task_savings_usd": 0.00427574,
+        "per_task_savings_pct": 88.27,
+        "breakeven_tasks_exact": 117.32,
+        "breakeven_tasks_ceil": 118,
+        "evolved_resolved_rate": 0.5143,
+        "baseline_resolved_rate": 0.4,
+        "evolved_usd_per_fix": 0.001105,
+        "baseline_usd_per_fix": 0.01211,
+        "breakeven_fixes_ceil": 46,
+        "per_task_savings_ci95": [
+          0.00377403,
+          0.00475646
+        ],
+        "breakeven_tasks_ci95": [
+          106,
+          133
+        ],
+        "amortized_curve": {
+          "10": {
+            "evolved_total_usd": 0.5073,
+            "baseline_total_usd": 0.048441,
+            "evolved_amortized_usd_per_task": 0.05073,
+            "baseline_usd_per_task": 0.004844,
+            "net_savings_usd": -0.458858,
+            "roi_pct": -91.48
+          },
+          "25": {
+            "evolved_total_usd": 0.515826,
+            "baseline_total_usd": 0.121104,
+            "evolved_amortized_usd_per_task": 0.020633,
+            "baseline_usd_per_task": 0.004844,
+            "net_savings_usd": -0.394722,
+            "roi_pct": -78.69
+          },
+          "50": {
+            "evolved_total_usd": 0.530036,
+            "baseline_total_usd": 0.242207,
+            "evolved_amortized_usd_per_task": 0.010601,
+            "baseline_usd_per_task": 0.004844,
+            "net_savings_usd": -0.287829,
+            "roi_pct": -57.38
+          },
+          "100": {
+            "evolved_total_usd": 0.558456,
+            "baseline_total_usd": 0.484414,
+            "evolved_amortized_usd_per_task": 0.005585,
+            "baseline_usd_per_task": 0.004844,
+            "net_savings_usd": -0.074042,
+            "roi_pct": -14.76
+          },
+          "250": {
+            "evolved_total_usd": 0.643717,
+            "baseline_total_usd": 1.211036,
+            "evolved_amortized_usd_per_task": 0.002575,
+            "baseline_usd_per_task": 0.004844,
+            "net_savings_usd": 0.567319,
+            "roi_pct": 113.1
+          },
+          "500": {
+            "evolved_total_usd": 0.785818,
+            "baseline_total_usd": 2.422072,
+            "evolved_amortized_usd_per_task": 0.001572,
+            "baseline_usd_per_task": 0.004844,
+            "net_savings_usd": 1.636254,
+            "roi_pct": 326.2
+          },
+          "1000": {
+            "evolved_total_usd": 1.07002,
+            "baseline_total_usd": 4.844145,
+            "evolved_amortized_usd_per_task": 0.00107,
+            "baseline_usd_per_task": 0.004844,
+            "net_savings_usd": 3.774125,
+            "roi_pct": 752.39
+          },
+          "2500": {
+            "evolved_total_usd": 1.922626,
+            "baseline_total_usd": 12.110361,
+            "evolved_amortized_usd_per_task": 0.000769,
+            "baseline_usd_per_task": 0.004844,
+            "net_savings_usd": 10.187736,
+            "roi_pct": 2030.98
+          }
+        }
+      },
+      {
+        "evolved_name": "NSGA-II (wf_minimal_2stage__g0010)",
+        "baseline_name": "Static B-2 (wf_minimal_2stage)",
+        "offline_search_usd": 0.501616,
+        "evolved_deploy_usd_per_task": 0.0005684,
+        "baseline_deploy_usd_per_task": 0.00139136,
+        "per_task_savings_usd": 0.00082295,
+        "per_task_savings_pct": 59.15,
+        "breakeven_tasks_exact": 609.53,
+        "breakeven_tasks_ceil": 610,
+        "evolved_resolved_rate": 0.5143,
+        "baseline_resolved_rate": 0.3714,
+        "evolved_usd_per_fix": 0.001105,
+        "baseline_usd_per_fix": 0.003746,
+        "breakeven_fixes_ceil": 190,
+        "per_task_savings_ci95": [
+          0.00073168,
+          0.00092597
+        ],
+        "breakeven_tasks_ci95": [
+          542,
+          686
+        ],
+        "amortized_curve": {
+          "10": {
+            "evolved_total_usd": 0.5073,
+            "baseline_total_usd": 0.013914,
+            "evolved_amortized_usd_per_task": 0.05073,
+            "baseline_usd_per_task": 0.001391,
+            "net_savings_usd": -0.493386,
+            "roi_pct": -98.36
+          },
+          "25": {
+            "evolved_total_usd": 0.515826,
+            "baseline_total_usd": 0.034784,
+            "evolved_amortized_usd_per_task": 0.020633,
+            "baseline_usd_per_task": 0.001391,
+            "net_savings_usd": -0.481042,
+            "roi_pct": -95.9
+          },
+          "50": {
+            "evolved_total_usd": 0.530036,
+            "baseline_total_usd": 0.069568,
+            "evolved_amortized_usd_per_task": 0.010601,
+            "baseline_usd_per_task": 0.001391,
+            "net_savings_usd": -0.460468,
+            "roi_pct": -91.8
+          },
+          "100": {
+            "evolved_total_usd": 0.558456,
+            "baseline_total_usd": 0.139136,
+            "evolved_amortized_usd_per_task": 0.005585,
+            "baseline_usd_per_task": 0.001391,
+            "net_savings_usd": -0.41932,
+            "roi_pct": -83.59
+          },
+          "250": {
+            "evolved_total_usd": 0.643717,
+            "baseline_total_usd": 0.347839,
+            "evolved_amortized_usd_per_task": 0.002575,
+            "baseline_usd_per_task": 0.001391,
+            "net_savings_usd": -0.295877,
+            "roi_pct": -58.98
+          },
+          "500": {
+            "evolved_total_usd": 0.785818,
+            "baseline_total_usd": 0.695679,
+            "evolved_amortized_usd_per_task": 0.001572,
+            "baseline_usd_per_task": 0.001391,
+            "net_savings_usd": -0.090139,
+            "roi_pct": -17.97
+          },
+          "1000": {
+            "evolved_total_usd": 1.07002,
+            "baseline_total_usd": 1.391358,
+            "evolved_amortized_usd_per_task": 0.00107,
+            "baseline_usd_per_task": 0.001391,
+            "net_savings_usd": 0.321338,
+            "roi_pct": 64.06
+          },
+          "2500": {
+            "evolved_total_usd": 1.922626,
+            "baseline_total_usd": 3.478394,
+            "evolved_amortized_usd_per_task": 0.000769,
+            "baseline_usd_per_task": 0.001391,
+            "net_savings_usd": 1.555768,
+            "roi_pct": 310.15
+          }
+        }
+      },
+      {
+        "evolved_name": "NSGA-II (wf_minimal_2stage__g0010)",
+        "baseline_name": "Flagship_Max_3Stage (qwen-max)",
+        "offline_search_usd": 0.501616,
+        "evolved_deploy_usd_per_task": 0.0005684,
+        "baseline_deploy_usd_per_task": 0.00999,
+        "per_task_savings_usd": 0.0094216,
+        "per_task_savings_pct": 94.31,
+        "breakeven_tasks_exact": 53.24,
+        "breakeven_tasks_ceil": 54,
+        "evolved_resolved_rate": 0.5143,
+        "baseline_resolved_rate": 0.4667,
+        "evolved_usd_per_fix": 0.001105,
+        "baseline_usd_per_fix": 0.021407,
+        "breakeven_fixes_ceil": 25,
+        "per_task_savings_ci95": null,
+        "breakeven_tasks_ci95": null,
+        "amortized_curve": {
+          "10": {
+            "evolved_total_usd": 0.5073,
+            "baseline_total_usd": 0.0999,
+            "evolved_amortized_usd_per_task": 0.05073,
+            "baseline_usd_per_task": 0.00999,
+            "net_savings_usd": -0.4074,
+            "roi_pct": -81.22
+          },
+          "25": {
+            "evolved_total_usd": 0.515826,
+            "baseline_total_usd": 0.24975,
+            "evolved_amortized_usd_per_task": 0.020633,
+            "baseline_usd_per_task": 0.00999,
+            "net_savings_usd": -0.266076,
+            "roi_pct": -53.04
+          },
+          "50": {
+            "evolved_total_usd": 0.530036,
+            "baseline_total_usd": 0.4995,
+            "evolved_amortized_usd_per_task": 0.010601,
+            "baseline_usd_per_task": 0.00999,
+            "net_savings_usd": -0.030536,
+            "roi_pct": -6.09
+          },
+          "100": {
+            "evolved_total_usd": 0.558456,
+            "baseline_total_usd": 0.999,
+            "evolved_amortized_usd_per_task": 0.005585,
+            "baseline_usd_per_task": 0.00999,
+            "net_savings_usd": 0.440544,
+            "roi_pct": 87.82
+          },
+          "250": {
+            "evolved_total_usd": 0.643717,
+            "baseline_total_usd": 2.4975,
+            "evolved_amortized_usd_per_task": 0.002575,
+            "baseline_usd_per_task": 0.00999,
+            "net_savings_usd": 1.853783,
+            "roi_pct": 369.56
+          },
+          "500": {
+            "evolved_total_usd": 0.785818,
+            "baseline_total_usd": 4.995,
+            "evolved_amortized_usd_per_task": 0.001572,
+            "baseline_usd_per_task": 0.00999,
+            "net_savings_usd": 4.209182,
+            "roi_pct": 839.12
+          },
+          "1000": {
+            "evolved_total_usd": 1.07002,
+            "baseline_total_usd": 9.99,
+            "evolved_amortized_usd_per_task": 0.00107,
+            "baseline_usd_per_task": 0.00999,
+            "net_savings_usd": 8.91998,
+            "roi_pct": 1778.25
+          },
+          "2500": {
+            "evolved_total_usd": 1.922626,
+            "baseline_total_usd": 24.975,
+            "evolved_amortized_usd_per_task": 0.000769,
+            "baseline_usd_per_task": 0.00999,
+            "net_savings_usd": 23.052374,
+            "roi_pct": 4595.62
+          }
+        }
+      }
+    ],
+    "stage1_m35_breakeven_with_cache_discount": [
+      {
+        "evolved_name": "NSGA-II (wf_minimal_2stage__g0010)",
+        "baseline_name": "Static B-4 (wf_repair_baseline) [Cache 97%]",
+        "offline_search_usd": 0.306788,
+        "evolved_deploy_usd_per_task": 0.00020936,
+        "baseline_deploy_usd_per_task": 0.00159302,
+        "per_task_savings_usd": 0.00138366,
+        "per_task_savings_pct": 86.86,
+        "breakeven_tasks_exact": 221.72,
+        "breakeven_tasks_ceil": 222,
+        "evolved_resolved_rate": 0.5143,
+        "baseline_resolved_rate": 0.4,
+        "evolved_usd_per_fix": 0.000407,
+        "baseline_usd_per_fix": 0.003983,
+        "breakeven_fixes_ceil": 86,
+        "per_task_savings_ci95": [
+          0.00109981,
+          0.00169292
+        ],
+        "breakeven_tasks_ci95": [
+          182,
+          279
+        ],
+        "amortized_curve": {
+          "10": {
+            "evolved_total_usd": 0.308882,
+            "baseline_total_usd": 0.01593,
+            "evolved_amortized_usd_per_task": 0.030888,
+            "baseline_usd_per_task": 0.001593,
+            "net_savings_usd": -0.292952,
+            "roi_pct": -95.49
+          },
+          "25": {
+            "evolved_total_usd": 0.312022,
+            "baseline_total_usd": 0.039825,
+            "evolved_amortized_usd_per_task": 0.012481,
+            "baseline_usd_per_task": 0.001593,
+            "net_savings_usd": -0.272197,
+            "roi_pct": -88.72
+          },
+          "50": {
+            "evolved_total_usd": 0.317256,
+            "baseline_total_usd": 0.079651,
+            "evolved_amortized_usd_per_task": 0.006345,
+            "baseline_usd_per_task": 0.001593,
+            "net_savings_usd": -0.237605,
+            "roi_pct": -77.45
+          },
+          "100": {
+            "evolved_total_usd": 0.327724,
+            "baseline_total_usd": 0.159302,
+            "evolved_amortized_usd_per_task": 0.003277,
+            "baseline_usd_per_task": 0.001593,
+            "net_savings_usd": -0.168422,
+            "roi_pct": -54.9
+          },
+          "250": {
+            "evolved_total_usd": 0.359128,
+            "baseline_total_usd": 0.398255,
+            "evolved_amortized_usd_per_task": 0.001437,
+            "baseline_usd_per_task": 0.001593,
+            "net_savings_usd": 0.039127,
+            "roi_pct": 12.75
+          },
+          "500": {
+            "evolved_total_usd": 0.411467,
+            "baseline_total_usd": 0.79651,
+            "evolved_amortized_usd_per_task": 0.000823,
+            "baseline_usd_per_task": 0.001593,
+            "net_savings_usd": 0.385043,
+            "roi_pct": 125.51
+          },
+          "1000": {
+            "evolved_total_usd": 0.516146,
+            "baseline_total_usd": 1.593019,
+            "evolved_amortized_usd_per_task": 0.000516,
+            "baseline_usd_per_task": 0.001593,
+            "net_savings_usd": 1.076873,
+            "roi_pct": 351.02
+          },
+          "2500": {
+            "evolved_total_usd": 0.830183,
+            "baseline_total_usd": 3.982548,
+            "evolved_amortized_usd_per_task": 0.000332,
+            "baseline_usd_per_task": 0.001593,
+            "net_savings_usd": 3.152366,
+            "roi_pct": 1027.54
+          }
+        }
+      },
+      {
+        "evolved_name": "NSGA-II (wf_minimal_2stage__g0010)",
+        "baseline_name": "Static B-5 (wf_deep_5stage) [Cache 97%]",
+        "offline_search_usd": 0.306788,
+        "evolved_deploy_usd_per_task": 0.00020936,
+        "baseline_deploy_usd_per_task": 0.00278817,
+        "per_task_savings_usd": 0.00257881,
+        "per_task_savings_pct": 92.49,
+        "breakeven_tasks_exact": 118.97,
+        "breakeven_tasks_ceil": 119,
+        "evolved_resolved_rate": 0.5143,
+        "baseline_resolved_rate": 0.4,
+        "evolved_usd_per_fix": 0.000407,
+        "baseline_usd_per_fix": 0.00697,
+        "breakeven_fixes_ceil": 47,
+        "per_task_savings_ci95": [
+          0.00217905,
+          0.0029722
+        ],
+        "breakeven_tasks_ci95": [
+          104,
+          141
+        ],
+        "amortized_curve": {
+          "10": {
+            "evolved_total_usd": 0.308882,
+            "baseline_total_usd": 0.027882,
+            "evolved_amortized_usd_per_task": 0.030888,
+            "baseline_usd_per_task": 0.002788,
+            "net_savings_usd": -0.281,
+            "roi_pct": -91.59
+          },
+          "25": {
+            "evolved_total_usd": 0.312022,
+            "baseline_total_usd": 0.069704,
+            "evolved_amortized_usd_per_task": 0.012481,
+            "baseline_usd_per_task": 0.002788,
+            "net_savings_usd": -0.242318,
+            "roi_pct": -78.99
+          },
+          "50": {
+            "evolved_total_usd": 0.317256,
+            "baseline_total_usd": 0.139408,
+            "evolved_amortized_usd_per_task": 0.006345,
+            "baseline_usd_per_task": 0.002788,
+            "net_savings_usd": -0.177848,
+            "roi_pct": -57.97
+          },
+          "100": {
+            "evolved_total_usd": 0.327724,
+            "baseline_total_usd": 0.278817,
+            "evolved_amortized_usd_per_task": 0.003277,
+            "baseline_usd_per_task": 0.002788,
+            "net_savings_usd": -0.048907,
+            "roi_pct": -15.94
+          },
+          "250": {
+            "evolved_total_usd": 0.359128,
+            "baseline_total_usd": 0.697042,
+            "evolved_amortized_usd_per_task": 0.001437,
+            "baseline_usd_per_task": 0.002788,
+            "net_savings_usd": 0.337914,
+            "roi_pct": 110.15
+          },
+          "500": {
+            "evolved_total_usd": 0.411467,
+            "baseline_total_usd": 1.394084,
+            "evolved_amortized_usd_per_task": 0.000823,
+            "baseline_usd_per_task": 0.002788,
+            "net_savings_usd": 0.982617,
+            "roi_pct": 320.29
+          },
+          "1000": {
+            "evolved_total_usd": 0.516146,
+            "baseline_total_usd": 2.788168,
+            "evolved_amortized_usd_per_task": 0.000516,
+            "baseline_usd_per_task": 0.002788,
+            "net_savings_usd": 2.272023,
+            "roi_pct": 740.58
+          },
+          "2500": {
+            "evolved_total_usd": 0.830183,
+            "baseline_total_usd": 6.970421,
+            "evolved_amortized_usd_per_task": 0.000332,
+            "baseline_usd_per_task": 0.002788,
+            "net_savings_usd": 6.140239,
+            "roi_pct": 2001.46
+          }
+        }
+      },
+      {
+        "evolved_name": "NSGA-II (wf_minimal_2stage__g0010)",
+        "baseline_name": "Static B-2 (wf_minimal_2stage) [Cache 97%]",
+        "offline_search_usd": 0.306788,
+        "evolved_deploy_usd_per_task": 0.00020936,
+        "baseline_deploy_usd_per_task": 0.00059415,
+        "per_task_savings_usd": 0.0003848,
+        "per_task_savings_pct": 64.76,
+        "breakeven_tasks_exact": 797.27,
+        "breakeven_tasks_ceil": 798,
+        "evolved_resolved_rate": 0.5143,
+        "baseline_resolved_rate": 0.3714,
+        "evolved_usd_per_fix": 0.000407,
+        "baseline_usd_per_fix": 0.0016,
+        "breakeven_fixes_ceil": 258,
+        "per_task_savings_ci95": [
+          0.00031801,
+          0.0004608
+        ],
+        "breakeven_tasks_ci95": [
+          666,
+          965
+        ],
+        "amortized_curve": {
+          "10": {
+            "evolved_total_usd": 0.308882,
+            "baseline_total_usd": 0.005942,
+            "evolved_amortized_usd_per_task": 0.030888,
+            "baseline_usd_per_task": 0.000594,
+            "net_savings_usd": -0.30294,
+            "roi_pct": -98.75
+          },
+          "25": {
+            "evolved_total_usd": 0.312022,
+            "baseline_total_usd": 0.014854,
+            "evolved_amortized_usd_per_task": 0.012481,
+            "baseline_usd_per_task": 0.000594,
+            "net_savings_usd": -0.297168,
+            "roi_pct": -96.86
+          },
+          "50": {
+            "evolved_total_usd": 0.317256,
+            "baseline_total_usd": 0.029708,
+            "evolved_amortized_usd_per_task": 0.006345,
+            "baseline_usd_per_task": 0.000594,
+            "net_savings_usd": -0.287548,
+            "roi_pct": -93.73
+          },
+          "100": {
+            "evolved_total_usd": 0.327724,
+            "baseline_total_usd": 0.059415,
+            "evolved_amortized_usd_per_task": 0.003277,
+            "baseline_usd_per_task": 0.000594,
+            "net_savings_usd": -0.268309,
+            "roi_pct": -87.46
+          },
+          "250": {
+            "evolved_total_usd": 0.359128,
+            "baseline_total_usd": 0.148539,
+            "evolved_amortized_usd_per_task": 0.001437,
+            "baseline_usd_per_task": 0.000594,
+            "net_savings_usd": -0.210589,
+            "roi_pct": -68.64
+          },
+          "500": {
+            "evolved_total_usd": 0.411467,
+            "baseline_total_usd": 0.297077,
+            "evolved_amortized_usd_per_task": 0.000823,
+            "baseline_usd_per_task": 0.000594,
+            "net_savings_usd": -0.11439,
+            "roi_pct": -37.29
+          },
+          "1000": {
+            "evolved_total_usd": 0.516146,
+            "baseline_total_usd": 0.594155,
+            "evolved_amortized_usd_per_task": 0.000516,
+            "baseline_usd_per_task": 0.000594,
+            "net_savings_usd": 0.078009,
+            "roi_pct": 25.43
+          },
+          "2500": {
+            "evolved_total_usd": 0.830183,
+            "baseline_total_usd": 1.485387,
+            "evolved_amortized_usd_per_task": 0.000332,
+            "baseline_usd_per_task": 0.000594,
+            "net_savings_usd": 0.655205,
+            "roi_pct": 213.57
+          }
+        }
+      }
+    ],
+    "stage4_hybrid_search_vs_deploy": {
+      "offline_train_search_usd": 1.62246,
+      "total_experiment_new_eval_usd": 2.2353,
+      "breakeven_cur_vs_free": {
+        "evolved_name": "Stage4 NSGA-II × Build2 (ALWAYS_CUR)",
+        "baseline_name": "Stage4 Build2 Unconstrained (FREE)",
+        "offline_search_usd": 1.62246,
+        "evolved_deploy_usd_per_task": 0.012138,
+        "baseline_deploy_usd_per_task": 0.015157,
+        "per_task_savings_usd": 0.003019,
+        "per_task_savings_pct": 19.92,
+        "breakeven_tasks_exact": 537.42,
+        "breakeven_tasks_ceil": 538,
+        "evolved_resolved_rate": 0.75,
+        "baseline_resolved_rate": 0.65,
+        "evolved_usd_per_fix": 0.016184,
+        "baseline_usd_per_fix": 0.023318,
+        "breakeven_fixes_ceil": 228,
+        "per_task_savings_ci95": null,
+        "breakeven_tasks_ci95": null,
+        "amortized_curve": {
+          "10": {
+            "evolved_total_usd": 1.74384,
+            "baseline_total_usd": 0.15157,
+            "evolved_amortized_usd_per_task": 0.174384,
+            "baseline_usd_per_task": 0.015157,
+            "net_savings_usd": -1.59227,
+            "roi_pct": -98.14
+          },
+          "25": {
+            "evolved_total_usd": 1.92591,
+            "baseline_total_usd": 0.378925,
+            "evolved_amortized_usd_per_task": 0.077036,
+            "baseline_usd_per_task": 0.015157,
+            "net_savings_usd": -1.546985,
+            "roi_pct": -95.35
+          },
+          "50": {
+            "evolved_total_usd": 2.22936,
+            "baseline_total_usd": 0.75785,
+            "evolved_amortized_usd_per_task": 0.044587,
+            "baseline_usd_per_task": 0.015157,
+            "net_savings_usd": -1.47151,
+            "roi_pct": -90.7
+          },
+          "100": {
+            "evolved_total_usd": 2.83626,
+            "baseline_total_usd": 1.5157,
+            "evolved_amortized_usd_per_task": 0.028363,
+            "baseline_usd_per_task": 0.015157,
+            "net_savings_usd": -1.32056,
+            "roi_pct": -81.39
+          },
+          "250": {
+            "evolved_total_usd": 4.65696,
+            "baseline_total_usd": 3.78925,
+            "evolved_amortized_usd_per_task": 0.018628,
+            "baseline_usd_per_task": 0.015157,
+            "net_savings_usd": -0.86771,
+            "roi_pct": -53.48
+          },
+          "500": {
+            "evolved_total_usd": 7.69146,
+            "baseline_total_usd": 7.5785,
+            "evolved_amortized_usd_per_task": 0.015383,
+            "baseline_usd_per_task": 0.015157,
+            "net_savings_usd": -0.11296,
+            "roi_pct": -6.96
+          },
+          "1000": {
+            "evolved_total_usd": 13.76046,
+            "baseline_total_usd": 15.157,
+            "evolved_amortized_usd_per_task": 0.01376,
+            "baseline_usd_per_task": 0.015157,
+            "net_savings_usd": 1.39654,
+            "roi_pct": 86.08
+          },
+          "2500": {
+            "evolved_total_usd": 31.96746,
+            "baseline_total_usd": 37.8925,
+            "evolved_amortized_usd_per_task": 0.012787,
+            "baseline_usd_per_task": 0.015157,
+            "net_savings_usd": 5.92504,
+            "roi_pct": 365.19
+          }
+        }
+      }
+    }
+  },
+  "svg_path": "docs/results/pillar3_billing_breakeven/breakeven_amortized_cost_curve.svg"
+}

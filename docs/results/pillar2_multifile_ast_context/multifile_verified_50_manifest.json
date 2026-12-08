@@ -1,0 +1,705 @@
+{
+  "benchmark_name": "BugFixMAS-MultiFile-Verified-50",
+  "source_dataset": "princeton-nlp/SWE-bench_Verified",
+  "generated_at_utc": "2026-12-08T10:14:40.179188+00:00",
+  "total_eligible_non_lite_2to4": 67,
+  "selected_count": 50,
+  "disjoint_from_dev99": true,
+  "disjoint_from_swebench_lite_300": true,
+  "ids_sha256": "b2549471a38f154db95fab0bca98f8055b0b854cda0b3943ddc3586cf79c93c7",
+  "by_repo": {
+    "astropy/astropy": 3,
+    "django/django": 14,
+    "matplotlib/matplotlib": 4,
+    "mwaskom/seaborn": 1,
+    "pydata/xarray": 5,
+    "pylint-dev/pylint": 5,
+    "pytest-dev/pytest": 2,
+    "scikit-learn/scikit-learn": 2,
+    "sphinx-doc/sphinx": 8,
+    "sympy/sympy": 6
+  },
+  "by_file_count": {
+    "2": 31,
+    "3": 12,
+    "4": 7
+  },
+  "tasks": [
+    {
+      "instance_id": "astropy__astropy-13398",
+      "repo": "astropy/astropy",
+      "base_commit": "6500928dc0e57be8f06d1162eacc3ba5e2eff692",
+      "version": "5.0",
+      "n_prod_files": 4,
+      "prod_files": [
+        "astropy/coordinates/builtin_frames/__init__.py",
+        "astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py",
+        "astropy/coordinates/builtin_frames/itrs.py",
+        "astropy/coordinates/builtin_frames/itrs_observed_transforms.py"
+      ],
+      "difficulty": "1-4 hours",
+      "problem_statement_chars": 5323
+    },
+    {
+      "instance_id": "astropy__astropy-14369",
+      "repo": "astropy/astropy",
+      "base_commit": "fa4e8d1cd279acf9b24560813c8652494ccd5922",
+      "version": "5.1",
+      "n_prod_files": 2,
+      "prod_files": [
+        "astropy/units/format/cds.py",
+        "astropy/units/format/cds_parsetab.py"
+      ],
+      "difficulty": "1-4 hours",
+      "problem_statement_chars": 2597
+    },
+    {
+      "instance_id": "astropy__astropy-8707",
+      "repo": "astropy/astropy",
+      "base_commit": "a85a0747c54bac75e9c3b2fe436b105ea029d6cf",
+      "version": "3.1",
+      "n_prod_files": 2,
+      "prod_files": [
+        "astropy/io/fits/card.py",
+        "astropy/io/fits/header.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 840
+    },
+    {
+      "instance_id": "django__django-10554",
+      "repo": "django/django",
+      "base_commit": "14d026cccb144c6877294ba4cd4e03ebf0842498",
+      "version": "3.0",
+      "n_prod_files": 2,
+      "prod_files": [
+        "django/db/models/sql/compiler.py",
+        "django/db/models/sql/query.py"
+      ],
+      "difficulty": "1-4 hours",
+      "problem_statement_chars": 2909
+    },
+    {
+      "instance_id": "django__django-11138",
+      "repo": "django/django",
+      "base_commit": "c84b91b7603e488f7171fdff8f08368ef3d6b856",
+      "version": "3.0",
+      "n_prod_files": 4,
+      "prod_files": [
+        "django/db/backends/mysql/operations.py",
+        "django/db/backends/oracle/operations.py",
+        "django/db/backends/sqlite3/base.py",
+        "django/db/backends/sqlite3/operations.py"
+      ],
+      "difficulty": "1-4 hours",
+      "problem_statement_chars": 3135
+    },
+    {
+      "instance_id": "django__django-11333",
+      "repo": "django/django",
+      "base_commit": "55b68de643b5c2d5f0a8ea7587ab3b2966021ccc",
+      "version": "3.0",
+      "n_prod_files": 2,
+      "prod_files": [
+        "django/urls/base.py",
+        "django/urls/resolvers.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 1493
+    },
+    {
+      "instance_id": "django__django-11400",
+      "repo": "django/django",
+      "base_commit": "1f8382d34d54061eddc41df6994e20ee38c60907",
+      "version": "3.0",
+      "n_prod_files": 3,
+      "prod_files": [
+        "django/contrib/admin/filters.py",
+        "django/db/models/fields/__init__.py",
+        "django/db/models/fields/reverse_related.py"
+      ],
+      "difficulty": "1-4 hours",
+      "problem_statement_chars": 799
+    },
+    {
+      "instance_id": "django__django-11734",
+      "repo": "django/django",
+      "base_commit": "999891bd80b3d02dd916731a7a239e1036174885",
+      "version": "3.0",
+      "n_prod_files": 3,
+      "prod_files": [
+        "django/db/models/fields/__init__.py",
+        "django/db/models/fields/related_lookups.py",
+        "django/db/models/sql/query.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 832
+    },
+    {
+      "instance_id": "django__django-11885",
+      "repo": "django/django",
+      "base_commit": "04ac9b45a34440fa447feb6ae934687aacbfc5f4",
+      "version": "3.1",
+      "n_prod_files": 2,
+      "prod_files": [
+        "django/contrib/admin/utils.py",
+        "django/db/models/deletion.py"
+      ],
+      "difficulty": "1-4 hours",
+      "problem_statement_chars": 1296
+    },
+    {
+      "instance_id": "django__django-12155",
+      "repo": "django/django",
+      "base_commit": "e8fcdaad5c428878d0a5d6ba820d957013f75595",
+      "version": "3.1",
+      "n_prod_files": 2,
+      "prod_files": [
+        "django/contrib/admindocs/utils.py",
+        "django/contrib/admindocs/views.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 777
+    },
+    {
+      "instance_id": "django__django-12325",
+      "repo": "django/django",
+      "base_commit": "29c126bb349526b5f1cd78facbe9f25906f18563",
+      "version": "3.1",
+      "n_prod_files": 2,
+      "prod_files": [
+        "django/db/models/base.py",
+        "django/db/models/options.py"
+      ],
+      "difficulty": "1-4 hours",
+      "problem_statement_chars": 900
+    },
+    {
+      "instance_id": "django__django-12406",
+      "repo": "django/django",
+      "base_commit": "335c9c94acf263901fb023404408880245b0c4b4",
+      "version": "3.1",
+      "n_prod_files": 2,
+      "prod_files": [
+        "django/db/models/fields/related.py",
+        "django/forms/models.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 1066
+    },
+    {
+      "instance_id": "django__django-13121",
+      "repo": "django/django",
+      "base_commit": "ec5aa2161d8015a3fe57dcbbfe14200cd18f0a16",
+      "version": "3.2",
+      "n_prod_files": 4,
+      "prod_files": [
+        "django/db/backends/base/operations.py",
+        "django/db/backends/mysql/operations.py",
+        "django/db/backends/sqlite3/operations.py",
+        "django/db/models/expressions.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 1189
+    },
+    {
+      "instance_id": "django__django-13195",
+      "repo": "django/django",
+      "base_commit": "156a2138db20abc89933121e4ff2ee2ce56a173a",
+      "version": "3.2",
+      "n_prod_files": 3,
+      "prod_files": [
+        "django/contrib/messages/storage/cookie.py",
+        "django/contrib/sessions/middleware.py",
+        "django/http/response.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 2402
+    },
+    {
+      "instance_id": "django__django-13344",
+      "repo": "django/django",
+      "base_commit": "e39e727ded673e74016b5d3658d23cbe20234d11",
+      "version": "3.2",
+      "n_prod_files": 3,
+      "prod_files": [
+        "django/contrib/sessions/middleware.py",
+        "django/middleware/cache.py",
+        "django/middleware/security.py"
+      ],
+      "difficulty": "1-4 hours",
+      "problem_statement_chars": 1361
+    },
+    {
+      "instance_id": "django__django-15629",
+      "repo": "django/django",
+      "base_commit": "694cf458f16b8d340a3195244196980b2dec34fd",
+      "version": "4.1",
+      "n_prod_files": 4,
+      "prod_files": [
+        "django/db/backends/base/schema.py",
+        "django/db/backends/oracle/features.py",
+        "django/db/backends/sqlite3/schema.py",
+        "django/db/models/fields/related.py"
+      ],
+      "difficulty": "1-4 hours",
+      "problem_statement_chars": 2395
+    },
+    {
+      "instance_id": "django__django-16263",
+      "repo": "django/django",
+      "base_commit": "321ecb40f4da842926e1bc07e11df4aabe53ca4b",
+      "version": "4.2",
+      "n_prod_files": 4,
+      "prod_files": [
+        "django/db/models/expressions.py",
+        "django/db/models/query_utils.py",
+        "django/db/models/sql/query.py",
+        "django/db/models/sql/where.py"
+      ],
+      "difficulty": "1-4 hours",
+      "problem_statement_chars": 656
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-14623",
+      "repo": "matplotlib/matplotlib",
+      "base_commit": "d65c9ca20ddf81ef91199e6d819f9d3506ef477c",
+      "version": "3.1",
+      "n_prod_files": 3,
+      "prod_files": [
+        "lib/matplotlib/axes/_base.py",
+        "lib/matplotlib/ticker.py",
+        "lib/mpl_toolkits/mplot3d/axes3d.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 1117
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-24870",
+      "repo": "matplotlib/matplotlib",
+      "base_commit": "6091437be9776139d3672cde28a19cbe6c09dcd5",
+      "version": "3.6",
+      "n_prod_files": 2,
+      "prod_files": [
+        "lib/matplotlib/contour.py",
+        "lib/matplotlib/tri/_tricontour.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 1150
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-25479",
+      "repo": "matplotlib/matplotlib",
+      "base_commit": "7fdf772201e4c9bafbc16dfac23b5472d6a53fa2",
+      "version": "3.7",
+      "n_prod_files": 2,
+      "prod_files": [
+        "lib/matplotlib/cm.py",
+        "lib/matplotlib/colors.py"
+      ],
+      "difficulty": "<15 min fix",
+      "problem_statement_chars": 5785
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-25775",
+      "repo": "matplotlib/matplotlib",
+      "base_commit": "26224d96066b5c60882296c551f54ca7732c0af0",
+      "version": "3.7",
+      "n_prod_files": 3,
+      "prod_files": [
+        "lib/matplotlib/backends/backend_agg.py",
+        "lib/matplotlib/backends/backend_cairo.py",
+        "lib/matplotlib/text.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 718
+    },
+    {
+      "instance_id": "mwaskom__seaborn-3187",
+      "repo": "mwaskom/seaborn",
+      "base_commit": "22cdfb0c93f8ec78492d87edb810f10cb7f57a31",
+      "version": "0.12",
+      "n_prod_files": 2,
+      "prod_files": [
+        "seaborn/_core/scales.py",
+        "seaborn/utils.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 1438
+    },
+    {
+      "instance_id": "pydata__xarray-3095",
+      "repo": "pydata/xarray",
+      "base_commit": "1757dffac2fa493d7b9a074b84cf8c830a706688",
+      "version": "0.12",
+      "n_prod_files": 2,
+      "prod_files": [
+        "xarray/core/indexing.py",
+        "xarray/core/variable.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 2811
+    },
+    {
+      "instance_id": "pydata__xarray-3305",
+      "repo": "pydata/xarray",
+      "base_commit": "69c7e01e5167a3137c285cb50d1978252bb8bcbf",
+      "version": "0.12",
+      "n_prod_files": 2,
+      "prod_files": [
+        "xarray/core/dataset.py",
+        "xarray/core/variable.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 2188
+    },
+    {
+      "instance_id": "pydata__xarray-3993",
+      "repo": "pydata/xarray",
+      "base_commit": "8cc34cb412ba89ebca12fc84f76a9e452628f1bc",
+      "version": "0.12",
+      "n_prod_files": 2,
+      "prod_files": [
+        "xarray/core/dataarray.py",
+        "xarray/core/dataset.py"
+      ],
+      "difficulty": "1-4 hours",
+      "problem_statement_chars": 919
+    },
+    {
+      "instance_id": "pydata__xarray-6938",
+      "repo": "pydata/xarray",
+      "base_commit": "c4e40d991c28be51de9ac560ce895ac7f9b14924",
+      "version": "2022.06",
+      "n_prod_files": 2,
+      "prod_files": [
+        "xarray/core/dataset.py",
+        "xarray/core/variable.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 2978
+    },
+    {
+      "instance_id": "pydata__xarray-6992",
+      "repo": "pydata/xarray",
+      "base_commit": "45c0a114e2b7b27b83c9618bc05b36afac82183c",
+      "version": "2022.06",
+      "n_prod_files": 2,
+      "prod_files": [
+        "xarray/core/dataset.py",
+        "xarray/core/indexes.py"
+      ],
+      "difficulty": ">4 hours",
+      "problem_statement_chars": 1562
+    },
+    {
+      "instance_id": "pylint-dev__pylint-4551",
+      "repo": "pylint-dev/pylint",
+      "base_commit": "99589b08de8c5a2c6cc61e13a37420a868c80599",
+      "version": "2.9",
+      "n_prod_files": 4,
+      "prod_files": [
+        "pylint/pyreverse/diagrams.py",
+        "pylint/pyreverse/inspector.py",
+        "pylint/pyreverse/utils.py",
+        "pylint/pyreverse/writer.py"
+      ],
+      "difficulty": "1-4 hours",
+      "problem_statement_chars": 777
+    },
+    {
+      "instance_id": "pylint-dev__pylint-4604",
+      "repo": "pylint-dev/pylint",
+      "base_commit": "1e55ae64624d28c5fe8b63ad7979880ee2e6ef3f",
+      "version": "2.9",
+      "n_prod_files": 2,
+      "prod_files": [
+        "pylint/checkers/variables.py",
+        "pylint/constants.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 685
+    },
+    {
+      "instance_id": "pylint-dev__pylint-6386",
+      "repo": "pylint-dev/pylint",
+      "base_commit": "754b487f4d892e3d4872b6fc7468a71db4e31c13",
+      "version": "2.14",
+      "n_prod_files": 4,
+      "prod_files": [
+        "pylint/config/argument.py",
+        "pylint/config/arguments_manager.py",
+        "pylint/config/utils.py",
+        "pylint/lint/base_options.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 739
+    },
+    {
+      "instance_id": "pylint-dev__pylint-6528",
+      "repo": "pylint-dev/pylint",
+      "base_commit": "273a8b25620467c1e5686aa8d2a1dbb8c02c78d0",
+      "version": "2.14",
+      "n_prod_files": 2,
+      "prod_files": [
+        "pylint/lint/expand_modules.py",
+        "pylint/lint/pylinter.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 2359
+    },
+    {
+      "instance_id": "pylint-dev__pylint-8898",
+      "repo": "pylint-dev/pylint",
+      "base_commit": "1f8c4d9eb185c16a2c1d881c054f015e1c2eb334",
+      "version": "3.0",
+      "n_prod_files": 3,
+      "prod_files": [
+        "pylint/config/argument.py",
+        "pylint/utils/__init__.py",
+        "pylint/utils/utils.py"
+      ],
+      "difficulty": "1-4 hours",
+      "problem_statement_chars": 3455
+    },
+    {
+      "instance_id": "pytest-dev__pytest-5840",
+      "repo": "pytest-dev/pytest",
+      "base_commit": "73c5b7f4b11a81e971f7d1bb18072e06a87060f4",
+      "version": "5.1",
+      "n_prod_files": 2,
+      "prod_files": [
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/pathlib.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 625
+    },
+    {
+      "instance_id": "pytest-dev__pytest-8399",
+      "repo": "pytest-dev/pytest",
+      "base_commit": "6e7dc8bac831cd8cf7a53b08efa366bd84f0c0fe",
+      "version": "6.3",
+      "n_prod_files": 2,
+      "prod_files": [
+        "src/_pytest/python.py",
+        "src/_pytest/unittest.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 1083
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-12682",
+      "repo": "scikit-learn/scikit-learn",
+      "base_commit": "d360ffa7c5896a91ae498b3fb9cf464464ce8f34",
+      "version": "0.22",
+      "n_prod_files": 2,
+      "prod_files": [
+        "examples/decomposition/plot_sparse_coding.py",
+        "sklearn/decomposition/dict_learning.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 518
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-25102",
+      "repo": "scikit-learn/scikit-learn",
+      "base_commit": "f9a1cf072da9d7375d6c2163f68a6038b13b310f",
+      "version": "1.3",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sklearn/base.py",
+        "sklearn/feature_selection/_base.py"
+      ],
+      "difficulty": "1-4 hours",
+      "problem_statement_chars": 2534
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-10673",
+      "repo": "sphinx-doc/sphinx",
+      "base_commit": "f35d2a6cc726f97d0e859ca7a0e1729f7da8a6c8",
+      "version": "5.2",
+      "n_prod_files": 3,
+      "prod_files": [
+        "sphinx/directives/other.py",
+        "sphinx/environment/adapters/toctree.py",
+        "sphinx/environment/collectors/toctree.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 1333
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-7462",
+      "repo": "sphinx-doc/sphinx",
+      "base_commit": "b3e26a6c851133b82b50f4b68b53692076574d13",
+      "version": "3.1",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sphinx/domains/python.py",
+        "sphinx/pycode/ast.py"
+      ],
+      "difficulty": "<15 min fix",
+      "problem_statement_chars": 1169
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-7590",
+      "repo": "sphinx-doc/sphinx",
+      "base_commit": "2e506c5ab457cba743bb47eb5b8c8eb9dd51d23d",
+      "version": "3.1",
+      "n_prod_files": 3,
+      "prod_files": [
+        "sphinx/domains/c.py",
+        "sphinx/domains/cpp.py",
+        "sphinx/util/cfamily.py"
+      ],
+      "difficulty": ">4 hours",
+      "problem_statement_chars": 600
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8120",
+      "repo": "sphinx-doc/sphinx",
+      "base_commit": "795747bdb6b8fb7d717d5bbfc2c3316869e66a73",
+      "version": "3.3",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sphinx/application.py",
+        "sphinx/locale/__init__.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 1855
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8548",
+      "repo": "sphinx-doc/sphinx",
+      "base_commit": "dd1615c59dc6fff633e27dbb3861f2d27e1fb976",
+      "version": "3.4",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sphinx/ext/autodoc/__init__.py",
+        "sphinx/ext/autodoc/importer.py"
+      ],
+      "difficulty": "1-4 hours",
+      "problem_statement_chars": 358
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8551",
+      "repo": "sphinx-doc/sphinx",
+      "base_commit": "57ed10c68057c96491acbd3e62254ccfaf9e3861",
+      "version": "3.4",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sphinx/domains/python.py",
+        "sphinx/util/docfields.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 1874
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8593",
+      "repo": "sphinx-doc/sphinx",
+      "base_commit": "07983a5a8704ad91ae855218ecbda1c8598200ca",
+      "version": "3.5",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sphinx/ext/autodoc/__init__.py",
+        "sphinx/ext/autodoc/importer.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 638
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-9461",
+      "repo": "sphinx-doc/sphinx",
+      "base_commit": "939c7bb7ff7c53a4d27df067cea637540f0e1dad",
+      "version": "4.2",
+      "n_prod_files": 3,
+      "prod_files": [
+        "sphinx/domains/python.py",
+        "sphinx/ext/autodoc/__init__.py",
+        "sphinx/util/inspect.py"
+      ],
+      "difficulty": "1-4 hours",
+      "problem_statement_chars": 2294
+    },
+    {
+      "instance_id": "sympy__sympy-13877",
+      "repo": "sympy/sympy",
+      "base_commit": "1659712001810f5fc563a443949f8e3bb38af4bd",
+      "version": "1.1",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sympy/matrices/matrices.py",
+        "sympy/utilities/randtest.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 4361
+    },
+    {
+      "instance_id": "sympy__sympy-14248",
+      "repo": "sympy/sympy",
+      "base_commit": "9986b38181cdd556a3f3411e553864f11912244e",
+      "version": "1.1",
+      "n_prod_files": 3,
+      "prod_files": [
+        "sympy/printing/latex.py",
+        "sympy/printing/pretty/pretty.py",
+        "sympy/printing/str.py"
+      ],
+      "difficulty": "1-4 hours",
+      "problem_statement_chars": 583
+    },
+    {
+      "instance_id": "sympy__sympy-17318",
+      "repo": "sympy/sympy",
+      "base_commit": "d4e0231b08147337745dcf601e62de7eefe2fb2d",
+      "version": "1.5",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sympy/simplify/radsimp.py",
+        "sympy/simplify/sqrtdenest.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 2310
+    },
+    {
+      "instance_id": "sympy__sympy-19783",
+      "repo": "sympy/sympy",
+      "base_commit": "586a43201d0357e92e8c93548d69a9f42bf548f4",
+      "version": "1.7",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sympy/physics/quantum/dagger.py",
+        "sympy/physics/quantum/operator.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 422
+    },
+    {
+      "instance_id": "sympy__sympy-20438",
+      "repo": "sympy/sympy",
+      "base_commit": "33b47e4bd60e2302e42616141e76285038b724d6",
+      "version": "1.8",
+      "n_prod_files": 3,
+      "prod_files": [
+        "sympy/core/relational.py",
+        "sympy/sets/handlers/comparison.py",
+        "sympy/sets/handlers/issubset.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 1269
+    },
+    {
+      "instance_id": "sympy__sympy-22080",
+      "repo": "sympy/sympy",
+      "base_commit": "3f8c8c2377cb8e0daaf8073e8d03ac7d87580813",
+      "version": "1.10",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sympy/printing/codeprinter.py",
+        "sympy/printing/precedence.py"
+      ],
+      "difficulty": "15 min - 1 hour",
+      "problem_statement_chars": 645
+    }
+  ]
+}

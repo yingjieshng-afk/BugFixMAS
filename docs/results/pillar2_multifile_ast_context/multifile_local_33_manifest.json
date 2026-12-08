@@ -1,0 +1,533 @@
+{
+  "benchmark_name": "BugFixMAS-MultiFile-Local-33",
+  "generated_at_utc": "2026-12-08T10:17:05.826838+00:00",
+  "selected_count": 33,
+  "disjoint_from_dev99": true,
+  "disjoint_from_escrowed_blind32": true,
+  "deterministic_f2p_verified": true,
+  "ids_sha256": "a3f6ff660f666680685113372404e51d20e2bda4f7025d73670e8ae51e188a71",
+  "by_repo": {
+    "astropy": 2,
+    "sqlfluff": 7,
+    "sympy": 24
+  },
+  "by_file_count": {
+    "2": 24,
+    "3": 9
+  },
+  "tasks": [
+    {
+      "task_id": "astropy__astropy-c28ab34da",
+      "repo": "astropy",
+      "base_commit": "3011554fd588ec0bf4b6fad33d3107ef601a21b8",
+      "n_prod_files": 2,
+      "prod_files": [
+        "astropy/units/function/core.py",
+        "astropy/units/function/logarithmic.py"
+      ],
+      "primary_seed_file": "astropy/units/function/core.py",
+      "secondary_gold_files": [
+        "astropy/units/function/logarithmic.py"
+      ],
+      "problem_statement_chars": 227
+    },
+    {
+      "task_id": "astropy__astropy-ce6180fef",
+      "repo": "astropy",
+      "base_commit": "083599be3d5029c230170e12215baffacbc9883e",
+      "n_prod_files": 2,
+      "prod_files": [
+        "astropy/utils/compat/__init__.py",
+        "astropy/utils/compat/numpycompat.py"
+      ],
+      "primary_seed_file": "astropy/utils/compat/__init__.py",
+      "secondary_gold_files": [
+        "astropy/utils/compat/numpycompat.py"
+      ],
+      "problem_statement_chars": 77
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-6430",
+      "repo": "sqlfluff",
+      "base_commit": "a30deac07579d5739d2777b9900f8a68bfc8a76f",
+      "n_prod_files": 2,
+      "prod_files": [
+        "src/sqlfluff/dialects/dialect_greenplum.py",
+        "src/sqlfluff/dialects/dialect_postgres.py"
+      ],
+      "primary_seed_file": "src/sqlfluff/dialects/dialect_greenplum.py",
+      "secondary_gold_files": [
+        "src/sqlfluff/dialects/dialect_postgres.py"
+      ],
+      "problem_statement_chars": 119
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8477",
+      "repo": "sqlfluff",
+      "base_commit": "dc64b35d8ed066ae3c5b91391054dced3baad548",
+      "n_prod_files": 3,
+      "prod_files": [
+        "src/sqlfluff/core/config/toml.py",
+        "src/sqlfluff/core/linter/discovery.py",
+        "src/sqlfluff/core/types.py"
+      ],
+      "primary_seed_file": "src/sqlfluff/core/config/toml.py",
+      "secondary_gold_files": [
+        "src/sqlfluff/core/linter/discovery.py",
+        "src/sqlfluff/core/types.py"
+      ],
+      "problem_statement_chars": 101
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8529",
+      "repo": "sqlfluff",
+      "base_commit": "fbc67e5eb582f3177bd34ddbc4708fcc9a45fa56",
+      "n_prod_files": 2,
+      "prod_files": [
+        "src/sqlfluff/cli/formatters.py",
+        "src/sqlfluff/cli/helpers.py"
+      ],
+      "primary_seed_file": "src/sqlfluff/cli/formatters.py",
+      "secondary_gold_files": [
+        "src/sqlfluff/cli/helpers.py"
+      ],
+      "problem_statement_chars": 100
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8615",
+      "repo": "sqlfluff",
+      "base_commit": "47d64316376bd85a532aec1e07f5e4d8dd81b2e6",
+      "n_prod_files": 3,
+      "prod_files": [
+        "src/sqlfluff/core/linter/patch.py",
+        "src/sqlfluff/core/parser/helpers.py",
+        "src/sqlfluff/core/parser/segments/base.py"
+      ],
+      "primary_seed_file": "src/sqlfluff/core/linter/patch.py",
+      "secondary_gold_files": [
+        "src/sqlfluff/core/parser/helpers.py",
+        "src/sqlfluff/core/parser/segments/base.py"
+      ],
+      "problem_statement_chars": 98
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8620",
+      "repo": "sqlfluff",
+      "base_commit": "4e940ed939feed385d4c2d84e7a4759cb3fe90c7",
+      "n_prod_files": 2,
+      "prod_files": [
+        "src/sqlfluff/dialects/dialect_bigquery.py",
+        "src/sqlfluff/utils/analysis/select.py"
+      ],
+      "primary_seed_file": "src/sqlfluff/dialects/dialect_bigquery.py",
+      "secondary_gold_files": [
+        "src/sqlfluff/utils/analysis/select.py"
+      ],
+      "problem_statement_chars": 75
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8789",
+      "repo": "sqlfluff",
+      "base_commit": "0db31efe679fc1810fc8c35e4e43f5014ab3971b",
+      "n_prod_files": 2,
+      "prod_files": [
+        "src/sqlfluff/core/templaters/builtins/dbt.py",
+        "src/sqlfluff/core/templaters/jinja.py"
+      ],
+      "primary_seed_file": "src/sqlfluff/core/templaters/builtins/dbt.py",
+      "secondary_gold_files": [
+        "src/sqlfluff/core/templaters/jinja.py"
+      ],
+      "problem_statement_chars": 99
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-9005",
+      "repo": "sqlfluff",
+      "base_commit": "b8041eefc29f0a7f2ee1090fe6c0d9269ffd9354",
+      "n_prod_files": 3,
+      "prod_files": [
+        "src/sqlfluff/core/linter/linter.py",
+        "src/sqlfluff/core/rules/base.py",
+        "src/sqlfluff/core/rules/noqa.py"
+      ],
+      "primary_seed_file": "src/sqlfluff/core/linter/linter.py",
+      "secondary_gold_files": [
+        "src/sqlfluff/core/rules/base.py",
+        "src/sqlfluff/core/rules/noqa.py"
+      ],
+      "problem_statement_chars": 96
+    },
+    {
+      "task_id": "sympy__sympy-30563",
+      "repo": "sympy",
+      "base_commit": "c169dc6c618c091c38283abc7d20fcc3033ad70c",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sympy/algebras/quaternion.py",
+        "sympy/simplify/trigsimp.py"
+      ],
+      "primary_seed_file": "sympy/algebras/quaternion.py",
+      "secondary_gold_files": [
+        "sympy/simplify/trigsimp.py"
+      ],
+      "problem_statement_chars": 218
+    },
+    {
+      "task_id": "sympy__sympy-30590",
+      "repo": "sympy",
+      "base_commit": "be5df6064ea0d10ee7cae7a517270d1766f6ed56",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sympy/functions/elementary/hyperbolic.py",
+        "sympy/functions/elementary/trigonometric.py"
+      ],
+      "primary_seed_file": "sympy/functions/elementary/hyperbolic.py",
+      "secondary_gold_files": [
+        "sympy/functions/elementary/trigonometric.py"
+      ],
+      "problem_statement_chars": 196
+    },
+    {
+      "task_id": "sympy__sympy-30605",
+      "repo": "sympy",
+      "base_commit": "998fbe45fcff8947ff4fa4f920cc16548d0c08c1",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sympy/physics/mechanics/joint.py",
+        "sympy/simplify/trigsimp.py"
+      ],
+      "primary_seed_file": "sympy/physics/mechanics/joint.py",
+      "secondary_gold_files": [
+        "sympy/simplify/trigsimp.py"
+      ],
+      "problem_statement_chars": 88
+    },
+    {
+      "task_id": "sympy__sympy-30680",
+      "repo": "sympy",
+      "base_commit": "30eb1f6c84198b851a43337c4fdfe75ddd303f90",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sympy/polys/euclidtools.py",
+        "sympy/polys/rings.py"
+      ],
+      "primary_seed_file": "sympy/polys/euclidtools.py",
+      "secondary_gold_files": [
+        "sympy/polys/rings.py"
+      ],
+      "problem_statement_chars": 100
+    },
+    {
+      "task_id": "sympy__sympy-30768",
+      "repo": "sympy",
+      "base_commit": "bcd3a171919e08f940d5e97b165b5191f37ed901",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sympy/core/expr.py",
+        "sympy/core/numbers.py"
+      ],
+      "primary_seed_file": "sympy/core/expr.py",
+      "secondary_gold_files": [
+        "sympy/core/numbers.py"
+      ],
+      "problem_statement_chars": 104
+    },
+    {
+      "task_id": "sympy__sympy-30882",
+      "repo": "sympy",
+      "base_commit": "8d955e7ef24b0322e4ae5e168c2b64a881c15f14",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sympy/core/add.py",
+        "sympy/core/exprtools.py"
+      ],
+      "primary_seed_file": "sympy/core/add.py",
+      "secondary_gold_files": [
+        "sympy/core/exprtools.py"
+      ],
+      "problem_statement_chars": 118
+    },
+    {
+      "task_id": "sympy__sympy-30905",
+      "repo": "sympy",
+      "base_commit": "35f00c75b81f035beb7b05084e9553bfde0f97d2",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sympy/printing/numpy.py",
+        "sympy/printing/pycode.py"
+      ],
+      "primary_seed_file": "sympy/printing/numpy.py",
+      "secondary_gold_files": [
+        "sympy/printing/pycode.py"
+      ],
+      "problem_statement_chars": 79
+    },
+    {
+      "task_id": "sympy__sympy-30932",
+      "repo": "sympy",
+      "base_commit": "9f404e5b27aa23b659c4998e735856b65f64d504",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sympy/printing/latex.py",
+        "sympy/printing/precedence.py"
+      ],
+      "primary_seed_file": "sympy/printing/latex.py",
+      "secondary_gold_files": [
+        "sympy/printing/precedence.py"
+      ],
+      "problem_statement_chars": 111
+    },
+    {
+      "task_id": "sympy__sympy-30982",
+      "repo": "sympy",
+      "base_commit": "c612698e835f3b0bc8d1400a312cfd96a09ea313",
+      "n_prod_files": 3,
+      "prod_files": [
+        "sympy/printing/latex.py",
+        "sympy/printing/mathml.py",
+        "sympy/printing/pretty/pretty.py"
+      ],
+      "primary_seed_file": "sympy/printing/latex.py",
+      "secondary_gold_files": [
+        "sympy/printing/mathml.py",
+        "sympy/printing/pretty/pretty.py"
+      ],
+      "problem_statement_chars": 124
+    },
+    {
+      "task_id": "sympy__sympy-31012",
+      "repo": "sympy",
+      "base_commit": "86150a81fd7a7e1d34a8ffba3465c5418b5ea04a",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sympy/matrices/expressions/applyfunc.py",
+        "sympy/tensor/array/expressions/array_expressions.py"
+      ],
+      "primary_seed_file": "sympy/matrices/expressions/applyfunc.py",
+      "secondary_gold_files": [
+        "sympy/tensor/array/expressions/array_expressions.py"
+      ],
+      "problem_statement_chars": 104
+    },
+    {
+      "task_id": "sympy__sympy-31044",
+      "repo": "sympy",
+      "base_commit": "3eba337be0b9f9864048ffa1fa10b1cd9afc0814",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sympy/printing/codeprinter.py",
+        "sympy/printing/str.py"
+      ],
+      "primary_seed_file": "sympy/printing/codeprinter.py",
+      "secondary_gold_files": [
+        "sympy/printing/str.py"
+      ],
+      "problem_statement_chars": 77
+    },
+    {
+      "task_id": "sympy__sympy-31061",
+      "repo": "sympy",
+      "base_commit": "e4797f44f5fe4af0566514227eb371131aaf8e48",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sympy/physics/control/lti.py",
+        "sympy/printing/str.py"
+      ],
+      "primary_seed_file": "sympy/physics/control/lti.py",
+      "secondary_gold_files": [
+        "sympy/printing/str.py"
+      ],
+      "problem_statement_chars": 99
+    },
+    {
+      "task_id": "sympy__sympy-31147",
+      "repo": "sympy",
+      "base_commit": "3ccb2c067b651f84d35321d4f950fdb351910843",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sympy/assumptions/handlers/order.py",
+        "sympy/assumptions/handlers/sets.py"
+      ],
+      "primary_seed_file": "sympy/assumptions/handlers/order.py",
+      "secondary_gold_files": [
+        "sympy/assumptions/handlers/sets.py"
+      ],
+      "problem_statement_chars": 110
+    },
+    {
+      "task_id": "sympy__sympy-c2056b30d",
+      "repo": "sympy",
+      "base_commit": "3e21eaf11ff1487d09923b1a333c9391316b2de9",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sympy/printing/latex.py",
+        "sympy/printing/pretty/pretty.py"
+      ],
+      "primary_seed_file": "sympy/printing/latex.py",
+      "secondary_gold_files": [
+        "sympy/printing/pretty/pretty.py"
+      ],
+      "problem_statement_chars": 244
+    },
+    {
+      "task_id": "sympy__sympy-c3e21eaf1",
+      "repo": "sympy",
+      "base_commit": "a54e8d5119877c3b58ec64d236fedb46099975d4",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sympy/printing/latex.py",
+        "sympy/printing/pretty/pretty.py"
+      ],
+      "primary_seed_file": "sympy/printing/latex.py",
+      "secondary_gold_files": [
+        "sympy/printing/pretty/pretty.py"
+      ],
+      "problem_statement_chars": 216
+    },
+    {
+      "task_id": "sympy__sympy-c4e0321ae",
+      "repo": "sympy",
+      "base_commit": "96d2dbd680671c62597d0c19a096ea2aed1f9ec8",
+      "n_prod_files": 3,
+      "prod_files": [
+        "sympy/integrals/prde.py",
+        "sympy/integrals/rde.py",
+        "sympy/integrals/risch.py"
+      ],
+      "primary_seed_file": "sympy/integrals/prde.py",
+      "secondary_gold_files": [
+        "sympy/integrals/rde.py",
+        "sympy/integrals/risch.py"
+      ],
+      "problem_statement_chars": 206
+    },
+    {
+      "task_id": "sympy__sympy-c6c27595d",
+      "repo": "sympy",
+      "base_commit": "417e4c0c179624ea71096468c698d6827b2d9f81",
+      "n_prod_files": 3,
+      "prod_files": [
+        "sympy/core/add.py",
+        "sympy/core/relational.py",
+        "sympy/printing/smtlib.py"
+      ],
+      "primary_seed_file": "sympy/core/add.py",
+      "secondary_gold_files": [
+        "sympy/core/relational.py",
+        "sympy/printing/smtlib.py"
+      ],
+      "problem_statement_chars": 122
+    },
+    {
+      "task_id": "sympy__sympy-c933d3a07",
+      "repo": "sympy",
+      "base_commit": "ee8dcf129d65d5f0d1539c33a307a01e82572fa4",
+      "n_prod_files": 3,
+      "prod_files": [
+        "sympy/polys/matrices/_dfm.py",
+        "sympy/polys/matrices/ddm.py",
+        "sympy/polys/matrices/sdm.py"
+      ],
+      "primary_seed_file": "sympy/polys/matrices/_dfm.py",
+      "secondary_gold_files": [
+        "sympy/polys/matrices/ddm.py",
+        "sympy/polys/matrices/sdm.py"
+      ],
+      "problem_statement_chars": 87
+    },
+    {
+      "task_id": "sympy__sympy-c957269ef",
+      "repo": "sympy",
+      "base_commit": "e9776bc41be4c7829dd57bbdfe6745c83bbaaded",
+      "n_prod_files": 3,
+      "prod_files": [
+        "sympy/functions/special/error_functions.py",
+        "sympy/printing/latex.py",
+        "sympy/printing/pretty/pretty.py"
+      ],
+      "primary_seed_file": "sympy/functions/special/error_functions.py",
+      "secondary_gold_files": [
+        "sympy/printing/latex.py",
+        "sympy/printing/pretty/pretty.py"
+      ],
+      "problem_statement_chars": 235
+    },
+    {
+      "task_id": "sympy__sympy-cadfdae0b",
+      "repo": "sympy",
+      "base_commit": "1e603061eb8a882bb0cac6ff0454f6567c7843f4",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sympy/matrices/expressions/inverse.py",
+        "sympy/matrices/expressions/trace.py"
+      ],
+      "primary_seed_file": "sympy/matrices/expressions/inverse.py",
+      "secondary_gold_files": [
+        "sympy/matrices/expressions/trace.py"
+      ],
+      "problem_statement_chars": 113
+    },
+    {
+      "task_id": "sympy__sympy-cb07fce58",
+      "repo": "sympy",
+      "base_commit": "cd440130a25ec0d1aa6463a6606766f3004a1a4b",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sympy/printing/jscode.py",
+        "sympy/printing/pycode.py"
+      ],
+      "primary_seed_file": "sympy/printing/jscode.py",
+      "secondary_gold_files": [
+        "sympy/printing/pycode.py"
+      ],
+      "problem_statement_chars": 245
+    },
+    {
+      "task_id": "sympy__sympy-cbb515afe",
+      "repo": "sympy",
+      "base_commit": "e9a8a817086bbfca057894ca53c338a7493cac76",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sympy/core/basic.py",
+        "sympy/core/function.py"
+      ],
+      "primary_seed_file": "sympy/core/basic.py",
+      "secondary_gold_files": [
+        "sympy/core/function.py"
+      ],
+      "problem_statement_chars": 74
+    },
+    {
+      "task_id": "sympy__sympy-cc7661ed2",
+      "repo": "sympy",
+      "base_commit": "ab03e6c948ff00429cea5dd8ea2123caf7caed48",
+      "n_prod_files": 2,
+      "prod_files": [
+        "sympy/matrices/determinant.py",
+        "sympy/polys/polytools.py"
+      ],
+      "primary_seed_file": "sympy/matrices/determinant.py",
+      "secondary_gold_files": [
+        "sympy/polys/polytools.py"
+      ],
+      "problem_statement_chars": 79
+    },
+    {
+      "task_id": "sympy__sympy-ce55b95f2",
+      "repo": "sympy",
+      "base_commit": "c4b1314f79db0411de193713387dd6807824ac19",
+      "n_prod_files": 3,
+      "prod_files": [
+        "sympy/assumptions/handlers/matrices.py",
+        "sympy/matrices/expressions/inverse.py",
+        "sympy/matrices/expressions/matmul.py"
+      ],
+      "primary_seed_file": "sympy/assumptions/handlers/matrices.py",
+      "secondary_gold_files": [
+        "sympy/matrices/expressions/inverse.py",
+        "sympy/matrices/expressions/matmul.py"
+      ],
+      "problem_statement_chars": 257
+    }
+  ]
+}

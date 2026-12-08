@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="460.0" y="28" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#111827">Pillar 4: Strict Zero-Leakage Leave-One-Repo-Out (LORO) Selector v3 vs v2 &amp; StaticBest</text>
+<line x1="75" y1="365.0" x2="880" y2="365.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="67" y="369.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#4b5563">0%</text>
+<line x1="75" y1="303.2" x2="880" y2="303.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="67" y="307.2" text-anchor="end" font-family="sans-serif" font-size="11" fill="#4b5563">20%</text>
+<line x1="75" y1="241.4" x2="880" y2="241.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="67" y="245.4" text-anchor="end" font-family="sans-serif" font-size="11" fill="#4b5563">40%</text>
+<line x1="75" y1="179.6" x2="880" y2="179.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="67" y="183.6" text-anchor="end" font-family="sans-serif" font-size="11" fill="#4b5563">60%</text>
+<line x1="75" y1="117.8" x2="880" y2="117.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="67" y="121.8" text-anchor="end" font-family="sans-serif" font-size="11" fill="#4b5563">80%</text>
+<line x1="75" y1="56.0" x2="880" y2="56.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="67" y="60.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#4b5563">100%</text>
+<line x1="75" y1="56" x2="75" y2="365" stroke="#374151" stroke-width="1.5"/>
+<line x1="75" y1="365" x2="880" y2="365" stroke="#374151" stroke-width="1.5"/>
+<rect x="97.1" y="109.1" width="23.2" height="255.9" fill="#6b7280" rx="2"/>
+<text x="108.7" y="105.1" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">82.8%</text>
+<rect x="123.3" y="109.1" width="23.2" height="255.9" fill="#f59e0b" rx="2"/>
+<text x="134.9" y="105.1" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">82.8%</text>
+<rect x="149.5" y="113.9" width="23.2" height="251.1" fill="#dc2626" rx="2"/>
+<text x="161.0" y="109.9" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">81.2%</text>
+<rect x="175.6" y="109.1" width="23.2" height="255.9" fill="#2563eb" rx="2"/>
+<text x="187.2" y="105.1" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">82.8%</text>
+<rect x="201.8" y="109.1" width="23.2" height="255.9" fill="#16a34a" rx="2"/>
+<text x="213.4" y="105.1" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">82.8%</text>
+<rect x="227.9" y="104.3" width="23.2" height="260.7" fill="#9333ea" rx="2"/>
+<text x="239.5" y="100.3" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">84.4%</text>
+<text x="175.6" y="385" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#1f2937">LORO-64 (Group D 2-wf)</text>
+<rect x="298.4" y="109.1" width="23.2" height="255.9" fill="#6b7280" rx="2"/>
+<text x="310.0" y="105.1" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">82.8%</text>
+<rect x="324.6" y="109.1" width="23.2" height="255.9" fill="#f59e0b" rx="2"/>
+<text x="336.1" y="105.1" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">82.8%</text>
+<rect x="350.7" y="138.1" width="23.2" height="226.9" fill="#dc2626" rx="2"/>
+<text x="362.3" y="134.1" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">73.4%</text>
+<rect x="376.9" y="109.1" width="23.2" height="255.9" fill="#2563eb" rx="2"/>
+<text x="388.5" y="105.1" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">82.8%</text>
+<rect x="403.0" y="109.1" width="23.2" height="255.9" fill="#16a34a" rx="2"/>
+<text x="414.6" y="105.1" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">82.8%</text>
+<rect x="429.2" y="99.4" width="23.2" height="265.6" fill="#9333ea" rx="2"/>
+<text x="440.8" y="95.4" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">85.9%</text>
+<text x="376.9" y="385" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#1f2937">LORO-64 (Full 4-wf Pool)</text>
+<rect x="499.6" y="196.4" width="23.2" height="168.6" fill="#6b7280" rx="2"/>
+<text x="511.2" y="192.4" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">54.5%</text>
+<rect x="525.8" y="190.8" width="23.2" height="174.2" fill="#f59e0b" rx="2"/>
+<text x="537.4" y="186.8" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">56.4%</text>
+<rect x="552.0" y="218.9" width="23.2" height="146.1" fill="#dc2626" rx="2"/>
+<text x="563.5" y="214.9" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">47.3%</text>
+<rect x="578.1" y="196.4" width="23.2" height="168.6" fill="#2563eb" rx="2"/>
+<text x="589.7" y="192.4" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">54.5%</text>
+<rect x="604.3" y="196.4" width="23.2" height="168.6" fill="#16a34a" rx="2"/>
+<text x="615.9" y="192.4" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">54.5%</text>
+<rect x="630.5" y="145.9" width="23.2" height="219.1" fill="#9333ea" rx="2"/>
+<text x="642.0" y="141.9" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">70.9%</text>
+<text x="578.1" y="385" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#1f2937">LORO-55 (Native 15-wf)</text>
+<rect x="700.9" y="232.6" width="23.2" height="132.4" fill="#6b7280" rx="2"/>
+<text x="712.5" y="228.6" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">42.9%</text>
+<rect x="727.1" y="241.4" width="23.2" height="123.6" fill="#f59e0b" rx="2"/>
+<text x="738.6" y="237.4" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">40.0%</text>
+<rect x="753.2" y="241.4" width="23.2" height="123.6" fill="#dc2626" rx="2"/>
+<text x="764.8" y="237.4" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">40.0%</text>
+<rect x="779.4" y="214.9" width="23.2" height="150.1" fill="#2563eb" rx="2"/>
+<text x="791.0" y="210.9" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">48.6%</text>
+<rect x="805.5" y="214.9" width="23.2" height="150.1" fill="#16a34a" rx="2"/>
+<text x="817.1" y="210.9" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">48.6%</text>
+<rect x="831.7" y="162.0" width="23.2" height="203.0" fill="#9333ea" rx="2"/>
+<text x="843.3" y="158.0" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="600" fill="#111827">65.7%</text>
+<text x="779.4" y="385" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#1f2937">LORO-35 (Native 23-wf)</text>
+<rect x="75" y="409" width="10" height="10" fill="#6b7280" rx="2"/>
+<text x="89" y="418" font-family="sans-serif" font-size="10" fill="#1f2937">StaticBest (Fold)</text>
+<rect x="211" y="409" width="10" height="10" fill="#f59e0b" rx="2"/>
+<text x="225" y="418" font-family="sans-serif" font-size="10" fill="#1f2937">Learned v2 (Base)</text>
+<rect x="347" y="409" width="10" height="10" fill="#dc2626" rx="2"/>
+<text x="361" y="418" font-family="sans-serif" font-size="10" fill="#1f2937">v3 +S1 DomainSem</text>
+<rect x="483" y="409" width="10" height="10" fill="#2563eb" rx="2"/>
+<text x="497" y="418" font-family="sans-serif" font-size="10" fill="#1f2937">v3 +S3 RetUnc</text>
+<rect x="619" y="409" width="10" height="10" fill="#16a34a" rx="2"/>
+<text x="633" y="418" font-family="sans-serif" font-size="10" fill="#1f2937">v3 AutoNested</text>
+<rect x="755" y="409" width="10" height="10" fill="#9333ea" rx="2"/>
+<text x="769" y="418" font-family="sans-serif" font-size="10" fill="#1f2937">Oracle Ceiling</text>
+</svg>

@@ -1,0 +1,1347 @@
+{
+  "pillar": "Pillar 2: Multi-File Real Bug Subset (50 Official + 33 Local) & Cross-File AST Call-Chain Context",
+  "generated_at_utc": "2026-12-08T10:27:00.842988+00:00",
+  "schema_sha256": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
+  "multifile_verified_50_manifest": {
+    "benchmark_name": "BugFixMAS-MultiFile-Verified-50",
+    "source_dataset": "princeton-nlp/SWE-bench_Verified",
+    "generated_at_utc": "2026-12-08T10:14:40.179188+00:00",
+    "total_eligible_non_lite_2to4": 67,
+    "selected_count": 50,
+    "disjoint_from_dev99": true,
+    "disjoint_from_swebench_lite_300": true,
+    "ids_sha256": "b2549471a38f154db95fab0bca98f8055b0b854cda0b3943ddc3586cf79c93c7",
+    "by_repo": {
+      "astropy/astropy": 3,
+      "django/django": 14,
+      "matplotlib/matplotlib": 4,
+      "mwaskom/seaborn": 1,
+      "pydata/xarray": 5,
+      "pylint-dev/pylint": 5,
+      "pytest-dev/pytest": 2,
+      "scikit-learn/scikit-learn": 2,
+      "sphinx-doc/sphinx": 8,
+      "sympy/sympy": 6
+    },
+    "by_file_count": {
+      "2": 31,
+      "3": 12,
+      "4": 7
+    }
+  },
+  "multifile_local_33_manifest": {
+    "benchmark_name": "BugFixMAS-MultiFile-Local-33",
+    "generated_at_utc": "2026-12-08T10:17:05.826838+00:00",
+    "selected_count": 33,
+    "disjoint_from_dev99": true,
+    "disjoint_from_escrowed_blind32": true,
+    "deterministic_f2p_verified": true,
+    "ids_sha256": "a3f6ff660f666680685113372404e51d20e2bda4f7025d73670e8ae51e188a71",
+    "by_repo": {
+      "astropy": 2,
+      "sqlfluff": 7,
+      "sympy": 24
+    },
+    "by_file_count": {
+      "2": 24,
+      "3": 9
+    }
+  },
+  "offline_cross_file_recall_audit": {
+    "n_tasks": 33,
+    "total_secondary_gold_files": 42,
+    "single_file_flat_secondary_recall": 0.0,
+    "lexical_baseline": {
+      "secondary_file_recall_at3": 0.2143,
+      "secondary_file_recall_at5": 0.2857,
+      "task_any_secondary_hit_at3": "7/33",
+      "task_any_secondary_hit_rate_at3": 0.2121,
+      "task_full_multifile_coverage_at3": "6/33"
+    },
+    "cross_file_ast_call_chain": {
+      "secondary_file_recall_at3": 0.381,
+      "secondary_file_recall_at5": 0.4762,
+      "task_any_secondary_hit_at3": "15/33",
+      "task_any_secondary_hit_rate_at3": 0.4545,
+      "task_full_multifile_coverage_at3": "13/33",
+      "avg_call_chain_edges": 7.18
+    },
+    "mcnemar_ast_vs_lexical_any_hit_at3": {
+      "n_tasks": 33,
+      "n11": 4,
+      "n10_a_only": 11,
+      "n01_b_only": 3,
+      "n00": 15,
+      "p_value": 0.057373
+    },
+    "by_repo": {
+      "astropy": {
+        "tasks": 2,
+        "sec_total": 2,
+        "lex_h3": 0,
+        "ast_h3": 1,
+        "ast_h5": 1,
+        "lex_recall_at3": 0.0,
+        "ast_recall_at3": 0.5,
+        "ast_recall_at5": 0.5
+      },
+      "sqlfluff": {
+        "tasks": 7,
+        "sec_total": 10,
+        "lex_h3": 2,
+        "ast_h3": 3,
+        "ast_h5": 4,
+        "lex_recall_at3": 0.2,
+        "ast_recall_at3": 0.3,
+        "ast_recall_at5": 0.4
+      },
+      "sympy": {
+        "tasks": 24,
+        "sec_total": 30,
+        "lex_h3": 7,
+        "ast_h3": 12,
+        "ast_h5": 15,
+        "lex_recall_at3": 0.2333,
+        "ast_recall_at3": 0.4,
+        "ast_recall_at5": 0.5
+      }
+    },
+    "per_task": [
+      {
+        "task_id": "astropy__astropy-c28ab34da",
+        "repo": "astropy",
+        "seed_file": "astropy/units/function/core.py",
+        "secondary_gold": [
+          "astropy/units/function/logarithmic.py"
+        ],
+        "lex_top3": [
+          "astropy/coordinates/spectral_quantity.py",
+          "astropy/units/quantity.py",
+          "astropy/units/quantity_helper/__init__.py"
+        ],
+        "ast_top3": [
+          "astropy/units/__init__.py",
+          "astropy/units/function/logarithmic.py",
+          "astropy/units/cds.py"
+        ],
+        "ast_top5": [
+          "astropy/units/__init__.py",
+          "astropy/units/function/logarithmic.py",
+          "astropy/units/cds.py",
+          "astropy/units/deprecated.py",
+          "astropy/units/imperial.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 1,
+        "ast_hits_at5": 1,
+        "n_call_chain_edges": 10
+      },
+      {
+        "task_id": "astropy__astropy-ce6180fef",
+        "repo": "astropy",
+        "seed_file": "astropy/utils/compat/__init__.py",
+        "secondary_gold": [
+          "astropy/utils/compat/numpycompat.py"
+        ],
+        "lex_top3": [
+          ".github/workflows/update_astropy_iers_data_pin.py",
+          ".pyinstaller/hooks/hook-astropy_iers_data.py",
+          ".pyinstaller/run_astropy_tests.py"
+        ],
+        "ast_top3": [
+          "astropy/time/core.py",
+          "astropy/units/quantity.py",
+          "astropy/__init__.py"
+        ],
+        "ast_top5": [
+          "astropy/time/core.py",
+          "astropy/units/quantity.py",
+          "astropy/__init__.py",
+          "astropy/coordinates/baseframe.py",
+          "astropy/coordinates/sky_coordinate.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 0,
+        "ast_hits_at5": 0,
+        "n_call_chain_edges": 5
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-6430",
+        "repo": "sqlfluff",
+        "seed_file": "src/sqlfluff/dialects/dialect_greenplum.py",
+        "secondary_gold": [
+          "src/sqlfluff/dialects/dialect_postgres.py"
+        ],
+        "lex_top3": [
+          "src/sqlfluff/core/parser/types.py",
+          "src/sqlfluff/core/types.py",
+          "src/sqlfluff/dialects/dialect_postgres.py"
+        ],
+        "ast_top3": [
+          "src/sqlfluff/core/parser/__init__.py",
+          "src/sqlfluff/dialects/dialect_postgres.py",
+          "src/sqlfluff/dialects/dialect_ansi.py"
+        ],
+        "ast_top5": [
+          "src/sqlfluff/core/parser/__init__.py",
+          "src/sqlfluff/dialects/dialect_postgres.py",
+          "src/sqlfluff/dialects/dialect_ansi.py",
+          "src/sqlfluff/dialects/dialect_bigquery.py",
+          "src/sqlfluff/dialects/dialect_clickhouse.py"
+        ],
+        "lex_hits_at3": 1,
+        "ast_hits_at3": 1,
+        "ast_hits_at5": 1,
+        "n_call_chain_edges": 10
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-8477",
+        "repo": "sqlfluff",
+        "seed_file": "src/sqlfluff/core/config/toml.py",
+        "secondary_gold": [
+          "src/sqlfluff/core/linter/discovery.py",
+          "src/sqlfluff/core/types.py"
+        ],
+        "lex_top3": [
+          "plugins/sqlfluff-templater-dbt/sqlfluff_templater_dbt/__init__.py",
+          "plugins/sqlfluff-templater-dbt/sqlfluff_templater_dbt/templater.py",
+          "plugins/sqlfluff-templater-sqlmesh/sqlfluff_templater_sqlmesh/__init__.py"
+        ],
+        "ast_top3": [
+          "src/sqlfluff/core/helpers/dict.py",
+          "src/sqlfluff/core/config/file.py",
+          "src/sqlfluff/core/errors.py"
+        ],
+        "ast_top5": [
+          "src/sqlfluff/core/helpers/dict.py",
+          "src/sqlfluff/core/config/file.py",
+          "src/sqlfluff/core/errors.py",
+          "src/sqlfluff/core/types.py",
+          "src/sqlfluff/dialects/dialect_ansi.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 0,
+        "ast_hits_at5": 1,
+        "n_call_chain_edges": 7
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-8529",
+        "repo": "sqlfluff",
+        "seed_file": "src/sqlfluff/cli/formatters.py",
+        "secondary_gold": [
+          "src/sqlfluff/cli/helpers.py"
+        ],
+        "lex_top3": [
+          "src/sqlfluff/core/rules/fix.py",
+          "plugins/sqlfluff-plugin-example/src/sqlfluff_plugin_example/rules.py",
+          "src/sqlfluff/core/linter/fix.py"
+        ],
+        "ast_top3": [
+          "src/sqlfluff/cli/helpers.py",
+          "src/sqlfluff/cli/outputstream.py",
+          "src/sqlfluff/cli/commands.py"
+        ],
+        "ast_top5": [
+          "src/sqlfluff/cli/helpers.py",
+          "src/sqlfluff/cli/outputstream.py",
+          "src/sqlfluff/cli/commands.py",
+          "src/sqlfluff/core/__init__.py",
+          "src/sqlfluff/core/linter/__init__.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 1,
+        "ast_hits_at5": 1,
+        "n_call_chain_edges": 10
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-8615",
+        "repo": "sqlfluff",
+        "seed_file": "src/sqlfluff/core/linter/patch.py",
+        "secondary_gold": [
+          "src/sqlfluff/core/parser/helpers.py",
+          "src/sqlfluff/core/parser/segments/base.py"
+        ],
+        "lex_top3": [
+          "src/sqlfluff/core/templaters/jinja.py",
+          "src/sqlfluff/rules/jinja/JJ01.py",
+          "src/sqlfluff/rules/jinja/__init__.py"
+        ],
+        "ast_top3": [
+          "src/sqlfluff/core/linter/linter.py",
+          "src/sqlfluff/core/parser/markers.py",
+          "src/sqlfluff/core/linter/linted_file.py"
+        ],
+        "ast_top5": [
+          "src/sqlfluff/core/linter/linter.py",
+          "src/sqlfluff/core/parser/markers.py",
+          "src/sqlfluff/core/linter/linted_file.py",
+          "src/sqlfluff/core/helpers/slice.py",
+          "src/sqlfluff/core/templaters/__init__.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 0,
+        "ast_hits_at5": 0,
+        "n_call_chain_edges": 6
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-8620",
+        "repo": "sqlfluff",
+        "seed_file": "src/sqlfluff/dialects/dialect_bigquery.py",
+        "secondary_gold": [
+          "src/sqlfluff/utils/analysis/select.py"
+        ],
+        "lex_top3": [
+          "src/sqlfluff/dialects/dialect_bigquery_keywords.py",
+          "examples/06_full_parse_api.py",
+          "plugins/sqlfluff-plugin-example/src/sqlfluff_plugin_example/__init__.py"
+        ],
+        "ast_top3": [
+          "src/sqlfluff/dialects/dialect_ansi.py",
+          "src/sqlfluff/dialects/dialect_clickhouse.py",
+          "src/sqlfluff/dialects/dialect_duckdb.py"
+        ],
+        "ast_top5": [
+          "src/sqlfluff/dialects/dialect_ansi.py",
+          "src/sqlfluff/dialects/dialect_clickhouse.py",
+          "src/sqlfluff/dialects/dialect_duckdb.py",
+          "src/sqlfluff/dialects/dialect_mysql.py",
+          "src/sqlfluff/dialects/dialect_sparksql.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 0,
+        "ast_hits_at5": 0,
+        "n_call_chain_edges": 5
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-8789",
+        "repo": "sqlfluff",
+        "seed_file": "src/sqlfluff/core/templaters/builtins/dbt.py",
+        "secondary_gold": [
+          "src/sqlfluff/core/templaters/jinja.py"
+        ],
+        "lex_top3": [
+          "src/sqlfluff/core/linter/fix.py",
+          "src/sqlfluff/core/rules/fix.py",
+          "src/sqlfluff/core/templaters/jinja.py"
+        ],
+        "ast_top3": [
+          "src/sqlfluff/core/templaters/jinja.py",
+          "src/sqlfluff/core/templaters/builtins/common.py",
+          "plugins/sqlfluff-templater-sqlmesh/sqlfluff_templater_sqlmesh/templater.py"
+        ],
+        "ast_top5": [
+          "src/sqlfluff/core/templaters/jinja.py",
+          "src/sqlfluff/core/templaters/builtins/common.py",
+          "plugins/sqlfluff-templater-sqlmesh/sqlfluff_templater_sqlmesh/templater.py",
+          "plugins/sqlfluff-templater-dbt/sqlfluff_templater_dbt/templater.py",
+          "src/sqlfluff/core/config/ini.py"
+        ],
+        "lex_hits_at3": 1,
+        "ast_hits_at3": 1,
+        "ast_hits_at5": 1,
+        "n_call_chain_edges": 4
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-9005",
+        "repo": "sqlfluff",
+        "seed_file": "src/sqlfluff/core/linter/linter.py",
+        "secondary_gold": [
+          "src/sqlfluff/core/rules/base.py",
+          "src/sqlfluff/core/rules/noqa.py"
+        ],
+        "lex_top3": [
+          "src/sqlfluff/core/rules/fix.py",
+          "plugins/sqlfluff-plugin-example/src/sqlfluff_plugin_example/rules.py",
+          "src/sqlfluff/core/linter/fix.py"
+        ],
+        "ast_top3": [
+          "src/sqlfluff/core/errors.py",
+          "src/sqlfluff/core/linter/common.py",
+          "src/sqlfluff/core/rules/__init__.py"
+        ],
+        "ast_top5": [
+          "src/sqlfluff/core/errors.py",
+          "src/sqlfluff/core/linter/common.py",
+          "src/sqlfluff/core/rules/__init__.py",
+          "src/sqlfluff/core/linter/linted_file.py",
+          "src/sqlfluff/core/linter/runner.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 0,
+        "ast_hits_at5": 0,
+        "n_call_chain_edges": 10
+      },
+      {
+        "task_id": "sympy__sympy-30563",
+        "repo": "sympy",
+        "seed_file": "sympy/algebras/quaternion.py",
+        "secondary_gold": [
+          "sympy/simplify/trigsimp.py"
+        ],
+        "lex_top3": [
+          "sympy/assumptions/ask_generated.py",
+          "sympy/core/assumptions_generated.py",
+          "sympy/tensor/array/expressions/simplification.py"
+        ],
+        "ast_top3": [
+          "sympy/functions/elementary/trigonometric.py",
+          "sympy/integrals/integrals.py",
+          "sympy/core/sympify.py"
+        ],
+        "ast_top5": [
+          "sympy/functions/elementary/trigonometric.py",
+          "sympy/integrals/integrals.py",
+          "sympy/core/sympify.py",
+          "sympy/functions/elementary/complexes.py",
+          "sympy/matrices/matrixbase.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 0,
+        "ast_hits_at5": 0,
+        "n_call_chain_edges": 10
+      },
+      {
+        "task_id": "sympy__sympy-30590",
+        "repo": "sympy",
+        "seed_file": "sympy/functions/elementary/hyperbolic.py",
+        "secondary_gold": [
+          "sympy/functions/elementary/trigonometric.py"
+        ],
+        "lex_top3": [
+          "sympy/geometry/point.py",
+          "sympy/physics/vector/point.py",
+          "sympy/strategies/branch/__init__.py"
+        ],
+        "ast_top3": [
+          "sympy/functions/elementary/trigonometric.py",
+          "sympy/core/logic.py",
+          "sympy/integrals/manualintegrate.py"
+        ],
+        "ast_top5": [
+          "sympy/functions/elementary/trigonometric.py",
+          "sympy/core/logic.py",
+          "sympy/integrals/manualintegrate.py",
+          "sympy/calculus/accumulationbounds.py",
+          "sympy/series/order.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 1,
+        "ast_hits_at5": 1,
+        "n_call_chain_edges": 9
+      },
+      {
+        "task_id": "sympy__sympy-30605",
+        "repo": "sympy",
+        "seed_file": "sympy/physics/mechanics/joint.py",
+        "secondary_gold": [
+          "sympy/simplify/trigsimp.py"
+        ],
+        "lex_top3": [
+          "sympy/simplify/trigsimp.py",
+          "bin/get_sympy.py",
+          "bin/sympy_time.py"
+        ],
+        "ast_top3": [
+          "sympy/vector/basisdependent.py",
+          "sympy/core/expr.py",
+          "sympy/__init__.py"
+        ],
+        "ast_top5": [
+          "sympy/vector/basisdependent.py",
+          "sympy/core/expr.py",
+          "sympy/__init__.py",
+          "sympy/core/relational.py",
+          "sympy/vector/coordsysrect.py"
+        ],
+        "lex_hits_at3": 1,
+        "ast_hits_at3": 0,
+        "ast_hits_at5": 0,
+        "n_call_chain_edges": 5
+      },
+      {
+        "task_id": "sympy__sympy-30680",
+        "repo": "sympy",
+        "seed_file": "sympy/polys/euclidtools.py",
+        "secondary_gold": [
+          "sympy/polys/rings.py"
+        ],
+        "lex_top3": [
+          "sympy/core/backend.py",
+          "sympy/plotting/backends/base_backend.py",
+          "sympy/polys/__init__.py"
+        ],
+        "ast_top3": [
+          "sympy/polys/densearith.py",
+          "sympy/polys/densetools.py",
+          "sympy/polys/compatibility.py"
+        ],
+        "ast_top5": [
+          "sympy/polys/densearith.py",
+          "sympy/polys/densetools.py",
+          "sympy/polys/compatibility.py",
+          "sympy/polys/densebasic.py",
+          "sympy/core/numbers.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 0,
+        "ast_hits_at5": 0,
+        "n_call_chain_edges": 10
+      },
+      {
+        "task_id": "sympy__sympy-30768",
+        "repo": "sympy",
+        "seed_file": "sympy/core/expr.py",
+        "secondary_gold": [
+          "sympy/core/numbers.py"
+        ],
+        "lex_top3": [
+          "bin/get_sympy.py",
+          "bin/sympy_time.py",
+          "bin/sympy_time_cache.py"
+        ],
+        "ast_top3": [
+          "sympy/core/numbers.py",
+          "sympy/core/relational.py",
+          "sympy/functions/elementary/complexes.py"
+        ],
+        "ast_top5": [
+          "sympy/core/numbers.py",
+          "sympy/core/relational.py",
+          "sympy/functions/elementary/complexes.py",
+          "sympy/core/add.py",
+          "sympy/functions/elementary/integers.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 1,
+        "ast_hits_at5": 1,
+        "n_call_chain_edges": 5
+      },
+      {
+        "task_id": "sympy__sympy-30882",
+        "repo": "sympy",
+        "seed_file": "sympy/core/add.py",
+        "secondary_gold": [
+          "sympy/core/exprtools.py"
+        ],
+        "lex_top3": [
+          "sympy/combinatorics/group_numbers.py",
+          "sympy/core/benchmarks/bench_numbers.py",
+          "sympy/core/numbers.py"
+        ],
+        "ast_top3": [
+          "sympy/core/numbers.py",
+          "sympy/core/exprtools.py",
+          "sympy/core/mul.py"
+        ],
+        "ast_top5": [
+          "sympy/core/numbers.py",
+          "sympy/core/exprtools.py",
+          "sympy/core/mul.py",
+          "sympy/core/expr.py",
+          "sympy/core/relational.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 1,
+        "ast_hits_at5": 1,
+        "n_call_chain_edges": 8
+      },
+      {
+        "task_id": "sympy__sympy-30905",
+        "repo": "sympy",
+        "seed_file": "sympy/printing/numpy.py",
+        "secondary_gold": [
+          "sympy/printing/pycode.py"
+        ],
+        "lex_top3": [
+          "bin/get_sympy.py",
+          "bin/sympy_time.py",
+          "bin/sympy_time_cache.py"
+        ],
+        "ast_top3": [
+          "sympy/printing/pycode.py",
+          "sympy/printing/latex.py",
+          "sympy/printing/c.py"
+        ],
+        "ast_top5": [
+          "sympy/printing/pycode.py",
+          "sympy/printing/latex.py",
+          "sympy/printing/c.py",
+          "sympy/printing/jscode.py",
+          "sympy/printing/fortran.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 1,
+        "ast_hits_at5": 1,
+        "n_call_chain_edges": 6
+      },
+      {
+        "task_id": "sympy__sympy-30932",
+        "repo": "sympy",
+        "seed_file": "sympy/printing/latex.py",
+        "secondary_gold": [
+          "sympy/printing/precedence.py"
+        ],
+        "lex_top3": [
+          "sympy/printing/pretty/__init__.py",
+          "sympy/printing/pretty/pretty.py",
+          "sympy/printing/pretty/pretty_symbology.py"
+        ],
+        "ast_top3": [
+          "sympy/printing/printer.py",
+          "sympy/printing/pretty/pretty.py",
+          "sympy/printing/preview.py"
+        ],
+        "ast_top5": [
+          "sympy/printing/printer.py",
+          "sympy/printing/pretty/pretty.py",
+          "sympy/printing/preview.py",
+          "sympy/printing/precedence.py",
+          "sympy/__init__.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 0,
+        "ast_hits_at5": 1,
+        "n_call_chain_edges": 5
+      },
+      {
+        "task_id": "sympy__sympy-30982",
+        "repo": "sympy",
+        "seed_file": "sympy/printing/latex.py",
+        "secondary_gold": [
+          "sympy/printing/mathml.py",
+          "sympy/printing/pretty/pretty.py"
+        ],
+        "lex_top3": [
+          "sympy/printing/mathml.py",
+          "sympy/printing/pretty/__init__.py",
+          "sympy/printing/pretty/pretty.py"
+        ],
+        "ast_top3": [
+          "sympy/printing/precedence.py",
+          "sympy/printing/mathml.py",
+          "sympy/printing/printer.py"
+        ],
+        "ast_top5": [
+          "sympy/printing/precedence.py",
+          "sympy/printing/mathml.py",
+          "sympy/printing/printer.py",
+          "sympy/printing/pycode.py",
+          "sympy/__init__.py"
+        ],
+        "lex_hits_at3": 2,
+        "ast_hits_at3": 1,
+        "ast_hits_at5": 1,
+        "n_call_chain_edges": 7
+      },
+      {
+        "task_id": "sympy__sympy-31012",
+        "repo": "sympy",
+        "seed_file": "sympy/matrices/expressions/applyfunc.py",
+        "secondary_gold": [
+          "sympy/tensor/array/expressions/array_expressions.py"
+        ],
+        "lex_top3": [
+          "sympy/core/function.py",
+          "sympy/core/rules.py",
+          "bin/get_sympy.py"
+        ],
+        "ast_top3": [
+          "sympy/core/function.py",
+          "sympy/matrices/expressions/matexpr.py",
+          "sympy/core/sympify.py"
+        ],
+        "ast_top5": [
+          "sympy/core/function.py",
+          "sympy/matrices/expressions/matexpr.py",
+          "sympy/core/sympify.py",
+          "sympy/tensor/array/expressions/array_expressions.py",
+          "sympy/matrices/expressions/__init__.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 0,
+        "ast_hits_at5": 1,
+        "n_call_chain_edges": 10
+      },
+      {
+        "task_id": "sympy__sympy-31044",
+        "repo": "sympy",
+        "seed_file": "sympy/printing/codeprinter.py",
+        "secondary_gold": [
+          "sympy/printing/str.py"
+        ],
+        "lex_top3": [
+          "sympy/core/function.py",
+          "sympy/core/mod.py",
+          "bin/get_sympy.py"
+        ],
+        "ast_top3": [
+          "sympy/printing/str.py",
+          "sympy/core/__init__.py",
+          "sympy/codegen/ast.py"
+        ],
+        "ast_top5": [
+          "sympy/printing/str.py",
+          "sympy/core/__init__.py",
+          "sympy/codegen/ast.py",
+          "sympy/printing/fortran.py",
+          "sympy/printing/rust.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 1,
+        "ast_hits_at5": 1,
+        "n_call_chain_edges": 10
+      },
+      {
+        "task_id": "sympy__sympy-31061",
+        "repo": "sympy",
+        "seed_file": "sympy/physics/control/lti.py",
+        "secondary_gold": [
+          "sympy/printing/str.py"
+        ],
+        "lex_top3": [
+          "sympy/interactive/printing.py",
+          "sympy/physics/vector/printing.py",
+          "sympy/printing/__init__.py"
+        ],
+        "ast_top3": [
+          "sympy/physics/control/control_plots.py",
+          "sympy/holonomic/holonomic.py",
+          "sympy/core/add.py"
+        ],
+        "ast_top5": [
+          "sympy/physics/control/control_plots.py",
+          "sympy/holonomic/holonomic.py",
+          "sympy/core/add.py",
+          "sympy/core/mul.py",
+          "sympy/core/power.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 0,
+        "ast_hits_at5": 0,
+        "n_call_chain_edges": 5
+      },
+      {
+        "task_id": "sympy__sympy-31147",
+        "repo": "sympy",
+        "seed_file": "sympy/assumptions/handlers/order.py",
+        "secondary_gold": [
+          "sympy/assumptions/handlers/sets.py"
+        ],
+        "lex_top3": [
+          "sympy/assumptions/__init__.py",
+          "sympy/assumptions/ask.py",
+          "sympy/assumptions/ask_generated.py"
+        ],
+        "ast_top3": [
+          "sympy/assumptions/ask.py",
+          "sympy/assumptions/predicates/order.py",
+          "sympy/core/numbers.py"
+        ],
+        "ast_top5": [
+          "sympy/assumptions/ask.py",
+          "sympy/assumptions/predicates/order.py",
+          "sympy/core/numbers.py",
+          "sympy/core/function.py",
+          "sympy/core/logic.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 0,
+        "ast_hits_at5": 0,
+        "n_call_chain_edges": 8
+      },
+      {
+        "task_id": "sympy__sympy-c2056b30d",
+        "repo": "sympy",
+        "seed_file": "sympy/printing/latex.py",
+        "secondary_gold": [
+          "sympy/printing/pretty/pretty.py"
+        ],
+        "lex_top3": [
+          "sympy/tensor/array/array_derivatives.py",
+          "sympy/tensor/array/expressions/arrayexpr_derivatives.py",
+          "sympy/tensor/array/expressions/conv_array_to_matrix.py"
+        ],
+        "ast_top3": [
+          "sympy/printing/precedence.py",
+          "sympy/printing/pycode.py",
+          "sympy/printing/pretty/pretty.py"
+        ],
+        "ast_top5": [
+          "sympy/printing/precedence.py",
+          "sympy/printing/pycode.py",
+          "sympy/printing/pretty/pretty.py",
+          "sympy/tensor/array/expressions/array_expressions.py",
+          "sympy/concrete/products.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 1,
+        "ast_hits_at5": 1,
+        "n_call_chain_edges": 3
+      },
+      {
+        "task_id": "sympy__sympy-c3e21eaf1",
+        "repo": "sympy",
+        "seed_file": "sympy/printing/latex.py",
+        "secondary_gold": [
+          "sympy/printing/pretty/pretty.py"
+        ],
+        "lex_top3": [
+          "sympy/tensor/array/__init__.py",
+          "sympy/tensor/array/array_comprehension.py",
+          "sympy/tensor/array/array_derivatives.py"
+        ],
+        "ast_top3": [
+          "sympy/printing/printer.py",
+          "sympy/printing/pretty/pretty.py",
+          "sympy/__init__.py"
+        ],
+        "ast_top5": [
+          "sympy/printing/printer.py",
+          "sympy/printing/pretty/pretty.py",
+          "sympy/__init__.py",
+          "sympy/concrete/products.py",
+          "sympy/printing/__init__.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 1,
+        "ast_hits_at5": 1,
+        "n_call_chain_edges": 5
+      },
+      {
+        "task_id": "sympy__sympy-c4e0321ae",
+        "repo": "sympy",
+        "seed_file": "sympy/integrals/prde.py",
+        "secondary_gold": [
+          "sympy/integrals/rde.py",
+          "sympy/integrals/risch.py"
+        ],
+        "lex_top3": [
+          "sympy/functions/elementary/_trigonometric_special.py",
+          "sympy/functions/elementary/trigonometric.py",
+          "sympy/integrals/risch.py"
+        ],
+        "ast_top3": [
+          "sympy/integrals/rde.py",
+          "sympy/integrals/risch.py",
+          "sympy/polys/__init__.py"
+        ],
+        "ast_top5": [
+          "sympy/integrals/rde.py",
+          "sympy/integrals/risch.py",
+          "sympy/polys/__init__.py",
+          "sympy/core/intfunc.py",
+          "sympy/solvers/ode/ode.py"
+        ],
+        "lex_hits_at3": 1,
+        "ast_hits_at3": 2,
+        "ast_hits_at5": 2,
+        "n_call_chain_edges": 10
+      },
+      {
+        "task_id": "sympy__sympy-c6c27595d",
+        "repo": "sympy",
+        "seed_file": "sympy/core/add.py",
+        "secondary_gold": [
+          "sympy/core/relational.py",
+          "sympy/printing/smtlib.py"
+        ],
+        "lex_top3": [
+          "sympy/parsing/latex/errors.py",
+          "sympy/polys/matrices/_typing.py",
+          "sympy/sets/handlers/add.py"
+        ],
+        "ast_top3": [
+          "sympy/core/exprtools.py",
+          "sympy/core/numbers.py",
+          "sympy/core/mul.py"
+        ],
+        "ast_top5": [
+          "sympy/core/exprtools.py",
+          "sympy/core/numbers.py",
+          "sympy/core/mul.py",
+          "sympy/core/expr.py",
+          "sympy/core/relational.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 0,
+        "ast_hits_at5": 1,
+        "n_call_chain_edges": 10
+      },
+      {
+        "task_id": "sympy__sympy-c933d3a07",
+        "repo": "sympy",
+        "seed_file": "sympy/polys/matrices/_dfm.py",
+        "secondary_gold": [
+          "sympy/polys/matrices/ddm.py",
+          "sympy/polys/matrices/sdm.py"
+        ],
+        "lex_top3": [
+          "sympy/matrices/expressions/adjoint.py",
+          "sympy/polys/matrices/__init__.py",
+          "sympy/polys/matrices/_typing.py"
+        ],
+        "ast_top3": [
+          "sympy/polys/matrices/ddm.py",
+          "sympy/polys/matrices/domainmatrix.py",
+          "sympy/core/expr.py"
+        ],
+        "ast_top5": [
+          "sympy/polys/matrices/ddm.py",
+          "sympy/polys/matrices/domainmatrix.py",
+          "sympy/core/expr.py",
+          "sympy/functions/elementary/complexes.py",
+          "sympy/polys/matrices/exceptions.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 1,
+        "ast_hits_at5": 1,
+        "n_call_chain_edges": 4
+      },
+      {
+        "task_id": "sympy__sympy-c957269ef",
+        "repo": "sympy",
+        "seed_file": "sympy/functions/special/error_functions.py",
+        "secondary_gold": [
+          "sympy/printing/latex.py",
+          "sympy/printing/pretty/pretty.py"
+        ],
+        "lex_top3": [
+          "sympy/printing/latex.py",
+          "sympy/printing/pretty/__init__.py",
+          "sympy/printing/pretty/pretty.py"
+        ],
+        "ast_top3": [
+          "sympy/functions/special/gamma_functions.py",
+          "sympy/series/order.py",
+          "sympy/integrals/integrals.py"
+        ],
+        "ast_top5": [
+          "sympy/functions/special/gamma_functions.py",
+          "sympy/series/order.py",
+          "sympy/integrals/integrals.py",
+          "sympy/functions/elementary/complexes.py",
+          "sympy/functions/elementary/exponential.py"
+        ],
+        "lex_hits_at3": 2,
+        "ast_hits_at3": 0,
+        "ast_hits_at5": 0,
+        "n_call_chain_edges": 2
+      },
+      {
+        "task_id": "sympy__sympy-cadfdae0b",
+        "repo": "sympy",
+        "seed_file": "sympy/matrices/expressions/inverse.py",
+        "secondary_gold": [
+          "sympy/matrices/expressions/trace.py"
+        ],
+        "lex_top3": [
+          "sympy/matrices/expressions/trace.py",
+          "sympy/matrices/inverse.py",
+          "sympy/assumptions/handlers/matrices.py"
+        ],
+        "ast_top3": [
+          "sympy/matrices/expressions/matpow.py",
+          "sympy/matrices/expressions/matexpr.py",
+          "sympy/matrices/expressions/blockmatrix.py"
+        ],
+        "ast_top5": [
+          "sympy/matrices/expressions/matpow.py",
+          "sympy/matrices/expressions/matexpr.py",
+          "sympy/matrices/expressions/blockmatrix.py",
+          "sympy/matrices/expressions/kronecker.py",
+          "sympy/matrices/expressions/matmul.py"
+        ],
+        "lex_hits_at3": 1,
+        "ast_hits_at3": 0,
+        "ast_hits_at5": 0,
+        "n_call_chain_edges": 7
+      },
+      {
+        "task_id": "sympy__sympy-cb07fce58",
+        "repo": "sympy",
+        "seed_file": "sympy/printing/jscode.py",
+        "secondary_gold": [
+          "sympy/printing/pycode.py"
+        ],
+        "lex_top3": [
+          "sympy/printing/precedence.py",
+          "sympy/core/mod.py",
+          "sympy/core/mul.py"
+        ],
+        "ast_top3": [
+          "sympy/printing/precedence.py",
+          "sympy/printing/latex.py",
+          "sympy/printing/mathml.py"
+        ],
+        "ast_top5": [
+          "sympy/printing/precedence.py",
+          "sympy/printing/latex.py",
+          "sympy/printing/mathml.py",
+          "sympy/printing/str.py",
+          "sympy/printing/c.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 0,
+        "ast_hits_at5": 0,
+        "n_call_chain_edges": 6
+      },
+      {
+        "task_id": "sympy__sympy-cbb515afe",
+        "repo": "sympy",
+        "seed_file": "sympy/core/basic.py",
+        "secondary_gold": [
+          "sympy/core/function.py"
+        ],
+        "lex_top3": [
+          "bin/get_sympy.py",
+          "bin/sympy_time.py",
+          "bin/sympy_time_cache.py"
+        ],
+        "ast_top3": [
+          "sympy/core/symbol.py",
+          "sympy/core/function.py",
+          "sympy/core/sorting.py"
+        ],
+        "ast_top5": [
+          "sympy/core/symbol.py",
+          "sympy/core/function.py",
+          "sympy/core/sorting.py",
+          "sympy/combinatorics/permutations.py",
+          "sympy/solvers/solveset.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 1,
+        "ast_hits_at5": 1,
+        "n_call_chain_edges": 10
+      },
+      {
+        "task_id": "sympy__sympy-cc7661ed2",
+        "repo": "sympy",
+        "seed_file": "sympy/matrices/determinant.py",
+        "secondary_gold": [
+          "sympy/polys/polytools.py"
+        ],
+        "lex_top3": [
+          "sympy/polys/__init__.py",
+          "sympy/polys/agca/__init__.py",
+          "sympy/polys/agca/extensions.py"
+        ],
+        "ast_top3": [
+          "sympy/matrices/matrixbase.py",
+          "sympy/polys/__init__.py",
+          "sympy/matrices/matrices.py"
+        ],
+        "ast_top5": [
+          "sympy/matrices/matrixbase.py",
+          "sympy/polys/__init__.py",
+          "sympy/matrices/matrices.py",
+          "sympy/polys/matrices/domainmatrix.py",
+          "sympy/core/symbol.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 0,
+        "ast_hits_at5": 0,
+        "n_call_chain_edges": 6
+      },
+      {
+        "task_id": "sympy__sympy-ce55b95f2",
+        "repo": "sympy",
+        "seed_file": "sympy/assumptions/handlers/matrices.py",
+        "secondary_gold": [
+          "sympy/matrices/expressions/inverse.py",
+          "sympy/matrices/expressions/matmul.py"
+        ],
+        "lex_top3": [
+          "sympy/matrices/benchmarks/bench_matrix.py",
+          "sympy/matrices/expressions/adjoint.py",
+          "sympy/matrices/expressions/conjugate.py"
+        ],
+        "ast_top3": [
+          "sympy/assumptions/predicates/matrices.py",
+          "sympy/matrices/expressions/__init__.py",
+          "sympy/functions/elementary/complexes.py"
+        ],
+        "ast_top5": [
+          "sympy/assumptions/predicates/matrices.py",
+          "sympy/matrices/expressions/__init__.py",
+          "sympy/functions/elementary/complexes.py",
+          "sympy/matrices/expressions/matexpr.py",
+          "sympy/matrices/expressions/adjoint.py"
+        ],
+        "lex_hits_at3": 0,
+        "ast_hits_at3": 0,
+        "ast_hits_at5": 0,
+        "n_call_chain_edges": 9
+      }
+    ]
+  },
+  "live_ab_multifile_pilot": {
+    "status": "completed",
+    "model": "qwen-plus",
+    "n_tasks": 12,
+    "by_repo_counts": {
+      "astropy": 2,
+      "sqlfluff": 4,
+      "sympy": 6
+    },
+    "arm_a_single_file_baseline": {
+      "resolved": 0,
+      "rate": 0.0,
+      "avg_tokens": 1704.9,
+      "total_raw_usd": 0.012858,
+      "total_billed_usd": 0.012858,
+      "avg_billed_usd_per_task": 0.001071
+    },
+    "arm_b_cross_file_ast_call_chain": {
+      "resolved": 0,
+      "rate": 0.0,
+      "avg_tokens": 5975.1,
+      "total_raw_usd": 0.038938,
+      "total_billed_usd": 0.038651,
+      "avg_billed_usd_per_task": 0.003221,
+      "secondary_gold_injected_tasks": 7
+    },
+    "delta_rate_pp": 0.0,
+    "mcnemar_b_vs_a": {
+      "n_tasks": 12,
+      "n11": 0,
+      "n10_a_only": 0,
+      "n01_b_only": 0,
+      "n00": 12,
+      "p_value": 1.0
+    },
+    "billing_ledger_path": "outputs/pillar2_multifile_ast_context/live_ab_billing_ledger.jsonl",
+    "per_task": [
+      {
+        "task_id": "astropy__astropy-c28ab34da",
+        "repo": "astropy",
+        "gold_files": [
+          "astropy/units/function/core.py",
+          "astropy/units/function/logarithmic.py"
+        ],
+        "arm_a_single_resolved": false,
+        "arm_b_cross_ast_resolved": false,
+        "arm_a_tokens": 2012,
+        "arm_b_tokens": 5791,
+        "arm_b_secondary_files_injected": [
+          "astropy/units/__init__.py",
+          "astropy/units/function/logarithmic.py",
+          "astropy/units/cds.py"
+        ],
+        "arm_b_secondary_gold_hit_cnt": 1,
+        "arm_b_call_chain_edges": 9
+      },
+      {
+        "task_id": "astropy__astropy-ce6180fef",
+        "repo": "astropy",
+        "gold_files": [
+          "astropy/utils/compat/__init__.py",
+          "astropy/utils/compat/numpycompat.py"
+        ],
+        "arm_a_single_resolved": false,
+        "arm_b_cross_ast_resolved": false,
+        "arm_a_tokens": 362,
+        "arm_b_tokens": 2199,
+        "arm_b_secondary_files_injected": [
+          "astropy/utils/exceptions.py",
+          "astropy/utils/compat/optional_deps.py",
+          "astropy/utils/compat/numpycompat.py"
+        ],
+        "arm_b_secondary_gold_hit_cnt": 1,
+        "arm_b_call_chain_edges": 3
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-6430",
+        "repo": "sqlfluff",
+        "gold_files": [
+          "src/sqlfluff/dialects/dialect_greenplum.py",
+          "src/sqlfluff/dialects/dialect_postgres.py"
+        ],
+        "arm_a_single_resolved": false,
+        "arm_b_cross_ast_resolved": false,
+        "arm_a_tokens": 878,
+        "arm_b_tokens": 5282,
+        "arm_b_secondary_files_injected": [
+          "src/sqlfluff/core/parser/__init__.py",
+          "src/sqlfluff/dialects/dialect_postgres.py",
+          "src/sqlfluff/dialects/dialect_ansi.py"
+        ],
+        "arm_b_secondary_gold_hit_cnt": 1,
+        "arm_b_call_chain_edges": 10
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-8477",
+        "repo": "sqlfluff",
+        "gold_files": [
+          "src/sqlfluff/core/config/toml.py",
+          "src/sqlfluff/core/linter/discovery.py",
+          "src/sqlfluff/core/types.py"
+        ],
+        "arm_a_single_resolved": false,
+        "arm_b_cross_ast_resolved": false,
+        "arm_a_tokens": 1395,
+        "arm_b_tokens": 4724,
+        "arm_b_secondary_files_injected": [
+          "src/sqlfluff/core/helpers/dict.py",
+          "src/sqlfluff/core/errors.py",
+          "src/sqlfluff/core/config/file.py"
+        ],
+        "arm_b_secondary_gold_hit_cnt": 0,
+        "arm_b_call_chain_edges": 6
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-8529",
+        "repo": "sqlfluff",
+        "gold_files": [
+          "src/sqlfluff/cli/formatters.py",
+          "src/sqlfluff/cli/helpers.py"
+        ],
+        "arm_a_single_resolved": false,
+        "arm_b_cross_ast_resolved": false,
+        "arm_a_tokens": 3203,
+        "arm_b_tokens": 4643,
+        "arm_b_secondary_files_injected": [
+          "src/sqlfluff/cli/helpers.py",
+          "src/sqlfluff/cli/outputstream.py",
+          "src/sqlfluff/cli/commands.py"
+        ],
+        "arm_b_secondary_gold_hit_cnt": 1,
+        "arm_b_call_chain_edges": 10
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-8615",
+        "repo": "sqlfluff",
+        "gold_files": [
+          "src/sqlfluff/core/linter/patch.py",
+          "src/sqlfluff/core/parser/helpers.py",
+          "src/sqlfluff/core/parser/segments/base.py"
+        ],
+        "arm_a_single_resolved": false,
+        "arm_b_cross_ast_resolved": false,
+        "arm_a_tokens": 1665,
+        "arm_b_tokens": 10709,
+        "arm_b_secondary_files_injected": [
+          "src/sqlfluff/core/linter/linter.py",
+          "src/sqlfluff/core/linter/linted_file.py",
+          "src/sqlfluff/core/helpers/slice.py"
+        ],
+        "arm_b_secondary_gold_hit_cnt": 0,
+        "arm_b_call_chain_edges": 3
+      },
+      {
+        "task_id": "sympy__sympy-30563",
+        "repo": "sympy",
+        "gold_files": [
+          "sympy/algebras/quaternion.py",
+          "sympy/simplify/trigsimp.py"
+        ],
+        "arm_a_single_resolved": false,
+        "arm_b_cross_ast_resolved": false,
+        "arm_a_tokens": 1516,
+        "arm_b_tokens": 5674,
+        "arm_b_secondary_files_injected": [
+          "sympy/functions/elementary/trigonometric.py",
+          "sympy/integrals/integrals.py",
+          "sympy/core/sympify.py"
+        ],
+        "arm_b_secondary_gold_hit_cnt": 0,
+        "arm_b_call_chain_edges": 9
+      },
+      {
+        "task_id": "sympy__sympy-30590",
+        "repo": "sympy",
+        "gold_files": [
+          "sympy/functions/elementary/hyperbolic.py",
+          "sympy/functions/elementary/trigonometric.py"
+        ],
+        "arm_a_single_resolved": false,
+        "arm_b_cross_ast_resolved": false,
+        "arm_a_tokens": 2361,
+        "arm_b_tokens": 5393,
+        "arm_b_secondary_files_injected": [
+          "sympy/functions/elementary/trigonometric.py",
+          "sympy/functions/elementary/exponential.py",
+          "sympy/functions/elementary/miscellaneous.py"
+        ],
+        "arm_b_secondary_gold_hit_cnt": 1,
+        "arm_b_call_chain_edges": 7
+      },
+      {
+        "task_id": "sympy__sympy-30605",
+        "repo": "sympy",
+        "gold_files": [
+          "sympy/physics/mechanics/joint.py",
+          "sympy/simplify/trigsimp.py"
+        ],
+        "arm_a_single_resolved": false,
+        "arm_b_cross_ast_resolved": false,
+        "arm_a_tokens": 1295,
+        "arm_b_tokens": 9618,
+        "arm_b_secondary_files_injected": [
+          "sympy/physics/mechanics/actuator.py",
+          "sympy/physics/mechanics/__init__.py",
+          "sympy/physics/mechanics/functions.py"
+        ],
+        "arm_b_secondary_gold_hit_cnt": 0,
+        "arm_b_call_chain_edges": 3
+      },
+      {
+        "task_id": "sympy__sympy-30680",
+        "repo": "sympy",
+        "gold_files": [
+          "sympy/polys/euclidtools.py",
+          "sympy/polys/rings.py"
+        ],
+        "arm_a_single_resolved": false,
+        "arm_b_cross_ast_resolved": false,
+        "arm_a_tokens": 1910,
+        "arm_b_tokens": 6734,
+        "arm_b_secondary_files_injected": [
+          "sympy/polys/densearith.py",
+          "sympy/polys/densetools.py",
+          "sympy/polys/densebasic.py"
+        ],
+        "arm_b_secondary_gold_hit_cnt": 0,
+        "arm_b_call_chain_edges": 10
+      },
+      {
+        "task_id": "sympy__sympy-30768",
+        "repo": "sympy",
+        "gold_files": [
+          "sympy/core/expr.py",
+          "sympy/core/numbers.py"
+        ],
+        "arm_a_single_resolved": false,
+        "arm_b_cross_ast_resolved": false,
+        "arm_a_tokens": 2663,
+        "arm_b_tokens": 4921,
+        "arm_b_secondary_files_injected": [
+          "sympy/core/numbers.py",
+          "sympy/core/function.py",
+          "sympy/core/relational.py"
+        ],
+        "arm_b_secondary_gold_hit_cnt": 1,
+        "arm_b_call_chain_edges": 4
+      },
+      {
+        "task_id": "sympy__sympy-30882",
+        "repo": "sympy",
+        "gold_files": [
+          "sympy/core/add.py",
+          "sympy/core/exprtools.py"
+        ],
+        "arm_a_single_resolved": false,
+        "arm_b_cross_ast_resolved": false,
+        "arm_a_tokens": 1199,
+        "arm_b_tokens": 6013,
+        "arm_b_secondary_files_injected": [
+          "sympy/core/numbers.py",
+          "sympy/core/exprtools.py",
+          "sympy/core/mul.py"
+        ],
+        "arm_b_secondary_gold_hit_cnt": 1,
+        "arm_b_call_chain_edges": 6
+      }
+    ]
+  }
+}

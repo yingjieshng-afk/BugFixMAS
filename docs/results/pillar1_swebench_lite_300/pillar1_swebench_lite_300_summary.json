@@ -1,0 +1,97 @@
+{
+  "pillar": "Pillar 1: Official SWE-bench Lite (300 Tasks, 12 Repos) Manifest & Docker Concurrent Harness",
+  "generated_at_utc": "2026-12-08T10:17:21.202338+00:00",
+  "schema_sha256": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
+  "manifest_path": "docs/results/pillar1_swebench_lite_300/swebench_lite_300_manifest.json",
+  "manifest_overview": {
+    "benchmark": "SWE-bench_Lite",
+    "source_dataset": "princeton-nlp/SWE-bench_Lite",
+    "split": "test",
+    "generated_at_utc": "2026-12-08T10:17:21.063842+00:00",
+    "total_instances": 300,
+    "total_repos": 12,
+    "ids_sha256": "3cc742abe707ad233b5a1664f339376890c467a29f3bf33afb36314308d647db",
+    "by_repo": {
+      "astropy/astropy": 6,
+      "django/django": 114,
+      "matplotlib/matplotlib": 23,
+      "mwaskom/seaborn": 4,
+      "pallets/flask": 3,
+      "psf/requests": 6,
+      "pydata/xarray": 5,
+      "pylint-dev/pylint": 6,
+      "pytest-dev/pytest": 17,
+      "scikit-learn/scikit-learn": 23,
+      "sphinx-doc/sphinx": 16,
+      "sympy/sympy": 77
+    },
+    "overlap_with_dev99_count": 15,
+    "overlap_with_dev99_ids": [
+      "sympy__sympy-21171",
+      "sympy__sympy-21379",
+      "sympy__sympy-21612",
+      "sympy__sympy-21614",
+      "sympy__sympy-21847",
+      "sympy__sympy-22005",
+      "sympy__sympy-22714",
+      "sympy__sympy-22840",
+      "sympy__sympy-23117",
+      "sympy__sympy-23191",
+      "sympy__sympy-23262",
+      "sympy__sympy-24066",
+      "sympy__sympy-24152",
+      "sympy__sympy-24213",
+      "sympy__sympy-24909"
+    ],
+    "local_repo_available_count": 89,
+    "local_repo_available_by_repo": {
+      "astropy/astropy": 6,
+      "psf/requests": 6,
+      "sympy/sympy": 77
+    }
+  },
+  "container_runtime_preflight": {
+    "runtime": "unavailable",
+    "binary": "",
+    "daemon_reachable": false,
+    "error": "Neither docker nor podman found in PATH; fallback to local_worktree for local repos."
+  },
+  "local_commit_reachability": {
+    "local_repo_instances_total": 89,
+    "git_commit_locally_reachable_count": 81,
+    "git_commit_locally_reachable_by_repo": {
+      "astropy/astropy": 5,
+      "sympy/sympy": 76
+    },
+    "git_commit_needs_fetch_by_repo": {
+      "astropy/astropy": 1,
+      "psf/requests": 6,
+      "sympy/sympy": 1
+    },
+    "sample_reachable_ids": [
+      "astropy__astropy-12907",
+      "astropy__astropy-14182",
+      "astropy__astropy-14365",
+      "astropy__astropy-14995",
+      "astropy__astropy-7746",
+      "sympy__sympy-11400",
+      "sympy__sympy-11870",
+      "sympy__sympy-11897",
+      "sympy__sympy-12171",
+      "sympy__sympy-12236",
+      "sympy__sympy-12419",
+      "sympy__sympy-12454",
+      "sympy__sympy-12481",
+      "sympy__sympy-13031",
+      "sympy__sympy-13043"
+    ]
+  },
+  "predictions_300_schema_validation": {
+    "valid": true,
+    "total_unique": 300,
+    "empty_patches": 300,
+    "invalid_lines": 0,
+    "duplicate_ids": [],
+    "missing_expected_ids": []
+  }
+}

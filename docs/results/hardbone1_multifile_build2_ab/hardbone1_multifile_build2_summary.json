@@ -1,0 +1,462 @@
+{
+  "experiment": "Hard Bone 1: Multi-File Repair Paired A/B (Build 2 ALWAYS_CUR vs +CrossFileAST)",
+  "generated_at_utc": "2026-12-08T11:18:57.605636+00:00",
+  "schema_sha256": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
+  "model_id": "deepseek-v4.1-flash",
+  "n_tasks": 16,
+  "arm_a_baseline": {
+    "arm": "arm_a_baseline",
+    "n_tasks": 16,
+    "resolved": 0,
+    "resolved_rate": 0.0,
+    "clean_resolved": 0,
+    "clean_resolved_rate": 0.0,
+    "edited_multifile_tasks": 0,
+    "secondary_gold_edited_tasks": 0,
+    "avg_steps": 13.94,
+    "cache_hit_rate": 0.8868,
+    "total_raw_usd": 0.205685,
+    "total_billed_usd": 0.067902,
+    "avg_billed_usd_per_task": 0.004244,
+    "billed_usd_per_fix": null
+  },
+  "arm_b_crossfile_ast": {
+    "arm": "arm_b_crossfile_ast",
+    "n_tasks": 16,
+    "resolved": 1,
+    "resolved_rate": 0.0625,
+    "clean_resolved": 1,
+    "clean_resolved_rate": 0.0625,
+    "edited_multifile_tasks": 1,
+    "secondary_gold_edited_tasks": 1,
+    "avg_steps": 13.56,
+    "cache_hit_rate": 0.8879,
+    "total_raw_usd": 0.224599,
+    "total_billed_usd": 0.073641,
+    "avg_billed_usd_per_task": 0.004603,
+    "billed_usd_per_fix": 0.073641
+  },
+  "delta_resolved_pp": 6.25,
+  "delta_clean_resolved_pp": 6.25,
+  "mcnemar_resolved_b_vs_a": {
+    "n_tasks": 16,
+    "n11": 0,
+    "n10_a_only": 1,
+    "n01_b_only": 0,
+    "n00": 15,
+    "p_value": 1.0
+  },
+  "mcnemar_clean_resolved_b_vs_a": {
+    "n_tasks": 16,
+    "n11": 0,
+    "n10_a_only": 1,
+    "n01_b_only": 0,
+    "n00": 15,
+    "p_value": 1.0
+  },
+  "mcnemar_secondary_gold_edit_b_vs_a": {
+    "n_tasks": 16,
+    "n11": 0,
+    "n10_a_only": 1,
+    "n01_b_only": 0,
+    "n00": 15,
+    "p_value": 1.0
+  },
+  "by_source": {
+    "multifile_local_33": {
+      "n_tasks": 12,
+      "arm_a_resolved": 0,
+      "arm_b_resolved": 0,
+      "arm_a_sec_edited": 0,
+      "arm_b_sec_edited": 0
+    },
+    "swebench_verified_mf": {
+      "n_tasks": 4,
+      "arm_a_resolved": 0,
+      "arm_b_resolved": 1,
+      "arm_a_sec_edited": 0,
+      "arm_b_sec_edited": 1
+    }
+  },
+  "per_task": [
+    {
+      "task_id": "sympy__sympy-17318",
+      "source": "swebench_verified_mf",
+      "repo": "sympy",
+      "n_gold_files": 2,
+      "arm_a_resolved": false,
+      "arm_b_resolved": false,
+      "arm_a_clean": false,
+      "arm_b_clean": false,
+      "arm_a_edited": [
+        "sympy/simplify/radsimp.py"
+      ],
+      "arm_b_edited": [
+        "sympy/simplify/radsimp.py"
+      ],
+      "arm_a_sec_edit_hits": 0,
+      "arm_b_sec_edit_hits": 0,
+      "arm_b_turn0_sec_files": [
+        "sympy/simplify/sqrtdenest.py",
+        "sympy/simplify/simplify.py",
+        "sympy/simplify/powsimp.py"
+      ],
+      "arm_b_on_demand_calls": 0
+    },
+    {
+      "task_id": "sympy__sympy-19783",
+      "source": "swebench_verified_mf",
+      "repo": "sympy",
+      "n_gold_files": 2,
+      "arm_a_resolved": false,
+      "arm_b_resolved": true,
+      "arm_a_clean": false,
+      "arm_b_clean": true,
+      "arm_a_edited": [
+        "sympy/physics/quantum/dagger.py"
+      ],
+      "arm_b_edited": [
+        "sympy/physics/quantum/dagger.py",
+        "sympy/physics/quantum/operator.py"
+      ],
+      "arm_a_sec_edit_hits": 0,
+      "arm_b_sec_edit_hits": 1,
+      "arm_b_turn0_sec_files": [
+        "sympy/physics/quantum/operator.py",
+        "sympy/physics/quantum/state.py",
+        "sympy/physics/quantum/anticommutator.py"
+      ],
+      "arm_b_on_demand_calls": 0
+    },
+    {
+      "task_id": "sympy__sympy-20438",
+      "source": "swebench_verified_mf",
+      "repo": "sympy",
+      "n_gold_files": 3,
+      "arm_a_resolved": false,
+      "arm_b_resolved": false,
+      "arm_a_clean": false,
+      "arm_b_clean": false,
+      "arm_a_edited": [
+        "sympy/core/relational.py"
+      ],
+      "arm_b_edited": [
+        "sympy/core/relational.py"
+      ],
+      "arm_a_sec_edit_hits": 0,
+      "arm_b_sec_edit_hits": 0,
+      "arm_b_turn0_sec_files": [
+        "sympy/core/basic.py",
+        "sympy/core/add.py",
+        "sympy/polys/__init__.py"
+      ],
+      "arm_b_on_demand_calls": 0
+    },
+    {
+      "task_id": "sympy__sympy-22080",
+      "source": "swebench_verified_mf",
+      "repo": "sympy",
+      "n_gold_files": 2,
+      "arm_a_resolved": false,
+      "arm_b_resolved": false,
+      "arm_a_clean": false,
+      "arm_b_clean": false,
+      "arm_a_edited": [
+        "sympy/printing/codeprinter.py"
+      ],
+      "arm_b_edited": [
+        "sympy/printing/codeprinter.py"
+      ],
+      "arm_a_sec_edit_hits": 0,
+      "arm_b_sec_edit_hits": 0,
+      "arm_b_turn0_sec_files": [
+        "sympy/printing/c.py",
+        "sympy/printing/fortran.py",
+        "sympy/printing/mathematica.py"
+      ],
+      "arm_b_on_demand_calls": 0
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-6430",
+      "source": "multifile_local_33",
+      "repo": "sqlfluff",
+      "n_gold_files": 2,
+      "arm_a_resolved": false,
+      "arm_b_resolved": false,
+      "arm_a_clean": false,
+      "arm_b_clean": false,
+      "arm_a_edited": [
+        "src/sqlfluff/dialects/dialect_greenplum.py"
+      ],
+      "arm_b_edited": [
+        "src/sqlfluff/dialects/dialect_greenplum.py"
+      ],
+      "arm_a_sec_edit_hits": 0,
+      "arm_b_sec_edit_hits": 0,
+      "arm_b_turn0_sec_files": [
+        "src/sqlfluff/dialects/dialect_postgres.py",
+        "src/sqlfluff/dialects/dialect_ansi.py",
+        "src/sqlfluff/dialects/dialect_athena.py"
+      ],
+      "arm_b_on_demand_calls": 0
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8477",
+      "source": "multifile_local_33",
+      "repo": "sqlfluff",
+      "n_gold_files": 3,
+      "arm_a_resolved": false,
+      "arm_b_resolved": false,
+      "arm_a_clean": false,
+      "arm_b_clean": false,
+      "arm_a_edited": [
+        "src/sqlfluff/core/config/toml.py"
+      ],
+      "arm_b_edited": [],
+      "arm_a_sec_edit_hits": 0,
+      "arm_b_sec_edit_hits": 0,
+      "arm_b_turn0_sec_files": [
+        "src/sqlfluff/core/helpers/dict.py",
+        "src/sqlfluff/core/errors.py",
+        "src/sqlfluff/core/types.py"
+      ],
+      "arm_b_on_demand_calls": 0
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8529",
+      "source": "multifile_local_33",
+      "repo": "sqlfluff",
+      "n_gold_files": 2,
+      "arm_a_resolved": false,
+      "arm_b_resolved": false,
+      "arm_a_clean": false,
+      "arm_b_clean": false,
+      "arm_a_edited": [
+        "src/sqlfluff/cli/formatters.py"
+      ],
+      "arm_b_edited": [
+        "src/sqlfluff/cli/formatters.py"
+      ],
+      "arm_a_sec_edit_hits": 0,
+      "arm_b_sec_edit_hits": 0,
+      "arm_b_turn0_sec_files": [
+        "src/sqlfluff/cli/helpers.py",
+        "src/sqlfluff/cli/outputstream.py",
+        "src/sqlfluff/cli/commands.py"
+      ],
+      "arm_b_on_demand_calls": 0
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8615",
+      "source": "multifile_local_33",
+      "repo": "sqlfluff",
+      "n_gold_files": 3,
+      "arm_a_resolved": false,
+      "arm_b_resolved": false,
+      "arm_a_clean": false,
+      "arm_b_clean": false,
+      "arm_a_edited": [
+        "src/sqlfluff/core/linter/patch.py"
+      ],
+      "arm_b_edited": [
+        "src/sqlfluff/core/linter/patch.py"
+      ],
+      "arm_a_sec_edit_hits": 0,
+      "arm_b_sec_edit_hits": 0,
+      "arm_b_turn0_sec_files": [
+        "src/sqlfluff/core/linter/linter.py",
+        "src/sqlfluff/core/linter/linted_file.py",
+        "src/sqlfluff/core/helpers/slice.py"
+      ],
+      "arm_b_on_demand_calls": 0
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8620",
+      "source": "multifile_local_33",
+      "repo": "sqlfluff",
+      "n_gold_files": 2,
+      "arm_a_resolved": false,
+      "arm_b_resolved": false,
+      "arm_a_clean": false,
+      "arm_b_clean": false,
+      "arm_a_edited": [
+        "src/sqlfluff/dialects/dialect_bigquery.py"
+      ],
+      "arm_b_edited": [],
+      "arm_a_sec_edit_hits": 0,
+      "arm_b_sec_edit_hits": 0,
+      "arm_b_turn0_sec_files": [
+        "src/sqlfluff/dialects/dialect_ansi.py",
+        "src/sqlfluff/dialects/dialect_clickhouse.py",
+        "src/sqlfluff/dialects/dialect_duckdb.py"
+      ],
+      "arm_b_on_demand_calls": 0
+    },
+    {
+      "task_id": "astropy__astropy-c28ab34da",
+      "source": "multifile_local_33",
+      "repo": "astropy",
+      "n_gold_files": 2,
+      "arm_a_resolved": false,
+      "arm_b_resolved": false,
+      "arm_a_clean": false,
+      "arm_b_clean": false,
+      "arm_a_edited": [
+        "astropy/units/function/core.py"
+      ],
+      "arm_b_edited": [
+        "astropy/units/function/core.py"
+      ],
+      "arm_a_sec_edit_hits": 0,
+      "arm_b_sec_edit_hits": 0,
+      "arm_b_turn0_sec_files": [
+        "astropy/units/__init__.py",
+        "astropy/units/function/logarithmic.py",
+        "astropy/units/cds.py"
+      ],
+      "arm_b_on_demand_calls": 0
+    },
+    {
+      "task_id": "astropy__astropy-ce6180fef",
+      "source": "multifile_local_33",
+      "repo": "astropy",
+      "n_gold_files": 2,
+      "arm_a_resolved": false,
+      "arm_b_resolved": false,
+      "arm_a_clean": false,
+      "arm_b_clean": false,
+      "arm_a_edited": [
+        "astropy/utils/compat/__init__.py"
+      ],
+      "arm_b_edited": [
+        "astropy/utils/compat/__init__.py"
+      ],
+      "arm_a_sec_edit_hits": 0,
+      "arm_b_sec_edit_hits": 0,
+      "arm_b_turn0_sec_files": [
+        "astropy/utils/exceptions.py",
+        "astropy/utils/compat/optional_deps.py",
+        "astropy/utils/compat/numpycompat.py"
+      ],
+      "arm_b_on_demand_calls": 0
+    },
+    {
+      "task_id": "sympy__sympy-30563",
+      "source": "multifile_local_33",
+      "repo": "sympy",
+      "n_gold_files": 2,
+      "arm_a_resolved": false,
+      "arm_b_resolved": false,
+      "arm_a_clean": false,
+      "arm_b_clean": false,
+      "arm_a_edited": [
+        "sympy/algebras/quaternion.py"
+      ],
+      "arm_b_edited": [
+        "sympy/algebras/quaternion.py"
+      ],
+      "arm_a_sec_edit_hits": 0,
+      "arm_b_sec_edit_hits": 0,
+      "arm_b_turn0_sec_files": [
+        "sympy/functions/elementary/trigonometric.py",
+        "sympy/integrals/integrals.py",
+        "sympy/core/sympify.py"
+      ],
+      "arm_b_on_demand_calls": 0
+    },
+    {
+      "task_id": "sympy__sympy-30590",
+      "source": "multifile_local_33",
+      "repo": "sympy",
+      "n_gold_files": 2,
+      "arm_a_resolved": false,
+      "arm_b_resolved": false,
+      "arm_a_clean": false,
+      "arm_b_clean": false,
+      "arm_a_edited": [
+        "sympy/functions/elementary/hyperbolic.py"
+      ],
+      "arm_b_edited": [
+        "sympy/functions/elementary/hyperbolic.py"
+      ],
+      "arm_a_sec_edit_hits": 0,
+      "arm_b_sec_edit_hits": 0,
+      "arm_b_turn0_sec_files": [
+        "sympy/functions/elementary/trigonometric.py",
+        "sympy/functions/elementary/exponential.py",
+        "sympy/functions/elementary/miscellaneous.py"
+      ],
+      "arm_b_on_demand_calls": 0
+    },
+    {
+      "task_id": "sympy__sympy-30605",
+      "source": "multifile_local_33",
+      "repo": "sympy",
+      "n_gold_files": 2,
+      "arm_a_resolved": false,
+      "arm_b_resolved": false,
+      "arm_a_clean": false,
+      "arm_b_clean": false,
+      "arm_a_edited": [
+        "sympy/physics/mechanics/joint.py"
+      ],
+      "arm_b_edited": [],
+      "arm_a_sec_edit_hits": 0,
+      "arm_b_sec_edit_hits": 0,
+      "arm_b_turn0_sec_files": [
+        "sympy/physics/mechanics/actuator.py",
+        "sympy/physics/mechanics/__init__.py",
+        "sympy/physics/mechanics/functions.py"
+      ],
+      "arm_b_on_demand_calls": 0
+    },
+    {
+      "task_id": "sympy__sympy-30680",
+      "source": "multifile_local_33",
+      "repo": "sympy",
+      "n_gold_files": 2,
+      "arm_a_resolved": false,
+      "arm_b_resolved": false,
+      "arm_a_clean": false,
+      "arm_b_clean": false,
+      "arm_a_edited": [
+        "sympy/polys/euclidtools.py"
+      ],
+      "arm_b_edited": [
+        "sympy/polys/euclidtools.py"
+      ],
+      "arm_a_sec_edit_hits": 0,
+      "arm_b_sec_edit_hits": 0,
+      "arm_b_turn0_sec_files": [
+        "sympy/polys/densearith.py",
+        "sympy/polys/densetools.py",
+        "sympy/polys/densebasic.py"
+      ],
+      "arm_b_on_demand_calls": 0
+    },
+    {
+      "task_id": "sympy__sympy-30768",
+      "source": "multifile_local_33",
+      "repo": "sympy",
+      "n_gold_files": 2,
+      "arm_a_resolved": false,
+      "arm_b_resolved": false,
+      "arm_a_clean": false,
+      "arm_b_clean": false,
+      "arm_a_edited": [
+        "sympy/core/expr.py"
+      ],
+      "arm_b_edited": [
+        "sympy/core/expr.py"
+      ],
+      "arm_a_sec_edit_hits": 0,
+      "arm_b_sec_edit_hits": 0,
+      "arm_b_turn0_sec_files": [
+        "sympy/core/numbers.py",
+        "sympy/core/function.py",
+        "sympy/core/relational.py"
+      ],
+      "arm_b_on_demand_calls": 0
+    }
+  ]
+}

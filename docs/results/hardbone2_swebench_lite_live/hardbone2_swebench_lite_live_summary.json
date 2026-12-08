@@ -1,0 +1,155 @@
+{
+  "experiment": "Hard Bone 2: Official Unseen SWE-bench Lite 30-Task Live Multi-Architecture Benchmark",
+  "generated_at_utc": "2026-12-08T12:06:09.697582+00:00",
+  "schema_sha256": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
+  "n_tasks": 30,
+  "task_ids": [
+    "sympy__sympy-15011",
+    "sympy__sympy-15308",
+    "sympy__sympy-15345",
+    "sympy__sympy-15346",
+    "sympy__sympy-15609",
+    "sympy__sympy-15678",
+    "sympy__sympy-16106",
+    "sympy__sympy-16281",
+    "sympy__sympy-16792",
+    "sympy__sympy-16988",
+    "sympy__sympy-17022",
+    "sympy__sympy-17139",
+    "sympy__sympy-17630",
+    "sympy__sympy-17655",
+    "sympy__sympy-18057",
+    "sympy__sympy-18199",
+    "sympy__sympy-18532",
+    "sympy__sympy-18621",
+    "sympy__sympy-18698",
+    "sympy__sympy-18835",
+    "sympy__sympy-19007",
+    "sympy__sympy-19254",
+    "sympy__sympy-19487",
+    "sympy__sympy-20154",
+    "sympy__sympy-20212",
+    "sympy__sympy-20322",
+    "sympy__sympy-20442",
+    "sympy__sympy-20639",
+    "sympy__sympy-21055",
+    "sympy__sympy-21627"
+  ],
+  "by_repo_counts": {
+    "sympy": 30
+  },
+  "arm_summaries": {
+    "Group_A_SingleAgent": {
+      "arm": "Group_A_SingleAgent",
+      "n_tasks": 30,
+      "resolved": 6,
+      "resolved_rate": 0.2,
+      "compile_pass_rate": 0.6333,
+      "avg_tokens": 1648.3,
+      "cache_hit_rate": 0.0,
+      "total_raw_usd": 0.008604,
+      "total_billed_usd": 0.008604,
+      "avg_raw_usd_per_task": 0.000287,
+      "avg_billed_usd_per_task": 0.000287,
+      "billed_usd_per_fix": 0.001434,
+      "cache_savings_pct": 0.0
+    },
+    "Group_B4_Standard4Stage": {
+      "arm": "Group_B4_Standard4Stage",
+      "n_tasks": 30,
+      "resolved": 9,
+      "resolved_rate": 0.3,
+      "compile_pass_rate": 0.7667,
+      "avg_tokens": 8771.1,
+      "cache_hit_rate": 0.0162,
+      "total_raw_usd": 0.090945,
+      "total_billed_usd": 0.090438,
+      "avg_raw_usd_per_task": 0.003032,
+      "avg_billed_usd_per_task": 0.003015,
+      "billed_usd_per_fix": 0.010049,
+      "cache_savings_pct": 0.56
+    },
+    "NSGA2_Evolved_Compact": {
+      "arm": "NSGA2_Evolved_Compact",
+      "n_tasks": 30,
+      "resolved": 8,
+      "resolved_rate": 0.2667,
+      "compile_pass_rate": 0.9333,
+      "avg_tokens": 4312.9,
+      "cache_hit_rate": 0.0,
+      "total_raw_usd": 0.041534,
+      "total_billed_usd": 0.041534,
+      "avg_raw_usd_per_task": 0.001384,
+      "avg_billed_usd_per_task": 0.001384,
+      "billed_usd_per_fix": 0.005192,
+      "cache_savings_pct": 0.0
+    },
+    "NSGA2_Hybrid_Build2_CUR": {
+      "arm": "NSGA2_Hybrid_Build2_CUR",
+      "n_tasks": 30,
+      "resolved": 18,
+      "resolved_rate": 0.6,
+      "compile_pass_rate": 1.0,
+      "avg_tokens": 98860.2,
+      "cache_hit_rate": 0.8842,
+      "total_raw_usd": 0.426914,
+      "total_billed_usd": 0.141484,
+      "avg_raw_usd_per_task": 0.01423,
+      "avg_billed_usd_per_task": 0.004716,
+      "billed_usd_per_fix": 0.00786,
+      "cache_savings_pct": 66.86
+    }
+  },
+  "pairwise_mcnemar": {
+    "NSGA2_Hybrid_Build2_CUR_vs_Group_A": {
+      "n_tasks": 30,
+      "n11": 4,
+      "n10_a_only": 14,
+      "n01_b_only": 2,
+      "n00": 10,
+      "p_value": 0.004181
+    },
+    "NSGA2_Hybrid_Build2_CUR_vs_Group_B4": {
+      "n_tasks": 30,
+      "n11": 6,
+      "n10_a_only": 12,
+      "n01_b_only": 3,
+      "n00": 9,
+      "p_value": 0.035156
+    },
+    "NSGA2_Compact_vs_Group_A": {
+      "n_tasks": 30,
+      "n11": 1,
+      "n10_a_only": 7,
+      "n01_b_only": 5,
+      "n00": 17,
+      "p_value": 0.774414
+    },
+    "NSGA2_Compact_vs_Group_B4": {
+      "n_tasks": 30,
+      "n11": 7,
+      "n10_a_only": 1,
+      "n01_b_only": 2,
+      "n00": 20,
+      "p_value": 1.0
+    }
+  },
+  "breakeven_compact_vs_b4_live_billed": {
+    "offline_search_usd": 0.5016,
+    "per_task_savings_usd": 0.001631,
+    "per_task_savings_pct": 54.1,
+    "breakeven_tasks_ceil": 308,
+    "breakeven_tasks_ci95": [
+      263,
+      375
+    ]
+  },
+  "predictions_validation": {
+    "valid": true,
+    "total_unique": 30,
+    "empty_patches": 1,
+    "invalid_lines": 0,
+    "duplicate_ids": [],
+    "missing_expected_ids": []
+  }
+}
