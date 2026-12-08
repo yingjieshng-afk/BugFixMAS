@@ -1,0 +1,112 @@
+{
+  "ledger_version": "agent_evo_v9_blind16_escrow_v1",
+  "recorded_utc": "2026-12-08T05:01:52.892779+00:00",
+  "source_protocol": "agent_evo_v9_c2_mode_s_p1_frozen",
+  "astra_review_ref": "handoff/inbox/ASTRA_REVIEW_20261208_V9_GATE1.md",
+  "formal_gate1_verdict": "VALID_NO_GO",
+  "formal_qualification_verdict": "QUALIFICATION_STOP",
+  "program_disposition": "OPTION_A_CLOSE_PILOT_SERIES_UNDER_PRESENT_CAPS_ZERO_NEW_SPEND",
+  "distinct_from_v8_escrow": {
+    "v8_escrow_ledger_path": "docs/results/agent_evo_v8/BLIND16_ESCROW_LEDGER.json",
+    "v8_escrow_blind16_ids_sha256": "bb107b2fed1d465a90a29ce648186539ee904989173eee87943f81815ad6d1dd",
+    "v8_blind16_blindly_excluded_during_v9_curation": true,
+    "kept_strictly_separate_from_v8_blind16": true
+  },
+  "cryptographic_provenance": {
+    "v9_manifest_sha256": "86d428e6d29cdca9e046df8cf0f248398f4984941ec5b4f638670ee9b264a28d",
+    "gate0_v9_pilot_manifest_file_sha256": "53bda4bb26a374ddfe00b5ea9d944a7aa1acac03d83d9117b8e4a13720f0b937",
+    "base_curation_manifest_sha256": "d22d23abf6be7797c93c8c1e163cc9c090174d5396b11e3cc4a516c690d16a1e",
+    "gate0_v6_v9_pilot_manifest_file_sha256": "efc2ebe23c5168bc7239acf73d79cc9705332b42267332100ede8fd7462b9e0e",
+    "gate0_v6_v9_pilot_tasks_sealed_file_sha256": "e3d56c50a290c99615e4b3456225e7687954a7285030d7309cb3b00e9abccd7b",
+    "escrowed_blind16_ids_sha256": "6fafc66d0120b3b477a0692502a32980a63ac56395dbba1dde87de3761242832"
+  },
+  "original_curation_constraints": {
+    "repo": "sympy",
+    "commit_source": "first_parent_pr_merges_with_zero_subcommit_overlap",
+    "spec_audit_version": "v2",
+    "spec_audit_v2_stats": {
+      "audited_total": 539,
+      "admitted_total": 101,
+      "rejected_total": 438,
+      "rejection_rate": 0.8126,
+      "rejected_by_reason": {
+        "insufficient_specification_detail": 185,
+        "missing_observable_behavior_description": 202,
+        "spec_v2_missing_concrete_anchor": 19,
+        "subject_contains_path_or_test": 15,
+        "subject_leaks_solution": 10,
+        "vague_commit_subject": 7
+      }
+    },
+    "total_pool_size": 44,
+    "split_counts": {
+      "train": 8,
+      "qual": 20,
+      "blind": 16
+    },
+    "zero_overlap_with_prior_pools": "Dev-99, Confirm-196, v5, v5.1, v6, v6.1, v7 Pilot, v7 Confirmatory, v8 (28 retired + 16 escrowed Blind-16)",
+    "cross_split_file_disjointness": "100% disjoint across ALL touched production files (target_relpath + extra_relpaths)",
+    "zero_file_renames": true,
+    "max_tasks_per_file": 3,
+    "f2p_precheck_repeats": 2,
+    "reject_flaky_comment_hints": true,
+    "base_p2p_regression_profiling": "2x deterministic base-passing"
+  },
+  "retired_executed_block": {
+    "count": 28,
+    "status": "PERMANENTLY_RETIRED_FROM_FRESH_EVAL_AND_QUALIFICATION",
+    "allowed_use": "Explicitly labeled development/forensic data only; exclude commits and equivalent issue/PR variants from all future fresh eval/qualification pools.",
+    "train_task_ids": [
+      "sympy__sympy-27894",
+      "sympy__sympy-24505",
+      "sympy__sympy-28454",
+      "sympy__sympy-30096",
+      "sympy__sympy-23493",
+      "sympy__sympy-29754",
+      "sympy__sympy-25838",
+      "sympy__sympy-28345"
+    ],
+    "qual_task_ids": [
+      "sympy__sympy-24355",
+      "sympy__sympy-27685",
+      "sympy__sympy-26360",
+      "sympy__sympy-27287",
+      "sympy__sympy-27849",
+      "sympy__sympy-31148",
+      "sympy__sympy-23296",
+      "sympy__sympy-24571",
+      "sympy__sympy-25704",
+      "sympy__sympy-23786",
+      "sympy__sympy-28240",
+      "sympy__sympy-28544",
+      "sympy__sympy-24338",
+      "sympy__sympy-26713",
+      "sympy__sympy-27489",
+      "sympy__sympy-29693",
+      "sympy__sympy-23258",
+      "sympy__sympy-28417",
+      "sympy__sympy-29021",
+      "sympy__sympy-23663"
+    ]
+  },
+  "escrowed_sealed_holdout_block": {
+    "count": 16,
+    "status": "ESCROWED_INTACT_SEALED_SPECV2_HOLDOUT_BLOCK",
+    "ids_withheld_from_ledger": true,
+    "access_history": {
+      "llm_runs_executed": 0,
+      "offline_gradings_executed": 0,
+      "prompt_or_patch_inspections": 0,
+      "aggregate_feature_inspections": 0,
+      "blind_opened": false
+    },
+    "transfer_rules": [
+      "Preserve exclusively as one intact Spec-v2 sealed holdout block, kept strictly distinct from v8 Blind-16; NEVER mix back into a general pool from which tasks can be drawn as development/training examples.",
+      "Record explicitly that v9-P1-FROZEN closed at Qualification without opening this block.",
+      "Any future release requires a separately registered, population-compatible evaluation, NOT a second chance for v9.",
+      "A blind automated curator must verify all overlap and file-disjointness invariants against all development data without developer inspection of block contents.",
+      "Any future report using this block MUST explicitly disclose the carryover from v9-P1-FROZEN and MUST NOT describe it as a newly sampled independent draw.",
+      "If any protocol requirement conflicts with carryover or blind isolation cannot be verified without developer inspection, retire the 16-task block completely instead."
+    ]
+  }
+}

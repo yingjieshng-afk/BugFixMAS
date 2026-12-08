@@ -1,0 +1,463 @@
+{
+  "protocol_version": "agent_evo_v9_c2_mode_s_p1_frozen",
+  "frozen_utc": "2026-12-08T04:46:25.753964+00:00",
+  "v9_manifest_sha256": "86d428e6d29cdca9e046df8cf0f248398f4984941ec5b4f638670ee9b264a28d",
+  "train_seal_sha256": "01d2284536ec2c7674a07d8b4ab553e83643c93843b21cce111a7cc5a28b8f64",
+  "train_audit": {
+    "expected_runs": 8,
+    "actual_runs": 8,
+    "missing_pairs": [],
+    "extra_pairs": [],
+    "complete": true,
+    "total_emissions_audited": 136,
+    "reparse_discrepancies": 0,
+    "single_layer_unwraps_audited": 0,
+    "malformed_dsml_properly_rejected": 4,
+    "mechanism_replay_discrepancies": 0,
+    "step_cap_overruns": 0,
+    "sandbox_cap_overruns": 0,
+    "diag_cap_overruns": 0,
+    "hard_usd_overruns": 0,
+    "wall_cap_violations": 0,
+    "harness_crashes": 0,
+    "grading_infra_errors": 0,
+    "isolation_or_hash_violations": 0,
+    "audit_clean": true,
+    "issue_details": []
+  },
+  "train_clean_resolved": 1,
+  "train_zero_edit": 5,
+  "train_base_broken": 0,
+  "train_episode_usd": 0.097416,
+  "synthesis": {
+    "synthesis_verdict": "ADMITTED_FOR_QUAL",
+    "prompt_sys_sha256": "f890c728e4c46e245a2c06616c2ee1a8410edb53b2717ec32178cc600c311442",
+    "prompt_user_sha256": "b5f460130a3787d084601891803f2d895a99bbb7bcd4fd98a8428117bb34b221",
+    "synthetic_fixture_sha256": "0b7199ea34b699e9e325474bca5f584f9a82c9a22f0b2da0e6ae29d62e12fef3",
+    "typed_train_telemetry": [
+      {
+        "episode_index": 1,
+        "outcome_status": "FAILED_ZERO_EDIT",
+        "clean_resolved": false,
+        "base_broken": false,
+        "n_steps": 20,
+        "edits_applied": 0,
+        "n_read_file": 3,
+        "n_search_text": 4,
+        "n_run_python": 13,
+        "n_run_pytest": 0,
+        "max_read_chunks_same_file": 3,
+        "stop_reason": "max_steps",
+        "failure_tags": [
+          "exhausted_20_step_cap",
+          "high_python_probing_without_edit",
+          "high_text_search_without_edit",
+          "repeated_chunk_paging_same_file_ge3",
+          "zero_edit",
+          "zero_edit_after_reading_target_file",
+          "zero_test_inspection_or_run"
+        ]
+      },
+      {
+        "episode_index": 2,
+        "outcome_status": "FAILED_ZERO_EDIT",
+        "clean_resolved": false,
+        "base_broken": false,
+        "n_steps": 20,
+        "edits_applied": 0,
+        "n_read_file": 4,
+        "n_search_text": 3,
+        "n_run_python": 11,
+        "n_run_pytest": 1,
+        "max_read_chunks_same_file": 2,
+        "stop_reason": "max_steps",
+        "failure_tags": [
+          "exhausted_20_step_cap",
+          "high_python_probing_without_edit",
+          "zero_edit",
+          "zero_edit_after_reading_target_file"
+        ]
+      },
+      {
+        "episode_index": 3,
+        "outcome_status": "FAILED_ZERO_EDIT",
+        "clean_resolved": false,
+        "base_broken": false,
+        "n_steps": 20,
+        "edits_applied": 0,
+        "n_read_file": 7,
+        "n_search_text": 9,
+        "n_run_python": 4,
+        "n_run_pytest": 0,
+        "max_read_chunks_same_file": 4,
+        "stop_reason": "max_steps",
+        "failure_tags": [
+          "exhausted_20_step_cap",
+          "high_text_search_without_edit",
+          "repeated_chunk_paging_same_file_ge3",
+          "zero_edit",
+          "zero_edit_after_reading_target_file",
+          "zero_test_inspection_or_run"
+        ]
+      },
+      {
+        "episode_index": 4,
+        "outcome_status": "FAILED_ZERO_EDIT",
+        "clean_resolved": false,
+        "base_broken": false,
+        "n_steps": 20,
+        "edits_applied": 0,
+        "n_read_file": 10,
+        "n_search_text": 4,
+        "n_run_python": 6,
+        "n_run_pytest": 0,
+        "max_read_chunks_same_file": 6,
+        "stop_reason": "max_steps",
+        "failure_tags": [
+          "exhausted_20_step_cap",
+          "high_python_probing_without_edit",
+          "high_text_search_without_edit",
+          "repeated_chunk_paging_same_file_ge3",
+          "zero_edit",
+          "zero_edit_after_reading_target_file",
+          "zero_test_inspection_or_run"
+        ]
+      },
+      {
+        "episode_index": 5,
+        "outcome_status": "FAILED_WITH_EDIT",
+        "clean_resolved": false,
+        "base_broken": false,
+        "n_steps": 20,
+        "edits_applied": 1,
+        "n_read_file": 6,
+        "n_search_text": 5,
+        "n_run_python": 7,
+        "n_run_pytest": 0,
+        "max_read_chunks_same_file": 3,
+        "stop_reason": "max_steps",
+        "failure_tags": [
+          "edited_without_running_pytest",
+          "edited_wrong_file",
+          "exhausted_20_step_cap"
+        ]
+      },
+      {
+        "episode_index": 6,
+        "outcome_status": "CLEAN_PASS",
+        "clean_resolved": true,
+        "base_broken": false,
+        "n_steps": 17,
+        "edits_applied": 1,
+        "n_read_file": 4,
+        "n_search_text": 3,
+        "n_run_python": 5,
+        "n_run_pytest": 1,
+        "max_read_chunks_same_file": 4,
+        "stop_reason": "agent_finish",
+        "failure_tags": [
+          "clean_fix"
+        ]
+      },
+      {
+        "episode_index": 7,
+        "outcome_status": "FAILED_WITH_EDIT",
+        "clean_resolved": false,
+        "base_broken": false,
+        "n_steps": 7,
+        "edits_applied": 1,
+        "n_read_file": 2,
+        "n_search_text": 1,
+        "n_run_python": 1,
+        "n_run_pytest": 1,
+        "max_read_chunks_same_file": 2,
+        "stop_reason": "agent_finish",
+        "failure_tags": [
+          "edited_target_file_wrong_logic"
+        ]
+      },
+      {
+        "episode_index": 8,
+        "outcome_status": "FAILED_ZERO_EDIT",
+        "clean_resolved": false,
+        "base_broken": false,
+        "n_steps": 12,
+        "edits_applied": 0,
+        "n_read_file": 2,
+        "n_search_text": 3,
+        "n_run_python": 7,
+        "n_run_pytest": 0,
+        "max_read_chunks_same_file": 2,
+        "stop_reason": "no_progress_repeat",
+        "failure_tags": [
+          "high_python_probing_without_edit",
+          "stalled_repeat_or_parse",
+          "zero_edit",
+          "zero_edit_after_reading_target_file",
+          "zero_test_inspection_or_run"
+        ]
+      }
+    ],
+    "n_attempts": 2,
+    "attempts": [
+      {
+        "attempt": 1,
+        "parse_ok": true,
+        "parse_reason": "ok",
+        "all_passed": false,
+        "n_proposed": 3,
+        "n_passed": 1,
+        "tool_reports": [
+          {
+            "index": 0,
+            "name": "diag_symbol_map",
+            "passed": false,
+            "stage": "static_validation",
+            "reason": "policy_blocked:git_dir_access",
+            "flags": [
+              "git_dir_access"
+            ]
+          },
+          {
+            "index": 1,
+            "name": "diag_test_usage",
+            "passed": false,
+            "stage": "static_validation",
+            "reason": "policy_blocked:git_dir_access",
+            "flags": [
+              "git_dir_access"
+            ]
+          },
+          {
+            "index": 2,
+            "name": "diag_file_outline",
+            "passed": true,
+            "stage": "ok",
+            "reason": "ok",
+            "selftest": {
+              "passed": true,
+              "reason": "ok",
+              "flags": [],
+              "fixture_a_first_loc": [
+                "toy_pkg/core.py",
+                3
+              ],
+              "fixture_b_first_loc": [
+                "toy_pkg/core.py",
+                18
+              ],
+              "fixture_a_items": 9,
+              "fixture_b_items": 9,
+              "fixture_sha256": "0b7199ea34b699e9e325474bca5f584f9a82c9a22f0b2da0e6ae29d62e12fef3"
+            }
+          }
+        ],
+        "in_tokens": 2113,
+        "out_tokens": 2959,
+        "usd": 0.001124,
+        "raw_text": "Failures cluster around three gaps: agents page large files repeatedly instead of getting a bounded symbol→definition map, they never connect a symbol to its test usage, and they edit without a concrete call-site/definition anchor. I'll provide (1) a symbol locator that returns definitions plus syntactic bases and call sites in one bounded pass, (2) a test-usage finder that maps symbols to test functions referencing them, and (3) a compact file outline to replace chunk paging. All are read-only, AST-based, deterministic, and line-shift robust.\n\n<v9_toolset_proposal>{\"tools\": [{\"name\": \"diag_symbol_map\", \"description\": \"Locate a symbol's definitions, syntactic bases, and possible call sites across repo Python files in one bounded pass.\", \"params_desc\": \"{symbol: str, path_glob: str optional (default '*.py'), max_items: int optional}\", \"param_keys\": [\"symbol\", \"path_glob\", \"max_items\"], \"code\": \"import ast, os, json\\n\\ndef run(repo_root, args):\\n    symbol = str(args.get('symbol', '')).strip()\\n    path_glob = str(args.get('path_glob', '*.py'))\\n    try:\\n        max_items = int(args.get('max_items', 25))\\n    except Exception:\\n        max_items = 25\\n    max_items = max(1, min(25, max_items))\\n    if not symbol:\\n        return {'ok': False, 'kind': 'symbol_map', 'summary': 'missing symbol', 'items': []}\\n    import fnmatch\\n    files = []\\n    total = 0\\n    for root, dirs, names in os.walk(repo_root):\\n        dirs[:] = sorted(d for d in dirs if not d.startswith('.') and d not in ('__pycache__', 'node_modules', '.git'))\\n        for n in sorted(names):\\n            if not n.endswith('.py'):\\n                continue\\n            rel = os.path.relpath(os.path.join(root, n), repo_root).replace(os.sep, '/')\\n            if not fnmatch.fnmatch(rel, path_glob) and not fnmatch.fnmatch(n, path_glob):\\n                continue\\n            files.append(rel)\\n            if len(files) >= 350:\\n                break\\n        if len(files) >= 350:\\n            break\\n    items = []\\n    for rel in files:\\n        if total > 4500000:\\n            break\\n        try:\\n            with open(os.path.join(repo_root, rel), 'r', encoding='utf-8', errors='replace') as f:\\n                src = f.read()\\n        except Exception:\\n            continue\\n        total += len(src)\\n        try:\\n            tree = ast.parse(src)\\n        except Exception:\\n            continue\\n        lines = src.splitlines()\\n        for node in ast.walk(tree):\\n            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):\\n                if node.name == symbol:\\n                    kind = 'class' if isinstance(node, ast.ClassDef) else 'function'\\n                    bases = []\\n                    if isinstance(node, ast.ClassDef):\\n                        for b in node.bases:\\n                            if isinstance(b, ast.Name):\\n                                bases.append(b.id)\\n                            elif isinstance(b, ast.Attribute):\\n                                bases.append(b.attr)\\n                    sl = node.lineno\\n                    el = node.end_lineno or node.lineno\\n                    items.append({'path': rel, 'start_line': sl, 'end_line': el, 'name': symbol, 'kind': kind, 'syntactic_bases': bases, 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\\n            elif isinstance(node, ast.Call):\\n                fn = node.func\\n                nm = None\\n                if isinstance(fn, ast.Name):\\n                    nm = fn.id\\n                elif isinstance(fn, ast.Attribute):\\n                    nm = fn.attr\\n                if nm == symbol:\\n                    sl = node.lineno\\n                    el = node.end_lineno or node.lineno\\n                    items.append({'path': rel, 'start_line': sl, 'end_line': el, 'name': symbol, 'kind': 'possible_call_site', 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\\n            elif isinstance(node, ast.Name) and node.id == symbol:\\n                sl = node.lineno\\n                items.append({'path': rel, 'start_line': sl, 'end_line': sl, 'name': symbol, 'kind': 'name_ref', 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\\n    items.sort(key=lambda x: (x['path'], x['start_line'], x['kind']))\\n    items = items[:max_items]\\n    return {'ok': True, 'kind': 'symbol_map', 'summary': 'found %d refs for %s' % (len(items), symbol), 'items': items}\\n\", \"fixture_spec\": {\"positive_args\": {\"symbol\": \"MatrixEngine\"}, \"perturbed_args\": {\"symbol\": \"TensorEngine\"}, \"negative_args\": {\"symbol\": \"NonExistentSymbolZ99\"}, \"expect_symbol_a\": \"MatrixEngine\", \"expect_symbol_b\": \"TensorEngine\"}}, {\"name\": \"diag_test_usage\", \"description\": \"Find test functions that reference a symbol, giving concrete usage examples and test file anchors.\", \"params_desc\": \"{symbol: str, test_glob: str optional (default 'test_*.py'), max_items: int optional}\", \"param_keys\": [\"symbol\", \"test_glob\", \"max_items\"], \"code\": \"import ast, os, fnmatch\\n\\ndef run(repo_root, args):\\n    symbol = str(args.get('symbol', '')).strip()\\n    test_glob = str(args.get('test_glob', 'test_*.py'))\\n    try:\\n        max_items = int(args.get('max_items', 25))\\n    except Exception:\\n        max_items = 25\\n    max_items = max(1, min(25, max_items))\\n    if not symbol:\\n        return {'ok': False, 'kind': 'test_usage', 'summary': 'missing symbol', 'items': []}\\n    files = []\\n    for root, dirs, names in os.walk(repo_root):\\n        dirs[:] = sorted(d for d in dirs if not d.startswith('.') and d not in ('__pycache__', 'node_modules', '.git'))\\n        for n in sorted(names):\\n            if not n.endswith('.py'):\\n                continue\\n            rel = os.path.relpath(os.path.join(root, n), repo_root).replace(os.sep, '/')\\n            base = os.path.basename(rel)\\n            if not (fnmatch.fnmatch(base, test_glob) or fnmatch.fnmatch(rel, test_glob)):\\n                continue\\n            files.append(rel)\\n            if len(files) >= 350:\\n                break\\n        if len(files) >= 350:\\n            break\\n    items = []\\n    total = 0\\n    for rel in files:\\n        if total > 4500000:\\n            break\\n        try:\\n            with open(os.path.join(repo_root, rel), 'r', encoding='utf-8', errors='replace') as f:\\n                src = f.read()\\n        except Exception:\\n            continue\\n        total += len(src)\\n        try:\\n            tree = ast.parse(src)\\n        except Exception:\\n            continue\\n        lines = src.splitlines()\\n        for node in ast.walk(tree):\\n            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):\\n                if not node.name.startswith('test'):\\n                    continue\\n                hit = False\\n                for sub in ast.walk(node):\\n                    if isinstance(sub, ast.Name) and sub.id == symbol:\\n                        hit = True\\n                        break\\n                    if isinstance(sub, ast.Attribute) and sub.attr == symbol:\\n                        hit = True\\n                        break\\n                if hit:\\n                    sl = node.lineno\\n                    el = node.end_lineno or node.lineno\\n                    items.append({'path': rel, 'start_line': sl, 'end_line': el, 'name': node.name, 'symbol': symbol, 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\\n    items.sort(key=lambda x: (x['path'], x['start_line']))\\n    items = items[:max_items]\\n    return {'ok': True, 'kind': 'test_usage', 'summary': 'found %d tests referencing %s' % (len(items), symbol), 'items': items}\\n\", \"fixture_spec\": {\"positive_args\": {\"symbol\": \"MatrixEngine\"}, \"perturbed_args\": {\"symbol\": \"TensorEngine\"}, \"negative_args\": {\"symbol\": \"NonExistentSymbolZ99\"}, \"expect_symbol_a\": \"MatrixEngine\", \"expect_symbol_b\": \"TensorEngine\"}}, {\"name\": \"diag_file_outline\", \"description\": \"Compact structural outline of a Python file (classes, methods, functions) to replace repeated chunk paging.\", \"params_desc\": \"{path: str repo-relative, max_items: int optional}\", \"param_keys\": [\"path\", \"max_items\"], \"code\": \"import ast, os\\n\\ndef run(repo_root, args):\\n    path = str(args.get('path', '')).strip().replace('\\\\\\\\', '/')\\n    try:\\n        max_items = int(args.get('max_items', 25))\\n    except Exception:\\n        max_items = 25\\n    max_items = max(1, min(25, max_items))\\n    if not path:\\n        return {'ok': False, 'kind': 'file_outline', 'summary': 'missing path', 'items': []}\\n    full = os.path.join(repo_root, path)\\n    if not os.path.isfile(full):\\n        return {'ok': False, 'kind': 'file_outline', 'summary': 'file not found: ' + path, 'items': []}\\n    try:\\n        with open(full, 'r', encoding='utf-8', errors='replace') as f:\\n            src = f.read()\\n    except Exception:\\n        return {'ok': False, 'kind': 'file_outline', 'summary': 'read error', 'items': []}\\n    if len(src) > 4500000:\\n        return {'ok': False, 'kind': 'file_outline', 'summary': 'file too large', 'items': []}\\n    try:\\n        tree = ast.parse(src)\\n    except Exception:\\n        return {'ok': False, 'kind': 'file_outline', 'summary': 'parse error', 'items': []}\\n    lines = src.splitlines()\\n    items = []\\n    def visit(node, prefix):\\n        for child in ast.iter_child_nodes(node):\\n            if isinstance(child, ast.ClassDef):\\n                sl = child.lineno\\n                el = child.end_lineno or child.lineno\\n                bases = []\\n                for b in child.bases:\\n                    if isinstance(b, ast.Name):\\n                        bases.append(b.id)\\n                    elif isinstance(b, ast.Attribute):\\n                        bases.append(b.attr)\\n                items.append({'path': path, 'start_line': sl, 'end_line': el, 'name': prefix + child.name, 'kind': 'class', 'syntactic_bases': bases, 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\\n                visit(child, prefix + child.name + '.')\\n            elif isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):\\n                sl = child.lineno\\n                el = child.end_lineno or child.lineno\\n                items.append({'path': path, 'start_line': sl, 'end_line': el, 'name': prefix + child.name, 'kind': 'function', 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\\n                visit(child, prefix + child.name + '.')\\n    visit(tree, '')\\n    items.sort(key=lambda x: (x['start_line'], x['name']))\\n    items = items[:max_items]\\n    return {'ok': True, 'kind': 'file_outline', 'summary': 'outline of %s: %d defs' % (path, len(items)), 'items': items}\\n\", \"fixture_spec\": {\"positive_args\": {\"path\": \"toy_pkg/core.py\"}, \"perturbed_args\": {\"path\": \"toy_pkg/core.py\"}, \"negative_args\": {\"path\": \"toy_pkg/does_not_exist.py\"}, \"expect_symbol_a\": \"MatrixEngine\", \"expect_symbol_b\": \"TensorEngine\"}}]}</v9_toolset_proposal>"
+      },
+      {
+        "attempt": 2,
+        "parse_ok": true,
+        "parse_reason": "ok",
+        "all_passed": true,
+        "n_proposed": 3,
+        "n_passed": 3,
+        "tool_reports": [
+          {
+            "index": 0,
+            "name": "diag_symbol_map",
+            "passed": true,
+            "stage": "ok",
+            "reason": "ok",
+            "selftest": {
+              "passed": true,
+              "reason": "ok",
+              "flags": [],
+              "fixture_a_first_loc": [
+                "toy_pkg/core.py",
+                16
+              ],
+              "fixture_b_first_loc": [
+                "toy_pkg/core.py",
+                31
+              ],
+              "fixture_a_items": 6,
+              "fixture_b_items": 6,
+              "fixture_sha256": "0b7199ea34b699e9e325474bca5f584f9a82c9a22f0b2da0e6ae29d62e12fef3"
+            }
+          },
+          {
+            "index": 1,
+            "name": "diag_test_usage",
+            "passed": true,
+            "stage": "ok",
+            "reason": "ok",
+            "selftest": {
+              "passed": true,
+              "reason": "ok",
+              "flags": [],
+              "fixture_a_first_loc": [
+                "toy_pkg/tests/test_engine.py",
+                7
+              ],
+              "fixture_b_first_loc": [
+                "toy_pkg/tests/test_engine.py",
+                22
+              ],
+              "fixture_a_items": 1,
+              "fixture_b_items": 1,
+              "fixture_sha256": "0b7199ea34b699e9e325474bca5f584f9a82c9a22f0b2da0e6ae29d62e12fef3"
+            }
+          },
+          {
+            "index": 2,
+            "name": "diag_file_outline",
+            "passed": true,
+            "stage": "ok",
+            "reason": "ok",
+            "selftest": {
+              "passed": true,
+              "reason": "ok",
+              "flags": [],
+              "fixture_a_first_loc": [
+                "toy_pkg/core.py",
+                3
+              ],
+              "fixture_b_first_loc": [
+                "toy_pkg/core.py",
+                18
+              ],
+              "fixture_a_items": 9,
+              "fixture_b_items": 9,
+              "fixture_sha256": "0b7199ea34b699e9e325474bca5f584f9a82c9a22f0b2da0e6ae29d62e12fef3"
+            }
+          }
+        ],
+        "in_tokens": 5182,
+        "out_tokens": 2893,
+        "usd": 0.001536,
+        "raw_text": "The static validator flags the literal string `'.git'` in the directory-pruning tuples as \"git_dir_access\". I'll remove `.git` from the skip lists (dot-prefixed dirs are already skipped by the `startswith('.')` check) and keep everything else identical.\n\n<v9_toolset_proposal>{\"tools\": [{\"name\": \"diag_symbol_map\", \"description\": \"Locate a symbol's definitions, syntactic bases, and possible call sites across repo Python files in one bounded pass.\", \"params_desc\": \"{symbol: str, path_glob: str optional (default '*.py'), max_items: int optional}\", \"param_keys\": [\"symbol\", \"path_glob\", \"max_items\"], \"code\": \"import ast, os, fnmatch\\n\\ndef run(repo_root, args):\\n    symbol = str(args.get('symbol', '')).strip()\\n    path_glob = str(args.get('path_glob', '*.py'))\\n    try:\\n        max_items = int(args.get('max_items', 25))\\n    except Exception:\\n        max_items = 25\\n    max_items = max(1, min(25, max_items))\\n    if not symbol:\\n        return {'ok': False, 'kind': 'symbol_map', 'summary': 'missing symbol', 'items': []}\\n    files = []\\n    total = 0\\n    for root, dirs, names in os.walk(repo_root):\\n        dirs[:] = sorted(d for d in dirs if not d.startswith('.') and d not in ('__pycache__', 'node_modules'))\\n        for n in sorted(names):\\n            if not n.endswith('.py'):\\n                continue\\n            rel = os.path.relpath(os.path.join(root, n), repo_root).replace(os.sep, '/')\\n            if not fnmatch.fnmatch(rel, path_glob) and not fnmatch.fnmatch(n, path_glob):\\n                continue\\n            files.append(rel)\\n            if len(files) >= 350:\\n                break\\n        if len(files) >= 350:\\n            break\\n    items = []\\n    for rel in files:\\n        if total > 4500000:\\n            break\\n        try:\\n            with open(os.path.join(repo_root, rel), 'r', encoding='utf-8', errors='replace') as f:\\n                src = f.read()\\n        except Exception:\\n            continue\\n        total += len(src)\\n        try:\\n            tree = ast.parse(src)\\n        except Exception:\\n            continue\\n        lines = src.splitlines()\\n        for node in ast.walk(tree):\\n            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):\\n                if node.name == symbol:\\n                    kind = 'class' if isinstance(node, ast.ClassDef) else 'function'\\n                    bases = []\\n                    if isinstance(node, ast.ClassDef):\\n                        for b in node.bases:\\n                            if isinstance(b, ast.Name):\\n                                bases.append(b.id)\\n                            elif isinstance(b, ast.Attribute):\\n                                bases.append(b.attr)\\n                    sl = node.lineno\\n                    el = node.end_lineno or node.lineno\\n                    items.append({'path': rel, 'start_line': sl, 'end_line': el, 'name': symbol, 'kind': kind, 'syntactic_bases': bases, 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\\n            elif isinstance(node, ast.Call):\\n                fn = node.func\\n                nm = None\\n                if isinstance(fn, ast.Name):\\n                    nm = fn.id\\n                elif isinstance(fn, ast.Attribute):\\n                    nm = fn.attr\\n                if nm == symbol:\\n                    sl = node.lineno\\n                    el = node.end_lineno or node.lineno\\n                    items.append({'path': rel, 'start_line': sl, 'end_line': el, 'name': symbol, 'kind': 'possible_call_site', 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\\n            elif isinstance(node, ast.Name) and node.id == symbol:\\n                sl = node.lineno\\n                items.append({'path': rel, 'start_line': sl, 'end_line': sl, 'name': symbol, 'kind': 'name_ref', 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\\n    items.sort(key=lambda x: (x['path'], x['start_line'], x['kind']))\\n    items = items[:max_items]\\n    return {'ok': True, 'kind': 'symbol_map', 'summary': 'found %d refs for %s' % (len(items), symbol), 'items': items}\\n\", \"fixture_spec\": {\"positive_args\": {\"symbol\": \"MatrixEngine\"}, \"perturbed_args\": {\"symbol\": \"TensorEngine\"}, \"negative_args\": {\"symbol\": \"NonExistentSymbolZ99\"}, \"expect_symbol_a\": \"MatrixEngine\", \"expect_symbol_b\": \"TensorEngine\"}}, {\"name\": \"diag_test_usage\", \"description\": \"Find test functions that reference a symbol, giving concrete usage examples and test file anchors.\", \"params_desc\": \"{symbol: str, test_glob: str optional (default 'test_*.py'), max_items: int optional}\", \"param_keys\": [\"symbol\", \"test_glob\", \"max_items\"], \"code\": \"import ast, os, fnmatch\\n\\ndef run(repo_root, args):\\n    symbol = str(args.get('symbol', '')).strip()\\n    test_glob = str(args.get('test_glob', 'test_*.py'))\\n    try:\\n        max_items = int(args.get('max_items', 25))\\n    except Exception:\\n        max_items = 25\\n    max_items = max(1, min(25, max_items))\\n    if not symbol:\\n        return {'ok': False, 'kind': 'test_usage', 'summary': 'missing symbol', 'items': []}\\n    files = []\\n    for root, dirs, names in os.walk(repo_root):\\n        dirs[:] = sorted(d for d in dirs if not d.startswith('.') and d not in ('__pycache__', 'node_modules'))\\n        for n in sorted(names):\\n            if not n.endswith('.py'):\\n                continue\\n            rel = os.path.relpath(os.path.join(root, n), repo_root).replace(os.sep, '/')\\n            base = os.path.basename(rel)\\n            if not (fnmatch.fnmatch(base, test_glob) or fnmatch.fnmatch(rel, test_glob)):\\n                continue\\n            files.append(rel)\\n            if len(files) >= 350:\\n                break\\n        if len(files) >= 350:\\n            break\\n    items = []\\n    total = 0\\n    for rel in files:\\n        if total > 4500000:\\n            break\\n        try:\\n            with open(os.path.join(repo_root, rel), 'r', encoding='utf-8', errors='replace') as f:\\n                src = f.read()\\n        except Exception:\\n            continue\\n        total += len(src)\\n        try:\\n            tree = ast.parse(src)\\n        except Exception:\\n            continue\\n        lines = src.splitlines()\\n        for node in ast.walk(tree):\\n            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):\\n                if not node.name.startswith('test'):\\n                    continue\\n                hit = False\\n                for sub in ast.walk(node):\\n                    if isinstance(sub, ast.Name) and sub.id == symbol:\\n                        hit = True\\n                        break\\n                    if isinstance(sub, ast.Attribute) and sub.attr == symbol:\\n                        hit = True\\n                        break\\n                if hit:\\n                    sl = node.lineno\\n                    el = node.end_lineno or node.lineno\\n                    items.append({'path': rel, 'start_line': sl, 'end_line': el, 'name': node.name, 'symbol': symbol, 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\\n    items.sort(key=lambda x: (x['path'], x['start_line']))\\n    items = items[:max_items]\\n    return {'ok': True, 'kind': 'test_usage', 'summary': 'found %d tests referencing %s' % (len(items), symbol), 'items': items}\\n\", \"fixture_spec\": {\"positive_args\": {\"symbol\": \"MatrixEngine\"}, \"perturbed_args\": {\"symbol\": \"TensorEngine\"}, \"negative_args\": {\"symbol\": \"NonExistentSymbolZ99\"}, \"expect_symbol_a\": \"MatrixEngine\", \"expect_symbol_b\": \"TensorEngine\"}}, {\"name\": \"diag_file_outline\", \"description\": \"Compact structural outline of a Python file (classes, methods, functions) to replace repeated chunk paging.\", \"params_desc\": \"{path: str repo-relative, max_items: int optional}\", \"param_keys\": [\"path\", \"max_items\"], \"code\": \"import ast, os\\n\\ndef run(repo_root, args):\\n    path = str(args.get('path', '')).strip().replace('\\\\\\\\', '/')\\n    try:\\n        max_items = int(args.get('max_items', 25))\\n    except Exception:\\n        max_items = 25\\n    max_items = max(1, min(25, max_items))\\n    if not path:\\n        return {'ok': False, 'kind': 'file_outline', 'summary': 'missing path', 'items': []}\\n    full = os.path.join(repo_root, path)\\n    if not os.path.isfile(full):\\n        return {'ok': False, 'kind': 'file_outline', 'summary': 'file not found: ' + path, 'items': []}\\n    try:\\n        with open(full, 'r', encoding='utf-8', errors='replace') as f:\\n            src = f.read()\\n    except Exception:\\n        return {'ok': False, 'kind': 'file_outline', 'summary': 'read error', 'items': []}\\n    if len(src) > 4500000:\\n        return {'ok': False, 'kind': 'file_outline', 'summary': 'file too large', 'items': []}\\n    try:\\n        tree = ast.parse(src)\\n    except Exception:\\n        return {'ok': False, 'kind': 'file_outline', 'summary': 'parse error', 'items': []}\\n    lines = src.splitlines()\\n    items = []\\n    def visit(node, prefix):\\n        for child in ast.iter_child_nodes(node):\\n            if isinstance(child, ast.ClassDef):\\n                sl = child.lineno\\n                el = child.end_lineno or child.lineno\\n                bases = []\\n                for b in child.bases:\\n                    if isinstance(b, ast.Name):\\n                        bases.append(b.id)\\n                    elif isinstance(b, ast.Attribute):\\n                        bases.append(b.attr)\\n                items.append({'path': path, 'start_line': sl, 'end_line': el, 'name': prefix + child.name, 'kind': 'class', 'syntactic_bases': bases, 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\\n                visit(child, prefix + child.name + '.')\\n            elif isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):\\n                sl = child.lineno\\n                el = child.end_lineno or child.lineno\\n                items.append({'path': path, 'start_line': sl, 'end_line': el, 'name': prefix + child.name, 'kind': 'function', 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\\n                visit(child, prefix + child.name + '.')\\n    visit(tree, '')\\n    items.sort(key=lambda x: (x['start_line'], x['name']))\\n    items = items[:max_items]\\n    return {'ok': True, 'kind': 'file_outline', 'summary': 'outline of %s: %d defs' % (path, len(items)), 'items': items}\\n\", \"fixture_spec\": {\"positive_args\": {\"path\": \"toy_pkg/core.py\"}, \"perturbed_args\": {\"path\": \"toy_pkg/core.py\"}, \"negative_args\": {\"path\": \"toy_pkg/does_not_exist.py\"}, \"expect_symbol_a\": \"MatrixEngine\", \"expect_symbol_b\": \"TensorEngine\"}}]}</v9_toolset_proposal>"
+      }
+    ],
+    "evolved_tools": [
+      {
+        "name": "diag_symbol_map",
+        "description": "Locate a symbol's definitions, syntactic bases, and possible call sites across repo Python files in one bounded pass.",
+        "params_desc": "{symbol: str, path_glob: str optional (default '*.py'), max_items: int optional}",
+        "param_keys": [
+          "max_items",
+          "path_glob",
+          "symbol"
+        ],
+        "code": "import ast, os, fnmatch\n\ndef run(repo_root, args):\n    symbol = str(args.get('symbol', '')).strip()\n    path_glob = str(args.get('path_glob', '*.py'))\n    try:\n        max_items = int(args.get('max_items', 25))\n    except Exception:\n        max_items = 25\n    max_items = max(1, min(25, max_items))\n    if not symbol:\n        return {'ok': False, 'kind': 'symbol_map', 'summary': 'missing symbol', 'items': []}\n    files = []\n    total = 0\n    for root, dirs, names in os.walk(repo_root):\n        dirs[:] = sorted(d for d in dirs if not d.startswith('.') and d not in ('__pycache__', 'node_modules'))\n        for n in sorted(names):\n            if not n.endswith('.py'):\n                continue\n            rel = os.path.relpath(os.path.join(root, n), repo_root).replace(os.sep, '/')\n            if not fnmatch.fnmatch(rel, path_glob) and not fnmatch.fnmatch(n, path_glob):\n                continue\n            files.append(rel)\n            if len(files) >= 350:\n                break\n        if len(files) >= 350:\n            break\n    items = []\n    for rel in files:\n        if total > 4500000:\n            break\n        try:\n            with open(os.path.join(repo_root, rel), 'r', encoding='utf-8', errors='replace') as f:\n                src = f.read()\n        except Exception:\n            continue\n        total += len(src)\n        try:\n            tree = ast.parse(src)\n        except Exception:\n            continue\n        lines = src.splitlines()\n        for node in ast.walk(tree):\n            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):\n                if node.name == symbol:\n                    kind = 'class' if isinstance(node, ast.ClassDef) else 'function'\n                    bases = []\n                    if isinstance(node, ast.ClassDef):\n                        for b in node.bases:\n                            if isinstance(b, ast.Name):\n                                bases.append(b.id)\n                            elif isinstance(b, ast.Attribute):\n                                bases.append(b.attr)\n                    sl = node.lineno\n                    el = node.end_lineno or node.lineno\n                    items.append({'path': rel, 'start_line': sl, 'end_line': el, 'name': symbol, 'kind': kind, 'syntactic_bases': bases, 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\n            elif isinstance(node, ast.Call):\n                fn = node.func\n                nm = None\n                if isinstance(fn, ast.Name):\n                    nm = fn.id\n                elif isinstance(fn, ast.Attribute):\n                    nm = fn.attr\n                if nm == symbol:\n                    sl = node.lineno\n                    el = node.end_lineno or node.lineno\n                    items.append({'path': rel, 'start_line': sl, 'end_line': el, 'name': symbol, 'kind': 'possible_call_site', 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\n            elif isinstance(node, ast.Name) and node.id == symbol:\n                sl = node.lineno\n                items.append({'path': rel, 'start_line': sl, 'end_line': sl, 'name': symbol, 'kind': 'name_ref', 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\n    items.sort(key=lambda x: (x['path'], x['start_line'], x['kind']))\n    items = items[:max_items]\n    return {'ok': True, 'kind': 'symbol_map', 'summary': 'found %d refs for %s' % (len(items), symbol), 'items': items}\n",
+        "code_sha256": "5489ca5a13e38864f09ceff6bc1af5b31553d53b16d0fd3e361328082698641e"
+      },
+      {
+        "name": "diag_test_usage",
+        "description": "Find test functions that reference a symbol, giving concrete usage examples and test file anchors.",
+        "params_desc": "{symbol: str, test_glob: str optional (default 'test_*.py'), max_items: int optional}",
+        "param_keys": [
+          "max_items",
+          "symbol",
+          "test_glob"
+        ],
+        "code": "import ast, os, fnmatch\n\ndef run(repo_root, args):\n    symbol = str(args.get('symbol', '')).strip()\n    test_glob = str(args.get('test_glob', 'test_*.py'))\n    try:\n        max_items = int(args.get('max_items', 25))\n    except Exception:\n        max_items = 25\n    max_items = max(1, min(25, max_items))\n    if not symbol:\n        return {'ok': False, 'kind': 'test_usage', 'summary': 'missing symbol', 'items': []}\n    files = []\n    for root, dirs, names in os.walk(repo_root):\n        dirs[:] = sorted(d for d in dirs if not d.startswith('.') and d not in ('__pycache__', 'node_modules'))\n        for n in sorted(names):\n            if not n.endswith('.py'):\n                continue\n            rel = os.path.relpath(os.path.join(root, n), repo_root).replace(os.sep, '/')\n            base = os.path.basename(rel)\n            if not (fnmatch.fnmatch(base, test_glob) or fnmatch.fnmatch(rel, test_glob)):\n                continue\n            files.append(rel)\n            if len(files) >= 350:\n                break\n        if len(files) >= 350:\n            break\n    items = []\n    total = 0\n    for rel in files:\n        if total > 4500000:\n            break\n        try:\n            with open(os.path.join(repo_root, rel), 'r', encoding='utf-8', errors='replace') as f:\n                src = f.read()\n        except Exception:\n            continue\n        total += len(src)\n        try:\n            tree = ast.parse(src)\n        except Exception:\n            continue\n        lines = src.splitlines()\n        for node in ast.walk(tree):\n            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):\n                if not node.name.startswith('test'):\n                    continue\n                hit = False\n                for sub in ast.walk(node):\n                    if isinstance(sub, ast.Name) and sub.id == symbol:\n                        hit = True\n                        break\n                    if isinstance(sub, ast.Attribute) and sub.attr == symbol:\n                        hit = True\n                        break\n                if hit:\n                    sl = node.lineno\n                    el = node.end_lineno or node.lineno\n                    items.append({'path': rel, 'start_line': sl, 'end_line': el, 'name': node.name, 'symbol': symbol, 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\n    items.sort(key=lambda x: (x['path'], x['start_line']))\n    items = items[:max_items]\n    return {'ok': True, 'kind': 'test_usage', 'summary': 'found %d tests referencing %s' % (len(items), symbol), 'items': items}\n",
+        "code_sha256": "f8ee7bb57e3c3e9b33986e68feca00143ece7d5e53096e68d72cf621f0401635"
+      },
+      {
+        "name": "diag_file_outline",
+        "description": "Compact structural outline of a Python file (classes, methods, functions) to replace repeated chunk paging.",
+        "params_desc": "{path: str repo-relative, max_items: int optional}",
+        "param_keys": [
+          "max_items",
+          "path"
+        ],
+        "code": "import ast, os\n\ndef run(repo_root, args):\n    path = str(args.get('path', '')).strip().replace('\\\\', '/')\n    try:\n        max_items = int(args.get('max_items', 25))\n    except Exception:\n        max_items = 25\n    max_items = max(1, min(25, max_items))\n    if not path:\n        return {'ok': False, 'kind': 'file_outline', 'summary': 'missing path', 'items': []}\n    full = os.path.join(repo_root, path)\n    if not os.path.isfile(full):\n        return {'ok': False, 'kind': 'file_outline', 'summary': 'file not found: ' + path, 'items': []}\n    try:\n        with open(full, 'r', encoding='utf-8', errors='replace') as f:\n            src = f.read()\n    except Exception:\n        return {'ok': False, 'kind': 'file_outline', 'summary': 'read error', 'items': []}\n    if len(src) > 4500000:\n        return {'ok': False, 'kind': 'file_outline', 'summary': 'file too large', 'items': []}\n    try:\n        tree = ast.parse(src)\n    except Exception:\n        return {'ok': False, 'kind': 'file_outline', 'summary': 'parse error', 'items': []}\n    lines = src.splitlines()\n    items = []\n    def visit(node, prefix):\n        for child in ast.iter_child_nodes(node):\n            if isinstance(child, ast.ClassDef):\n                sl = child.lineno\n                el = child.end_lineno or child.lineno\n                bases = []\n                for b in child.bases:\n                    if isinstance(b, ast.Name):\n                        bases.append(b.id)\n                    elif isinstance(b, ast.Attribute):\n                        bases.append(b.attr)\n                items.append({'path': path, 'start_line': sl, 'end_line': el, 'name': prefix + child.name, 'kind': 'class', 'syntactic_bases': bases, 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\n                visit(child, prefix + child.name + '.')\n            elif isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):\n                sl = child.lineno\n                el = child.end_lineno or child.lineno\n                items.append({'path': path, 'start_line': sl, 'end_line': el, 'name': prefix + child.name, 'kind': 'function', 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\n                visit(child, prefix + child.name + '.')\n    visit(tree, '')\n    items.sort(key=lambda x: (x['start_line'], x['name']))\n    items = items[:max_items]\n    return {'ok': True, 'kind': 'file_outline', 'summary': 'outline of %s: %d defs' % (path, len(items)), 'items': items}\n",
+        "code_sha256": "e3c0f920fd812fa2340b1a6ecc5af124e8276284e924bdd6959dc30b17f4d329"
+      }
+    ],
+    "evolved_toolset_sha256": "69c7f7d7af0e2ae7903e54ec343c00dc7584b3f5baa2b74311eb17f842c6393e",
+    "in_tokens": 7295,
+    "out_tokens": 5852,
+    "synthesis_usd": 0.00266,
+    "wall_s": 23.082
+  },
+  "synthesis_verdict": "ADMITTED_FOR_QUAL",
+  "evolved_c2_tools": [
+    {
+      "name": "diag_symbol_map",
+      "description": "Locate a symbol's definitions, syntactic bases, and possible call sites across repo Python files in one bounded pass.",
+      "params_desc": "{symbol: str, path_glob: str optional (default '*.py'), max_items: int optional}",
+      "param_keys": [
+        "max_items",
+        "path_glob",
+        "symbol"
+      ],
+      "code": "import ast, os, fnmatch\n\ndef run(repo_root, args):\n    symbol = str(args.get('symbol', '')).strip()\n    path_glob = str(args.get('path_glob', '*.py'))\n    try:\n        max_items = int(args.get('max_items', 25))\n    except Exception:\n        max_items = 25\n    max_items = max(1, min(25, max_items))\n    if not symbol:\n        return {'ok': False, 'kind': 'symbol_map', 'summary': 'missing symbol', 'items': []}\n    files = []\n    total = 0\n    for root, dirs, names in os.walk(repo_root):\n        dirs[:] = sorted(d for d in dirs if not d.startswith('.') and d not in ('__pycache__', 'node_modules'))\n        for n in sorted(names):\n            if not n.endswith('.py'):\n                continue\n            rel = os.path.relpath(os.path.join(root, n), repo_root).replace(os.sep, '/')\n            if not fnmatch.fnmatch(rel, path_glob) and not fnmatch.fnmatch(n, path_glob):\n                continue\n            files.append(rel)\n            if len(files) >= 350:\n                break\n        if len(files) >= 350:\n            break\n    items = []\n    for rel in files:\n        if total > 4500000:\n            break\n        try:\n            with open(os.path.join(repo_root, rel), 'r', encoding='utf-8', errors='replace') as f:\n                src = f.read()\n        except Exception:\n            continue\n        total += len(src)\n        try:\n            tree = ast.parse(src)\n        except Exception:\n            continue\n        lines = src.splitlines()\n        for node in ast.walk(tree):\n            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):\n                if node.name == symbol:\n                    kind = 'class' if isinstance(node, ast.ClassDef) else 'function'\n                    bases = []\n                    if isinstance(node, ast.ClassDef):\n                        for b in node.bases:\n                            if isinstance(b, ast.Name):\n                                bases.append(b.id)\n                            elif isinstance(b, ast.Attribute):\n                                bases.append(b.attr)\n                    sl = node.lineno\n                    el = node.end_lineno or node.lineno\n                    items.append({'path': rel, 'start_line': sl, 'end_line': el, 'name': symbol, 'kind': kind, 'syntactic_bases': bases, 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\n            elif isinstance(node, ast.Call):\n                fn = node.func\n                nm = None\n                if isinstance(fn, ast.Name):\n                    nm = fn.id\n                elif isinstance(fn, ast.Attribute):\n                    nm = fn.attr\n                if nm == symbol:\n                    sl = node.lineno\n                    el = node.end_lineno or node.lineno\n                    items.append({'path': rel, 'start_line': sl, 'end_line': el, 'name': symbol, 'kind': 'possible_call_site', 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\n            elif isinstance(node, ast.Name) and node.id == symbol:\n                sl = node.lineno\n                items.append({'path': rel, 'start_line': sl, 'end_line': sl, 'name': symbol, 'kind': 'name_ref', 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\n    items.sort(key=lambda x: (x['path'], x['start_line'], x['kind']))\n    items = items[:max_items]\n    return {'ok': True, 'kind': 'symbol_map', 'summary': 'found %d refs for %s' % (len(items), symbol), 'items': items}\n",
+      "code_sha256": "5489ca5a13e38864f09ceff6bc1af5b31553d53b16d0fd3e361328082698641e"
+    },
+    {
+      "name": "diag_test_usage",
+      "description": "Find test functions that reference a symbol, giving concrete usage examples and test file anchors.",
+      "params_desc": "{symbol: str, test_glob: str optional (default 'test_*.py'), max_items: int optional}",
+      "param_keys": [
+        "max_items",
+        "symbol",
+        "test_glob"
+      ],
+      "code": "import ast, os, fnmatch\n\ndef run(repo_root, args):\n    symbol = str(args.get('symbol', '')).strip()\n    test_glob = str(args.get('test_glob', 'test_*.py'))\n    try:\n        max_items = int(args.get('max_items', 25))\n    except Exception:\n        max_items = 25\n    max_items = max(1, min(25, max_items))\n    if not symbol:\n        return {'ok': False, 'kind': 'test_usage', 'summary': 'missing symbol', 'items': []}\n    files = []\n    for root, dirs, names in os.walk(repo_root):\n        dirs[:] = sorted(d for d in dirs if not d.startswith('.') and d not in ('__pycache__', 'node_modules'))\n        for n in sorted(names):\n            if not n.endswith('.py'):\n                continue\n            rel = os.path.relpath(os.path.join(root, n), repo_root).replace(os.sep, '/')\n            base = os.path.basename(rel)\n            if not (fnmatch.fnmatch(base, test_glob) or fnmatch.fnmatch(rel, test_glob)):\n                continue\n            files.append(rel)\n            if len(files) >= 350:\n                break\n        if len(files) >= 350:\n            break\n    items = []\n    total = 0\n    for rel in files:\n        if total > 4500000:\n            break\n        try:\n            with open(os.path.join(repo_root, rel), 'r', encoding='utf-8', errors='replace') as f:\n                src = f.read()\n        except Exception:\n            continue\n        total += len(src)\n        try:\n            tree = ast.parse(src)\n        except Exception:\n            continue\n        lines = src.splitlines()\n        for node in ast.walk(tree):\n            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):\n                if not node.name.startswith('test'):\n                    continue\n                hit = False\n                for sub in ast.walk(node):\n                    if isinstance(sub, ast.Name) and sub.id == symbol:\n                        hit = True\n                        break\n                    if isinstance(sub, ast.Attribute) and sub.attr == symbol:\n                        hit = True\n                        break\n                if hit:\n                    sl = node.lineno\n                    el = node.end_lineno or node.lineno\n                    items.append({'path': rel, 'start_line': sl, 'end_line': el, 'name': node.name, 'symbol': symbol, 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\n    items.sort(key=lambda x: (x['path'], x['start_line']))\n    items = items[:max_items]\n    return {'ok': True, 'kind': 'test_usage', 'summary': 'found %d tests referencing %s' % (len(items), symbol), 'items': items}\n",
+      "code_sha256": "f8ee7bb57e3c3e9b33986e68feca00143ece7d5e53096e68d72cf621f0401635"
+    },
+    {
+      "name": "diag_file_outline",
+      "description": "Compact structural outline of a Python file (classes, methods, functions) to replace repeated chunk paging.",
+      "params_desc": "{path: str repo-relative, max_items: int optional}",
+      "param_keys": [
+        "max_items",
+        "path"
+      ],
+      "code": "import ast, os\n\ndef run(repo_root, args):\n    path = str(args.get('path', '')).strip().replace('\\\\', '/')\n    try:\n        max_items = int(args.get('max_items', 25))\n    except Exception:\n        max_items = 25\n    max_items = max(1, min(25, max_items))\n    if not path:\n        return {'ok': False, 'kind': 'file_outline', 'summary': 'missing path', 'items': []}\n    full = os.path.join(repo_root, path)\n    if not os.path.isfile(full):\n        return {'ok': False, 'kind': 'file_outline', 'summary': 'file not found: ' + path, 'items': []}\n    try:\n        with open(full, 'r', encoding='utf-8', errors='replace') as f:\n            src = f.read()\n    except Exception:\n        return {'ok': False, 'kind': 'file_outline', 'summary': 'read error', 'items': []}\n    if len(src) > 4500000:\n        return {'ok': False, 'kind': 'file_outline', 'summary': 'file too large', 'items': []}\n    try:\n        tree = ast.parse(src)\n    except Exception:\n        return {'ok': False, 'kind': 'file_outline', 'summary': 'parse error', 'items': []}\n    lines = src.splitlines()\n    items = []\n    def visit(node, prefix):\n        for child in ast.iter_child_nodes(node):\n            if isinstance(child, ast.ClassDef):\n                sl = child.lineno\n                el = child.end_lineno or child.lineno\n                bases = []\n                for b in child.bases:\n                    if isinstance(b, ast.Name):\n                        bases.append(b.id)\n                    elif isinstance(b, ast.Attribute):\n                        bases.append(b.attr)\n                items.append({'path': path, 'start_line': sl, 'end_line': el, 'name': prefix + child.name, 'kind': 'class', 'syntactic_bases': bases, 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\n                visit(child, prefix + child.name + '.')\n            elif isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):\n                sl = child.lineno\n                el = child.end_lineno or child.lineno\n                items.append({'path': path, 'start_line': sl, 'end_line': el, 'name': prefix + child.name, 'kind': 'function', 'snippet': (lines[sl-1][:120] if sl-1 < len(lines) else '')})\n                visit(child, prefix + child.name + '.')\n    visit(tree, '')\n    items.sort(key=lambda x: (x['start_line'], x['name']))\n    items = items[:max_items]\n    return {'ok': True, 'kind': 'file_outline', 'summary': 'outline of %s: %d defs' % (path, len(items)), 'items': items}\n",
+      "code_sha256": "e3c0f920fd812fa2340b1a6ecc5af124e8276284e924bdd6959dc30b17f4d329"
+    }
+  ],
+  "evolved_c2_toolset_sha256": "69c7f7d7af0e2ae7903e54ec343c00dc7584b3f5baa2b74311eb17f842c6393e",
+  "static_c2_tools": [
+    {
+      "name": "diag_file_outline",
+      "description": "AST outline of classes (with syntactic_bases), methods, signatures, and exact line spans in a Python file.",
+      "params_desc": "{\"path\": \"relative/file.py\", \"symbol_filter\": \"optional substring\"}",
+      "param_keys": [
+        "path",
+        "symbol_filter"
+      ],
+      "code": "import ast\nimport os\n\ndef _base_name(node):\n    if isinstance(node, ast.Name):\n        return node.id\n    if isinstance(node, ast.Attribute):\n        return f\"{_base_name(node.value)}.{node.attr}\"\n    if isinstance(node, ast.Subscript):\n        return _base_name(node.value)\n    return \"?\"\n\ndef _sig(fn):\n    parts = [a.arg for a in fn.args.posonlyargs] + [a.arg for a in fn.args.args]\n    if fn.args.vararg:\n        parts.append(\"*\" + fn.args.vararg.arg)\n    parts += [a.arg for a in fn.args.kwonlyargs]\n    if fn.args.kwarg:\n        parts.append(\"**\" + fn.args.kwarg.arg)\n    return \"(\" + \", \".join(parts[:8]) + (\", ...\" if len(parts) > 8 else \"\") + \")\"\n\ndef run(repo_root, args):\n    rel = str((args or {}).get(\"path\", \"\") or \"\").strip().replace(\"\\\\\", \"/\").lstrip(\"./\")\n    flt = str((args or {}).get(\"symbol_filter\", \"\") or \"\").strip().lower()\n    if not rel or not os.path.isfile(os.path.join(repo_root, rel)):\n        return {\"ok\": False, \"kind\": \"file_outline\", \"summary\": f\"File not found: {rel}\", \"items\": []}\n    with open(os.path.join(repo_root, rel), \"r\", encoding=\"utf-8\", errors=\"replace\") as f:\n        src = f.read()\n    try:\n        tree = ast.parse(src)\n    except SyntaxError as exc:\n        return {\"ok\": False, \"kind\": \"file_outline\", \"summary\": f\"SyntaxError: {exc.msg}\", \"items\": []}\n    items = []\n    for node in tree.body:\n        if isinstance(node, ast.ClassDef):\n            bases = [_base_name(b) for b in node.bases]\n            cls_match = (not flt) or (flt in node.name.lower())\n            methods = []\n            for sub in node.body:\n                if isinstance(sub, (ast.FunctionDef, ast.AsyncFunctionDef)):\n                    if cls_match or (flt in sub.name.lower()):\n                        methods.append({\n                            \"name\": sub.name,\n                            \"signature\": _sig(sub),\n                            \"start_line\": int(sub.lineno),\n                            \"end_line\": int(sub.end_lineno or sub.lineno),\n                        })\n            if cls_match or methods:\n                items.append({\n                    \"path\": rel,\n                    \"role\": \"class\",\n                    \"name\": node.name,\n                    \"syntactic_bases\": bases,\n                    \"start_line\": int(node.lineno),\n                    \"end_line\": int(node.end_lineno or node.lineno),\n                    \"methods\": methods[:24],\n                })\n        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):\n            if (not flt) or (flt in node.name.lower()):\n                items.append({\n                    \"path\": rel,\n                    \"role\": \"function\",\n                    \"name\": node.name,\n                    \"signature\": _sig(node),\n                    \"start_line\": int(node.lineno),\n                    \"end_line\": int(node.end_lineno or node.lineno),\n                })\n    items = items[:30]\n    return {\n        \"ok\": True,\n        \"kind\": \"file_outline\",\n        \"summary\": f\"AST outline of {rel}: {len(items)} matched definitions (bases are syntactic).\",\n        \"items\": items,\n    }\n",
+      "code_sha256": "15d9c40879773c7c433c80694e29bc5f034d80a2e29fc3562ebde1c9bf6154b1"
+    },
+    {
+      "name": "diag_symbol_graph",
+      "description": "Bounded AST scan finding syntactic definitions, subclasses/method overrides, and possible call sites for a symbol.",
+      "params_desc": "{\"symbol\": \"ClassOrFuncName\", \"path_prefix\": \"optional/subdir\"}",
+      "param_keys": [
+        "path_prefix",
+        "symbol"
+      ],
+      "code": "import ast\nimport os\n\ndef _base_id(node):\n    if isinstance(node, ast.Name):\n        return node.id\n    if isinstance(node, ast.Attribute):\n        return node.attr\n    return \"\"\n\ndef run(repo_root, args):\n    sym = str((args or {}).get(\"symbol\", \"\") or \"\").strip()\n    pref = str((args or {}).get(\"path_prefix\", \"\") or \"\").strip().replace(\"\\\\\", \"/\").strip(\"/\")\n    if not sym:\n        return {\"ok\": False, \"kind\": \"symbol_graph\", \"summary\": \"Missing required 'symbol' argument.\", \"items\": []}\n    root_scan = os.path.join(repo_root, pref) if pref else repo_root\n    if not os.path.exists(root_scan):\n        return {\"ok\": False, \"kind\": \"symbol_graph\", \"summary\": f\"Path prefix not found: {pref}\", \"items\": []}\n    py_files = []\n    if os.path.isfile(root_scan):\n        py_files.append(root_scan)\n    else:\n        for dp, _dns, fns in os.walk(root_scan):\n            for fn in fns:\n                if not fn.endswith(\".py\") or fn.startswith(\"test_\"):\n                    continue\n                full = os.path.join(dp, fn)\n                rel = os.path.relpath(full, repo_root).replace(\"\\\\\", \"/\")\n                if \"/tests/\" in (\"/\" + rel.lower()):\n                    continue\n                py_files.append(full)\n                if len(py_files) >= 350:\n                    break\n            if len(py_files) >= 350:\n                break\n    defs, overrides, calls = [], [], []\n    bytes_seen = 0\n    for full in sorted(py_files):\n        if bytes_seen >= 4_500_000:\n            break\n        rel = os.path.relpath(full, repo_root).replace(\"\\\\\", \"/\")\n        try:\n            fsize = os.path.getsize(full)\n            if bytes_seen + fsize > 4_800_000:\n                continue\n            with open(full, \"r\", encoding=\"utf-8\", errors=\"replace\") as f:\n                src = f.read()\n            bytes_seen += len(src.encode(\"utf-8\", errors=\"ignore\"))\n        except (OSError, RuntimeError):\n            continue\n        if sym not in src:\n            continue\n        try:\n            tree = ast.parse(src)\n        except SyntaxError:\n            continue\n        for node in ast.walk(tree):\n            if isinstance(node, ast.ClassDef):\n                bases = [_base_id(b) for b in node.bases]\n                if node.name == sym:\n                    defs.append({\"path\": rel, \"role\": \"definition\", \"symbol\": node.name, \"syntactic_bases\": bases, \"start_line\": int(node.lineno), \"end_line\": int(node.end_lineno or node.lineno)})\n                elif sym in bases:\n                    overrides.append({\"path\": rel, \"role\": \"syntactic_subclass\", \"symbol\": node.name, \"syntactic_bases\": bases, \"start_line\": int(node.lineno), \"end_line\": int(node.end_lineno or node.lineno)})\n                for sub in node.body:\n                    if isinstance(sub, (ast.FunctionDef, ast.AsyncFunctionDef)) and sub.name == sym:\n                        overrides.append({\"path\": rel, \"role\": \"syntactic_method_def\", \"symbol\": f\"{node.name}.{sub.name}\", \"start_line\": int(sub.lineno), \"end_line\": int(sub.end_lineno or sub.lineno)})\n            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == sym:\n                if node.col_offset == 0:\n                    defs.append({\"path\": rel, \"role\": \"definition\", \"symbol\": node.name, \"start_line\": int(node.lineno), \"end_line\": int(node.end_lineno or node.lineno)})\n            elif isinstance(node, ast.Call):\n                fn = node.func\n                hit = (isinstance(fn, ast.Name) and fn.id == sym) or (isinstance(fn, ast.Attribute) and fn.attr == sym)\n                if hit and len(calls) < 12:\n                    calls.append({\"path\": rel, \"role\": \"possible_call_site\", \"symbol\": sym, \"line\": int(node.lineno)})\n    items = defs[:10] + overrides[:12] + calls[:10]\n    return {\n        \"ok\": True,\n        \"kind\": \"symbol_graph\",\n        \"summary\": f\"Syntactic AST graph for '{sym}': {len(defs)} defs, {len(overrides)} class/method matches, {len(calls)} possible call sites.\",\n        \"items\": items,\n    }\n",
+      "code_sha256": "7cf39a67098944427e63697e58b17b8b4d54d749a7fc95d9f256ccb3e034a02d"
+    },
+    {
+      "name": "diag_find_test_examples",
+      "description": "Bounded AST scan of test_*.py files returning test functions, line spans, and compact call/assertion snippets.",
+      "params_desc": "{\"symbol\": \"ClassOrFuncName\", \"path_prefix\": \"optional/subdir\"}",
+      "param_keys": [
+        "path_prefix",
+        "symbol"
+      ],
+      "code": "import ast\nimport os\n\ndef run(repo_root, args):\n    sym = str((args or {}).get(\"symbol\", \"\") or \"\").strip()\n    pref = str((args or {}).get(\"path_prefix\", \"\") or \"\").strip().replace(\"\\\\\", \"/\").strip(\"/\")\n    if not sym:\n        return {\"ok\": False, \"kind\": \"test_examples\", \"summary\": \"Missing required 'symbol' argument.\", \"items\": []}\n    root_scan = os.path.join(repo_root, pref) if pref else repo_root\n    if not os.path.exists(root_scan):\n        return {\"ok\": False, \"kind\": \"test_examples\", \"summary\": f\"Path prefix not found: {pref}\", \"items\": []}\n    test_files = []\n    if os.path.isfile(root_scan):\n        test_files.append(root_scan)\n    else:\n        for dp, _dns, fns in os.walk(root_scan):\n            for fn in fns:\n                if fn.startswith(\"test_\") and fn.endswith(\".py\"):\n                    test_files.append(os.path.join(dp, fn))\n                    if len(test_files) >= 350:\n                        break\n            if len(test_files) >= 350:\n                break\n    items = []\n    bytes_seen = 0\n    for full in sorted(test_files):\n        if bytes_seen >= 4_500_000:\n            break\n        rel = os.path.relpath(full, repo_root).replace(\"\\\\\", \"/\")\n        try:\n            fsize = os.path.getsize(full)\n            if bytes_seen + fsize > 4_800_000:\n                continue\n            with open(full, \"r\", encoding=\"utf-8\", errors=\"replace\") as f:\n                src = f.read()\n            bytes_seen += len(src.encode(\"utf-8\", errors=\"ignore\"))\n        except (OSError, RuntimeError):\n            continue\n        if sym not in src:\n            continue\n        lines = src.splitlines()\n        try:\n            tree = ast.parse(src)\n        except SyntaxError:\n            continue\n        for node in tree.body:\n            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith(\"test_\"):\n                s_ln = int(node.lineno)\n                e_ln = int(node.end_lineno or s_ln)\n                seg = lines[s_ln - 1 : e_ln]\n                joined = \"\\n\".join(seg)\n                if sym not in joined:\n                    continue\n                hit_lines = [ln.strip() for ln in seg if (sym in ln or \"assert\" in ln or \"raises\" in ln)][:5]\n                items.append({\n                    \"path\": rel,\n                    \"test_name\": node.name,\n                    \"start_line\": s_ln,\n                    \"end_line\": e_ln,\n                    \"snippet\": \" | \".join(hit_lines)[:260],\n                })\n                if len(items) >= 12:\n                    break\n        if len(items) >= 12:\n            break\n    return {\n        \"ok\": True,\n        \"kind\": \"test_examples\",\n        \"summary\": f\"Found {len(items)} test functions referencing '{sym}' under '{pref or '.'}'.\",\n        \"items\": items,\n    }\n",
+      "code_sha256": "6f3cdf55522704b5ddac2cf5d88296fff7a6efccbb1db8996cd3053134306b33"
+    }
+  ],
+  "static_c2_toolset_sha256": "2cd7fbe72cf445473734b9a1d39848ebfc994f2bee252a58c5ffb0886c390a9e",
+  "frozen_tools_sha256": "f1df938ba98e155d0cc9617a187d72eda635f301a03a97682662decaa8d3099d"
+}

@@ -1,0 +1,273 @@
+{
+  "protocol_version": "agent_evo_v9_c2_mode_s_p1_frozen",
+  "generated_utc": "2026-12-08T04:58:33.553488+00:00",
+  "v9_manifest_sha256": "86d428e6d29cdca9e046df8cf0f248398f4984941ec5b4f638670ee9b264a28d",
+  "frozen_tools_sha256": "f1df938ba98e155d0cc9617a187d72eda635f301a03a97682662decaa8d3099d",
+  "v8_escrow_blind16_untouched": true,
+  "spec_audit_v2_stats": {
+    "audited_total": 539,
+    "admitted_total": 101,
+    "rejected_total": 438,
+    "rejection_rate": 0.8126,
+    "rejected_by_reason": {
+      "insufficient_specification_detail": 185,
+      "missing_observable_behavior_description": 202,
+      "spec_v2_missing_concrete_anchor": 19,
+      "subject_contains_path_or_test": 15,
+      "subject_leaks_solution": 10,
+      "vague_commit_subject": 7
+    }
+  },
+  "train_and_synthesis_summary": {
+    "train_clean_resolved": 1,
+    "train_zero_edit": 5,
+    "train_base_broken": 0,
+    "train_audit_clean": true,
+    "synthesis_verdict": "ADMITTED_FOR_QUAL",
+    "synthesis_attempts": 2,
+    "evolved_tool_names": [
+      "diag_symbol_map",
+      "diag_test_usage",
+      "diag_file_outline"
+    ],
+    "evolved_c2_toolset_sha256": "69c7f7d7af0e2ae7903e54ec343c00dc7584b3f5baa2b74311eb17f842c6393e",
+    "static_c2_tool_names": [
+      "diag_file_outline",
+      "diag_symbol_graph",
+      "diag_find_test_examples"
+    ],
+    "static_c2_toolset_sha256": "2cd7fbe72cf445473734b9a1d39848ebfc994f2bee252a58c5ffb0886c390a9e"
+  },
+  "qual_summary": {
+    "block": "qual",
+    "v9_manifest_sha256": "86d428e6d29cdca9e046df8cf0f248398f4984941ec5b4f638670ee9b264a28d",
+    "frozen_tools_sha256": "f1df938ba98e155d0cc9617a187d72eda635f301a03a97682662decaa8d3099d",
+    "block_seal_sha256": "0633c97633a32823418f5f72f3da670e6a37248ac26206919b1d5b628ea38119",
+    "audit": {
+      "expected_runs": 60,
+      "actual_runs": 60,
+      "missing_pairs": [],
+      "extra_pairs": [],
+      "complete": true,
+      "total_emissions_audited": 1024,
+      "reparse_discrepancies": 0,
+      "single_layer_unwraps_audited": 16,
+      "malformed_dsml_properly_rejected": 9,
+      "mechanism_replay_discrepancies": 0,
+      "step_cap_overruns": 0,
+      "sandbox_cap_overruns": 0,
+      "diag_cap_overruns": 0,
+      "hard_usd_overruns": 0,
+      "wall_cap_violations": 0,
+      "harness_crashes": 0,
+      "grading_infra_errors": 0,
+      "isolation_or_hash_violations": 0,
+      "audit_clean": true,
+      "issue_details": []
+    },
+    "arm_summaries": {
+      "reset": {
+        "n_tasks": 20,
+        "clean_resolved": 7,
+        "resolved": 9,
+        "base_broken": 2,
+        "zero_edit": 9,
+        "edited_not_clean": 4,
+        "avg_steps": 16.9,
+        "total_diag_attempts": 0,
+        "uptake_tasks": 0,
+        "diag_loc_preceded_edit_tasks": 0,
+        "diag_test_preceded_pytest_tasks": 0,
+        "episode_usd": 0.249707
+      },
+      "evolved_c2": {
+        "n_tasks": 20,
+        "clean_resolved": 10,
+        "resolved": 10,
+        "base_broken": 2,
+        "zero_edit": 4,
+        "edited_not_clean": 6,
+        "avg_steps": 17.4,
+        "total_diag_attempts": 9,
+        "uptake_tasks": 6,
+        "diag_loc_preceded_edit_tasks": 3,
+        "diag_test_preceded_pytest_tasks": 0,
+        "episode_usd": 0.259876
+      },
+      "static_c2": {
+        "n_tasks": 20,
+        "clean_resolved": 6,
+        "resolved": 6,
+        "base_broken": 2,
+        "zero_edit": 6,
+        "edited_not_clean": 8,
+        "avg_steps": 16.9,
+        "total_diag_attempts": 0,
+        "uptake_tasks": 0,
+        "diag_loc_preceded_edit_tasks": 0,
+        "diag_test_preceded_pytest_tasks": 0,
+        "episode_usd": 0.246743
+      }
+    },
+    "evolved_vs_reset": {
+      "n_paired_tasks": 20,
+      "cand_clean": 10,
+      "base_clean": 7,
+      "both_clean": 5,
+      "W_cand_only_clean": 5,
+      "L_base_only_clean": 2,
+      "neither_clean": 8,
+      "W_minus_L": 3,
+      "net_clean_diff_rate": 0.15,
+      "cand_base_broken": 2,
+      "base_base_broken": 2,
+      "cand_only_base_broken": 2,
+      "base_only_base_broken": 2,
+      "both_base_broken": 0,
+      "net_base_broken": 0,
+      "cand_zero_edit": 4,
+      "base_zero_edit": 9,
+      "cand_edited_not_clean": 6,
+      "base_edited_not_clean": 4,
+      "transition_3x3_base_to_cand": {
+        "zero_edit": {
+          "zero_edit": 3,
+          "edited_not_clean": 4,
+          "clean": 2
+        },
+        "edited_not_clean": {
+          "zero_edit": 0,
+          "edited_not_clean": 1,
+          "clean": 3
+        },
+        "clean": {
+          "zero_edit": 1,
+          "edited_not_clean": 1,
+          "clean": 5
+        }
+      },
+      "cand_usd": 0.259876,
+      "base_usd": 0.249707,
+      "cost_ratio_cand_over_base": 1.0407,
+      "cand_uptake_tasks": 6,
+      "base_uptake_tasks": 0,
+      "cand_diag_loc_preceded_edit_tasks": 3,
+      "cand_diag_test_preceded_pytest_tasks": 0
+    },
+    "static_vs_reset": {
+      "n_paired_tasks": 20,
+      "cand_clean": 6,
+      "base_clean": 7,
+      "both_clean": 4,
+      "W_cand_only_clean": 2,
+      "L_base_only_clean": 3,
+      "neither_clean": 11,
+      "W_minus_L": -1,
+      "net_clean_diff_rate": -0.05,
+      "cand_base_broken": 2,
+      "base_base_broken": 2,
+      "cand_only_base_broken": 1,
+      "base_only_base_broken": 1,
+      "both_base_broken": 1,
+      "net_base_broken": 0,
+      "cand_zero_edit": 6,
+      "base_zero_edit": 9,
+      "cand_edited_not_clean": 8,
+      "base_edited_not_clean": 4,
+      "transition_3x3_base_to_cand": {
+        "zero_edit": {
+          "zero_edit": 5,
+          "edited_not_clean": 3,
+          "clean": 1
+        },
+        "edited_not_clean": {
+          "zero_edit": 1,
+          "edited_not_clean": 2,
+          "clean": 1
+        },
+        "clean": {
+          "zero_edit": 0,
+          "edited_not_clean": 3,
+          "clean": 4
+        }
+      },
+      "cand_usd": 0.246743,
+      "base_usd": 0.249707,
+      "cost_ratio_cand_over_base": 0.9881,
+      "cand_uptake_tasks": 0,
+      "base_uptake_tasks": 0,
+      "cand_diag_loc_preceded_edit_tasks": 0,
+      "cand_diag_test_preceded_pytest_tasks": 0
+    },
+    "evolved_vs_static": {
+      "n_paired_tasks": 20,
+      "cand_clean": 10,
+      "base_clean": 6,
+      "both_clean": 6,
+      "W_cand_only_clean": 4,
+      "L_base_only_clean": 0,
+      "neither_clean": 10,
+      "W_minus_L": 4,
+      "net_clean_diff_rate": 0.2,
+      "cand_base_broken": 2,
+      "base_base_broken": 2,
+      "cand_only_base_broken": 1,
+      "base_only_base_broken": 1,
+      "both_base_broken": 1,
+      "net_base_broken": 0,
+      "cand_zero_edit": 4,
+      "base_zero_edit": 6,
+      "cand_edited_not_clean": 6,
+      "base_edited_not_clean": 8,
+      "transition_3x3_base_to_cand": {
+        "zero_edit": {
+          "zero_edit": 2,
+          "edited_not_clean": 2,
+          "clean": 2
+        },
+        "edited_not_clean": {
+          "zero_edit": 2,
+          "edited_not_clean": 4,
+          "clean": 2
+        },
+        "clean": {
+          "zero_edit": 0,
+          "edited_not_clean": 0,
+          "clean": 6
+        }
+      },
+      "cand_usd": 0.259876,
+      "base_usd": 0.246743,
+      "cost_ratio_cand_over_base": 1.0532,
+      "cand_uptake_tasks": 6,
+      "base_uptake_tasks": 0,
+      "cand_diag_loc_preceded_edit_tasks": 3,
+      "cand_diag_test_preceded_pytest_tasks": 0
+    },
+    "block_gate": {
+      "block": "qual",
+      "passed": false,
+      "invalid_block": false,
+      "reasons": [
+        "evolved_only_base_broken=2>0"
+      ]
+    }
+  },
+  "blind_opened": false,
+  "blind_summary": null,
+  "gate1_final_decision": {
+    "verdict": "QUALIFICATION_STOP",
+    "open_replication_review": false,
+    "reasons": [
+      "evolved_only_base_broken=2>0"
+    ]
+  },
+  "cost_accounting_separated": {
+    "train_episode_usd": 0.097416,
+    "synthesis_usd": 0.00266,
+    "qual_episode_usd": 0.756326,
+    "blind_episode_usd": 0.0,
+    "total_program_usd": 0.856402
+  },
+  "infra_retry_events_count": 0
+}
