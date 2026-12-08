@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="560" viewBox="0 0 1140 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="sh4" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="1140" height="560" fill="url(#bg4)" rx="12"/>
+
+  <!-- Header -->
+  <text x="34" y="40" font-size="20.5" font-weight="700" fill="#0f172a">Agent Evolution v4 Confirmatory Panel (K = 24 Paired Runs, 6 AST DSL Families, 18 Fresh Repos)</text>
+  <text x="34" y="62" font-size="12.5" fill="#475569">Equal Hard Caps (16k tok / 32 calls) | 100% N/N Audit: 7,470/7,470 (0 Disc., 0 Crashes) | 100% Replay | Gate 2 API Cost: $1.6485 USD</text>
+
+  <!-- Verdict Badge -->
+  <rect x="858" y="18" width="248" height="46" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="982" y="37" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">LOCKED: INCONCLUSIVE_PRIMARY</text>
+  <text x="982" y="54" text-anchor="middle" font-size="10.5" fill="#b45309">4:0 (p=0.125) · Both Guardrails PASS</text>
+
+  <!-- Panel A: Primary Discovery & Blind EM -->
+  <rect x="30" y="84" width="528" height="410" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#sh4)"/>
+  <text x="50" y="112" font-size="14.5" font-weight="700" fill="#1e293b">A. Full 6-Family Discovery &amp; Unconditional Blind EM</text>
+  <text x="50" y="130" font-size="11.5" fill="#64748b">Primary: 24/24 vs 20/24 (4:0, McNemar p=0.125) | Guardrail: Blind EM +1.74 pp (LB −0.40 &gt; −5.0)</text>
+
+  <!-- Grid y=162 (100%) to y=382 (0%), height=220 -->
+  <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3">
+    <line x1="80" y1="162" x2="532" y2="162"/>
+    <line x1="80" y1="217" x2="532" y2="217"/>
+    <line x1="80" y1="272" x2="532" y2="272"/>
+    <line x1="80" y1="327" x2="532" y2="327"/>
+  </g>
+  <line x1="80" y1="382" x2="532" y2="382" stroke="#94a3b8" stroke-width="1.2"/>
+  <g font-size="11" fill="#64748b" text-anchor="end">
+    <text x="72" y="166">100%</text>
+    <text x="72" y="221">75%</text>
+    <text x="72" y="276">50%</text>
+    <text x="72" y="331">25%</text>
+    <text x="72" y="386">0%</text>
+  </g>
+
+  <!-- Full Discovery Bars (A=83.33%, B=100.0%) -->
+  <rect x="112" y="198.7" width="66" height="183.3" rx="5" fill="#64748b"/>
+  <text x="145" y="191" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">83.3%</text>
+  <text x="145" y="399" text-anchor="middle" font-size="11" fill="#475569">Policy A (20/24)</text>
+
+  <rect x="196" y="162" width="66" height="220" rx="5" fill="#10b981"/>
+  <text x="229" y="154" text-anchor="middle" font-size="12.5" font-weight="700" fill="#047857">100.0%</text>
+  <text x="229" y="399" text-anchor="middle" font-size="11" fill="#047857">Policy B (24/24)</text>
+
+  <text x="187" y="422" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Full 6/6 Family Discovery</text>
+  <text x="187" y="439" text-anchor="middle" font-size="10.8" fill="#b45309">Δ = +16.67 pp [−0.37, +35.85]</text>
+  <text x="187" y="455" text-anchor="middle" font-size="10.5" fill="#475569">2×2: (20, 4, 0, 0) · p = 0.125</text>
+  <text x="187" y="471" text-anchor="middle" font-size="10" fill="#64748b">All 4 A misses = Q4 after Q5</text>
+
+  <line x1="306" y1="150" x2="306" y2="476" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+  <!-- Blind EM Bars (A=95.83%, B=97.57%) -->
+  <rect x="336" y="171.2" width="66" height="210.8" rx="5" fill="#64748b"/>
+  <text x="369" y="164" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">95.83%</text>
+  <text x="369" y="399" text-anchor="middle" font-size="11" fill="#475569">Policy A (828/864)</text>
+
+  <rect x="420" y="167.3" width="66" height="214.7" rx="5" fill="#10b981"/>
+  <text x="453" y="160" text-anchor="middle" font-size="12.5" font-weight="700" fill="#047857">97.57%</text>
+  <text x="453" y="399" text-anchor="middle" font-size="11" fill="#047857">Policy B (843/864)</text>
+
+  <text x="411" y="422" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Unconditional Blind EM (1,728)</text>
+  <text x="411" y="439" text-anchor="middle" font-size="10.8" font-weight="600" fill="#047857">Δ = +1.74 pp (LB −0.40 &gt; −5.0 PASS)</text>
+  <text x="411" y="455" text-anchor="middle" font-size="10.5" fill="#475569">2-sided 95% CI [−0.85, +4.32] pp</text>
+  <text x="411" y="471" text-anchor="middle" font-size="10" fill="#64748b">Dev EM: B 94.7% vs A 92.6%</text>
+
+  <!-- Panel B: Lifecycle Token Expenditure Breakdown (Dev + Blind) -->
+  <rect x="580" y="84" width="530" height="410" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#sh4)"/>
+  <text x="600" y="112" font-size="14.5" font-weight="700" fill="#1e293b">B. Mean Lifecycle Tokens / Run (Dev + Blind, 24/24 Lower)</text>
+  <text x="600" y="130" font-size="11.5" fill="#64748b">Ratio T_B/T_A = 0.8339 (−16.61%) | Guardrail T_B − 1.05·T_A UB = −44,466 &lt; 0 (PASS)</text>
+
+  <!-- Stacked horizontal bars (scale: 280,000 tok = 370 px, x=695..1065) -->
+  <text x="600" y="168" font-size="12" font-weight="700" fill="#0f172a">Policy A (Frozen v3.1 Baseline)</text>
+  <!-- Dev=155,403 -> 205.4px; Blind=99,498 -> 131.5px; Total=254,901 -> 336.9px -->
+  <rect x="695" y="178" width="205.4" height="32" rx="4" fill="#64748b"/>
+  <rect x="900.4" y="178" width="131.5" height="32" rx="4" fill="#94a3b8"/>
+  <text x="797" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Dev: 155.4k</text>
+  <text x="966" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Blind: 99.5k</text>
+  <text x="1038" y="198" font-size="11.5" font-weight="700" fill="#334155">254.9k</text>
+  <text x="695" y="226" font-size="10.5" fill="#64748b">163.4 calls/run · $0.03742/run · 8.33 notes updates/run</text>
+
+  <text x="600" y="262" font-size="12" font-weight="700" fill="#047857">Policy B (Complete Package: Reserve + Cost Trigger + Clean Skip)</text>
+  <!-- Dev=117,872 -> 155.8px; Blind=94,697 -> 125.1px; Total=212,569 -> 280.9px -->
+  <rect x="695" y="272" width="155.8" height="32" rx="4" fill="#059669"/>
+  <rect x="850.8" y="272" width="125.1" height="32" rx="4" fill="#34d399"/>
+  <text x="773" y="292" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Dev: 117.9k</text>
+  <text x="913" y="292" text-anchor="middle" font-size="11" font-weight="700" fill="#064e3b">Blind: 94.7k</text>
+  <text x="983" y="292" font-size="11.5" font-weight="700" fill="#047857">212.6k (−16.6%)</text>
+  <text x="695" y="320" font-size="10.5" fill="#047857">147.8 calls/run (−15.6) · $0.03127/run (−16.5%) · 1.42 notes updates/run</text>
+
+  <!-- Mechanistic & Reflection Box -->
+  <rect x="600" y="344" width="490" height="132" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="614" y="365" font-size="12" font-weight="700" fill="#0f172a">Mechanistic Trace Summary (Descriptive, Non-Causal)</text>
+  <text x="614" y="384" font-size="11" fill="#334155">• <tspan font-weight="700">24/24 (100%)</tspan> triggered compact reflections proposed &amp; admitted a valid tool (0% dupes)</text>
+  <text x="614" y="402" font-size="11" fill="#334155">• Trigger sources: <tspan font-weight="700">12</tspan> SOLVE_SUBCAP · <tspan font-weight="700">6</tspan> expensive PASS (text≥2) · <tspan font-weight="700">6</tspan> FAIL</text>
+  <text x="614" y="420" font-size="11" fill="#334155">• On the 4 discordant pairs (A missed Q4 → Blind 80.6–86.1%), B scored <tspan font-weight="700" fill="#047857">97.2–100%</tspan></text>
+  <text x="614" y="438" font-size="11" fill="#334155">• Post-treatment Blind EM: covered A 98.1% / B 97.6%; uncovered A 16.7% (4/24)</text>
+  <text x="614" y="456" font-size="10.5" fill="#64748b">• Lifecycle token savings achieved on <tspan font-weight="700" fill="#047857">24/24 (100%)</tspan> pairs (CI [−54.6k, −30.1k] tok/run)</text>
+
+  <!-- Footer -->
+  <text x="34" y="528" font-size="11" fill="#64748b">Protocol: agent_evo_v4_0_DISCOVERY_RELIABILITY_FROZEN (gate0=8174a683, pipe=aa1b0c6f, seal=1d6cec21) | 622 envelope calls cleanly unwrapped (A=371, B=251)</text>
+</svg>

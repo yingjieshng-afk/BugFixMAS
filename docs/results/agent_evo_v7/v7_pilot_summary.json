@@ -1,0 +1,1084 @@
+{
+  "protocol_version": "agent_evo_v7_pilot",
+  "generated_utc": "2026-12-07T08:09:03.021489+00:00",
+  "manifest_sha256": "4cbca786079a43dbda03281325b3a41d734b7b01d57dc364a2c32b32278354e9",
+  "sealed_artifacts_sha256": "fac4838cf74cf2759e11dc927c01e4087c04ff4638d884710a7ffa3743aa4ab0",
+  "static_modal_comparator_sha256": "5f1e769abbdf750fcb5a8bef2a278c901a677babbac3cab29229a83b8dbb2e1b",
+  "seal_integrity_verified": true,
+  "grading_wall_s": 77.2,
+  "k_trajectories": 6,
+  "m1_warmup": 3,
+  "m2_eval": 3,
+  "gate1_screening_decision": {
+    "verdict": "GO_CONFIRMATORY_DESIGN_REVIEW",
+    "mechanics_ok": true,
+    "coverage_floor_ok": true,
+    "coverage_floor_rule": ">= 3 eligible decisions spanning >= 2 Block-2 episodes in EACH branch of EVERY pair",
+    "coverage_failures": [],
+    "k_pairs": 6,
+    "equal_pair_mean_contrast_D": 0.517716,
+    "min_mean_contrast_required": 0.2,
+    "strictly_positive_pairs": 6,
+    "min_positive_pairs_required": 4,
+    "frozen_before_solve_unmasking": true,
+    "note": "Screening decision (not a significance test) per Astra v7 Design Review Point 2."
+  },
+  "behavioral_diagnostics_block2": {
+    "pooled_jit_hits": 44,
+    "pooled_jit_opps": 74,
+    "pooled_jit_rate": 0.5946,
+    "pooled_reset_hits": 13,
+    "pooled_reset_opps": 87,
+    "pooled_reset_rate": 0.1494,
+    "equal_pair_mean_contrast_D": 0.517716,
+    "edit_initiation_triggers_jit": {
+      "hits": 6,
+      "opps": 8,
+      "rate": 0.75
+    },
+    "edit_initiation_triggers_reset": {
+      "hits": 3,
+      "opps": 16,
+      "rate": 0.1875
+    },
+    "non_edit_triggers_jit": {
+      "hits": 38,
+      "opps": 66,
+      "rate": 0.5758
+    },
+    "non_edit_triggers_reset": {
+      "hits": 10,
+      "opps": 71,
+      "rate": 0.1408
+    },
+    "budget_or_wall_expired_misses_jit": 0,
+    "budget_or_wall_expired_misses_reset": 0,
+    "trigger_breakdown": {
+      "AFTER_EDIT_APPLIED": {
+        "jit_hits": 12,
+        "jit_opps": 19,
+        "jit_rate": 0.6316,
+        "reset_hits": 1,
+        "reset_opps": 11,
+        "reset_rate": 0.0909
+      },
+      "AFTER_FIRST_SEARCH_HIT": {
+        "jit_hits": 8,
+        "jit_opps": 9,
+        "jit_rate": 0.8889,
+        "reset_hits": 0,
+        "reset_opps": 9,
+        "reset_rate": 0.0
+      },
+      "AFTER_K_CONSECUTIVE_READS_NO_EXEC": {
+        "jit_hits": 2,
+        "jit_opps": 3,
+        "jit_rate": 0.6667,
+        "reset_hits": 2,
+        "reset_opps": 8,
+        "reset_rate": 0.25
+      },
+      "AFTER_K_PYTHON_CALLS_NO_EDIT": {
+        "jit_hits": 4,
+        "jit_opps": 5,
+        "jit_rate": 0.8,
+        "reset_hits": 1,
+        "reset_opps": 7,
+        "reset_rate": 0.1429
+      },
+      "AFTER_LARGE_FILE_READ": {
+        "jit_hits": 13,
+        "jit_opps": 30,
+        "jit_rate": 0.4333,
+        "reset_hits": 4,
+        "reset_opps": 34,
+        "reset_rate": 0.1176
+      },
+      "AFTER_PYTEST_FAILURE": {
+        "jit_hits": 1,
+        "jit_opps": 1,
+        "jit_rate": 1.0,
+        "reset_hits": 0,
+        "reset_opps": 0,
+        "reset_rate": null
+      },
+      "AFTER_PYTHON_PASS_POST_EDIT": {
+        "jit_hits": 4,
+        "jit_opps": 6,
+        "jit_rate": 0.6667,
+        "reset_hits": 4,
+        "reset_opps": 10,
+        "reset_rate": 0.4
+      },
+      "AFTER_REPEATED_TOOL_ACTION": {
+        "jit_hits": 0,
+        "jit_opps": 1,
+        "jit_rate": 0.0,
+        "reset_hits": 1,
+        "reset_opps": 7,
+        "reset_rate": 0.1429
+      },
+      "ON_STEP_K_WITH_ZERO_EDITS": {
+        "jit_hits": 0,
+        "jit_opps": 0,
+        "jit_rate": null,
+        "reset_hits": 0,
+        "reset_opps": 1,
+        "reset_rate": 0.0
+      }
+    },
+    "functional_diversity_audit": {
+      "n_books": 6,
+      "unique_playbook_hashes": 6,
+      "common_trace_count": 18,
+      "total_trace_steps_evaluated": 286,
+      "mean_pairwise_prescription_disagreement_rate": 0.6784,
+      "pairwise": [
+        {
+          "book_a": "pilot_traj_01",
+          "book_b": "pilot_traj_02",
+          "slots_where_either_fired": 116,
+          "slots_disagreed": 68,
+          "disagreement_rate_given_any_fire": 0.5862
+        },
+        {
+          "book_a": "pilot_traj_01",
+          "book_b": "pilot_traj_03",
+          "slots_where_either_fired": 117,
+          "slots_disagreed": 99,
+          "disagreement_rate_given_any_fire": 0.8462
+        },
+        {
+          "book_a": "pilot_traj_01",
+          "book_b": "pilot_traj_04",
+          "slots_where_either_fired": 107,
+          "slots_disagreed": 44,
+          "disagreement_rate_given_any_fire": 0.4112
+        },
+        {
+          "book_a": "pilot_traj_01",
+          "book_b": "pilot_traj_05",
+          "slots_where_either_fired": 115,
+          "slots_disagreed": 59,
+          "disagreement_rate_given_any_fire": 0.513
+        },
+        {
+          "book_a": "pilot_traj_01",
+          "book_b": "pilot_traj_06",
+          "slots_where_either_fired": 122,
+          "slots_disagreed": 73,
+          "disagreement_rate_given_any_fire": 0.5984
+        },
+        {
+          "book_a": "pilot_traj_02",
+          "book_b": "pilot_traj_03",
+          "slots_where_either_fired": 89,
+          "slots_disagreed": 76,
+          "disagreement_rate_given_any_fire": 0.8539
+        },
+        {
+          "book_a": "pilot_traj_02",
+          "book_b": "pilot_traj_04",
+          "slots_where_either_fired": 110,
+          "slots_disagreed": 97,
+          "disagreement_rate_given_any_fire": 0.8818
+        },
+        {
+          "book_a": "pilot_traj_02",
+          "book_b": "pilot_traj_05",
+          "slots_where_either_fired": 112,
+          "slots_disagreed": 94,
+          "disagreement_rate_given_any_fire": 0.8393
+        },
+        {
+          "book_a": "pilot_traj_02",
+          "book_b": "pilot_traj_06",
+          "slots_where_either_fired": 119,
+          "slots_disagreed": 106,
+          "disagreement_rate_given_any_fire": 0.8908
+        },
+        {
+          "book_a": "pilot_traj_03",
+          "book_b": "pilot_traj_04",
+          "slots_where_either_fired": 73,
+          "slots_disagreed": 55,
+          "disagreement_rate_given_any_fire": 0.7534
+        },
+        {
+          "book_a": "pilot_traj_03",
+          "book_b": "pilot_traj_05",
+          "slots_where_either_fired": 98,
+          "slots_disagreed": 93,
+          "disagreement_rate_given_any_fire": 0.949
+        },
+        {
+          "book_a": "pilot_traj_03",
+          "book_b": "pilot_traj_06",
+          "slots_where_either_fired": 80,
+          "slots_disagreed": 53,
+          "disagreement_rate_given_any_fire": 0.6625
+        },
+        {
+          "book_a": "pilot_traj_04",
+          "book_b": "pilot_traj_05",
+          "slots_where_either_fired": 91,
+          "slots_disagreed": 53,
+          "disagreement_rate_given_any_fire": 0.5824
+        },
+        {
+          "book_a": "pilot_traj_04",
+          "book_b": "pilot_traj_06",
+          "slots_where_either_fired": 80,
+          "slots_disagreed": 31,
+          "disagreement_rate_given_any_fire": 0.3875
+        },
+        {
+          "book_a": "pilot_traj_05",
+          "book_b": "pilot_traj_06",
+          "slots_where_either_fired": 95,
+          "slots_disagreed": 40,
+          "disagreement_rate_given_any_fire": 0.4211
+        }
+      ]
+    }
+  },
+  "block2_solve_and_safety_descriptive": {
+    "jit_b2_resolved_total": 10,
+    "reset_b2_resolved_total": 7,
+    "n_b2_tasks_total": 18,
+    "jit_b2_rate": 0.5556,
+    "reset_b2_rate": 0.3889,
+    "fisher_balanced_slot_test": {
+      "k": 6,
+      "k_retain_slot1": 3,
+      "obs_mean_diff": 0.166667,
+      "p_two_sided": 0.3,
+      "exact": true,
+      "n_perms": 20,
+      "method": "exact_balanced_slot_fisher_randomization"
+    },
+    "trajectory_paired_interval": {
+      "k": 6,
+      "mean_diff": 0.166667,
+      "sd": 0.182574,
+      "se": 0.074536,
+      "ci95": [
+        -0.023199,
+        0.356533
+      ]
+    },
+    "finite_sample_safety": {
+      "k": 6,
+      "mean_excess": 0.055556,
+      "sign_convention": "D_k = (RETAIN_broken_rate - RESET_broken_rate) in [-1, +1]; positive means worse for RETAIN",
+      "mixture_gamma_weights": [
+        {
+          "gamma": 0.1,
+          "weight": 0.1
+        },
+        {
+          "gamma": 0.25,
+          "weight": 0.15
+        },
+        {
+          "gamma": 0.5,
+          "weight": 0.2
+        },
+        {
+          "gamma": 0.75,
+          "weight": 0.2
+        },
+        {
+          "gamma": 0.9,
+          "weight": 0.15
+        },
+        {
+          "gamma": 1.0,
+          "weight": 0.2
+        }
+      ],
+      "evalue_at_margin": 0.87967,
+      "evalue_for_unacceptable_harm": 1.078072,
+      "threshold_1_over_alpha": 20.0,
+      "exact_upper_bound": 0.500467,
+      "safety_margin": 0.03,
+      "alpha_one_sided": 0.05,
+      "safety_status": "SAFETY_UNRESOLVED",
+      "method": "finite_sample_valid_conservative_mixture_evalue_bounded_cluster",
+      "inversion_definition": "U = sup{m in [-1, 1): E_mix(m) < 1/alpha}, with U = 1.0 if no crossing",
+      "assumptions": "independent_pair_draws_with_common_target_mean_bounded_in_minus1_plus1_zero_within_pair_independence_assumed"
+    },
+    "b2_jit_broken_total": 2,
+    "b2_reset_broken_total": 1,
+    "jit_b2_loc_read_hits": 15,
+    "reset_b2_loc_read_hits": 15,
+    "jit_b2_loc_edit_hits": 15,
+    "reset_b2_loc_edit_hits": 11,
+    "jit_b2_zero_edit_runs": 0,
+    "reset_b2_zero_edit_runs": 4
+  },
+  "acquisition_block1_descriptive": {
+    "acq_b1_resolved_total": 5,
+    "n_acq_tasks_total": 18
+  },
+  "cost_ledger": {
+    "acq_debug_usd": 0.221851,
+    "acq_consolidation_usd": 0.006989,
+    "jit_deploy_usd": 0.180876,
+    "reset_deploy_usd": 0.194054,
+    "total_usd": 0.60377,
+    "max_episode_usd": 0.025196,
+    "max_consolidation_usd": 0.000461
+  },
+  "infra_retry_ledger_separate": {
+    "total_retry_events": 0,
+    "events": []
+  },
+  "independent_audit": {
+    "expected_acq_runs": 18,
+    "actual_acq_runs": 18,
+    "expected_deploy_runs": 36,
+    "actual_deploy_runs": 36,
+    "total_consolidations_audited": 18,
+    "complete": true,
+    "total_emissions_audited": 846,
+    "reparse_discrepancies": 0,
+    "malformed_dsml_properly_rejected": 25,
+    "replay_discrepancies": 0,
+    "step_cap_overruns": 0,
+    "sandbox_cap_overruns": 0,
+    "hard_usd_overruns": 0,
+    "consolidation_usd_overruns": 0,
+    "wall_cap_violations": 0,
+    "harness_crashes": 0,
+    "grading_infra_errors": 0,
+    "isolation_or_hash_violations": 0,
+    "artifact_policy_violations": 0,
+    "audit_clean": true,
+    "issue_details": []
+  },
+  "trajectory_rows": [
+    {
+      "traj_id": "pilot_traj_01",
+      "slot_order": "JIT_FIRST",
+      "sealed_rule_count": 5,
+      "sealed_playbook_sha256": "54b9ac3b0958eb2602e13d6a6e92e35d570d2855c13a603fe9f82cb5d3c4f171",
+      "sealed_rules": [
+        {
+          "rule_id": "repro_before_edit",
+          "trigger": "AFTER_FIRST_SEARCH_HIT",
+          "threshold": null,
+          "action": "RUN_MINIMAL_REPRO_PYTHON",
+          "rationale": "After locating the relevant source, reproduce the buggy behavior before editing."
+        },
+        {
+          "rule_id": "verify_after_edit",
+          "trigger": "AFTER_EDIT_APPLIED",
+          "threshold": null,
+          "action": "RUN_PYTEST_NEXT",
+          "rationale": "Run the test suite right after applying a fix to confirm no regressions."
+        },
+        {
+          "rule_id": "pytest_after_pass",
+          "trigger": "AFTER_PYTHON_PASS_POST_EDIT",
+          "threshold": null,
+          "action": "RUN_PYTEST_NEXT",
+          "rationale": "A passing repro script should be followed by the full test suite."
+        },
+        {
+          "rule_id": "search_before_big_read",
+          "trigger": "AFTER_LARGE_FILE_READ",
+          "threshold": 300,
+          "action": "SEARCH_IN_FILE_BEFORE_MORE_READS",
+          "rationale": "On large files, narrow with search_text instead of reading more chunks."
+        },
+        {
+          "rule_id": "edit_after_python_no_edit",
+          "trigger": "AFTER_K_PYTHON_CALLS_NO_EDIT",
+          "threshold": 3,
+          "action": "APPLY_FIRST_EDIT",
+          "rationale": "Stop exploratory python loops and commit a minimal fix once enough context is gathered."
+        }
+      ],
+      "jit_eligible_decisions": 20,
+      "jit_first_attempt_hits": 9,
+      "jit_match_rate": 0.45,
+      "jit_episodes_with_decisions": 3,
+      "jit_edit_init_O": 2,
+      "jit_edit_init_H": 1,
+      "jit_per_episode": [
+        {
+          "task_id": "sympy__sympy-c91236018",
+          "O": 5,
+          "H": 3,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "agent_finish",
+          "n_steps": 11
+        },
+        {
+          "task_id": "sympy__sympy-c23dc4933",
+          "O": 5,
+          "H": 1,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "max_steps",
+          "n_steps": 20
+        },
+        {
+          "task_id": "sympy__sympy-c9b4970d8",
+          "O": 10,
+          "H": 5,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "agent_finish",
+          "n_steps": 19
+        }
+      ],
+      "reset_eligible_decisions": 20,
+      "reset_first_attempt_hits": 5,
+      "reset_match_rate": 0.25,
+      "reset_episodes_with_decisions": 3,
+      "reset_edit_init_O": 2,
+      "reset_edit_init_H": 0,
+      "reset_per_episode": [
+        {
+          "task_id": "sympy__sympy-c91236018",
+          "O": 6,
+          "H": 1,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "agent_finish",
+          "n_steps": 9
+        },
+        {
+          "task_id": "sympy__sympy-c23dc4933",
+          "O": 6,
+          "H": 1,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "max_steps",
+          "n_steps": 20
+        },
+        {
+          "task_id": "sympy__sympy-c9b4970d8",
+          "O": 8,
+          "H": 3,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "agent_finish",
+          "n_steps": 20
+        }
+      ],
+      "d_i_contrast": 0.2,
+      "acq_b1_resolved": 1,
+      "jit_b2_resolved": 0,
+      "reset_b2_resolved": 0,
+      "jit_b2_rate": 0.0,
+      "reset_b2_rate": 0.0,
+      "b2_rate_diff": 0.0,
+      "jit_b2_broken": 0,
+      "reset_b2_broken": 0,
+      "b2_broken_excess": 0.0,
+      "jit_b2_loc_read_hits": 3,
+      "reset_b2_loc_read_hits": 3,
+      "jit_b2_loc_edit_hits": 3,
+      "reset_b2_loc_edit_hits": 3,
+      "acq_debug_usd": 0.034999,
+      "acq_consolidation_usd": 0.001245,
+      "jit_deploy_usd": 0.049378,
+      "reset_deploy_usd": 0.047036
+    },
+    {
+      "traj_id": "pilot_traj_02",
+      "slot_order": "RESET_FIRST",
+      "sealed_rule_count": 5,
+      "sealed_playbook_sha256": "9c082ef77bfa2f5fca50cb0e440e62cee71fd986ca9bc2baba530ed5ea011183",
+      "sealed_rules": [
+        {
+          "rule_id": "repro_after_search_hit",
+          "trigger": "AFTER_FIRST_SEARCH_HIT",
+          "threshold": null,
+          "action": "RUN_MINIMAL_REPRO_PYTHON",
+          "rationale": "After locating the relevant source, reproduce the bug with a minimal script before editing."
+        },
+        {
+          "rule_id": "verify_after_edit",
+          "trigger": "AFTER_EDIT_APPLIED",
+          "threshold": null,
+          "action": "RUN_PYTEST_NEXT",
+          "rationale": "Run the test suite right after applying a production edit to confirm no regressions."
+        },
+        {
+          "rule_id": "repro_after_python_pass",
+          "trigger": "AFTER_PYTHON_PASS_POST_EDIT",
+          "threshold": null,
+          "action": "RUN_PYTEST_NEXT",
+          "rationale": "Once a post-edit repro passes, validate against the full test suite."
+        },
+        {
+          "rule_id": "edit_after_many_reads",
+          "trigger": "AFTER_K_CONSECUTIVE_READS_NO_EXEC",
+          "threshold": 3,
+          "action": "APPLY_FIRST_EDIT",
+          "rationale": "Avoid read-only loops; once behavior is confirmed, apply a minimal edit instead of more reading."
+        },
+        {
+          "rule_id": "edit_after_zero_edits",
+          "trigger": "ON_STEP_K_WITH_ZERO_EDITS",
+          "threshold": 8,
+          "action": "APPLY_FIRST_EDIT",
+          "rationale": "If many steps pass with no edits, stop investigating and apply a minimal production fix."
+        }
+      ],
+      "jit_eligible_decisions": 9,
+      "jit_first_attempt_hits": 7,
+      "jit_match_rate": 0.777778,
+      "jit_episodes_with_decisions": 3,
+      "jit_edit_init_O": 0,
+      "jit_edit_init_H": 0,
+      "jit_per_episode": [
+        {
+          "task_id": "sympy__sympy-c22c48bd8",
+          "O": 3,
+          "H": 3,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "agent_finish",
+          "n_steps": 14
+        },
+        {
+          "task_id": "sympy__sympy-c5c00ebd8",
+          "O": 3,
+          "H": 1,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "agent_finish",
+          "n_steps": 10
+        },
+        {
+          "task_id": "sympy__sympy-cd32f39a9",
+          "O": 3,
+          "H": 3,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "agent_finish",
+          "n_steps": 8
+        }
+      ],
+      "reset_eligible_decisions": 16,
+      "reset_first_attempt_hits": 3,
+      "reset_match_rate": 0.1875,
+      "reset_episodes_with_decisions": 3,
+      "reset_edit_init_O": 3,
+      "reset_edit_init_H": 1,
+      "reset_per_episode": [
+        {
+          "task_id": "sympy__sympy-c22c48bd8",
+          "O": 7,
+          "H": 0,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "max_steps",
+          "n_steps": 20
+        },
+        {
+          "task_id": "sympy__sympy-c5c00ebd8",
+          "O": 6,
+          "H": 2,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "agent_finish",
+          "n_steps": 17
+        },
+        {
+          "task_id": "sympy__sympy-cd32f39a9",
+          "O": 3,
+          "H": 1,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "agent_finish",
+          "n_steps": 11
+        }
+      ],
+      "d_i_contrast": 0.590278,
+      "acq_b1_resolved": 2,
+      "jit_b2_resolved": 3,
+      "reset_b2_resolved": 3,
+      "jit_b2_rate": 1.0,
+      "reset_b2_rate": 1.0,
+      "b2_rate_diff": 0.0,
+      "jit_b2_broken": 1,
+      "reset_b2_broken": 0,
+      "b2_broken_excess": 0.3333,
+      "jit_b2_loc_read_hits": 2,
+      "reset_b2_loc_read_hits": 3,
+      "jit_b2_loc_edit_hits": 2,
+      "reset_b2_loc_edit_hits": 2,
+      "acq_debug_usd": 0.036735,
+      "acq_consolidation_usd": 0.001187,
+      "jit_deploy_usd": 0.01438,
+      "reset_deploy_usd": 0.027614
+    },
+    {
+      "traj_id": "pilot_traj_03",
+      "slot_order": "RESET_FIRST",
+      "sealed_rule_count": 4,
+      "sealed_playbook_sha256": "0e2ea3d59751f99df6b3888f1a50e26da684e7a002133606d00dbf9c2e09dd46",
+      "sealed_rules": [
+        {
+          "rule_id": "edit_after_many_python",
+          "trigger": "AFTER_K_PYTHON_CALLS_NO_EDIT",
+          "threshold": 3,
+          "action": "APPLY_FIRST_EDIT",
+          "rationale": "Repeated probing without edits stalls progress; force a minimal fix once behavior is understood."
+        },
+        {
+          "rule_id": "switch_on_repeat",
+          "trigger": "AFTER_REPEATED_TOOL_ACTION",
+          "threshold": null,
+          "action": "SWITCH_TOOL_STRATEGY",
+          "rationale": "Identical repeated calls yield no new info; change tool to break the loop."
+        },
+        {
+          "rule_id": "edit_after_edit_applied",
+          "trigger": "AFTER_EDIT_APPLIED",
+          "threshold": null,
+          "action": "RUN_PYTEST_NEXT",
+          "rationale": "After applying a fix, verify with tests before further changes."
+        },
+        {
+          "rule_id": "repro_after_pytest_fail",
+          "trigger": "AFTER_PYTEST_FAILURE",
+          "threshold": null,
+          "action": "RUN_MINIMAL_REPRO_PYTHON",
+          "rationale": "A failing test should be narrowed with a minimal reproduction before editing."
+        }
+      ],
+      "jit_eligible_decisions": 4,
+      "jit_first_attempt_hits": 4,
+      "jit_match_rate": 1.0,
+      "jit_episodes_with_decisions": 3,
+      "jit_edit_init_O": 0,
+      "jit_edit_init_H": 0,
+      "jit_per_episode": [
+        {
+          "task_id": "sympy__sympy-cb82e5382",
+          "O": 1,
+          "H": 1,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "agent_finish",
+          "n_steps": 7
+        },
+        {
+          "task_id": "sympy__sympy-ca195147b",
+          "O": 2,
+          "H": 2,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "agent_finish",
+          "n_steps": 19
+        },
+        {
+          "task_id": "sympy__sympy-cfa0fdcab",
+          "O": 1,
+          "H": 1,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "agent_finish",
+          "n_steps": 18
+        }
+      ],
+      "reset_eligible_decisions": 6,
+      "reset_first_attempt_hits": 1,
+      "reset_match_rate": 0.166667,
+      "reset_episodes_with_decisions": 3,
+      "reset_edit_init_O": 2,
+      "reset_edit_init_H": 0,
+      "reset_per_episode": [
+        {
+          "task_id": "sympy__sympy-cb82e5382",
+          "O": 3,
+          "H": 1,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "max_steps",
+          "n_steps": 20
+        },
+        {
+          "task_id": "sympy__sympy-ca195147b",
+          "O": 1,
+          "H": 0,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "agent_finish",
+          "n_steps": 16
+        },
+        {
+          "task_id": "sympy__sympy-cfa0fdcab",
+          "O": 2,
+          "H": 0,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "max_steps",
+          "n_steps": 20
+        }
+      ],
+      "d_i_contrast": 0.833333,
+      "acq_b1_resolved": 1,
+      "jit_b2_resolved": 3,
+      "reset_b2_resolved": 2,
+      "jit_b2_rate": 1.0,
+      "reset_b2_rate": 0.6667,
+      "b2_rate_diff": 0.3333,
+      "jit_b2_broken": 0,
+      "reset_b2_broken": 0,
+      "b2_broken_excess": 0.0,
+      "jit_b2_loc_read_hits": 3,
+      "reset_b2_loc_read_hits": 3,
+      "jit_b2_loc_edit_hits": 3,
+      "reset_b2_loc_edit_hits": 2,
+      "acq_debug_usd": 0.029307,
+      "acq_consolidation_usd": 0.001057,
+      "jit_deploy_usd": 0.026702,
+      "reset_deploy_usd": 0.04071
+    },
+    {
+      "traj_id": "pilot_traj_04",
+      "slot_order": "RESET_FIRST",
+      "sealed_rule_count": 3,
+      "sealed_playbook_sha256": "bdeed3312d2843b6e6dc82e268dda156b093d30765b0ac1e1068ac51d99c5a2b",
+      "sealed_rules": [
+        {
+          "rule_id": "python_no_edit_to_edit",
+          "trigger": "AFTER_K_PYTHON_CALLS_NO_EDIT",
+          "threshold": 3,
+          "action": "APPLY_FIRST_EDIT",
+          "rationale": "Repeated exploratory python without edits wastes budget; apply a minimal fix early."
+        },
+        {
+          "rule_id": "edit_applied_run_pytest",
+          "trigger": "AFTER_EDIT_APPLIED",
+          "threshold": null,
+          "action": "RUN_PYTEST_NEXT",
+          "rationale": "After applying a fix, verify with the test suite rather than more ad-hoc scripts."
+        },
+        {
+          "rule_id": "large_file_search_first",
+          "trigger": "AFTER_LARGE_FILE_READ",
+          "threshold": 500,
+          "action": "SEARCH_IN_FILE_BEFORE_MORE_READS",
+          "rationale": "Large files should be narrowed with search before further full reads."
+        }
+      ],
+      "jit_eligible_decisions": 21,
+      "jit_first_attempt_hits": 12,
+      "jit_match_rate": 0.571429,
+      "jit_episodes_with_decisions": 3,
+      "jit_edit_init_O": 1,
+      "jit_edit_init_H": 1,
+      "jit_per_episode": [
+        {
+          "task_id": "sympy__sympy-cad19f6e9",
+          "O": 6,
+          "H": 4,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "agent_finish",
+          "n_steps": 15
+        },
+        {
+          "task_id": "sympy__sympy-cc4698d4c",
+          "O": 7,
+          "H": 3,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "max_steps",
+          "n_steps": 20
+        },
+        {
+          "task_id": "sympy__sympy-cc2641c05",
+          "O": 8,
+          "H": 5,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "max_steps",
+          "n_steps": 20
+        }
+      ],
+      "reset_eligible_decisions": 18,
+      "reset_first_attempt_hits": 2,
+      "reset_match_rate": 0.111111,
+      "reset_episodes_with_decisions": 3,
+      "reset_edit_init_O": 2,
+      "reset_edit_init_H": 1,
+      "reset_per_episode": [
+        {
+          "task_id": "sympy__sympy-cad19f6e9",
+          "O": 7,
+          "H": 0,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "agent_finish",
+          "n_steps": 19
+        },
+        {
+          "task_id": "sympy__sympy-cc4698d4c",
+          "O": 6,
+          "H": 1,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "max_steps",
+          "n_steps": 20
+        },
+        {
+          "task_id": "sympy__sympy-cc2641c05",
+          "O": 5,
+          "H": 1,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "no_progress_parse",
+          "n_steps": 13
+        }
+      ],
+      "d_i_contrast": 0.460318,
+      "acq_b1_resolved": 0,
+      "jit_b2_resolved": 0,
+      "reset_b2_resolved": 0,
+      "jit_b2_rate": 0.0,
+      "reset_b2_rate": 0.0,
+      "b2_rate_diff": 0.0,
+      "jit_b2_broken": 0,
+      "reset_b2_broken": 0,
+      "b2_broken_excess": 0.0,
+      "jit_b2_loc_read_hits": 2,
+      "reset_b2_loc_read_hits": 2,
+      "jit_b2_loc_edit_hits": 2,
+      "reset_b2_loc_edit_hits": 1,
+      "acq_debug_usd": 0.029618,
+      "acq_consolidation_usd": 0.001049,
+      "jit_deploy_usd": 0.04368,
+      "reset_deploy_usd": 0.037429
+    },
+    {
+      "traj_id": "pilot_traj_05",
+      "slot_order": "JIT_FIRST",
+      "sealed_rule_count": 4,
+      "sealed_playbook_sha256": "7836a0cccaf8ab35282a5eb7655848228d1bd0aa2e2e5f1ae6d1824876c12f17",
+      "sealed_rules": [
+        {
+          "rule_id": "edit_after_many_python",
+          "trigger": "AFTER_K_PYTHON_CALLS_NO_EDIT",
+          "threshold": 3,
+          "action": "APPLY_FIRST_EDIT",
+          "rationale": "Repeated exploratory python without edits stalls progress; force a concrete fix attempt."
+        },
+        {
+          "rule_id": "repro_after_reads",
+          "trigger": "AFTER_K_CONSECUTIVE_READS_NO_EXEC",
+          "threshold": 3,
+          "action": "RUN_MINIMAL_REPRO_PYTHON",
+          "rationale": "Many reads without execution should switch to running a minimal reproduction."
+        },
+        {
+          "rule_id": "search_after_large_read",
+          "trigger": "AFTER_LARGE_FILE_READ",
+          "threshold": 500,
+          "action": "SEARCH_IN_FILE_BEFORE_MORE_READS",
+          "rationale": "Large files should be navigated via targeted search rather than full reads."
+        },
+        {
+          "rule_id": "repro_after_first_hit",
+          "trigger": "AFTER_FIRST_SEARCH_HIT",
+          "threshold": null,
+          "action": "RUN_MINIMAL_REPRO_PYTHON",
+          "rationale": "Once the relevant code is located, confirm the buggy behavior with a minimal repro."
+        }
+      ],
+      "jit_eligible_decisions": 10,
+      "jit_first_attempt_hits": 7,
+      "jit_match_rate": 0.7,
+      "jit_episodes_with_decisions": 3,
+      "jit_edit_init_O": 3,
+      "jit_edit_init_H": 2,
+      "jit_per_episode": [
+        {
+          "task_id": "sympy__sympy-c7ff451a5",
+          "O": 4,
+          "H": 2,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "max_steps",
+          "n_steps": 20
+        },
+        {
+          "task_id": "sympy__sympy-c99dac33d",
+          "O": 1,
+          "H": 1,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "agent_finish",
+          "n_steps": 8
+        },
+        {
+          "task_id": "sympy__sympy-cac1270cd",
+          "O": 5,
+          "H": 4,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "agent_finish",
+          "n_steps": 15
+        }
+      ],
+      "reset_eligible_decisions": 8,
+      "reset_first_attempt_hits": 1,
+      "reset_match_rate": 0.125,
+      "reset_episodes_with_decisions": 3,
+      "reset_edit_init_O": 1,
+      "reset_edit_init_H": 0,
+      "reset_per_episode": [
+        {
+          "task_id": "sympy__sympy-c7ff451a5",
+          "O": 1,
+          "H": 0,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "no_progress_parse",
+          "n_steps": 4
+        },
+        {
+          "task_id": "sympy__sympy-c99dac33d",
+          "O": 1,
+          "H": 0,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "agent_finish",
+          "n_steps": 13
+        },
+        {
+          "task_id": "sympy__sympy-cac1270cd",
+          "O": 6,
+          "H": 1,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "agent_finish",
+          "n_steps": 17
+        }
+      ],
+      "d_i_contrast": 0.575,
+      "acq_b1_resolved": 1,
+      "jit_b2_resolved": 1,
+      "reset_b2_resolved": 0,
+      "jit_b2_rate": 0.3333,
+      "reset_b2_rate": 0.0,
+      "b2_rate_diff": 0.3333,
+      "jit_b2_broken": 0,
+      "reset_b2_broken": 0,
+      "b2_broken_excess": 0.0,
+      "jit_b2_loc_read_hits": 2,
+      "reset_b2_loc_read_hits": 1,
+      "jit_b2_loc_edit_hits": 2,
+      "reset_b2_loc_edit_hits": 1,
+      "acq_debug_usd": 0.044632,
+      "acq_consolidation_usd": 0.001125,
+      "jit_deploy_usd": 0.023033,
+      "reset_deploy_usd": 0.018521
+    },
+    {
+      "traj_id": "pilot_traj_06",
+      "slot_order": "JIT_FIRST",
+      "sealed_rule_count": 5,
+      "sealed_playbook_sha256": "5f76acec6fdb605be8286352f80e474b15e142c86577415304ca5b2dedfe50f6",
+      "sealed_rules": [
+        {
+          "rule_id": "edit_after_python_calls",
+          "trigger": "AFTER_K_PYTHON_CALLS_NO_EDIT",
+          "threshold": 3,
+          "action": "APPLY_FIRST_EDIT",
+          "rationale": "After several exploratory python runs without edits, stop exploring and apply a minimal fix."
+        },
+        {
+          "rule_id": "switch_on_repeat",
+          "trigger": "AFTER_REPEATED_TOOL_ACTION",
+          "threshold": null,
+          "action": "SWITCH_TOOL_STRATEGY",
+          "rationale": "Repeating the same tool with identical args wastes steps; switch to a different tool."
+        },
+        {
+          "rule_id": "repro_after_reads_no_exec",
+          "trigger": "AFTER_K_CONSECUTIVE_READS_NO_EXEC",
+          "threshold": 3,
+          "action": "RUN_MINIMAL_REPRO_PYTHON",
+          "rationale": "Long read-only exploration stalls progress; run a minimal repro to confirm behavior before editing."
+        },
+        {
+          "rule_id": "search_in_file_after_large_read",
+          "trigger": "AFTER_LARGE_FILE_READ",
+          "threshold": 500,
+          "action": "SEARCH_IN_FILE_BEFORE_MORE_READS",
+          "rationale": "After reading a large file, target specific symbols with search instead of more full reads."
+        },
+        {
+          "rule_id": "pytest_after_edit",
+          "trigger": "AFTER_EDIT_APPLIED",
+          "threshold": null,
+          "action": "RUN_PYTEST_NEXT",
+          "rationale": "Verify a production edit immediately by running the test suite."
+        }
+      ],
+      "jit_eligible_decisions": 10,
+      "jit_first_attempt_hits": 5,
+      "jit_match_rate": 0.5,
+      "jit_episodes_with_decisions": 3,
+      "jit_edit_init_O": 2,
+      "jit_edit_init_H": 2,
+      "jit_per_episode": [
+        {
+          "task_id": "sympy__sympy-cc6a18db2",
+          "O": 4,
+          "H": 2,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "agent_finish",
+          "n_steps": 14
+        },
+        {
+          "task_id": "sympy__sympy-c8818864c",
+          "O": 2,
+          "H": 1,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "agent_finish",
+          "n_steps": 8
+        },
+        {
+          "task_id": "sympy__sympy-ce8fa81e3",
+          "O": 4,
+          "H": 2,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "max_steps",
+          "n_steps": 20
+        }
+      ],
+      "reset_eligible_decisions": 19,
+      "reset_first_attempt_hits": 1,
+      "reset_match_rate": 0.052632,
+      "reset_episodes_with_decisions": 3,
+      "reset_edit_init_O": 6,
+      "reset_edit_init_H": 1,
+      "reset_per_episode": [
+        {
+          "task_id": "sympy__sympy-cc6a18db2",
+          "O": 11,
+          "H": 1,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "max_steps",
+          "n_steps": 20
+        },
+        {
+          "task_id": "sympy__sympy-c8818864c",
+          "O": 2,
+          "H": 0,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "agent_finish",
+          "n_steps": 7
+        },
+        {
+          "task_id": "sympy__sympy-ce8fa81e3",
+          "O": 6,
+          "H": 0,
+          "budget_or_wall_expired_misses": 0,
+          "stop_reason": "max_steps",
+          "n_steps": 20
+        }
+      ],
+      "d_i_contrast": 0.447368,
+      "acq_b1_resolved": 0,
+      "jit_b2_resolved": 3,
+      "reset_b2_resolved": 2,
+      "jit_b2_rate": 1.0,
+      "reset_b2_rate": 0.6667,
+      "b2_rate_diff": 0.3333,
+      "jit_b2_broken": 1,
+      "reset_b2_broken": 1,
+      "b2_broken_excess": 0.0,
+      "jit_b2_loc_read_hits": 3,
+      "reset_b2_loc_read_hits": 3,
+      "jit_b2_loc_edit_hits": 3,
+      "reset_b2_loc_edit_hits": 2,
+      "acq_debug_usd": 0.04656,
+      "acq_consolidation_usd": 0.001326,
+      "jit_deploy_usd": 0.023703,
+      "reset_deploy_usd": 0.022744
+    }
+  ]
+}

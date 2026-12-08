@@ -1,0 +1,82 @@
+{
+  "completed_at": "2026-12-06T11:58:22.483502+00:00",
+  "locked_prompt_revision": 0,
+  "dev_passed": "32/32",
+  "regval_passed": "32/32",
+  "stop_loss_2_threshold": "24/32",
+  "stop_loss_2_passed": true,
+  "blind_passed": "32/32",
+  "dev_summary": {
+    "split": "dev",
+    "prompt_revision": 0,
+    "completed_at": "2026-12-06T11:58:05.734492+00:00",
+    "passed": 32,
+    "total": 32,
+    "pass_rate_pp": 100.0,
+    "by_category": {
+      "cat1_func_lookup": "4/4",
+      "cat2_class_lookup": "4/4",
+      "cat3_decorated_callable": "4/4",
+      "cat4_owner_members": "4/4",
+      "cat5_call_import": "4/4",
+      "cat6_conj_negation": "4/4",
+      "cat7_disjunction": "4/4",
+      "cat8_nested_boolean": "4/4"
+    },
+    "failure_categories": {},
+    "total_in_tokens": 36596,
+    "total_out_tokens": 3904,
+    "total_tokens": 40500,
+    "total_usd": 0.006217,
+    "wall_s": 8.68
+  },
+  "regval_summary": {
+    "split": "regval",
+    "prompt_revision": 0,
+    "completed_at": "2026-12-06T11:58:14.370403+00:00",
+    "passed": 32,
+    "total": 32,
+    "pass_rate_pp": 100.0,
+    "by_category": {
+      "cat1_func_lookup": "4/4",
+      "cat2_class_lookup": "4/4",
+      "cat3_decorated_callable": "4/4",
+      "cat4_owner_members": "4/4",
+      "cat5_call_import": "4/4",
+      "cat6_conj_negation": "4/4",
+      "cat7_disjunction": "4/4",
+      "cat8_nested_boolean": "4/4"
+    },
+    "failure_categories": {},
+    "total_in_tokens": 36897,
+    "total_out_tokens": 3976,
+    "total_tokens": 40873,
+    "total_usd": 0.006279,
+    "wall_s": 8.64
+  },
+  "blind_summary": {
+    "split": "blind",
+    "prompt_revision": 0,
+    "completed_at": "2026-12-06T11:58:22.482565+00:00",
+    "passed": 32,
+    "total": 32,
+    "pass_rate_pp": 100.0,
+    "by_category": {
+      "cat1_func_lookup": "4/4",
+      "cat2_class_lookup": "4/4",
+      "cat3_decorated_callable": "4/4",
+      "cat4_owner_members": "4/4",
+      "cat5_call_import": "4/4",
+      "cat6_conj_negation": "4/4",
+      "cat7_disjunction": "4/4",
+      "cat8_nested_boolean": "4/4"
+    },
+    "failure_categories": {},
+    "total_in_tokens": 36802,
+    "total_out_tokens": 4041,
+    "total_tokens": 40843,
+    "total_usd": 0.006284,
+    "wall_s": 8.11
+  },
+  "total_usd": 0.01878
+}

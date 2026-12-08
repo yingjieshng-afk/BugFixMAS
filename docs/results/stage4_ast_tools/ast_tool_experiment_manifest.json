@@ -1,0 +1,126 @@
+{
+  "created_at": "2026-12-06T04:55:04.714194+00:00",
+  "seed": 20261206,
+  "model_id": "Qwen3-8B",
+  "resolved_model": "deepseek-v4.1-flash",
+  "max_steps_per_run": 20,
+  "max_usd_per_run": 0.03,
+  "temperature": 0.2,
+  "min_capability_gain_pp": 10.0,
+  "dev_repos": [
+    "astropy",
+    "requests"
+  ],
+  "eval_repos": [
+    "sqlfluff",
+    "sympy"
+  ],
+  "gaps": {
+    "defs_by_name": {
+      "suite_id": "defs_by_name",
+      "description": "Find all synchronous Python function definitions (`def`, excluding `async def`) matching exact name across a directory/file, returning deduplicated ascending-sorted Loc list.",
+      "dev_tasks": [
+        {
+          "task_id": "requests__requests-7309",
+          "repo": "requests",
+          "base_commit": "bc7dd0fc4d56e808bcdd85ac2d797b3107c89259"
+        },
+        {
+          "task_id": "astropy__astropy-19351",
+          "repo": "astropy",
+          "base_commit": "8934f26638c6b9365ab659100ac75cfbaa901ae0"
+        }
+      ],
+      "eval_tasks": [
+        {
+          "task_id": "sympy__sympy-21379",
+          "repo": "sympy",
+          "base_commit": "624217179aaf8d094e6ff75b7493ad1ee47599b0"
+        },
+        {
+          "task_id": "sympy__sympy-22840",
+          "repo": "sympy",
+          "base_commit": "8c446f0ac22ca2649541430f0e3836082d08230b"
+        },
+        {
+          "task_id": "sympy__sympy-23262",
+          "repo": "sympy",
+          "base_commit": "fdc707f73a65a429935c01532cd3970d3355eab6"
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-9084",
+          "repo": "sqlfluff",
+          "base_commit": "25e6340be2d9390ed8abe1e8f6058ae00ec1081d"
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-9244",
+          "repo": "sqlfluff",
+          "base_commit": "c95c3311af8ea7799ad1d4f8362207b501b7ca61"
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-9259",
+          "repo": "sqlfluff",
+          "base_commit": "0794e48e8cdace41dc5307b3fe33d4746bf37aa6"
+        }
+      ],
+      "promotion_subset": [
+        "sympy__sympy-21379",
+        "sympy__sympy-22840",
+        "sqlfluff__sqlfluff-9084"
+      ]
+    },
+    "subclasses_by_base": {
+      "suite_id": "subclasses_by_base",
+      "description": "Find all Python class definitions directly inheriting from a given base class simple name across a directory/file, returning deduplicated ascending-sorted List<Record> with fields (name, loc).",
+      "dev_tasks": [
+        {
+          "task_id": "requests__requests-6628",
+          "repo": "requests",
+          "base_commit": "96b22fa18c00831656ee4b286bf1c9062459b00a"
+        },
+        {
+          "task_id": "astropy__astropy-20224",
+          "repo": "astropy",
+          "base_commit": "ec6d5966189722a2f30e8a182812059280f0cc52"
+        }
+      ],
+      "eval_tasks": [
+        {
+          "task_id": "sympy__sympy-21171",
+          "repo": "sympy",
+          "base_commit": "4875c64ff6249da145133f16e6b733a462139bff"
+        },
+        {
+          "task_id": "sympy__sympy-22914",
+          "repo": "sympy",
+          "base_commit": "2764aedab6011891470d34d9b78899d33d8f89d7"
+        },
+        {
+          "task_id": "sympy__sympy-cb1e66de",
+          "repo": "sympy",
+          "base_commit": "410277478e711376b2f25a9e161be9e1cecc6c4c"
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-8624",
+          "repo": "sqlfluff",
+          "base_commit": "5ecad33baf2e4c609bae3d67ef33910824d6a0ee"
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-8871",
+          "repo": "sqlfluff",
+          "base_commit": "c0a2818794f191a69f2d045ecce3f2b4510db2b9"
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-9231",
+          "repo": "sqlfluff",
+          "base_commit": "9b2826575fe64d29ea2560cc363bc3fd66f5014c"
+        }
+      ],
+      "promotion_subset": [
+        "sympy__sympy-21171",
+        "sqlfluff__sqlfluff-8624",
+        "sqlfluff__sqlfluff-8871"
+      ]
+    }
+  }
+}

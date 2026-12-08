@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390">
+  <rect width="760" height="390" fill="#FFFFFF" />
+  <text x="380" y="28" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Agent Evolution v5.1: Frozen Compositional Macro Replication (N=150)</text>
+  <text x="380" y="49" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#475569">N=150 Fresh Disjoint Real Bugs | 2x2=(both:55, B-only w:7, A-only l:9, neither:79) | McNemar p=0.8036</text>
+  <text x="380" y="67" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#1E293B">Axis 1 Repair: GAIN_GE_5PP_RULED_OUT (-1.33 pp, 95% CI [-6.65, +4.01] pp) | Axis 2 Safety: SAFETY_ESTABLISHED (b=3, a=10, U95=-0.54 pp)</text>
+  <line x1="65" y1="268" x2="695" y2="268" stroke="#94A3B8" stroke-width="1.5" />
+  <line x1="65" y1="88" x2="65" y2="268" stroke="#94A3B8" stroke-width="1.5" />
+  <text x="55" y="272" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#64748B">0%</text>
+  <text x="55" y="182" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#64748B">50%</text>
+  <text x="55" y="92" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#64748B">100%</text>
+  <line x1="65" y1="178" x2="695" y2="178" stroke="#E2E8F0" stroke-dasharray="4,4" />
+  <line x1="65" y1="88" x2="695" y2="88" stroke="#E2E8F0" stroke-dasharray="4,4" />
+  <rect x="85" y="191.2" width="66" height="76.8" rx="6" fill="#4A7C9B" />
+  <text x="118" y="183.2" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">42.7%</text>
+  <text x="118" y="289" text-anchor="middle" font-size="11" fill="#334155">Arm A</text>
+  <text x="118" y="304" text-anchor="middle" font-size="11" fill="#334155">Verified Repair</text>
+  <rect x="185" y="193.6" width="66" height="74.4" rx="6" fill="#2E8B57" />
+  <text x="218" y="185.6" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">41.3%</text>
+  <text x="218" y="289" text-anchor="middle" font-size="11" fill="#334155">Arm B</text>
+  <text x="218" y="304" text-anchor="middle" font-size="11" fill="#334155">Verified Repair</text>
+  <rect x="325" y="112.0" width="66" height="156.0" rx="6" fill="#D97706" />
+  <text x="358" y="104.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">86.7%</text>
+  <text x="358" y="289" text-anchor="middle" font-size="11" fill="#334155">Arm B</text>
+  <text x="358" y="304" text-anchor="middle" font-size="11" fill="#334155">Macro Uptake</text>
+  <rect x="465" y="253.6" width="66" height="14.4" rx="6" fill="#94A3B8" />
+  <text x="498" y="245.6" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">8.0%</text>
+  <text x="498" y="289" text-anchor="middle" font-size="11" fill="#334155">Arm A</text>
+  <text x="498" y="304" text-anchor="middle" font-size="11" fill="#334155">Base Reg Broken</text>
+  <rect x="565" y="262.0" width="66" height="6.0" rx="6" fill="#DC2626" />
+  <text x="598" y="254.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">3.3%</text>
+  <text x="598" y="289" text-anchor="middle" font-size="11" fill="#334155">Arm B</text>
+  <text x="598" y="304" text-anchor="middle" font-size="11" fill="#334155">Base Reg Broken</text>
+  <text x="380" y="346" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#475569">Recommendation: DO_NOT_ADOPT | Steps: A=15.83 vs B=14.41 | Holdout USD: A=$2.3501 vs B=$2.4017</text>
+</svg>

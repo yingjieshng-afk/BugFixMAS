@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-12-05T13:47:47.036547+00:00",
+  "elapsed_wall_s": 606.03,
+  "static_baseline_on_same_20": "0/20 (0.0%) across all 10 Confirm static attempts",
+  "arms": {
+    "B2_Flash": {
+      "n": 20,
+      "resolved": 4,
+      "resolve_rate": 0.2,
+      "non_challenge_resolved": 2,
+      "challenge_resolved": 2,
+      "mean_steps": 14.5,
+      "read_base_test_rate": 0.3,
+      "ran_pytest_rate": 0.35,
+      "ran_python_rate": 0.95,
+      "edits_applied_tasks": 14,
+      "multi_file_edited_tasks": 2,
+      "syntax_reverts_total": 0,
+      "edit_match_failures_total": 0,
+      "stop_reasons": {
+        "no_progress_repeat": 4,
+        "max_steps": 11,
+        "agent_finish": 5
+      },
+      "total_usd": 0.240812,
+      "mean_usd_per_task": 0.012041,
+      "usd_per_fix": 0.060203,
+      "solved_tasks": [
+        "sympy__sympy-30950",
+        "sympy__sympy-c7d16ea06",
+        "sympy__sympy-cf28b6da3",
+        "sympy__sympy-cfbb63340"
+      ]
+    }
+  },
+  "errors": []
+}

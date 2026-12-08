@@ -1,0 +1,319 @@
+{
+  "frozen_protocol_digest": "f0668be4f8e098ffe7907cd61fa0bae212d3928c8f74a702541a114316042473",
+  "prerun_budget": {
+    "model": "deepseek-v4.1-flash",
+    "n_runs": 288,
+    "expected_tokens": 1267200,
+    "worst_case_tokens_incl_overshoot": 2160000,
+    "expected_usd": 0.2218,
+    "worst_case_usd_incl_overshoot": 0.378,
+    "hard_usd_cap": 2.5,
+    "within_cap": true
+  },
+  "recheck_digest_ok": true,
+  "decision": {
+    "batch_id": "v22_closing_fresh2_48",
+    "protocol_digest": "f0668be4f8e098ffe7907cd61fa0bae212d3928c8f74a702541a114316042473",
+    "verdict_seal_sha256": "4b9949128f7eebd4fe97aef48517fdd842ec95b78288768176ba6e6754e931df",
+    "arms": {
+      "T0_compact": {
+        "n_tasks": 48,
+        "n_runs": 96,
+        "em_pp_unrounded": 29.166666666666668,
+        "em_pp": 29.17,
+        "em_by_repo_pp": {
+          "sqlfluff": 29.17,
+          "sympy": 29.17
+        },
+        "em_by_family_pp": {
+          "class_methods_by_owner": 0.0,
+          "decorated_sync_methods": 8.33,
+          "direct_subclasses": 16.67,
+          "sync_defs_by_name": 91.67
+        },
+        "exhausted_runs": 46,
+        "budget_exhausted_rate": 0.4792,
+        "avg_calls": 3.57,
+        "avg_billed_tokens": 3353.4,
+        "avg_billed_usd": 0.000505,
+        "total_billed_usd": 0.04845,
+        "parser_health": {
+          "runs_with_parse_error": 1,
+          "total_parse_errors": 1,
+          "total_attempted_calls": 343,
+          "parse_error_rate_per_call": 0.002915,
+          "unparsed_samples": [
+            {
+              "task_id": "sympy__sympy-c8df4e695",
+              "seed": 2,
+              "step": 3,
+              "prev_action": "read_file",
+              "raw_content": "\n\n<｜DSML｜ calls>\n<｜DSML｜ invoke name=\"read_file\">\n<｜DSML｜ parameter name=\"args\":{\"path\":\"sympy/parsing/mathematica.py\",\"start_line\":340,\"end_line\":420}}"
+            }
+          ]
+        },
+        "funnel": {
+          "total_runs": 96,
+          "ast_called": 0,
+          "tool_full_matches_oracle": 0,
+          "tool_correct_and_submitted_correct": 0,
+          "tool_correct_but_unread_truncation": 0,
+          "tool_correct_all_visible_but_copy_error": 0,
+          "incomplete_scan_faults": 0,
+          "pages_read_runs": 36,
+          "total_bg_bytes_scanned": 0,
+          "total_bg_nodes_scanned": 0,
+          "total_bg_wall_ms": 0.0,
+          "max_shards_used": 0
+        }
+      },
+      "T0_large": {
+        "n_tasks": 48,
+        "n_runs": 96,
+        "em_pp_unrounded": 31.25,
+        "em_pp": 31.25,
+        "em_by_repo_pp": {
+          "sqlfluff": 33.33,
+          "sympy": 29.17
+        },
+        "em_by_family_pp": {
+          "class_methods_by_owner": 0.0,
+          "decorated_sync_methods": 16.67,
+          "direct_subclasses": 16.67,
+          "sync_defs_by_name": 91.67
+        },
+        "exhausted_runs": 34,
+        "budget_exhausted_rate": 0.3542,
+        "avg_calls": 5.35,
+        "avg_billed_tokens": 7623.3,
+        "avg_billed_usd": 0.001127,
+        "total_billed_usd": 0.1082,
+        "parser_health": {
+          "runs_with_parse_error": 0,
+          "total_parse_errors": 0,
+          "total_attempted_calls": 514,
+          "parse_error_rate_per_call": 0.0,
+          "unparsed_samples": []
+        },
+        "funnel": {
+          "total_runs": 96,
+          "ast_called": 0,
+          "tool_full_matches_oracle": 0,
+          "tool_correct_and_submitted_correct": 0,
+          "tool_correct_but_unread_truncation": 0,
+          "tool_correct_all_visible_but_copy_error": 0,
+          "incomplete_scan_faults": 0,
+          "pages_read_runs": 43,
+          "total_bg_bytes_scanned": 0,
+          "total_bg_nodes_scanned": 0,
+          "total_bg_wall_ms": 0.0,
+          "max_shards_used": 0
+        }
+      },
+      "T1_compact": {
+        "n_tasks": 48,
+        "n_runs": 96,
+        "em_pp_unrounded": 100.0,
+        "em_pp": 100.0,
+        "em_by_repo_pp": {
+          "sqlfluff": 100.0,
+          "sympy": 100.0
+        },
+        "em_by_family_pp": {
+          "class_methods_by_owner": 100.0,
+          "decorated_sync_methods": 100.0,
+          "direct_subclasses": 100.0,
+          "sync_defs_by_name": 100.0
+        },
+        "exhausted_runs": 0,
+        "budget_exhausted_rate": 0.0,
+        "avg_calls": 2.02,
+        "avg_billed_tokens": 2005.7,
+        "avg_billed_usd": 0.000319,
+        "total_billed_usd": 0.03062,
+        "parser_health": {
+          "runs_with_parse_error": 0,
+          "total_parse_errors": 0,
+          "total_attempted_calls": 194,
+          "parse_error_rate_per_call": 0.0,
+          "unparsed_samples": []
+        },
+        "funnel": {
+          "total_runs": 96,
+          "ast_called": 96,
+          "tool_full_matches_oracle": 96,
+          "tool_correct_and_submitted_correct": 96,
+          "tool_correct_but_unread_truncation": 0,
+          "tool_correct_all_visible_but_copy_error": 0,
+          "incomplete_scan_faults": 0,
+          "pages_read_runs": 2,
+          "total_bg_bytes_scanned": 57336832,
+          "total_bg_nodes_scanned": 4668282,
+          "total_bg_wall_ms": 5583.15,
+          "max_shards_used": 1
+        }
+      }
+    },
+    "primary_T1_compact_minus_T0_large": {
+      "em_diff_pp": {
+        "mean_unrounded": 68.75,
+        "mean": 68.75,
+        "low": 62.5,
+        "high": 75.0,
+        "by_repo_unrounded": {
+          "sqlfluff": 66.66666666666667,
+          "sympy": 70.83333333333333
+        },
+        "by_repo": {
+          "sqlfluff": 66.6667,
+          "sympy": 70.8333
+        }
+      },
+      "billed_tokens_diff": {
+        "mean_unrounded": -5617.614583333334,
+        "mean": -5617.614583,
+        "low": -6417.96875,
+        "high": -4804.614583,
+        "by_repo_unrounded": {
+          "sqlfluff": -5851.5,
+          "sympy": -5383.729166666667
+        },
+        "by_repo": {
+          "sqlfluff": -5851.5,
+          "sympy": -5383.7292
+        }
+      },
+      "billed_usd_diff": {
+        "mean_unrounded": -0.0008081602083333335,
+        "mean": -0.000808,
+        "low": -0.000922,
+        "high": -0.000693,
+        "by_repo_unrounded": {
+          "sqlfluff": -0.0008457633333333334,
+          "sympy": -0.0007705570833333336
+        },
+        "by_repo": {
+          "sqlfluff": -0.0008,
+          "sympy": -0.0008
+        }
+      },
+      "both_repos_positive": true,
+      "t1_exhausted_runs": 0,
+      "t1_exhaust_ok_le_9_of_96": true,
+      "cheaper_usd_ci95_upper_lt_zero": true,
+      "passed_gate_thresholds": true
+    },
+    "secondary_T1_compact_minus_T0_compact": {
+      "em_diff_pp": {
+        "mean_unrounded": 70.83333333333333,
+        "mean": 70.833333,
+        "low": 65.625,
+        "high": 77.083333,
+        "by_repo_unrounded": {
+          "sqlfluff": 70.83333333333333,
+          "sympy": 70.83333333333333
+        },
+        "by_repo": {
+          "sqlfluff": 70.8333,
+          "sympy": 70.8333
+        }
+      },
+      "billed_tokens_diff": {
+        "mean_unrounded": -1347.7291666666667,
+        "mean": -1347.729167,
+        "low": -1608.604167,
+        "high": -1078.916667,
+        "by_repo_unrounded": {
+          "sqlfluff": -1403.1041666666667,
+          "sympy": -1292.3541666666667
+        },
+        "by_repo": {
+          "sqlfluff": -1403.1042,
+          "sympy": -1292.3542
+        }
+      },
+      "billed_usd_diff": {
+        "mean_unrounded": -0.00018575520833333335,
+        "mean": -0.000186,
+        "low": -0.000224,
+        "high": -0.000145,
+        "by_repo_unrounded": {
+          "sqlfluff": -0.00019856375000000003,
+          "sympy": -0.00017294666666666666
+        },
+        "by_repo": {
+          "sqlfluff": -0.0002,
+          "sympy": -0.0002
+        }
+      },
+      "both_repos_positive": true,
+      "t1_exhausted_runs": 0,
+      "t1_exhaust_ok_le_9_of_96": true,
+      "cheaper_usd_ci95_upper_lt_zero": true,
+      "passed_gate_thresholds": true,
+      "hierarchical_confirmatory_status": "CONFIRMED_PASS"
+    },
+    "would_overflow_old_cap_diagnostic": {
+      "n_tasks_would_overflow": 1,
+      "tasks": [
+        {
+          "task_id": "sympy__sympy-cc7661ed2",
+          "repo": "sympy",
+          "query_family": "direct_subclasses",
+          "scope_path": "sympy/matrices",
+          "scope_prod_ast_nodes": 90244,
+          "scope_old_worker_ast_nodes": 273207,
+          "scope_file_count": 48,
+          "would_overflow_old_cap": true,
+          "outcomes": {
+            "T0_compact": {
+              "s1": {
+                "em": false,
+                "exhausted": false,
+                "tokens": 2787,
+                "shards": 0
+              },
+              "s2": {
+                "em": false,
+                "exhausted": false,
+                "tokens": 2901,
+                "shards": 0
+              }
+            },
+            "T0_large": {
+              "s1": {
+                "em": false,
+                "exhausted": false,
+                "tokens": 3112,
+                "shards": 0
+              },
+              "s2": {
+                "em": false,
+                "exhausted": false,
+                "tokens": 2956,
+                "shards": 0
+              }
+            },
+            "T1_compact": {
+              "s1": {
+                "em": true,
+                "exhausted": false,
+                "tokens": 2032,
+                "shards": 1
+              },
+              "s2": {
+                "em": true,
+                "exhausted": false,
+                "tokens": 2032,
+                "shards": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "grand_total_usd": 0.18727,
+    "decision_digest": "cdfed1657ec4ca625f8973ec7d6db4f79c078f91344c11fc4571730f468e4498",
+    "unblinded_at": "2026-12-06T10:31:15.471912+00:00"
+  }
+}

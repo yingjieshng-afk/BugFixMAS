@@ -1,0 +1,182 @@
+{
+  "protocol_version": "ontogeny-v2.0-FROZEN",
+  "frozen_at_utc": "2026-12-05T16:17:54.586462+00:00",
+  "sampling_seed": 20261206,
+  "disjoint_guarantee": "Dev-4 drawn from Dev-55 (2x junitxml verified, p2p>0); Formal-12 drawn strictly from Untouched-126 excluding Triage-20 and Pilot-50 (2x junitxml verified, 0 flaky, p2p>0).",
+  "dev4_count": 4,
+  "formal12_count": 12,
+  "formal12_by_repo": {
+    "astropy": 1,
+    "sqlfluff": 3,
+    "sympy": 8
+  },
+  "formal12_by_stratum": {
+    "MF": 4,
+    "NC": 6,
+    "R35": 2
+  },
+  "dev4": [
+    {
+      "task_id": "astropy__astropy-20174",
+      "repo": "astropy",
+      "stable_failed_count": 2,
+      "stable_passed_in_k": 1,
+      "file_p2p_count": 1
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8944",
+      "repo": "sqlfluff",
+      "stable_failed_count": 9,
+      "stable_passed_in_k": 0,
+      "file_p2p_count": 69
+    },
+    {
+      "task_id": "sympy__sympy-23117",
+      "repo": "sympy",
+      "stable_failed_count": 2,
+      "stable_passed_in_k": 0,
+      "file_p2p_count": 3
+    },
+    {
+      "task_id": "sympy__sympy-23413",
+      "repo": "sympy",
+      "stable_failed_count": 2,
+      "stable_passed_in_k": 0,
+      "file_p2p_count": 2
+    }
+  ],
+  "formal12": [
+    {
+      "task_id": "astropy__astropy-c28ab34da",
+      "repo": "astropy",
+      "stratum": "MF",
+      "is_challenge": true,
+      "is_multi_file": true,
+      "exceeds_r35": true,
+      "stable_failed_count": 2,
+      "stable_passed_in_k": 0,
+      "file_p2p_count": 241
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8753",
+      "repo": "sqlfluff",
+      "stratum": "NC",
+      "is_challenge": false,
+      "is_multi_file": false,
+      "exceeds_r35": false,
+      "stable_failed_count": 9,
+      "stable_passed_in_k": 2,
+      "file_p2p_count": 2
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-8849",
+      "repo": "sqlfluff",
+      "stratum": "R35",
+      "is_challenge": true,
+      "is_multi_file": false,
+      "exceeds_r35": true,
+      "stable_failed_count": 2,
+      "stable_passed_in_k": 4,
+      "file_p2p_count": 4
+    },
+    {
+      "task_id": "sqlfluff__sqlfluff-9005",
+      "repo": "sqlfluff",
+      "stratum": "MF",
+      "is_challenge": true,
+      "is_multi_file": true,
+      "exceeds_r35": true,
+      "stable_failed_count": 3,
+      "stable_passed_in_k": 3,
+      "file_p2p_count": 3
+    },
+    {
+      "task_id": "sympy__sympy-30596",
+      "repo": "sympy",
+      "stratum": "NC",
+      "is_challenge": false,
+      "is_multi_file": false,
+      "exceeds_r35": false,
+      "stable_failed_count": 3,
+      "stable_passed_in_k": 2,
+      "file_p2p_count": 2
+    },
+    {
+      "task_id": "sympy__sympy-30905",
+      "repo": "sympy",
+      "stratum": "MF",
+      "is_challenge": true,
+      "is_multi_file": true,
+      "exceeds_r35": true,
+      "stable_failed_count": 2,
+      "stable_passed_in_k": 1,
+      "file_p2p_count": 1
+    },
+    {
+      "task_id": "sympy__sympy-30957",
+      "repo": "sympy",
+      "stratum": "NC",
+      "is_challenge": false,
+      "is_multi_file": false,
+      "exceeds_r35": false,
+      "stable_failed_count": 3,
+      "stable_passed_in_k": 4,
+      "file_p2p_count": 4
+    },
+    {
+      "task_id": "sympy__sympy-30982",
+      "repo": "sympy",
+      "stratum": "MF",
+      "is_challenge": true,
+      "is_multi_file": true,
+      "exceeds_r35": true,
+      "stable_failed_count": 3,
+      "stable_passed_in_k": 1,
+      "file_p2p_count": 1
+    },
+    {
+      "task_id": "sympy__sympy-c695279b8",
+      "repo": "sympy",
+      "stratum": "NC",
+      "is_challenge": false,
+      "is_multi_file": false,
+      "exceeds_r35": false,
+      "stable_failed_count": 2,
+      "stable_passed_in_k": 2,
+      "file_p2p_count": 2
+    },
+    {
+      "task_id": "sympy__sympy-c96198e27",
+      "repo": "sympy",
+      "stratum": "R35",
+      "is_challenge": true,
+      "is_multi_file": false,
+      "exceeds_r35": true,
+      "stable_failed_count": 2,
+      "stable_passed_in_k": 5,
+      "file_p2p_count": 5
+    },
+    {
+      "task_id": "sympy__sympy-ce95b4156",
+      "repo": "sympy",
+      "stratum": "NC",
+      "is_challenge": false,
+      "is_multi_file": false,
+      "exceeds_r35": false,
+      "stable_failed_count": 2,
+      "stable_passed_in_k": 0,
+      "file_p2p_count": 36
+    },
+    {
+      "task_id": "sympy__sympy-cebff5004",
+      "repo": "sympy",
+      "stratum": "NC",
+      "is_challenge": false,
+      "is_multi_file": false,
+      "exceeds_r35": false,
+      "stable_failed_count": 2,
+      "stable_passed_in_k": 1,
+      "file_p2p_count": 1
+    }
+  ]
+}

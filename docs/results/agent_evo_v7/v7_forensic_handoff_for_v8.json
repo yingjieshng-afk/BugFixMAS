@@ -1,0 +1,353 @@
+{
+  "schema_version": "v7_to_v8_forensic_handoff_v1",
+  "epistemic_status": "DESCRIPTIVE_ONLY — hypothesis-generating priors extracted from sealed v7 Gate 2 traces to inform v8 rule-space & qualification-gate design; NOT confirmatory significance tests.",
+  "arm_failure_taxonomy": {
+    "own_jit": {
+      "n_runs": 120,
+      "outcome_modes": {
+        "clean_resolved": 30,
+        "edited_finish_after_pytest_wrong_logic": 29,
+        "edited_with_base_regression": 2,
+        "edited_wrong_patch_exhausted": 28,
+        "zero_edit_explore_exhausted": 14,
+        "zero_edit_parse_or_repeat_abort": 3,
+        "zero_edit_read_search_pingpong": 14
+      },
+      "pingpong_episodes": 38,
+      "pingpong_rate": 0.3167,
+      "edited_runs": 89,
+      "edited_without_any_pytest": 11,
+      "unsolved_with_edit": 59
+    },
+    "reset": {
+      "n_runs": 120,
+      "outcome_modes": {
+        "clean_resolved": 39,
+        "edited_finish_after_pytest_wrong_logic": 16,
+        "edited_with_base_regression": 1,
+        "edited_wrong_patch_exhausted": 18,
+        "zero_edit_explore_exhausted": 17,
+        "zero_edit_parse_or_repeat_abort": 14,
+        "zero_edit_read_search_pingpong": 15
+      },
+      "pingpong_episodes": 35,
+      "pingpong_rate": 0.2917,
+      "edited_runs": 74,
+      "edited_without_any_pytest": 16,
+      "unsolved_with_edit": 35
+    },
+    "static_jit": {
+      "n_runs": 120,
+      "outcome_modes": {
+        "clean_resolved": 40,
+        "edited_finish_after_pytest_wrong_logic": 24,
+        "edited_with_base_regression": 5,
+        "edited_wrong_patch_exhausted": 26,
+        "resolved_but_base_broken": 1,
+        "zero_edit_explore_exhausted": 19,
+        "zero_edit_parse_or_repeat_abort": 1,
+        "zero_edit_read_search_pingpong": 4
+      },
+      "pingpong_episodes": 18,
+      "pingpong_rate": 0.15,
+      "edited_runs": 96,
+      "edited_without_any_pytest": 2,
+      "unsolved_with_edit": 56
+    }
+  },
+  "authored_rule_pair_profiles": [
+    {
+      "trigger": "AFTER_EDIT_APPLIED",
+      "action": "RUN_PYTEST_NEXT",
+      "n_playbooks": 19,
+      "n_matched_tasks": 95,
+      "own_jit_fired_opps": 105,
+      "own_jit_adherence_hits": 62,
+      "own_jit_adherence_rate": 0.5905,
+      "own_clean_resolved": 23,
+      "reset_clean_resolved": 29,
+      "static_clean_resolved": 29,
+      "descriptive_delta_own_minus_reset": -0.0632,
+      "descriptive_delta_own_minus_static": -0.0632,
+      "own_pingpong_episodes": 32
+    },
+    {
+      "trigger": "AFTER_K_PYTHON_CALLS_NO_EDIT",
+      "action": "APPLY_FIRST_EDIT",
+      "n_playbooks": 18,
+      "n_matched_tasks": 90,
+      "own_jit_fired_opps": 39,
+      "own_jit_adherence_hits": 13,
+      "own_jit_adherence_rate": 0.3333,
+      "own_clean_resolved": 23,
+      "reset_clean_resolved": 32,
+      "static_clean_resolved": 29,
+      "descriptive_delta_own_minus_reset": -0.1,
+      "descriptive_delta_own_minus_static": -0.0667,
+      "own_pingpong_episodes": 32
+    },
+    {
+      "trigger": "AFTER_FIRST_SEARCH_HIT",
+      "action": "RUN_MINIMAL_REPRO_PYTHON",
+      "n_playbooks": 13,
+      "n_matched_tasks": 65,
+      "own_jit_fired_opps": 65,
+      "own_jit_adherence_hits": 53,
+      "own_jit_adherence_rate": 0.8154,
+      "own_clean_resolved": 17,
+      "reset_clean_resolved": 20,
+      "static_clean_resolved": 24,
+      "descriptive_delta_own_minus_reset": -0.0462,
+      "descriptive_delta_own_minus_static": -0.1077,
+      "own_pingpong_episodes": 10
+    },
+    {
+      "trigger": "AFTER_LARGE_FILE_READ",
+      "action": "SEARCH_IN_FILE_BEFORE_MORE_READS",
+      "n_playbooks": 12,
+      "n_matched_tasks": 60,
+      "own_jit_fired_opps": 162,
+      "own_jit_adherence_hits": 104,
+      "own_jit_adherence_rate": 0.642,
+      "own_clean_resolved": 15,
+      "reset_clean_resolved": 24,
+      "static_clean_resolved": 21,
+      "descriptive_delta_own_minus_reset": -0.15,
+      "descriptive_delta_own_minus_static": -0.1,
+      "own_pingpong_episodes": 26
+    },
+    {
+      "trigger": "AFTER_REPEATED_TOOL_ACTION",
+      "action": "SWITCH_TOOL_STRATEGY",
+      "n_playbooks": 10,
+      "n_matched_tasks": 50,
+      "own_jit_fired_opps": 14,
+      "own_jit_adherence_hits": 8,
+      "own_jit_adherence_rate": 0.5714,
+      "own_clean_resolved": 13,
+      "reset_clean_resolved": 16,
+      "static_clean_resolved": 15,
+      "descriptive_delta_own_minus_reset": -0.06,
+      "descriptive_delta_own_minus_static": -0.04,
+      "own_pingpong_episodes": 17
+    },
+    {
+      "trigger": "AFTER_K_CONSECUTIVE_READS_NO_EXEC",
+      "action": "APPLY_FIRST_EDIT",
+      "n_playbooks": 8,
+      "n_matched_tasks": 40,
+      "own_jit_fired_opps": 32,
+      "own_jit_adherence_hits": 11,
+      "own_jit_adherence_rate": 0.3438,
+      "own_clean_resolved": 8,
+      "reset_clean_resolved": 14,
+      "static_clean_resolved": 13,
+      "descriptive_delta_own_minus_reset": -0.15,
+      "descriptive_delta_own_minus_static": -0.125,
+      "own_pingpong_episodes": 11
+    },
+    {
+      "trigger": "ON_STEP_K_WITH_ZERO_EDITS",
+      "action": "APPLY_FIRST_EDIT",
+      "n_playbooks": 8,
+      "n_matched_tasks": 40,
+      "own_jit_fired_opps": 17,
+      "own_jit_adherence_hits": 6,
+      "own_jit_adherence_rate": 0.3529,
+      "own_clean_resolved": 12,
+      "reset_clean_resolved": 14,
+      "static_clean_resolved": 12,
+      "descriptive_delta_own_minus_reset": -0.05,
+      "descriptive_delta_own_minus_static": 0.0,
+      "own_pingpong_episodes": 15
+    },
+    {
+      "trigger": "AFTER_EDIT_FAILURE",
+      "action": "READ_EXACT_LINES_BEFORE_RETRY_EDIT",
+      "n_playbooks": 5,
+      "n_matched_tasks": 25,
+      "own_jit_fired_opps": 2,
+      "own_jit_adherence_hits": 1,
+      "own_jit_adherence_rate": 0.5,
+      "own_clean_resolved": 6,
+      "reset_clean_resolved": 7,
+      "static_clean_resolved": 5,
+      "descriptive_delta_own_minus_reset": -0.04,
+      "descriptive_delta_own_minus_static": 0.04,
+      "own_pingpong_episodes": 10
+    },
+    {
+      "trigger": "AFTER_K_CONSECUTIVE_READS_NO_EXEC",
+      "action": "RUN_MINIMAL_REPRO_PYTHON",
+      "n_playbooks": 5,
+      "n_matched_tasks": 25,
+      "own_jit_fired_opps": 14,
+      "own_jit_adherence_hits": 13,
+      "own_jit_adherence_rate": 0.9286,
+      "own_clean_resolved": 6,
+      "reset_clean_resolved": 10,
+      "static_clean_resolved": 10,
+      "descriptive_delta_own_minus_reset": -0.16,
+      "descriptive_delta_own_minus_static": -0.16,
+      "own_pingpong_episodes": 8
+    },
+    {
+      "trigger": "AFTER_K_CONSECUTIVE_READS_NO_EXEC",
+      "action": "SEARCH_IN_FILE_BEFORE_MORE_READS",
+      "n_playbooks": 2,
+      "n_matched_tasks": 10,
+      "own_jit_fired_opps": 10,
+      "own_jit_adherence_hits": 8,
+      "own_jit_adherence_rate": 0.8,
+      "own_clean_resolved": 2,
+      "reset_clean_resolved": 1,
+      "static_clean_resolved": 1,
+      "descriptive_delta_own_minus_reset": 0.1,
+      "descriptive_delta_own_minus_static": 0.1,
+      "own_pingpong_episodes": 5
+    },
+    {
+      "trigger": "AFTER_PYTEST_FAILURE",
+      "action": "READ_EXACT_LINES_BEFORE_RETRY_EDIT",
+      "n_playbooks": 2,
+      "n_matched_tasks": 10,
+      "own_jit_fired_opps": 8,
+      "own_jit_adherence_hits": 7,
+      "own_jit_adherence_rate": 0.875,
+      "own_clean_resolved": 3,
+      "reset_clean_resolved": 3,
+      "static_clean_resolved": 4,
+      "descriptive_delta_own_minus_reset": 0.0,
+      "descriptive_delta_own_minus_static": -0.1,
+      "own_pingpong_episodes": 3
+    },
+    {
+      "trigger": "AFTER_EDIT_FAILURE",
+      "action": "SEARCH_IN_FILE_BEFORE_MORE_READS",
+      "n_playbooks": 1,
+      "n_matched_tasks": 5,
+      "own_jit_fired_opps": 1,
+      "own_jit_adherence_hits": 1,
+      "own_jit_adherence_rate": 1.0,
+      "own_clean_resolved": 2,
+      "reset_clean_resolved": 1,
+      "static_clean_resolved": 3,
+      "descriptive_delta_own_minus_reset": 0.2,
+      "descriptive_delta_own_minus_static": -0.2,
+      "own_pingpong_episodes": 0
+    },
+    {
+      "trigger": "AFTER_PYTEST_FAILURE",
+      "action": "RUN_GET_DIFF_NEXT",
+      "n_playbooks": 1,
+      "n_matched_tasks": 5,
+      "own_jit_fired_opps": 4,
+      "own_jit_adherence_hits": 2,
+      "own_jit_adherence_rate": 0.5,
+      "own_clean_resolved": 2,
+      "reset_clean_resolved": 1,
+      "static_clean_resolved": 1,
+      "descriptive_delta_own_minus_reset": 0.2,
+      "descriptive_delta_own_minus_static": 0.2,
+      "own_pingpong_episodes": 2
+    },
+    {
+      "trigger": "AFTER_PYTEST_FAILURE",
+      "action": "RUN_MINIMAL_REPRO_PYTHON",
+      "n_playbooks": 1,
+      "n_matched_tasks": 5,
+      "own_jit_fired_opps": 5,
+      "own_jit_adherence_hits": 1,
+      "own_jit_adherence_rate": 0.2,
+      "own_clean_resolved": 2,
+      "reset_clean_resolved": 1,
+      "static_clean_resolved": 3,
+      "descriptive_delta_own_minus_reset": 0.2,
+      "descriptive_delta_own_minus_static": -0.2,
+      "own_pingpong_episodes": 0
+    },
+    {
+      "trigger": "AFTER_PYTHON_PASS_POST_EDIT",
+      "action": "RUN_GET_DIFF_NEXT",
+      "n_playbooks": 1,
+      "n_matched_tasks": 5,
+      "own_jit_fired_opps": 2,
+      "own_jit_adherence_hits": 0,
+      "own_jit_adherence_rate": 0.0,
+      "own_clean_resolved": 2,
+      "reset_clean_resolved": 1,
+      "static_clean_resolved": 2,
+      "descriptive_delta_own_minus_reset": 0.2,
+      "descriptive_delta_own_minus_static": 0.0,
+      "own_pingpong_episodes": 0
+    }
+  ],
+  "v8_design_signals": {
+    "high_risk_v7_rules_to_prune_or_gate": [
+      {
+        "trigger": "AFTER_K_PYTHON_CALLS_NO_EDIT",
+        "action": "APPLY_FIRST_EDIT",
+        "n_playbooks": 18,
+        "descriptive_delta_own_minus_reset": -0.1
+      },
+      {
+        "trigger": "AFTER_LARGE_FILE_READ",
+        "action": "SEARCH_IN_FILE_BEFORE_MORE_READS",
+        "n_playbooks": 12,
+        "descriptive_delta_own_minus_reset": -0.15
+      },
+      {
+        "trigger": "AFTER_K_CONSECUTIVE_READS_NO_EXEC",
+        "action": "APPLY_FIRST_EDIT",
+        "n_playbooks": 8,
+        "descriptive_delta_own_minus_reset": -0.15
+      },
+      {
+        "trigger": "AFTER_K_CONSECUTIVE_READS_NO_EXEC",
+        "action": "RUN_MINIMAL_REPRO_PYTHON",
+        "n_playbooks": 5,
+        "descriptive_delta_own_minus_reset": -0.16
+      }
+    ],
+    "reset_dominant_failure_modes": [
+      [
+        "edited_wrong_patch_exhausted",
+        18
+      ],
+      [
+        "zero_edit_explore_exhausted",
+        17
+      ],
+      [
+        "edited_finish_after_pytest_wrong_logic",
+        16
+      ],
+      [
+        "zero_edit_read_search_pingpong",
+        15
+      ],
+      [
+        "zero_edit_parse_or_repeat_abort",
+        14
+      ],
+      [
+        "edited_with_base_regression",
+        1
+      ]
+    ],
+    "recommended_v8_pillars": [
+      "grounded_training_reflection_with_leak_checked_outcome_feedback",
+      "verification_and_anti_regression_corrective_rule_space_without_blind_edit_forcing",
+      "outcome_grounded_qualification_exam_with_safe_reset_fallback",
+      "f2p_2x_precheck_repeat_and_flaky_hint_filter_in_gate0"
+    ]
+  },
+  "v7_scope_audit_check": {
+    "audit_clean_all_432": false,
+    "deploy_audit_clean_360": true,
+    "acq_grading_infra_errors": 1,
+    "deploy_grading_infra_errors": 0,
+    "replay_discrepancies": 0,
+    "total_emissions_audited": 7228
+  }
+}

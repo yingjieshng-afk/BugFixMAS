@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="540" viewBox="0 0 1120 540">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; rx: 10; }
+      .title { font: 700 18px 'Inter', 'DejaVu Sans', sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 12.5px 'Inter', 'DejaVu Sans', sans-serif; fill: #475569; }
+      .h2 { font: 700 14px 'Inter', 'DejaVu Sans', sans-serif; fill: #1e293b; }
+      .lbl { font: 600 11.5px 'Inter', 'DejaVu Sans', sans-serif; fill: #334155; }
+      .small { font: 400 11px 'Inter', 'DejaVu Sans', sans-serif; fill: #64748b; }
+      .val { font: 700 12px 'Inter', 'DejaVu Sans', sans-serif; fill: #0f172a; }
+      .badge-stop { fill: #fee2e2; stroke: #ef4444; stroke-width: 1; rx: 5; }
+      .badge-pass { fill: #fef3c7; stroke: #d97706; stroke-width: 1; rx: 5; }
+      .badge-txt-stop { font: 700 10.5px 'Inter', 'DejaVu Sans', sans-serif; fill: #b91c1c; }
+      .badge-txt-pass { font: 700 10.5px 'Inter', 'DejaVu Sans', sans-serif; fill: #92400e; }
+      .bar-ret { fill: #2563eb; rx: 3; }
+      .bar-rst { fill: #94a3b8; rx: 3; }
+      .bar-zero { fill: #dc2626; rx: 3; }
+      .bar-ok { fill: #059669; rx: 3; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1120" height="540"/>
+  <text x="28" y="34" class="title">BugFixMAS Individual Evolution Program (v5.1 &#x2192; v6 &#x2192; v6.1): Scoped Empirical Audit on deepseek-v4.1-flash</text>
+  <text x="28" y="54" class="subtitle">All three preregistered studies 100% N/N audited, cryptographically pre-sealed before grading, and signed off by external advisor Astra (2026-12-07).</text>
+
+  <!-- Panel 1: v5.1 Confirmatory -->
+  <rect class="card" x="24" y="72" width="340" height="444"/>
+  <text x="42" y="100" class="h2">1. v5.1 Static Frozen Macro (N=150)</text>
+  <rect class="badge-stop" x="42" y="110" width="298" height="22"/>
+  <text x="52" y="125" class="badge-txt-stop">GAIN &#x2265; 5pp RULED OUT &#x2022; DO_NOT_ADOPT</text>
+
+  <text x="42" y="158" class="lbl">Verified Repair Rate (Paired N=150)</text>
+  <line class="grid" x1="42" y1="226" x2="342" y2="226"/>
+  <rect class="bar-rst" x="84" y="170.5" width="64" height="55.5"/>
+  <text x="116" y="164.5" text-anchor="middle" class="val">42.67%</text>
+  <text x="116" y="242" text-anchor="middle" class="small">Arm A (64/150)</text>
+
+  <rect class="bar-ret" x="212" y="172.3" width="64" height="53.7"/>
+  <text x="244" y="166.3" text-anchor="middle" class="val">41.33%</text>
+  <text x="244" y="242" text-anchor="middle" class="small">Arm B (62/150)</text>
+
+  <text x="42" y="276" class="lbl">Key Audited Metrics</text>
+  <text x="42" y="298" class="small">&#x2022; &#x0394; Repair: -1.33 pp (Newcombe 95% CI [-6.65, +4.01])</text>
+  <text x="42" y="318" class="small">&#x2022; Upper bound +4.01 pp &lt; +5.0 pp excludes &#x2265;5 pp lift</text>
+  <text x="42" y="338" class="small">&#x2022; Base Regressions: B 5/150 vs A 12/150 (U95=-0.54pp)</text>
+  <text x="42" y="358" class="small">&#x2022; Macro uptake: 130/150 (86.7%), 4,536/4,536 audited</text>
+  <text x="42" y="378" class="small">&#x2022; Cost: $4.75 total ($2.40 B vs $2.35 A)</text>
+  <text x="42" y="410" class="lbl">Forensic Diagnosis</text>
+  <text x="42" y="430" class="small">Supplied file hint already gave target file; failures</text>
+  <text x="42" y="446" class="small">concentrated in patch logic &amp; premature finish,</text>
+  <text x="42" y="462" class="small">not macro packaging.</text>
+
+  <!-- Panel 2: v6 Spontaneous Tool Persistence Pilot -->
+  <rect class="card" x="386" y="72" width="340" height="444"/>
+  <text x="404" y="100" class="h2">2. v6 Spontaneous Tool Pilot (K=4, N=24)</text>
+  <rect class="badge-stop" x="404" y="110" width="304" height="22"/>
+  <text x="414" y="125" class="badge-txt-stop">PILOT_STOP_LOW_PERSISTENT_UPTAKE</text>
+
+  <text x="404" y="158" class="lbl">Spontaneous Pure-Stdlib Tool Authoring (P1)</text>
+  <line class="grid" x1="404" y1="226" x2="704" y2="226"/>
+  <rect class="bar-ok" x="434" y="166" width="84" height="60"/>
+  <text x="476" y="160" text-anchor="middle" class="val">43 / 43 (100%)</text>
+  <text x="476" y="242" text-anchor="middle" class="small">Gold File Read*</text>
+
+  <rect class="bar-zero" x="576" y="222" width="84" height="4"/>
+  <text x="618" y="214" text-anchor="middle" class="val">0 / 4 Trajs</text>
+  <text x="618" y="242" text-anchor="middle" class="small">Tools Authored</text>
+
+  <text x="404" y="276" class="lbl">Key Audited Metrics</text>
+  <text x="404" y="298" class="small">&#x2022; Gate 2 Confirmatory: NOT_OPENED ($0.61 pilot spend)</text>
+  <text x="404" y="318" class="small">&#x2022; 0/766 tool-lifecycle emissions; 48/48 runs audited</text>
+  <text x="404" y="338" class="small">&#x2022; *Non-malformed subset (5 malformed DSML runs kept)</text>
+  <text x="404" y="358" class="small">&#x2022; Zero-hint B2 solve (desc.): RET 3/12 vs RST 4/12</text>
+  <text x="404" y="378" class="small">&#x2022; Exact 1-sided 95% upper uptake limit ~53% (0/4)</text>
+  <text x="404" y="410" class="lbl">Forensic Diagnosis</text>
+  <text x="404" y="430" class="small">Failures occurred AFTER file access: 31.2% read</text>
+  <text x="404" y="446" class="small">gold file with zero edits; 18.8% hit max_steps;</text>
+  <text x="404" y="462" class="small">10.4% malformed DSML parser loop (fixed in v6.1).</text>
+
+  <!-- Panel 3: v6.1 Playbook Persistence Pilot -->
+  <rect class="card" x="748" y="72" width="348" height="444"/>
+  <text x="766" y="100" class="h2">3. v6.1 Explicit Playbook Pilot (K=4, N=24)</text>
+  <rect class="badge-pass" x="766" y="110" width="312" height="22"/>
+  <text x="774" y="125" class="badge-txt-pass">G1 MECHANICS_PASS &#x2022; G2 NOT_OPENED</text>
+
+  <text x="766" y="158" class="lbl">Paired Masked B2 Rule Compliance (Same B1 Rules)</text>
+  <line class="grid" x1="766" y1="256" x2="1074" y2="256"/>
+  <!-- Grouped bars per trajectory + pooled -->
+  <rect class="bar-ret" x="774" y="199.1" width="20" height="56.9"/><rect class="bar-rst" x="796" y="217.8" width="20" height="38.2"/><text x="795" y="272" text-anchor="middle" class="small">T1</text><rect class="bar-ret" x="834" y="210.5" width="20" height="45.5"/><rect class="bar-rst" x="856" y="198.2" width="20" height="57.8"/><text x="855" y="272" text-anchor="middle" class="small">T2</text><rect class="bar-ret" x="894" y="245.6" width="20" height="10.4"/><rect class="bar-rst" x="916" y="223.5" width="20" height="32.5"/><text x="915" y="272" text-anchor="middle" class="small">T3</text><rect class="bar-ret" x="954" y="204.9" width="20" height="51.1"/><rect class="bar-rst" x="976" y="207.2" width="20" height="48.8"/><text x="975" y="272" text-anchor="middle" class="small">T4</text>
+  <rect class="bar-ret" x="1020" y="216.6" width="22" height="39.4"/>
+  <rect class="bar-rst" x="1044" y="209.9" width="22" height="46.1"/>
+  <text x="1043" y="272" text-anchor="middle" class="lbl">Pool</text>
+  <text x="1031" y="210.6" text-anchor="middle" class="small">30%</text>
+  <text x="1055" y="203.9" text-anchor="middle" class="small">35%</text>
+
+  <!-- Legend -->
+  <rect class="bar-ret" x="774" y="284" width="12" height="10"/>
+  <text x="792" y="293" class="small">RETAIN (27/89 = 30.3%)</text>
+  <rect class="bar-rst" x="932" y="284" width="12" height="10"/>
+  <text x="950" y="293" class="small">RESET (28/79 = 35.4%)</text>
+
+  <text x="766" y="322" class="lbl">Key Audited Metrics</text>
+  <text x="766" y="342" class="small">&#x2022; 4/4 RETAIN trajs authored 5/5 valid rules (0 violations)</text>
+  <text x="766" y="362" class="small">&#x2022; 0 delivery/reset/freeze hash errors; 19 DSML rejected</text>
+  <text x="766" y="382" class="small">&#x2022; Pooled contrast: -5.11 pp; equal-pair mean: -2.08 pp</text>
+  <text x="766" y="402" class="small">&#x2022; Edit-forcing triggers: 0/11; rule citations: 0/218</text>
+  <text x="766" y="422" class="small">&#x2022; Safety (exact mixture e-value): SAFETY_UNRESOLVED</text>
+  <text x="766" y="446" class="lbl">Scoped Conclusion</text>
+  <text x="766" y="466" class="small">Verified authoring &amp; delivery did NOT yield higher</text>
+  <text x="766" y="482" class="small">observed aggregate action matching over RESET.</text>
+</svg>

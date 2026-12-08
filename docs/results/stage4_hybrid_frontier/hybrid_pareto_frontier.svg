@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="380.0" y="28" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1e293b">BugFixMAS Stage 4 Hybrid NSGA-II Frontier (Unseen Holdout-20)</text>
+<line x1="78" y1="374.0" x2="724" y2="374.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="378.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">0%</text>
+<line x1="78" y1="309.6" x2="724" y2="309.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="313.6" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">20%</text>
+<line x1="78" y1="245.2" x2="724" y2="245.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="249.2" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">40%</text>
+<line x1="78" y1="180.8" x2="724" y2="180.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="184.8" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">60%</text>
+<line x1="78" y1="116.4" x2="724" y2="116.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="120.4" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">80%</text>
+<line x1="78" y1="52.0" x2="724" y2="52.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="56.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">100%</text>
+<line x1="78.0" y1="52" x2="78.0" y2="374" stroke="#e2e8f0" stroke-width="1"/>
+<text x="78.0" y="394" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">$0.0000</text>
+<line x1="207.2" y1="52" x2="207.2" y2="374" stroke="#e2e8f0" stroke-width="1"/>
+<text x="207.2" y="394" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">$0.0035</text>
+<line x1="336.4" y1="52" x2="336.4" y2="374" stroke="#e2e8f0" stroke-width="1"/>
+<text x="336.4" y="394" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">$0.0070</text>
+<line x1="465.6" y1="52" x2="465.6" y2="374" stroke="#e2e8f0" stroke-width="1"/>
+<text x="465.6" y="394" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">$0.0105</text>
+<line x1="594.8" y1="52" x2="594.8" y2="374" stroke="#e2e8f0" stroke-width="1"/>
+<text x="594.8" y="394" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">$0.0139</text>
+<line x1="724.0" y1="52" x2="724.0" y2="374" stroke="#e2e8f0" stroke-width="1"/>
+<text x="724.0" y="394" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">$0.0174</text>
+<line x1="78" y1="52" x2="78" y2="374" stroke="#334155" stroke-width="1.5"/>
+<line x1="78" y1="374" x2="724" y2="374" stroke="#334155" stroke-width="1.5"/>
+<text x="401.0" y="422" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1e293b">Average Cost per Task (USD, DashScope deepseek-v4.1-flash / qwen-plus)</text>
+<text x="22" y="213.0" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1e293b" transform="rotate(-90 22 213.0)">Unseen Holdout-20 Resolved Rate</text>
+<polyline points="100.3,245.2 124.4,196.9 527.9,132.5" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="6,3"/>
+<circle cx="100.3" cy="245.2" r="7" fill="#64748b" stroke="#0f172a" stroke-width="1.5"/>
+<text x="108.3" y="239.2" font-family="sans-serif" font-size="10.5" fill="#0f172a">wf_static_2stage (40%)</text>
+<circle cx="124.4" cy="196.9" r="7" fill="#64748b" stroke="#0f172a" stroke-width="1.5"/>
+<text x="132.4" y="190.9" font-family="sans-serif" font-size="10.5" fill="#0f172a">wf_static_3stage_tester (55%)</text>
+<circle cx="639.7" cy="164.7" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<text x="647.7" y="158.7" font-family="sans-serif" font-size="10.5" fill="#0f172a">wf_build2_free_18 (65%)</text>
+<circle cx="527.9" cy="132.5" r="7" fill="#0f766e" stroke="#0f172a" stroke-width="1.5"/>
+<text x="535.9" y="126.5" font-family="sans-serif" font-size="10.5" fill="#0f172a">wf_build2_cur_18 (75%)</text>
+<circle cx="133.4" cy="196.9" r="5.5" fill="#64748b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="141.4" y="190.9" font-family="sans-serif" font-size="10.5" fill="#0f172a">evolved_4_static (55%)</text>
+<rect x="515" y="66" width="205" height="74" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<circle cx="529" cy="80" r="5" fill="#64748b"/>
+<text x="541" y="84" font-family="sans-serif" font-size="10.5" fill="#1e293b">Static Workflow (Single-Turn DAG)</text>
+<circle cx="529" cy="101" r="5" fill="#d97706"/>
+<text x="541" y="105" font-family="sans-serif" font-size="10.5" fill="#1e293b">Build 2 Interactive (FREE)</text>
+<circle cx="529" cy="122" r="5" fill="#0f766e"/>
+<text x="541" y="126" font-family="sans-serif" font-size="10.5" fill="#1e293b">Build 2 Interactive + ALWAYS_CUR</text>
+</svg>

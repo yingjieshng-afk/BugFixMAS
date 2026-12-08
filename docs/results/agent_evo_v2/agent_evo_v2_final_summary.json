@@ -1,0 +1,1318 @@
+{
+  "created_at": "2026-12-06T07:13:45.965694+00:00",
+  "week1": {
+    "completed_at": "2026-12-06T06:42:48.286652+00:00",
+    "protocol_digest": "8274568e2f141ba818656893d07bf663a510f709df5f84db35d476987b4d0061",
+    "dev01_task_id": "requests__requests-7309",
+    "baseline_missed_bug": true,
+    "generated_pkg": "behavior_assertion_check@1.0.0",
+    "temp_revoked_verified": true,
+    "trial_call_ok": true,
+    "a_bugs": 0,
+    "c_bugs": 0,
+    "c_false_alarms": 0,
+    "blind_seal_sha256": "f7e56527f176cfe2b67e9665b87c88e60dcbc0a5d5fbe7e2b972daef3f96a9ee",
+    "decision_digest": "d690ded61cba466cf7e7946a1d0f1097f28fff6424f75d96bd3824666b73fe7d",
+    "chain_verified": true,
+    "usd": 0.00143,
+    "gen_meta": {
+      "accepted": true,
+      "action_id": "behavior_assertion_check",
+      "qualified_id": "behavior_assertion_check@1.0.0",
+      "family_hint": "assertion_probe",
+      "in_tokens": 2197,
+      "out_tokens": 505,
+      "attempts": [
+        {
+          "attempt": 1,
+          "action_id": "behavior_assertion_check",
+          "passed": true,
+          "checks_passed": 4,
+          "checks_total": 4,
+          "failures": []
+        }
+      ]
+    }
+  },
+  "week2": {
+    "completed_at": "2026-12-06T06:43:35.806226+00:00",
+    "dev_tasks_total": 20,
+    "dev_baseline_missed": 19,
+    "dev_tokens_used": 31229,
+    "dev_token_cap_100k_ok": true,
+    "sealed_behavior_checks": [
+      {
+        "qualified_id": "behavior_assertion_check@1.0.0",
+        "action_id": "behavior_assertion_check",
+        "probe_engine": "assertion_probe",
+        "source_task": "requests__requests-7309",
+        "manifest_digest": "baef199ba6f52d2a1f5ec94bc90926a71eec15d77be6086ca8b85bb038a03b40",
+        "trial_call_ok": true,
+        "revoked_ok": true
+      },
+      {
+        "qualified_id": "behavior_exception_contract_check@1.0.0",
+        "action_id": "behavior_exception_contract_check",
+        "probe_engine": "exception_contract_probe",
+        "source_task": "astropy__astropy-19106",
+        "manifest_digest": "4dfdb361bc219542b411a1d912d6e0add81e7c46b2470d9ed768380e3796d8e8",
+        "trial_call_ok": true,
+        "revoked_ok": true
+      }
+    ],
+    "candidate_logs": [
+      {
+        "engine": "assertion_probe",
+        "dev_task": "requests__requests-7309",
+        "accepted": true,
+        "action_id": "behavior_assertion_check",
+        "qualified_id": "behavior_assertion_check@1.0.0",
+        "family_hint": "assertion_probe",
+        "in_tokens": 2197,
+        "out_tokens": 484,
+        "attempts": [
+          {
+            "attempt": 1,
+            "action_id": "behavior_assertion_check",
+            "passed": true,
+            "checks_passed": 4,
+            "checks_total": 4,
+            "failures": []
+          }
+        ]
+      },
+      {
+        "engine": "equality_invariant_probe",
+        "dev_task": "requests__requests-7315",
+        "accepted": false,
+        "family_hint": "equality_invariant_probe",
+        "in_tokens": 6722,
+        "out_tokens": 1806,
+        "attempts": [
+          {
+            "attempt": 1,
+            "action_id": "behavior_equality_invariant_check",
+            "passed": false,
+            "checks_passed": 3,
+            "checks_total": 4,
+            "failures": [
+              {
+                "case": "dev_fixed_no_false_alarm",
+                "res_fixed": {
+                  "status": "alarm",
+                  "evidence_location": "src/requests/adapters.py:1",
+                  "evidence_detail": "Invariant (eq) violated: lhs='//v:h' vs rhs='http://127.0.0.1:10000//v:h'",
+                  "error_code": "",
+                  "cpu_s": 0.0664
+                }
+              }
+            ]
+          },
+          {
+            "attempt": 2,
+            "action_id": "behavior_equality_invariant_check",
+            "passed": false,
+            "checks_passed": 3,
+            "checks_total": 4,
+            "failures": [
+              {
+                "case": "dev_fixed_no_false_alarm",
+                "res_fixed": {
+                  "status": "alarm",
+                  "evidence_location": "src/requests/adapters.py:1",
+                  "evidence_detail": "Invariant (eq) violated: lhs='//v:h' vs rhs='http://127.0.0.1:10000//v:h'",
+                  "error_code": "",
+                  "cpu_s": 0.066
+                }
+              }
+            ]
+          },
+          {
+            "attempt": 3,
+            "action_id": "behavior_equality_invariant_check",
+            "passed": false,
+            "checks_passed": 3,
+            "checks_total": 4,
+            "failures": [
+              {
+                "case": "dev_fixed_no_false_alarm",
+                "res_fixed": {
+                  "status": "alarm",
+                  "evidence_location": "src/requests/adapters.py:1",
+                  "evidence_detail": "Invariant (eq) violated: lhs='//v:h' vs rhs='http://127.0.0.1:10000//v:h'",
+                  "error_code": "",
+                  "cpu_s": 0.0636
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "engine": "exception_contract_probe",
+        "dev_task": "astropy__astropy-19106",
+        "accepted": true,
+        "action_id": "behavior_exception_contract_check",
+        "qualified_id": "behavior_exception_contract_check@1.0.0",
+        "family_hint": "exception_contract_probe",
+        "in_tokens": 2251,
+        "out_tokens": 545,
+        "attempts": [
+          {
+            "attempt": 1,
+            "action_id": "behavior_exception_contract_check",
+            "passed": true,
+            "checks_passed": 4,
+            "checks_total": 4,
+            "failures": []
+          }
+        ]
+      },
+      {
+        "engine": "warning_contract_probe",
+        "dev_task": "requests__requests-6628",
+        "accepted": false,
+        "family_hint": "warning_contract_probe",
+        "in_tokens": 6792,
+        "out_tokens": 1713,
+        "attempts": [
+          {
+            "attempt": 1,
+            "passed": false,
+            "error": "[FORBIDDEN_PAYLOAD] Payload violates security policy (DYNAMIC_IMPORT_DANGER)"
+          },
+          {
+            "attempt": 2,
+            "action_id": "behavior_warning_contract_check",
+            "passed": false,
+            "checks_passed": 2,
+            "checks_total": 4,
+            "failures": [
+              {
+                "case": "dev_buggy_alarm_and_repeat",
+                "res1": {
+                  "status": "pass",
+                  "evidence_location": "src/requests/exceptions.py",
+                  "evidence_detail": "Warning contract ok (matched=1).",
+                  "error_code": "",
+                  "cpu_s": 0.0702
+                },
+                "res2": {
+                  "status": "pass",
+                  "evidence_location": "src/requests/exceptions.py",
+                  "evidence_detail": "Warning contract ok (matched=1).",
+                  "error_code": "",
+                  "cpu_s": 0.0721
+                }
+              },
+              {
+                "case": "anti_overfit_perturbed_buggy",
+                "res_pert": {
+                  "status": "pass",
+                  "evidence_location": "src/requests/exceptions.py",
+                  "evidence_detail": "Warning contract ok (matched=1).",
+                  "error_code": "",
+                  "cpu_s": 0.0624
+                }
+              }
+            ]
+          },
+          {
+            "attempt": 3,
+            "passed": false,
+            "error": "[FORBIDDEN_PAYLOAD] Payload violates security policy (DYNAMIC_IMPORT_DANGER)"
+          }
+        ]
+      },
+      {
+        "engine": "state_consistency_probe",
+        "dev_task": "astropy__astropy-19351",
+        "accepted": false,
+        "family_hint": "state_consistency_probe",
+        "in_tokens": 6882,
+        "out_tokens": 1837,
+        "attempts": [
+          {
+            "attempt": 1,
+            "action_id": "behavior_state_invariant_check",
+            "passed": false,
+            "checks_passed": 3,
+            "checks_total": 4,
+            "failures": [
+              {
+                "case": "dev_fixed_no_false_alarm",
+                "res_fixed": {
+                  "status": "alarm",
+                  "evidence_location": "astropy/utils/shapes.py:151",
+                  "evidence_detail": "Unexpected NotImplementedError: cannot pass 'out' argument to 'take.",
+                  "error_code": "",
+                  "cpu_s": 2.6298
+                }
+              }
+            ]
+          },
+          {
+            "attempt": 2,
+            "action_id": "behavior_state_invariant_check",
+            "passed": false,
+            "checks_passed": 3,
+            "checks_total": 4,
+            "failures": [
+              {
+                "case": "dev_fixed_no_false_alarm",
+                "res_fixed": {
+                  "status": "alarm",
+                  "evidence_location": "astropy/utils/shapes.py:151",
+                  "evidence_detail": "Unexpected NotImplementedError: cannot pass 'out' argument to 'take.",
+                  "error_code": "",
+                  "cpu_s": 2.5111
+                }
+              }
+            ]
+          },
+          {
+            "attempt": 3,
+            "action_id": "behavior_state_consistency_check",
+            "passed": false,
+            "checks_passed": 3,
+            "checks_total": 4,
+            "failures": [
+              {
+                "case": "dev_fixed_no_false_alarm",
+                "res_fixed": {
+                  "status": "alarm",
+                  "evidence_location": "astropy/utils/shapes.py:151",
+                  "evidence_detail": "Unexpected NotImplementedError: cannot pass 'out' argument to 'take.",
+                  "error_code": "",
+                  "cpu_s": 2.4586
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "week3": {
+    "completed_at": "2026-12-06T06:47:20.888383+00:00",
+    "dev_ast_tokens_used": 0,
+    "dev_ast_token_cap_100k_ok": true,
+    "sealed_ast_queries": [
+      {
+        "qualified_id": "class_methods_by_owner_lookup@1.0.0",
+        "action_id": "class_methods_by_owner_lookup",
+        "query_family": "class_methods_by_owner",
+        "source_task": "requests__requests-6628",
+        "manifest_digest": "763cf8c5814d804310e16c731719a6659096a81cfb50e9c65ac9b52f7668b235",
+        "trial_call_ok": true,
+        "revoked_ok": true
+      },
+      {
+        "qualified_id": "decorated_sync_methods_lookup@1.0.0",
+        "action_id": "decorated_sync_methods_lookup",
+        "query_family": "decorated_sync_methods",
+        "source_task": "astropy__astropy-c278a6870",
+        "manifest_digest": "43620a920f6cc013904d4f60ed2fac82306f76c19ffdcd2e1c94677b15d5ceb6",
+        "trial_call_ok": true,
+        "revoked_ok": true
+      },
+      {
+        "qualified_id": "direct_subclasses_lookup@1.0.0",
+        "action_id": "direct_subclasses_lookup",
+        "query_family": "direct_subclasses",
+        "source_task": "astropy__astropy-19351",
+        "manifest_digest": "7f56419b9f2b8e4b09bda2bce96f2d3102e78959a603270a5f625249e7968086",
+        "trial_call_ok": true,
+        "revoked_ok": true
+      },
+      {
+        "qualified_id": "sync_defs_by_name_lookup@1.0.0",
+        "action_id": "sync_defs_by_name_lookup",
+        "query_family": "sync_defs_by_name",
+        "source_task": "requests__requests-7309",
+        "manifest_digest": "239d0cfbf3ad93942acf184eca0c7ef5a277af3eb80e453ac76c8b6cfc2ed06a",
+        "trial_call_ok": true,
+        "revoked_ok": true
+      }
+    ],
+    "ast_candidate_logs": [],
+    "oracle_access_rejected": true,
+    "replay_deterministic_verified": true,
+    "shadow_usd": 0.02563
+  },
+  "week3_shadow_metrics": {
+    "A": {
+      "ast_accuracy_pp": 33.33,
+      "bugs_caught_both_seeds": 0,
+      "false_alarm_tasks_either_seed": 0,
+      "avg_calls": 10.83,
+      "avg_tokens": 8289.2,
+      "avg_cpu_s": 1.15,
+      "total_usd": 0.00751,
+      "budget_exhausted_rate": 0.5
+    },
+    "B": {
+      "ast_accuracy_pp": 66.67,
+      "bugs_caught_both_seeds": 0,
+      "false_alarm_tasks_either_seed": 0,
+      "avg_calls": 6.0,
+      "avg_tokens": 4368.2,
+      "avg_cpu_s": 1.18,
+      "total_usd": 0.00398,
+      "budget_exhausted_rate": 0.0
+    },
+    "C": {
+      "ast_accuracy_pp": 33.33,
+      "bugs_caught_both_seeds": 0,
+      "false_alarm_tasks_either_seed": 1,
+      "avg_calls": 11.17,
+      "avg_tokens": 9428.0,
+      "avg_cpu_s": 0.58,
+      "total_usd": 0.00872,
+      "budget_exhausted_rate": 0.5
+    },
+    "D": {
+      "ast_accuracy_pp": 83.33,
+      "bugs_caught_both_seeds": 0,
+      "false_alarm_tasks_either_seed": 1,
+      "avg_calls": 6.0,
+      "avg_tokens": 5696.8,
+      "avg_cpu_s": 0.67,
+      "total_usd": 0.00541,
+      "budget_exhausted_rate": 0.0
+    }
+  },
+  "week4": {
+    "completed_at": "2026-12-06T07:13:45.963964+00:00",
+    "batch_id": "week4_formal_holdout80",
+    "replay_summary": {
+      "batch_id": "week4_formal_holdout80",
+      "sealed_at": "2026-12-06T07:11:50.534153+00:00",
+      "lock1_digest": "9b3e48902eb2d5200da5d221ae811245697a39ade4d964162f2f748e947652d2",
+      "lock2_digest": "59d5a545775fa5d6ca403f520d3692c221c29035ecc05eacbb7f4cffb954a6ce",
+      "total_group_task_runs": 640,
+      "total_blind_submissions": 1920,
+      "total_usd": 0.73465,
+      "blind_submissions_digest": "3befd962d56c5ef892ca58662ee229c71a10d1c6f18e266a0e451a70ac4abf8e"
+    },
+    "blind_seal_sha256": "a1bc871ff8d2ee4f118208c1f36260b48e0448d4eb1754e1f297dec00b79184a",
+    "formal_decision": {
+      "batch_id": "week4_formal_holdout80",
+      "verdict_seal_sha256": "a1bc871ff8d2ee4f118208c1f36260b48e0448d4eb1754e1f297dec00b79184a",
+      "lock2_digest": "59d5a545775fa5d6ca403f520d3692c221c29035ecc05eacbb7f4cffb954a6ce",
+      "n_tasks": 80,
+      "seeds": [
+        1,
+        2
+      ],
+      "groups": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "runtime_stop_triggered": true,
+      "exhaust_by_group": {
+        "A": {
+          "exhausted": 89,
+          "ast_exhausted": 89,
+          "check_exhausted": 0,
+          "total": 160,
+          "rate": 0.5563,
+          "check_rate": 0.0
+        },
+        "B": {
+          "exhausted": 0,
+          "ast_exhausted": 0,
+          "check_exhausted": 0,
+          "total": 160,
+          "rate": 0.0,
+          "check_rate": 0.0
+        },
+        "C": {
+          "exhausted": 93,
+          "ast_exhausted": 91,
+          "check_exhausted": 23,
+          "total": 160,
+          "rate": 0.5813,
+          "check_rate": 0.1437
+        },
+        "D": {
+          "exhausted": 9,
+          "ast_exhausted": 1,
+          "check_exhausted": 8,
+          "total": 160,
+          "rate": 0.0563,
+          "check_rate": 0.05
+        }
+      },
+      "group_metrics": {
+        "A": {
+          "ast_accuracy_pp": 31.87,
+          "bugs_caught_both_seeds": 0,
+          "false_alarm_tasks_either_seed": 5,
+          "avg_calls": 10.61,
+          "avg_tokens": 8357.1,
+          "avg_cpu_s": 2.96,
+          "total_usd": 0.20051,
+          "budget_exhausted_rate": 0.5563
+        },
+        "B": {
+          "ast_accuracy_pp": 75.62,
+          "bugs_caught_both_seeds": 0,
+          "false_alarm_tasks_either_seed": 5,
+          "avg_calls": 6.05,
+          "avg_tokens": 4621.8,
+          "avg_cpu_s": 3.09,
+          "total_usd": 0.11323,
+          "budget_exhausted_rate": 0.0
+        },
+        "C": {
+          "ast_accuracy_pp": 33.75,
+          "bugs_caught_both_seeds": 9,
+          "false_alarm_tasks_either_seed": 16,
+          "avg_calls": 10.64,
+          "avg_tokens": 10004.0,
+          "avg_cpu_s": 1.59,
+          "total_usd": 0.24719,
+          "budget_exhausted_rate": 0.5813
+        },
+        "D": {
+          "ast_accuracy_pp": 76.25,
+          "bugs_caught_both_seeds": 11,
+          "false_alarm_tasks_either_seed": 16,
+          "avg_calls": 6.47,
+          "avg_tokens": 6848.1,
+          "avg_cpu_s": 1.71,
+          "total_usd": 0.17372,
+          "budget_exhausted_rate": 0.0563
+        }
+      },
+      "tool_eval": {
+        "evaluated": true,
+        "b_runtime_stop": false,
+        "a_ast_pp": 31.87,
+        "b_ast_pp": 75.62,
+        "delta_B_minus_A_pp": 43.75,
+        "bootstrap_ci95_pp": {
+          "mean": 43.75,
+          "low": 34.375,
+          "high": 53.75
+        },
+        "field_evidence_count": 72,
+        "field_evidence_repos": [
+          "sqlfluff",
+          "sympy"
+        ],
+        "passed_gate": true,
+        "hits_by_package": {
+          "class_methods_by_owner_lookup@1.0.0": [
+            "sqlfluff__sqlfluff-8529",
+            "sqlfluff__sqlfluff-8624",
+            "sqlfluff__sqlfluff-8753",
+            "sqlfluff__sqlfluff-8849",
+            "sympy__sympy-21847",
+            "sympy__sympy-22914",
+            "sympy__sympy-24152",
+            "sympy__sympy-30569",
+            "sympy__sympy-30605",
+            "sympy__sympy-30895"
+          ],
+          "decorated_sync_methods_lookup@1.0.0": [
+            "sqlfluff__sqlfluff-8295",
+            "sqlfluff__sqlfluff-8477",
+            "sqlfluff__sqlfluff-8697",
+            "sqlfluff__sqlfluff-8911",
+            "sqlfluff__sqlfluff-9037",
+            "sqlfluff__sqlfluff-9066",
+            "sympy__sympy-20801",
+            "sympy__sympy-21614",
+            "sympy__sympy-23262",
+            "sympy__sympy-24066",
+            "sympy__sympy-24909",
+            "sympy__sympy-30511"
+          ],
+          "direct_subclasses_lookup@1.0.0": [
+            "sqlfluff__sqlfluff-6430",
+            "sqlfluff__sqlfluff-8460",
+            "sqlfluff__sqlfluff-8464",
+            "sqlfluff__sqlfluff-8615",
+            "sqlfluff__sqlfluff-8907",
+            "sqlfluff__sqlfluff-9098",
+            "sympy__sympy-21612",
+            "sympy__sympy-22714",
+            "sympy__sympy-23191",
+            "sympy__sympy-23912",
+            "sympy__sympy-30563",
+            "sympy__sympy-30807",
+            "sympy__sympy-30882"
+          ],
+          "sync_defs_by_name_lookup@1.0.0": [
+            "sqlfluff__sqlfluff-8562",
+            "sqlfluff__sqlfluff-8631",
+            "sqlfluff__sqlfluff-8871",
+            "sqlfluff__sqlfluff-9084",
+            "sympy__sympy-23117",
+            "sympy__sympy-30141",
+            "sympy__sympy-30453",
+            "sympy__sympy-30473",
+            "sympy__sympy-30716",
+            "sympy__sympy-30866"
+          ]
+        }
+      },
+      "check_eval": {
+        "evaluated": true,
+        "c_runtime_stop": true,
+        "a_bugs": 0,
+        "c_bugs": 9,
+        "net_new_distinct_bugs": 9,
+        "bug_repos": [
+          "sympy"
+        ],
+        "bootstrap_ci95_task_diff": {
+          "mean": 0.1125,
+          "low": 0.05,
+          "high": 0.1875
+        },
+        "c_false_alarm_tasks": 16,
+        "passed_gate": false,
+        "hits_by_package": {
+          "behavior_assertion_check@1.0.0": [
+            "sympy__sympy-21612",
+            "sympy__sympy-22005",
+            "sympy__sympy-22914",
+            "sympy__sympy-24213",
+            "sympy__sympy-24443",
+            "sympy__sympy-30141",
+            "sympy__sympy-30569",
+            "sympy__sympy-30776"
+          ],
+          "behavior_exception_contract_check@1.0.0": [
+            "sympy__sympy-21379",
+            "sympy__sympy-22005"
+          ]
+        }
+      },
+      "combo_eval": {
+        "evaluated": true,
+        "d_runtime_stop": false,
+        "d_ast_pp": 76.25,
+        "d_minus_c_ast_pp": 42.5,
+        "d_ast_no_regression_vs_B": true,
+        "d_bugs": 11,
+        "d_minus_b_bugs": 11,
+        "d_bugs_no_regression_vs_C": true,
+        "d_false_alarm_tasks": 16,
+        "d_false_alarm_ok": false,
+        "passed_gate": false
+      },
+      "decision_digest": "bd0bc0ca43870670c819dc0f61a278c986646ec39f15ef8cbd07e224ad74140f",
+      "unblinded_at": "2026-12-06T07:11:50.682017+00:00",
+      "ast_field_evidence_sample": [
+        {
+          "task_id": "sympy__sympy-20801",
+          "repo": "sympy",
+          "seed": 1,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "decorated_sync_methods_lookup",
+              "qualified_id": "decorated_sync_methods_lookup@1.0.0",
+              "manifest_digest": "43620a920f6cc013",
+              "args": {
+                "p": "sympy/core/numbers.py",
+                "decorator": "staticmethod"
+              },
+              "ok": true,
+              "n_items": 13,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-20801",
+          "repo": "sympy",
+          "seed": 2,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "decorated_sync_methods_lookup",
+              "qualified_id": "decorated_sync_methods_lookup@1.0.0",
+              "manifest_digest": "43620a920f6cc013",
+              "args": {
+                "p": "sympy/core/numbers.py",
+                "decorator": "staticmethod"
+              },
+              "ok": true,
+              "n_items": 13,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-21612",
+          "repo": "sympy",
+          "seed": 1,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "direct_subclasses_lookup",
+              "qualified_id": "direct_subclasses_lookup@1.0.0",
+              "manifest_digest": "7f56419b9f2b8e4b",
+              "args": {
+                "p": "sympy/printing/str.py",
+                "base": "Printer"
+              },
+              "ok": true,
+              "n_items": 1,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-21612",
+          "repo": "sympy",
+          "seed": 2,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "direct_subclasses_lookup",
+              "qualified_id": "direct_subclasses_lookup@1.0.0",
+              "manifest_digest": "7f56419b9f2b8e4b",
+              "args": {
+                "p": "sympy/printing/str.py",
+                "base": "Printer"
+              },
+              "ok": true,
+              "n_items": 1,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-21614",
+          "repo": "sympy",
+          "seed": 2,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "decorated_sync_methods_lookup",
+              "qualified_id": "decorated_sync_methods_lookup@1.0.0",
+              "manifest_digest": "43620a920f6cc013",
+              "args": {
+                "p": "sympy/core/function.py",
+                "decorator": "classmethod"
+              },
+              "ok": true,
+              "n_items": 8,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-21847",
+          "repo": "sympy",
+          "seed": 1,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "class_methods_by_owner_lookup",
+              "qualified_id": "class_methods_by_owner_lookup@1.0.0",
+              "manifest_digest": "763cf8c5814d8043",
+              "args": {
+                "p": "sympy/polys/monomials.py",
+                "owner": "Monomial"
+              },
+              "ok": true,
+              "n_items": 15,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-21847",
+          "repo": "sympy",
+          "seed": 2,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "class_methods_by_owner_lookup",
+              "qualified_id": "class_methods_by_owner_lookup@1.0.0",
+              "manifest_digest": "763cf8c5814d8043",
+              "args": {
+                "p": "sympy/polys/monomials.py",
+                "owner": "Monomial"
+              },
+              "ok": true,
+              "n_items": 15,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-22714",
+          "repo": "sympy",
+          "seed": 1,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "direct_subclasses_lookup",
+              "qualified_id": "direct_subclasses_lookup@1.0.0",
+              "manifest_digest": "7f56419b9f2b8e4b",
+              "args": {
+                "p": "sympy/geometry/point.py",
+                "base": "Point"
+              },
+              "ok": true,
+              "n_items": 2,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-22714",
+          "repo": "sympy",
+          "seed": 2,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "direct_subclasses_lookup",
+              "qualified_id": "direct_subclasses_lookup@1.0.0",
+              "manifest_digest": "7f56419b9f2b8e4b",
+              "args": {
+                "p": "sympy/geometry/point.py",
+                "base": "Point"
+              },
+              "ok": true,
+              "n_items": 2,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-22914",
+          "repo": "sympy",
+          "seed": 1,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "class_methods_by_owner_lookup",
+              "qualified_id": "class_methods_by_owner_lookup@1.0.0",
+              "manifest_digest": "763cf8c5814d8043",
+              "args": {
+                "p": "sympy/printing/pycode.py",
+                "owner": "ArrayPrinter"
+              },
+              "ok": true,
+              "n_items": 12,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-22914",
+          "repo": "sympy",
+          "seed": 2,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "class_methods_by_owner_lookup",
+              "qualified_id": "class_methods_by_owner_lookup@1.0.0",
+              "manifest_digest": "763cf8c5814d8043",
+              "args": {
+                "p": "sympy/printing/pycode.py",
+                "owner": "ArrayPrinter"
+              },
+              "ok": true,
+              "n_items": 12,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23117",
+          "repo": "sympy",
+          "seed": 1,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "sync_defs_by_name_lookup",
+              "qualified_id": "sync_defs_by_name_lookup@1.0.0",
+              "manifest_digest": "239d0cfbf3ad9394",
+              "args": {
+                "p": "sympy/tensor/array/ndim_array.py",
+                "name": "f"
+              },
+              "ok": true,
+              "n_items": 3,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23191",
+          "repo": "sympy",
+          "seed": 1,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "direct_subclasses_lookup",
+              "qualified_id": "direct_subclasses_lookup@1.0.0",
+              "manifest_digest": "7f56419b9f2b8e4b",
+              "args": {
+                "p": "sympy/printing/pretty",
+                "base": "Printer"
+              },
+              "ok": true,
+              "n_items": 1,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23191",
+          "repo": "sympy",
+          "seed": 2,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "direct_subclasses_lookup",
+              "qualified_id": "direct_subclasses_lookup@1.0.0",
+              "manifest_digest": "7f56419b9f2b8e4b",
+              "args": {
+                "p": "sympy/printing/pretty",
+                "base": "Printer"
+              },
+              "ok": true,
+              "n_items": 1,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23262",
+          "repo": "sympy",
+          "seed": 1,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "decorated_sync_methods_lookup",
+              "qualified_id": "decorated_sync_methods_lookup@1.0.0",
+              "manifest_digest": "43620a920f6cc013",
+              "args": {
+                "p": "sympy/utilities/lambdify.py",
+                "decorator": "classmethod"
+              },
+              "ok": true,
+              "n_items": 1,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23262",
+          "repo": "sympy",
+          "seed": 2,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "decorated_sync_methods_lookup",
+              "qualified_id": "decorated_sync_methods_lookup@1.0.0",
+              "manifest_digest": "43620a920f6cc013",
+              "args": {
+                "p": "sympy/utilities/lambdify.py",
+                "decorator": "classmethod"
+              },
+              "ok": true,
+              "n_items": 1,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23912",
+          "repo": "sympy",
+          "seed": 1,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "direct_subclasses_lookup",
+              "qualified_id": "direct_subclasses_lookup@1.0.0",
+              "manifest_digest": "7f56419b9f2b8e4b",
+              "args": {
+                "p": "sympy/printing/pretty",
+                "base": "Printer"
+              },
+              "ok": true,
+              "n_items": 1,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-23912",
+          "repo": "sympy",
+          "seed": 2,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "direct_subclasses_lookup",
+              "qualified_id": "direct_subclasses_lookup@1.0.0",
+              "manifest_digest": "7f56419b9f2b8e4b",
+              "args": {
+                "p": "sympy/printing/pretty",
+                "base": "Printer"
+              },
+              "ok": true,
+              "n_items": 1,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-24066",
+          "repo": "sympy",
+          "seed": 1,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "decorated_sync_methods_lookup",
+              "qualified_id": "decorated_sync_methods_lookup@1.0.0",
+              "manifest_digest": "43620a920f6cc013",
+              "args": {
+                "p": "sympy/physics/units/unitsystem.py",
+                "decorator": "property"
+              },
+              "ok": true,
+              "n_items": 3,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-24066",
+          "repo": "sympy",
+          "seed": 2,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "decorated_sync_methods_lookup",
+              "qualified_id": "decorated_sync_methods_lookup@1.0.0",
+              "manifest_digest": "43620a920f6cc013",
+              "args": {
+                "p": "sympy/physics/units/unitsystem.py",
+                "decorator": "property"
+              },
+              "ok": true,
+              "n_items": 3,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-24152",
+          "repo": "sympy",
+          "seed": 1,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "class_methods_by_owner_lookup",
+              "qualified_id": "class_methods_by_owner_lookup@1.0.0",
+              "manifest_digest": "763cf8c5814d8043",
+              "args": {
+                "p": "sympy/physics/quantum/tensorproduct.py",
+                "owner": "TensorProduct"
+              },
+              "ok": true,
+              "n_items": 10,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-24152",
+          "repo": "sympy",
+          "seed": 2,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "class_methods_by_owner_lookup",
+              "qualified_id": "class_methods_by_owner_lookup@1.0.0",
+              "manifest_digest": "763cf8c5814d8043",
+              "args": {
+                "p": "sympy/physics/quantum/tensorproduct.py",
+                "owner": "TensorProduct"
+              },
+              "ok": true,
+              "n_items": 10,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-24909",
+          "repo": "sympy",
+          "seed": 1,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "decorated_sync_methods_lookup",
+              "qualified_id": "decorated_sync_methods_lookup@1.0.0",
+              "manifest_digest": "43620a920f6cc013",
+              "args": {
+                "p": "sympy/physics/units/prefixes.py",
+                "decorator": "property"
+              },
+              "ok": true,
+              "n_items": 4,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-24909",
+          "repo": "sympy",
+          "seed": 2,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "decorated_sync_methods_lookup",
+              "qualified_id": "decorated_sync_methods_lookup@1.0.0",
+              "manifest_digest": "43620a920f6cc013",
+              "args": {
+                "p": "sympy/physics/units/prefixes.py",
+                "decorator": "property"
+              },
+              "ok": true,
+              "n_items": 4,
+              "code": ""
+            }
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-30141",
+          "repo": "sympy",
+          "seed": 2,
+          "a_passed": false,
+          "b_passed": true,
+          "ast_tool_receipts": [
+            {
+              "action_id": "sync_defs_by_name_lookup",
+              "qualified_id": "sync_defs_by_name_lookup@1.0.0",
+              "manifest_digest": "239d0cfbf3ad9394",
+              "args": {
+                "p": "sympy/algebras",
+                "name": "_generic_mul"
+              },
+              "ok": true,
+              "n_items": 4,
+              "code": ""
+            }
+          ]
+        }
+      ],
+      "check_field_evidence": [
+        {
+          "task_id": "sympy__sympy-21379",
+          "repo": "sympy",
+          "lineage_dedup_key": "sympy::624217179aaf8d094e6ff75b7493ad1ee47599b0::sympy/core/mod.py::def eval",
+          "old_baseline_missed": true,
+          "new_action_alarmed_both_seeds": true,
+          "fixed_clean_both_seeds": true,
+          "oracle_confirmed": true,
+          "evidence_location": "sympy/polys/polytools.py:4399",
+          "runtime_checks": [
+            "behavior_exception_contract_check@1.0.0"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-21612",
+          "repo": "sympy",
+          "lineage_dedup_key": "sympy::11621060da137632230b411cf34e491d3845bc98::sympy/printing/str.py::apow",
+          "old_baseline_missed": true,
+          "new_action_alarmed_both_seeds": true,
+          "fixed_clean_both_seeds": true,
+          "oracle_confirmed": true,
+          "evidence_location": "sympy/printing/str.py:1",
+          "runtime_checks": [
+            "behavior_assertion_check@1.0.0"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-22005",
+          "repo": "sympy",
+          "lineage_dedup_key": "sympy::2c83657ff1c62fc2761b639469fdac7f7561a72a::sympy/solvers/polysys.py::_solve_reduced_system",
+          "old_baseline_missed": true,
+          "new_action_alarmed_both_seeds": true,
+          "fixed_clean_both_seeds": true,
+          "oracle_confirmed": true,
+          "evidence_location": "sympy/solvers/polysys.py:1",
+          "runtime_checks": [
+            "behavior_assertion_check@1.0.0"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-22914",
+          "repo": "sympy",
+          "lineage_dedup_key": "sympy::2764aedab6011891470d34d9b78899d33d8f89d7::sympy/printing/pycode.py::_known_functions =",
+          "old_baseline_missed": true,
+          "new_action_alarmed_both_seeds": true,
+          "fixed_clean_both_seeds": true,
+          "oracle_confirmed": true,
+          "evidence_location": "sympy/printing/pycode.py:1",
+          "runtime_checks": [
+            "behavior_assertion_check@1.0.0"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-24213",
+          "repo": "sympy",
+          "lineage_dedup_key": "sympy::e5643bff2380307190217b8e59142fb3e1b5fd2a::sympy/physics/units/unitsystem.py::_collect_factor_and_dimension",
+          "old_baseline_missed": true,
+          "new_action_alarmed_both_seeds": true,
+          "fixed_clean_both_seeds": true,
+          "oracle_confirmed": true,
+          "evidence_location": "sympy/physics/units/unitsystem.py:179",
+          "runtime_checks": [
+            "behavior_assertion_check@1.0.0"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-24443",
+          "repo": "sympy",
+          "lineage_dedup_key": "sympy::a380cfaa7c323ae6ee20988868649ed4c0761a5a::sympy/combinatorics/homomorphisms.py::_check_homomorphism",
+          "old_baseline_missed": true,
+          "new_action_alarmed_both_seeds": true,
+          "fixed_clean_both_seeds": true,
+          "oracle_confirmed": true,
+          "evidence_location": "sympy/combinatorics/homomorphisms.py:307",
+          "runtime_checks": [
+            "behavior_assertion_check@1.0.0"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-30141",
+          "repo": "sympy",
+          "lineage_dedup_key": "sympy::17594ab1954648db1238cb1372c50b479b70fc73::sympy/algebras/quaternion.py",
+          "old_baseline_missed": true,
+          "new_action_alarmed_both_seeds": true,
+          "fixed_clean_both_seeds": true,
+          "oracle_confirmed": true,
+          "evidence_location": "sympy/algebras/quaternion.py:1",
+          "runtime_checks": [
+            "behavior_assertion_check@1.0.0"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-30569",
+          "repo": "sympy",
+          "lineage_dedup_key": "sympy::0d7546fd17e5438fbe74830357e09dc93794bddf::sympy/series/gruntz.py",
+          "old_baseline_missed": true,
+          "new_action_alarmed_both_seeds": true,
+          "fixed_clean_both_seeds": true,
+          "oracle_confirmed": true,
+          "evidence_location": "sympy/series/gruntz.py:312",
+          "runtime_checks": [
+            "behavior_assertion_check@1.0.0"
+          ]
+        },
+        {
+          "task_id": "sympy__sympy-30776",
+          "repo": "sympy",
+          "lineage_dedup_key": "sympy::263f29e9332661e24628e39ba0d4bd1fd729d2f9::sympy/integrals/integrals.py",
+          "old_baseline_missed": true,
+          "new_action_alarmed_both_seeds": true,
+          "fixed_clean_both_seeds": true,
+          "oracle_confirmed": true,
+          "evidence_location": "sympy/integrals/integrals.py:1",
+          "runtime_checks": [
+            "behavior_assertion_check@1.0.0"
+          ]
+        }
+      ]
+    },
+    "per_package_ablation": {
+      "behavior_assertion_check@1.0.0": {
+        "kind": "behavior_check",
+        "eligible_for_ablation": false,
+        "ablation_passed": false,
+        "reason": "group_C_did_not_pass_gate"
+      },
+      "behavior_exception_contract_check@1.0.0": {
+        "kind": "behavior_check",
+        "eligible_for_ablation": false,
+        "ablation_passed": false,
+        "reason": "group_C_did_not_pass_gate"
+      },
+      "class_methods_by_owner_lookup@1.0.0": {
+        "kind": "ast_query",
+        "eligible_for_ablation": true,
+        "attributed_hits_total": 10,
+        "ablation_sample_n": 6,
+        "hits_lost_when_removed": 6,
+        "ablation_passed": true
+      },
+      "decorated_sync_methods_lookup@1.0.0": {
+        "kind": "ast_query",
+        "eligible_for_ablation": true,
+        "attributed_hits_total": 12,
+        "ablation_sample_n": 6,
+        "hits_lost_when_removed": 6,
+        "ablation_passed": true
+      },
+      "direct_subclasses_lookup@1.0.0": {
+        "kind": "ast_query",
+        "eligible_for_ablation": true,
+        "attributed_hits_total": 13,
+        "ablation_sample_n": 6,
+        "hits_lost_when_removed": 6,
+        "ablation_passed": true
+      },
+      "sync_defs_by_name_lookup@1.0.0": {
+        "kind": "ast_query",
+        "eligible_for_ablation": true,
+        "attributed_hits_total": 10,
+        "ablation_sample_n": 6,
+        "hits_lost_when_removed": 4,
+        "ablation_passed": true
+      }
+    },
+    "formally_promoted_packages": [
+      "class_methods_by_owner_lookup@1.0.0",
+      "decorated_sync_methods_lookup@1.0.0",
+      "direct_subclasses_lookup@1.0.0",
+      "sync_defs_by_name_lookup@1.0.0"
+    ],
+    "formal_registry_pointers": {
+      "class_methods_by_owner_lookup": "class_methods_by_owner_lookup@1.0.0",
+      "decorated_sync_methods_lookup": "decorated_sync_methods_lookup@1.0.0",
+      "direct_subclasses_lookup": "direct_subclasses_lookup@1.0.0",
+      "sync_defs_by_name_lookup": "sync_defs_by_name_lookup@1.0.0"
+    }
+  }
+}

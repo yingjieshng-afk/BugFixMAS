@@ -1,0 +1,89 @@
+{
+  "ledger_version": "agent_evo_v8_blind16_escrow_v1",
+  "recorded_utc": "2026-12-08T00:52:00Z",
+  "source_protocol": "agent_evo_v8_pilot_p1_frozen",
+  "astra_review_ref": "handoff/inbox/ASTRA_REVIEW_20261208_V8_GATE1.md",
+  "formal_gate1_verdict": "VALID_NO_GO",
+  "formal_qualification_verdict": "QUALIFICATION_STOP_NO_ADMITTED_RULE",
+  "program_disposition": "C3_CLOSE_PROCEDURAL_NEXT_TOOL_LINE_ZERO_NEW_BUDGET",
+  "cryptographic_provenance": {
+    "v8_manifest_sha256": "9745de9ceef9592eb79261239c4ae1d2ffd2da8628785a24ae5cfa5881395f39",
+    "gate0_v8_pilot_manifest_file_sha256": "bd54987da91f03f80968ff30468d2a80070293c3a64da75f7d07eb6f96b547b5",
+    "base_curation_manifest_sha256": "aa80543ddde76737ae00fc7418f31b48b6ddb9ab6a8fea8a2f12f52581c6c0ca",
+    "gate0_v6_v8_pilot_manifest_file_sha256": "545fbc8961d319299fdd96138bebc6f36fed765ea2fb0e7b9e668e9c7ec29a7c",
+    "gate0_v6_v8_pilot_tasks_sealed_file_sha256": "1a5f0db167ee4072dca397b88d70d3977345dc89c86899ea9d76fe108276faf2",
+    "escrowed_blind16_ids_sha256": "bb107b2fed1d465a90a29ce648186539ee904989173eee87943f81815ad6d1dd"
+  },
+  "original_curation_constraints": {
+    "repo": "sympy",
+    "total_pool_size": 44,
+    "split_counts": {
+      "train": 8,
+      "qual": 20,
+      "blind": 16
+    },
+    "zero_overlap_with_prior_pools": "Dev-99, Confirm-196, v5, v5.1, v6, v6.1, v7 Pilot, v7 Confirmatory",
+    "cross_split_file_disjointness": "100% disjoint across ALL touched production files (target_relpath + extra_relpaths)",
+    "zero_file_renames": true,
+    "max_tasks_per_file": 3,
+    "f2p_precheck_repeats": 2,
+    "reject_flaky_comment_hints": true,
+    "base_p2p_regression_profiling": "2x deterministic base-passing"
+  },
+  "retired_executed_block": {
+    "count": 28,
+    "status": "PERMANENTLY_RETIRED_FROM_FRESH_EVAL_AND_QUALIFICATION",
+    "allowed_use": "Explicitly labeled development/forensic data only; exclude commits and equivalent issue/PR variants from all future fresh eval/qualification pools.",
+    "train_task_ids": [
+      "sympy__sympy-c04959517",
+      "sympy__sympy-c368d9819",
+      "sympy__sympy-c08d06e74",
+      "sympy__sympy-c5273e8ba",
+      "sympy__sympy-c1ee9da3f",
+      "sympy__sympy-c906951fa",
+      "sympy__sympy-ce33d5c02",
+      "sympy__sympy-ccad92e6e"
+    ],
+    "qual_task_ids": [
+      "sympy__sympy-cccb7e700",
+      "sympy__sympy-15947",
+      "sympy__sympy-cb4949417",
+      "sympy__sympy-cee23ce31",
+      "sympy__sympy-cb9962268",
+      "sympy__sympy-cf2e75285",
+      "sympy__sympy-c159da39d",
+      "sympy__sympy-c1e9d2928",
+      "sympy__sympy-c64a68cb6",
+      "sympy__sympy-c35a158ec",
+      "sympy__sympy-cc38c843e",
+      "sympy__sympy-cde567091",
+      "sympy__sympy-c1164ef32",
+      "sympy__sympy-c88137a49",
+      "sympy__sympy-ccf1e532c",
+      "sympy__sympy-c3a9a5f24",
+      "sympy__sympy-c4a65d46a",
+      "sympy__sympy-c1db9eda8",
+      "sympy__sympy-c7136eb2c",
+      "sympy__sympy-c6a6d14bb"
+    ]
+  },
+  "escrowed_sealed_holdout_block": {
+    "count": 16,
+    "status": "ESCROWED_INTACT_SEALED_HOLDOUT_BLOCK",
+    "ids_withheld_from_ledger": true,
+    "access_history": {
+      "llm_runs_executed": 0,
+      "offline_gradings_executed": 0,
+      "prompt_or_patch_inspections": 0,
+      "aggregate_feature_inspections": 0,
+      "blind_opened": false
+    },
+    "transfer_rules": [
+      "Preserve exclusively as an intact sealed holdout block; NEVER mix back into a general pool from which tasks can be drawn as development/training examples.",
+      "A future distinct, compatible protocol may designate this intact block as its holdout strictly BEFORE opening it.",
+      "A blind automated curator must verify all overlap and file-disjointness invariants against all development data without developer inspection of block contents.",
+      "Any future report using this block MUST explicitly disclose the carryover from v8-P1-FROZEN and MUST NOT describe it as a newly sampled independent draw.",
+      "If any protocol requirement conflicts with carryover or blind isolation cannot be verified without developer inspection, retire the 16-task block completely instead."
+    ]
+  }
+}

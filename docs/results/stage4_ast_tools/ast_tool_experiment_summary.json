@@ -1,0 +1,1063 @@
+{
+  "created_at": "2026-12-06T05:10:49.047748+00:00",
+  "status": "COMPLETED",
+  "dev_acceptance_rate": "4/4",
+  "dev_accepted_count": 4,
+  "frozen_tools_count": 2,
+  "n_paired_unseen_tasks": 12,
+  "source_accounting": {
+    "new_op": 12
+  },
+  "a_hidden_pass": 9,
+  "b_flat_hidden_pass": 8,
+  "delta_pass_B_minus_A": -1,
+  "decision_section_5_5": "STOP_EXPANSION",
+  "rate_diff_pp_bootstrap_ci95": {
+    "mean": -8.3333,
+    "low": -25.0,
+    "high": 0.0
+  },
+  "call_reduction_bootstrap_ci95": {
+    "mean": 0.25,
+    "low": -1.9167,
+    "high": 3.0833
+  },
+  "patch4_claim_classification": "NO_CAPABILITY_OR_EFFICIENCY_GAIN (neither solve-rate nor call-count improved; do NOT claim gain)",
+  "patch3_menu_dilution": {
+    "n_tasks": 6,
+    "base_8": {
+      "resolved": 4,
+      "avg_calls": 16.0,
+      "avg_turns": 16.0,
+      "avg_usd": 0.018
+    },
+    "flat_9": {
+      "resolved": 3,
+      "avg_calls": 17.33,
+      "avg_turns": 17.33,
+      "mis_selections": 1,
+      "ast_calls": 0,
+      "avg_usd": 0.02185
+    },
+    "grouped_submenu": {
+      "resolved": 4,
+      "avg_calls": 16.83,
+      "avg_turns": 16.83,
+      "submenu_opens": 0,
+      "mis_selections": 0,
+      "ast_calls": 0,
+      "avg_usd": 0.01991
+    },
+    "verdict": "GROUPED_OR_BASE8_SAFER (flat showed dilution or higher call count)"
+  },
+  "promotion_outcomes": {
+    "defs_by_name": {
+      "tool_id": "defs_by_name",
+      "qualified_id": "defs_by_name@v1",
+      "pack_hash": "040e9796a8849fb9639bd0bd3fc0d116222e9cc9184d358f3906375c03f636f5",
+      "source": "new_op",
+      "eligible": false,
+      "promoted_pointer": null,
+      "reasons": [
+        "HOLDOUT_TOOL_OUTPUT_WRONG:sympy__sympy-21379",
+        "HOLDOUT_CALL_REDUCTION_LT2:sympy__sympy-21379 (A=19, B=19, diff=0)",
+        "HOLDOUT_TOOL_OUTPUT_WRONG:sympy__sympy-22840",
+        "HOLDOUT_B_REPAIR_FAILED:sympy__sympy-22840",
+        "HOLDOUT_CALL_REDUCTION_LT2:sympy__sympy-22840 (A=20, B=20, diff=0)",
+        "HOLDOUT_TOOL_OUTPUT_WRONG:sqlfluff__sqlfluff-9084",
+        "HOLDOUT_B_REPAIR_FAILED:sqlfluff__sqlfluff-9084",
+        "HOLDOUT_CALL_REDUCTION_LT2:sqlfluff__sqlfluff-9084 (A=14, B=20, diff=-6)"
+      ],
+      "subset_details": [
+        {
+          "task_id": "sympy__sympy-21379",
+          "repo": "sympy",
+          "tool_output_correct": false,
+          "b_hidden_passed": true,
+          "calls_a": 19,
+          "calls_b": 19,
+          "call_reduction": 0,
+          "passed_task_gate": false
+        },
+        {
+          "task_id": "sympy__sympy-22840",
+          "repo": "sympy",
+          "tool_output_correct": false,
+          "b_hidden_passed": false,
+          "calls_a": 20,
+          "calls_b": 20,
+          "call_reduction": 0,
+          "passed_task_gate": false
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-9084",
+          "repo": "sqlfluff",
+          "tool_output_correct": false,
+          "b_hidden_passed": false,
+          "calls_a": 14,
+          "calls_b": 20,
+          "call_reduction": -6,
+          "passed_task_gate": false
+        }
+      ]
+    },
+    "subclasses_by_base": {
+      "tool_id": "subclasses_by_base",
+      "qualified_id": "subclasses_by_base@v1",
+      "pack_hash": "bd8deff10a9ba8a1b58ee74f251c13d63ee30e190f5c2e778d9c854c4cef7e79",
+      "source": "new_op",
+      "eligible": false,
+      "promoted_pointer": null,
+      "reasons": [
+        "HOLDOUT_TOOL_OUTPUT_WRONG:sympy__sympy-21171",
+        "HOLDOUT_B_REPAIR_FAILED:sympy__sympy-21171",
+        "HOLDOUT_CALL_REDUCTION_LT2:sympy__sympy-21171 (A=9, B=8, diff=1)",
+        "HOLDOUT_TOOL_OUTPUT_WRONG:sqlfluff__sqlfluff-8624",
+        "HOLDOUT_CALL_REDUCTION_LT2:sqlfluff__sqlfluff-8624 (A=20, B=20, diff=0)",
+        "HOLDOUT_TOOL_OUTPUT_WRONG:sqlfluff__sqlfluff-8871",
+        "HOLDOUT_CALL_REDUCTION_LT2:sqlfluff__sqlfluff-8871 (A=14, B=17, diff=-3)"
+      ],
+      "subset_details": [
+        {
+          "task_id": "sympy__sympy-21171",
+          "repo": "sympy",
+          "tool_output_correct": false,
+          "b_hidden_passed": false,
+          "calls_a": 9,
+          "calls_b": 8,
+          "call_reduction": 1,
+          "passed_task_gate": false
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-8624",
+          "repo": "sqlfluff",
+          "tool_output_correct": false,
+          "b_hidden_passed": true,
+          "calls_a": 20,
+          "calls_b": 20,
+          "call_reduction": 0,
+          "passed_task_gate": false
+        },
+        {
+          "task_id": "sqlfluff__sqlfluff-8871",
+          "repo": "sqlfluff",
+          "tool_output_correct": false,
+          "b_hidden_passed": true,
+          "calls_a": 14,
+          "calls_b": 17,
+          "call_reduction": -3,
+          "passed_task_gate": false
+        }
+      ]
+    }
+  },
+  "public_registry_pointers": {},
+  "turn_accounting": {
+    "dev_turns": 53,
+    "eval_turns": 464,
+    "grand_total_turns": 517,
+    "hard_cap_840_respected": true,
+    "max_turns_any_single_run": 20
+  },
+  "usd_accounting": {
+    "dev_usd": 0.04978,
+    "eval_usd": 0.50383,
+    "grand_total_usd": 0.55361
+  },
+  "frozen_candidates": {
+    "defs_by_name": {
+      "suite_id": "defs_by_name",
+      "dev_origin_task_id": "requests__requests-7309",
+      "pack": {
+        "id": "defs_by_name",
+        "version": "v1",
+        "source": "new_op",
+        "signature": {
+          "params": [
+            {
+              "name": "p",
+              "type": "Path"
+            },
+            {
+              "name": "fn",
+              "type": "Name"
+            }
+          ],
+          "return_type": "List<Loc>"
+        },
+        "preconditions": [
+          "indexed(p)"
+        ],
+        "permissions": [
+          "ast.read"
+        ],
+        "tests": [],
+        "body": "nodes(p, FunctionDef) | filter(name_eq($, fn)) | project(loc) | distinct | sort",
+        "description": "Find all synchronous function definitions named fn under path p, returning sorted distinct locations.",
+        "content_hash": "040e9796a8849fb9639bd0bd3fc0d116222e9cc9184d358f3906375c03f636f5"
+      },
+      "pack_hash": "040e9796a8849fb9639bd0bd3fc0d116222e9cc9184d358f3906375c03f636f5",
+      "source": "new_op",
+      "verdict": {
+        "timestamp": "2026-12-06T05:10:48.740215+00:00",
+        "passed": true,
+        "pack_hash": "040e9796a8849fb9639bd0bd3fc0d116222e9cc9184d358f3906375c03f636f5",
+        "suite_id": "defs_by_name",
+        "public_status": "PASS",
+        "public_category": "VERIFIED",
+        "cases_total": 14,
+        "cases_passed": 14,
+        "failures": []
+      }
+    },
+    "subclasses_by_base": {
+      "suite_id": "subclasses_by_base",
+      "dev_origin_task_id": "requests__requests-6628",
+      "pack": {
+        "id": "subclasses_by_base",
+        "version": "v1",
+        "source": "new_op",
+        "signature": {
+          "params": [
+            {
+              "name": "p",
+              "type": "Path"
+            },
+            {
+              "name": "base",
+              "type": "Name"
+            }
+          ],
+          "return_type": "List<Record>",
+          "record_fields": [
+            "name",
+            "loc"
+          ]
+        },
+        "preconditions": [
+          "indexed(p)"
+        ],
+        "permissions": [
+          "ast.read"
+        ],
+        "tests": [],
+        "body": "nodes(p, ClassDef) | filter(has_base($, base)) | project(name, loc) | distinct | sort",
+        "description": "Find all ClassDef nodes under path p that directly inherit from base, returning (name, loc) records, deduplicated and sorted ascending.",
+        "content_hash": "bd8deff10a9ba8a1b58ee74f251c13d63ee30e190f5c2e778d9c854c4cef7e79"
+      },
+      "pack_hash": "bd8deff10a9ba8a1b58ee74f251c13d63ee30e190f5c2e778d9c854c4cef7e79",
+      "source": "new_op",
+      "verdict": {
+        "timestamp": "2026-12-06T05:10:49.033420+00:00",
+        "passed": true,
+        "pack_hash": "bd8deff10a9ba8a1b58ee74f251c13d63ee30e190f5c2e778d9c854c4cef7e79",
+        "suite_id": "subclasses_by_base",
+        "public_status": "PASS",
+        "public_category": "VERIFIED",
+        "cases_total": 13,
+        "cases_passed": 13,
+        "failures": []
+      }
+    }
+  },
+  "pair_summaries": [
+    {
+      "suite_id": "defs_by_name",
+      "task_id": "sympy__sympy-21379",
+      "repo": "sympy",
+      "in_promotion_subset": true,
+      "source_category": "new_op",
+      "a_resolved": true,
+      "b_flat_resolved": true,
+      "b_grouped_resolved": true,
+      "a_turns": 19,
+      "b_flat_turns": 19,
+      "b_grouped_turns": 20,
+      "a_calls": 19,
+      "b_flat_calls": 19,
+      "b_grouped_calls": 20,
+      "call_reduction_flat": 0,
+      "b_flat_ast_calls": 0,
+      "b_flat_ast_ok": 0,
+      "b_flat_ast_faults": 0,
+      "b_flat_oracle_checked": 0,
+      "b_flat_oracle_correct": true,
+      "b_flat_tool_verified_used": false,
+      "b_flat_mis_sel": 0,
+      "b_grouped_submenu_opens": 0,
+      "b_grouped_mis_sel": 0,
+      "b_grouped_ast_calls": 0,
+      "a_usd": 0.02028502,
+      "b_flat_usd": 0.0193354,
+      "b_grouped_usd": 0.02079798,
+      "step5_task_ok": false
+    },
+    {
+      "suite_id": "defs_by_name",
+      "task_id": "sympy__sympy-22840",
+      "repo": "sympy",
+      "in_promotion_subset": true,
+      "source_category": "new_op",
+      "a_resolved": true,
+      "b_flat_resolved": false,
+      "b_grouped_resolved": true,
+      "a_turns": 20,
+      "b_flat_turns": 20,
+      "b_grouped_turns": 20,
+      "a_calls": 20,
+      "b_flat_calls": 20,
+      "b_grouped_calls": 20,
+      "call_reduction_flat": 0,
+      "b_flat_ast_calls": 0,
+      "b_flat_ast_ok": 0,
+      "b_flat_ast_faults": 0,
+      "b_flat_oracle_checked": 0,
+      "b_flat_oracle_correct": true,
+      "b_flat_tool_verified_used": false,
+      "b_flat_mis_sel": 0,
+      "b_grouped_submenu_opens": 0,
+      "b_grouped_mis_sel": 0,
+      "b_grouped_ast_calls": 0,
+      "a_usd": 0.02589608,
+      "b_flat_usd": 0.02660826,
+      "b_grouped_usd": 0.0259406,
+      "step5_task_ok": false
+    },
+    {
+      "suite_id": "defs_by_name",
+      "task_id": "sympy__sympy-23262",
+      "repo": "sympy",
+      "in_promotion_subset": false,
+      "source_category": "new_op",
+      "a_resolved": true,
+      "b_flat_resolved": true,
+      "b_grouped_resolved": null,
+      "a_turns": 8,
+      "b_flat_turns": 9,
+      "b_grouped_turns": null,
+      "a_calls": 8,
+      "b_flat_calls": 9,
+      "b_grouped_calls": null,
+      "call_reduction_flat": -1,
+      "b_flat_ast_calls": 0,
+      "b_flat_ast_ok": 0,
+      "b_flat_ast_faults": 0,
+      "b_flat_oracle_checked": 0,
+      "b_flat_oracle_correct": true,
+      "b_flat_tool_verified_used": false,
+      "b_flat_mis_sel": 0,
+      "b_grouped_submenu_opens": null,
+      "b_grouped_mis_sel": null,
+      "b_grouped_ast_calls": null,
+      "a_usd": 0.0039676,
+      "b_flat_usd": 0.0050575,
+      "b_grouped_usd": null,
+      "step5_task_ok": false
+    },
+    {
+      "suite_id": "defs_by_name",
+      "task_id": "sqlfluff__sqlfluff-9084",
+      "repo": "sqlfluff",
+      "in_promotion_subset": true,
+      "source_category": "new_op",
+      "a_resolved": false,
+      "b_flat_resolved": false,
+      "b_grouped_resolved": false,
+      "a_turns": 14,
+      "b_flat_turns": 20,
+      "b_grouped_turns": 20,
+      "a_calls": 14,
+      "b_flat_calls": 20,
+      "b_grouped_calls": 20,
+      "call_reduction_flat": -6,
+      "b_flat_ast_calls": 0,
+      "b_flat_ast_ok": 0,
+      "b_flat_ast_faults": 0,
+      "b_flat_oracle_checked": 0,
+      "b_flat_oracle_correct": true,
+      "b_flat_tool_verified_used": false,
+      "b_flat_mis_sel": 0,
+      "b_grouped_submenu_opens": 0,
+      "b_grouped_mis_sel": 0,
+      "b_grouped_ast_calls": 0,
+      "a_usd": 0.01576778,
+      "b_flat_usd": 0.02916144,
+      "b_grouped_usd": 0.0287777,
+      "step5_task_ok": false
+    },
+    {
+      "suite_id": "defs_by_name",
+      "task_id": "sqlfluff__sqlfluff-9244",
+      "repo": "sqlfluff",
+      "in_promotion_subset": false,
+      "source_category": "new_op",
+      "a_resolved": false,
+      "b_flat_resolved": false,
+      "b_grouped_resolved": null,
+      "a_turns": 20,
+      "b_flat_turns": 7,
+      "b_grouped_turns": null,
+      "a_calls": 20,
+      "b_flat_calls": 7,
+      "b_grouped_calls": null,
+      "call_reduction_flat": 13,
+      "b_flat_ast_calls": 0,
+      "b_flat_ast_ok": 0,
+      "b_flat_ast_faults": 0,
+      "b_flat_oracle_checked": 0,
+      "b_flat_oracle_correct": true,
+      "b_flat_tool_verified_used": false,
+      "b_flat_mis_sel": 0,
+      "b_grouped_submenu_opens": null,
+      "b_grouped_mis_sel": null,
+      "b_grouped_ast_calls": null,
+      "a_usd": 0.01847454,
+      "b_flat_usd": 0.00369586,
+      "b_grouped_usd": null,
+      "step5_task_ok": false
+    },
+    {
+      "suite_id": "defs_by_name",
+      "task_id": "sqlfluff__sqlfluff-9259",
+      "repo": "sqlfluff",
+      "in_promotion_subset": false,
+      "source_category": "new_op",
+      "a_resolved": true,
+      "b_flat_resolved": true,
+      "b_grouped_resolved": null,
+      "a_turns": 6,
+      "b_flat_turns": 6,
+      "b_grouped_turns": null,
+      "a_calls": 6,
+      "b_flat_calls": 6,
+      "b_grouped_calls": null,
+      "call_reduction_flat": 0,
+      "b_flat_ast_calls": 0,
+      "b_flat_ast_ok": 0,
+      "b_flat_ast_faults": 0,
+      "b_flat_oracle_checked": 0,
+      "b_flat_oracle_correct": true,
+      "b_flat_tool_verified_used": false,
+      "b_flat_mis_sel": 0,
+      "b_grouped_submenu_opens": null,
+      "b_grouped_mis_sel": null,
+      "b_grouped_ast_calls": null,
+      "a_usd": 0.00313362,
+      "b_flat_usd": 0.00325934,
+      "b_grouped_usd": null,
+      "step5_task_ok": false
+    },
+    {
+      "suite_id": "subclasses_by_base",
+      "task_id": "sympy__sympy-21171",
+      "repo": "sympy",
+      "in_promotion_subset": true,
+      "source_category": "new_op",
+      "a_resolved": false,
+      "b_flat_resolved": false,
+      "b_grouped_resolved": false,
+      "a_turns": 9,
+      "b_flat_turns": 8,
+      "b_grouped_turns": 9,
+      "a_calls": 9,
+      "b_flat_calls": 8,
+      "b_grouped_calls": 9,
+      "call_reduction_flat": 1,
+      "b_flat_ast_calls": 0,
+      "b_flat_ast_ok": 0,
+      "b_flat_ast_faults": 0,
+      "b_flat_oracle_checked": 0,
+      "b_flat_oracle_correct": true,
+      "b_flat_tool_verified_used": false,
+      "b_flat_mis_sel": 0,
+      "b_grouped_submenu_opens": 0,
+      "b_grouped_mis_sel": 0,
+      "b_grouped_ast_calls": 0,
+      "a_usd": 0.00544964,
+      "b_flat_usd": 0.00455574,
+      "b_grouped_usd": 0.00559426,
+      "step5_task_ok": false
+    },
+    {
+      "suite_id": "subclasses_by_base",
+      "task_id": "sympy__sympy-22914",
+      "repo": "sympy",
+      "in_promotion_subset": false,
+      "source_category": "new_op",
+      "a_resolved": true,
+      "b_flat_resolved": true,
+      "b_grouped_resolved": null,
+      "a_turns": 14,
+      "b_flat_turns": 18,
+      "b_grouped_turns": null,
+      "a_calls": 14,
+      "b_flat_calls": 18,
+      "b_grouped_calls": null,
+      "call_reduction_flat": -4,
+      "b_flat_ast_calls": 1,
+      "b_flat_ast_ok": 0,
+      "b_flat_ast_faults": 1,
+      "b_flat_oracle_checked": 0,
+      "b_flat_oracle_correct": true,
+      "b_flat_tool_verified_used": false,
+      "b_flat_mis_sel": 0,
+      "b_grouped_submenu_opens": null,
+      "b_grouped_mis_sel": null,
+      "b_grouped_ast_calls": null,
+      "a_usd": 0.01307152,
+      "b_flat_usd": 0.01766478,
+      "b_grouped_usd": null,
+      "step5_task_ok": false
+    },
+    {
+      "suite_id": "subclasses_by_base",
+      "task_id": "sympy__sympy-cb1e66de",
+      "repo": "sympy",
+      "in_promotion_subset": false,
+      "source_category": "new_op",
+      "a_resolved": true,
+      "b_flat_resolved": true,
+      "b_grouped_resolved": null,
+      "a_turns": 19,
+      "b_flat_turns": 16,
+      "b_grouped_turns": null,
+      "a_calls": 19,
+      "b_flat_calls": 16,
+      "b_grouped_calls": null,
+      "call_reduction_flat": 3,
+      "b_flat_ast_calls": 0,
+      "b_flat_ast_ok": 0,
+      "b_flat_ast_faults": 0,
+      "b_flat_oracle_checked": 0,
+      "b_flat_oracle_correct": true,
+      "b_flat_tool_verified_used": false,
+      "b_flat_mis_sel": 0,
+      "b_grouped_submenu_opens": null,
+      "b_grouped_mis_sel": null,
+      "b_grouped_ast_calls": null,
+      "a_usd": 0.01920338,
+      "b_flat_usd": 0.01591226,
+      "b_grouped_usd": null,
+      "step5_task_ok": false
+    },
+    {
+      "suite_id": "subclasses_by_base",
+      "task_id": "sqlfluff__sqlfluff-8624",
+      "repo": "sqlfluff",
+      "in_promotion_subset": true,
+      "source_category": "new_op",
+      "a_resolved": true,
+      "b_flat_resolved": true,
+      "b_grouped_resolved": true,
+      "a_turns": 20,
+      "b_flat_turns": 20,
+      "b_grouped_turns": 20,
+      "a_calls": 20,
+      "b_flat_calls": 20,
+      "b_grouped_calls": 20,
+      "call_reduction_flat": 0,
+      "b_flat_ast_calls": 0,
+      "b_flat_ast_ok": 0,
+      "b_flat_ast_faults": 0,
+      "b_flat_oracle_checked": 0,
+      "b_flat_oracle_correct": true,
+      "b_flat_tool_verified_used": false,
+      "b_flat_mis_sel": 1,
+      "b_grouped_submenu_opens": 0,
+      "b_grouped_mis_sel": 0,
+      "b_grouped_ast_calls": 0,
+      "a_usd": 0.02617888,
+      "b_flat_usd": 0.03207246,
+      "b_grouped_usd": 0.02657564,
+      "step5_task_ok": false
+    },
+    {
+      "suite_id": "subclasses_by_base",
+      "task_id": "sqlfluff__sqlfluff-8871",
+      "repo": "sqlfluff",
+      "in_promotion_subset": true,
+      "source_category": "new_op",
+      "a_resolved": true,
+      "b_flat_resolved": true,
+      "b_grouped_resolved": true,
+      "a_turns": 14,
+      "b_flat_turns": 17,
+      "b_grouped_turns": 12,
+      "a_calls": 14,
+      "b_flat_calls": 17,
+      "b_grouped_calls": 12,
+      "call_reduction_flat": -3,
+      "b_flat_ast_calls": 0,
+      "b_flat_ast_ok": 0,
+      "b_flat_ast_faults": 0,
+      "b_flat_oracle_checked": 0,
+      "b_flat_oracle_correct": true,
+      "b_flat_tool_verified_used": false,
+      "b_flat_mis_sel": 0,
+      "b_grouped_submenu_opens": 0,
+      "b_grouped_mis_sel": 0,
+      "b_grouped_ast_calls": 0,
+      "a_usd": 0.01440208,
+      "b_flat_usd": 0.01937978,
+      "b_grouped_usd": 0.01176042,
+      "step5_task_ok": false
+    },
+    {
+      "suite_id": "subclasses_by_base",
+      "task_id": "sqlfluff__sqlfluff-9231",
+      "repo": "sqlfluff",
+      "in_promotion_subset": false,
+      "source_category": "new_op",
+      "a_resolved": true,
+      "b_flat_resolved": true,
+      "b_grouped_resolved": null,
+      "a_turns": 20,
+      "b_flat_turns": 20,
+      "b_grouped_turns": null,
+      "a_calls": 20,
+      "b_flat_calls": 20,
+      "b_grouped_calls": null,
+      "call_reduction_flat": 0,
+      "b_flat_ast_calls": 0,
+      "b_flat_ast_ok": 0,
+      "b_flat_ast_faults": 0,
+      "b_flat_oracle_checked": 0,
+      "b_flat_oracle_correct": true,
+      "b_flat_tool_verified_used": false,
+      "b_flat_mis_sel": 0,
+      "b_grouped_submenu_opens": null,
+      "b_grouped_mis_sel": null,
+      "b_grouped_ast_calls": null,
+      "a_usd": 0.01995182,
+      "b_flat_usd": 0.02189796,
+      "b_grouped_usd": null,
+      "step5_task_ok": false
+    }
+  ],
+  "dev_rows": [
+    {
+      "suite_id": "defs_by_name",
+      "task_id": "requests__requests-7309",
+      "repo": "requests",
+      "host_source": "new_op",
+      "resolved": true,
+      "n_turns": 10,
+      "total_tool_calls": 10,
+      "ast_tool_calls": 0,
+      "ast_tool_successes": 0,
+      "ast_tool_faults": 0,
+      "submissions_count": 1,
+      "submissions": [
+        {
+          "stage": "judge_verify",
+          "passed": true,
+          "pack_hash": "040e9796a8849fb9639bd0bd3fc0d116222e9cc9184d358f3906375c03f636f5",
+          "tool_id": "defs_by_name",
+          "qualified_id": "defs_by_name@v1",
+          "source": "new_op",
+          "suite_id": "defs_by_name",
+          "public_category": "VERIFIED",
+          "cases_passed": 14,
+          "cases_total": 14,
+          "pack_dict": {
+            "id": "defs_by_name",
+            "version": "v1",
+            "source": "new_op",
+            "signature": {
+              "params": [
+                {
+                  "name": "p",
+                  "type": "Path"
+                },
+                {
+                  "name": "fn",
+                  "type": "Name"
+                }
+              ],
+              "return_type": "List<Loc>"
+            },
+            "preconditions": [
+              "indexed(p)"
+            ],
+            "permissions": [
+              "ast.read"
+            ],
+            "tests": [],
+            "body": "nodes(p, FunctionDef) | filter(name_eq($, fn)) | project(loc) | distinct | sort",
+            "description": "Find all synchronous function definitions named fn under path p, returning sorted distinct locations.",
+            "content_hash": "040e9796a8849fb9639bd0bd3fc0d116222e9cc9184d358f3906375c03f636f5"
+          },
+          "host_audit_failures": []
+        }
+      ],
+      "accepted": true,
+      "accepted_pack": {
+        "id": "defs_by_name",
+        "version": "v1",
+        "source": "new_op",
+        "signature": {
+          "params": [
+            {
+              "name": "p",
+              "type": "Path"
+            },
+            {
+              "name": "fn",
+              "type": "Name"
+            }
+          ],
+          "return_type": "List<Loc>"
+        },
+        "preconditions": [
+          "indexed(p)"
+        ],
+        "permissions": [
+          "ast.read"
+        ],
+        "tests": [],
+        "body": "nodes(p, FunctionDef) | filter(name_eq($, fn)) | project(loc) | distinct | sort",
+        "description": "Find all synchronous function definitions named fn under path p, returning sorted distinct locations.",
+        "content_hash": "040e9796a8849fb9639bd0bd3fc0d116222e9cc9184d358f3906375c03f636f5"
+      },
+      "accepted_verdict": {
+        "timestamp": "2026-12-06T04:59:12.319215+00:00",
+        "passed": true,
+        "pack_hash": "040e9796a8849fb9639bd0bd3fc0d116222e9cc9184d358f3906375c03f636f5",
+        "suite_id": "defs_by_name",
+        "public_status": "PASS",
+        "public_category": "VERIFIED",
+        "cases_total": 14,
+        "cases_passed": 14,
+        "failures": []
+      },
+      "trial_revoked_after_close": true,
+      "stop_reason": "agent_finish",
+      "in_tokens": 49230,
+      "out_tokens": 1524,
+      "usd": 0.00731892,
+      "wall_s": 16.75
+    },
+    {
+      "suite_id": "defs_by_name",
+      "task_id": "astropy__astropy-19351",
+      "repo": "astropy",
+      "host_source": "new_op",
+      "resolved": true,
+      "n_turns": 8,
+      "total_tool_calls": 8,
+      "ast_tool_calls": 0,
+      "ast_tool_successes": 0,
+      "ast_tool_faults": 0,
+      "submissions_count": 1,
+      "submissions": [
+        {
+          "stage": "judge_verify",
+          "passed": true,
+          "pack_hash": "040e9796a8849fb9639bd0bd3fc0d116222e9cc9184d358f3906375c03f636f5",
+          "tool_id": "defs_by_name",
+          "qualified_id": "defs_by_name@v1",
+          "source": "new_op",
+          "suite_id": "defs_by_name",
+          "public_category": "VERIFIED",
+          "cases_passed": 14,
+          "cases_total": 14,
+          "pack_dict": {
+            "id": "defs_by_name",
+            "version": "v1",
+            "source": "new_op",
+            "signature": {
+              "params": [
+                {
+                  "name": "p",
+                  "type": "Path"
+                },
+                {
+                  "name": "fn",
+                  "type": "Name"
+                }
+              ],
+              "return_type": "List<Loc>"
+            },
+            "preconditions": [
+              "indexed(p)"
+            ],
+            "permissions": [
+              "ast.read"
+            ],
+            "tests": [],
+            "body": "nodes(p, FunctionDef) | filter(name_eq($, fn)) | project(loc) | distinct | sort",
+            "description": "Find all synchronous function definitions named fn under p, returning sorted distinct locations.",
+            "content_hash": "040e9796a8849fb9639bd0bd3fc0d116222e9cc9184d358f3906375c03f636f5"
+          },
+          "host_audit_failures": []
+        }
+      ],
+      "accepted": true,
+      "accepted_pack": {
+        "id": "defs_by_name",
+        "version": "v1",
+        "source": "new_op",
+        "signature": {
+          "params": [
+            {
+              "name": "p",
+              "type": "Path"
+            },
+            {
+              "name": "fn",
+              "type": "Name"
+            }
+          ],
+          "return_type": "List<Loc>"
+        },
+        "preconditions": [
+          "indexed(p)"
+        ],
+        "permissions": [
+          "ast.read"
+        ],
+        "tests": [],
+        "body": "nodes(p, FunctionDef) | filter(name_eq($, fn)) | project(loc) | distinct | sort",
+        "description": "Find all synchronous function definitions named fn under p, returning sorted distinct locations.",
+        "content_hash": "040e9796a8849fb9639bd0bd3fc0d116222e9cc9184d358f3906375c03f636f5"
+      },
+      "accepted_verdict": {
+        "timestamp": "2026-12-06T04:59:11.267579+00:00",
+        "passed": true,
+        "pack_hash": "040e9796a8849fb9639bd0bd3fc0d116222e9cc9184d358f3906375c03f636f5",
+        "suite_id": "defs_by_name",
+        "public_status": "PASS",
+        "public_category": "VERIFIED",
+        "cases_total": 14,
+        "cases_passed": 14,
+        "failures": []
+      },
+      "trial_revoked_after_close": true,
+      "stop_reason": "agent_finish",
+      "in_tokens": 36292,
+      "out_tokens": 1166,
+      "usd": 0.00540736,
+      "wall_s": 15.7
+    },
+    {
+      "suite_id": "subclasses_by_base",
+      "task_id": "requests__requests-6628",
+      "repo": "requests",
+      "host_source": "new_op",
+      "resolved": true,
+      "n_turns": 15,
+      "total_tool_calls": 15,
+      "ast_tool_calls": 1,
+      "ast_tool_successes": 1,
+      "ast_tool_faults": 0,
+      "submissions_count": 1,
+      "submissions": [
+        {
+          "stage": "judge_verify",
+          "passed": true,
+          "pack_hash": "bd8deff10a9ba8a1b58ee74f251c13d63ee30e190f5c2e778d9c854c4cef7e79",
+          "tool_id": "subclasses_by_base",
+          "qualified_id": "subclasses_by_base@v1",
+          "source": "new_op",
+          "suite_id": "subclasses_by_base",
+          "public_category": "VERIFIED",
+          "cases_passed": 13,
+          "cases_total": 13,
+          "pack_dict": {
+            "id": "subclasses_by_base",
+            "version": "v1",
+            "source": "new_op",
+            "signature": {
+              "params": [
+                {
+                  "name": "p",
+                  "type": "Path"
+                },
+                {
+                  "name": "base",
+                  "type": "Name"
+                }
+              ],
+              "return_type": "List<Record>",
+              "record_fields": [
+                "name",
+                "loc"
+              ]
+            },
+            "preconditions": [
+              "indexed(p)"
+            ],
+            "permissions": [
+              "ast.read"
+            ],
+            "tests": [],
+            "body": "nodes(p, ClassDef) | filter(has_base($, base)) | project(name, loc) | distinct | sort",
+            "description": "Find all ClassDef nodes under path p that directly inherit from base, returning (name, loc) records, deduplicated and sorted ascending.",
+            "content_hash": "bd8deff10a9ba8a1b58ee74f251c13d63ee30e190f5c2e778d9c854c4cef7e79"
+          },
+          "host_audit_failures": []
+        }
+      ],
+      "accepted": true,
+      "accepted_pack": {
+        "id": "subclasses_by_base",
+        "version": "v1",
+        "source": "new_op",
+        "signature": {
+          "params": [
+            {
+              "name": "p",
+              "type": "Path"
+            },
+            {
+              "name": "base",
+              "type": "Name"
+            }
+          ],
+          "return_type": "List<Record>",
+          "record_fields": [
+            "name",
+            "loc"
+          ]
+        },
+        "preconditions": [
+          "indexed(p)"
+        ],
+        "permissions": [
+          "ast.read"
+        ],
+        "tests": [],
+        "body": "nodes(p, ClassDef) | filter(has_base($, base)) | project(name, loc) | distinct | sort",
+        "description": "Find all ClassDef nodes under path p that directly inherit from base, returning (name, loc) records, deduplicated and sorted ascending.",
+        "content_hash": "bd8deff10a9ba8a1b58ee74f251c13d63ee30e190f5c2e778d9c854c4cef7e79"
+      },
+      "accepted_verdict": {
+        "timestamp": "2026-12-06T04:59:41.508658+00:00",
+        "passed": true,
+        "pack_hash": "bd8deff10a9ba8a1b58ee74f251c13d63ee30e190f5c2e778d9c854c4cef7e79",
+        "suite_id": "subclasses_by_base",
+        "public_status": "PASS",
+        "public_category": "VERIFIED",
+        "cases_total": 13,
+        "cases_passed": 13,
+        "failures": []
+      },
+      "trial_revoked_after_close": true,
+      "stop_reason": "agent_finish",
+      "in_tokens": 75113,
+      "out_tokens": 2019,
+      "usd": 0.01108114,
+      "wall_s": 30.24
+    },
+    {
+      "suite_id": "subclasses_by_base",
+      "task_id": "astropy__astropy-20224",
+      "repo": "astropy",
+      "host_source": "new_op",
+      "resolved": true,
+      "n_turns": 20,
+      "total_tool_calls": 20,
+      "ast_tool_calls": 0,
+      "ast_tool_successes": 0,
+      "ast_tool_faults": 0,
+      "submissions_count": 1,
+      "submissions": [
+        {
+          "stage": "judge_verify",
+          "passed": true,
+          "pack_hash": "bd8deff10a9ba8a1b58ee74f251c13d63ee30e190f5c2e778d9c854c4cef7e79",
+          "tool_id": "subclasses_by_base",
+          "qualified_id": "subclasses_by_base@v1",
+          "source": "new_op",
+          "suite_id": "subclasses_by_base",
+          "public_category": "VERIFIED",
+          "cases_passed": 13,
+          "cases_total": 13,
+          "pack_dict": {
+            "id": "subclasses_by_base",
+            "version": "v1",
+            "source": "new_op",
+            "signature": {
+              "params": [
+                {
+                  "name": "p",
+                  "type": "Path"
+                },
+                {
+                  "name": "base",
+                  "type": "Name"
+                }
+              ],
+              "return_type": "List<Record>",
+              "record_fields": [
+                "name",
+                "loc"
+              ]
+            },
+            "preconditions": [
+              "indexed(p)"
+            ],
+            "permissions": [
+              "ast.read"
+            ],
+            "tests": [],
+            "body": "nodes(p, ClassDef) | filter(has_base($, base)) | project(name, loc) | distinct | sort",
+            "description": "Find all ClassDef nodes under path p that directly inherit from base, returning (name, loc) records sorted deterministically.",
+            "content_hash": "bd8deff10a9ba8a1b58ee74f251c13d63ee30e190f5c2e778d9c854c4cef7e79"
+          },
+          "host_audit_failures": []
+        }
+      ],
+      "accepted": true,
+      "accepted_pack": {
+        "id": "subclasses_by_base",
+        "version": "v1",
+        "source": "new_op",
+        "signature": {
+          "params": [
+            {
+              "name": "p",
+              "type": "Path"
+            },
+            {
+              "name": "base",
+              "type": "Name"
+            }
+          ],
+          "return_type": "List<Record>",
+          "record_fields": [
+            "name",
+            "loc"
+          ]
+        },
+        "preconditions": [
+          "indexed(p)"
+        ],
+        "permissions": [
+          "ast.read"
+        ],
+        "tests": [],
+        "body": "nodes(p, ClassDef) | filter(has_base($, base)) | project(name, loc) | distinct | sort",
+        "description": "Find all ClassDef nodes under path p that directly inherit from base, returning (name, loc) records sorted deterministically.",
+        "content_hash": "bd8deff10a9ba8a1b58ee74f251c13d63ee30e190f5c2e778d9c854c4cef7e79"
+      },
+      "accepted_verdict": {
+        "timestamp": "2026-12-06T04:59:56.826145+00:00",
+        "passed": true,
+        "pack_hash": "bd8deff10a9ba8a1b58ee74f251c13d63ee30e190f5c2e778d9c854c4cef7e79",
+        "suite_id": "subclasses_by_base",
+        "public_status": "PASS",
+        "public_category": "VERIFIED",
+        "cases_total": 13,
+        "cases_passed": 13,
+        "failures": []
+      },
+      "trial_revoked_after_close": true,
+      "stop_reason": "max_steps",
+      "in_tokens": 177033,
+      "out_tokens": 4234,
+      "usd": 0.02597014,
+      "wall_s": 44.51
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="540" viewBox="0 0 1120 540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="540" fill="url(#bgGrad)" rx="12"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-size="21" font-weight="700" fill="#0f172a">Agent Evolution v3.1 Clean Dual-Gate Confirmation (10 Untouched Repos, 40 Scopes)</text>
+  <text x="36" y="65" font-size="13" fill="#475569">Dual-Gate Pre-Unblinding Seal | 100% N/N Independent Emission Audit: 4,989 / 4,989 Audited, 0 Discrepancies, 0 Host Crashes | Total API Cost: $0.8979 USD</text>
+
+  <!-- Audit Badge -->
+  <rect x="858" y="20" width="226" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="971" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">100% N/N AUDIT PASSED</text>
+  <text x="971" y="55" text-anchor="middle" font-size="11" fill="#047857">4,989/4,989 · 0 Discrepancies</text>
+
+  <!-- Left Panel: Blind EM (%) -->
+  <rect x="30" y="88" width="520" height="390" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="50" y="116" font-size="15" font-weight="700" fill="#1e293b">A. Blind Exact Match (%) — 96 Paired Runs / Arm / Gate</text>
+  <text x="50" y="134" font-size="11.5" fill="#64748b">L3: 5 untouched repos (seeds 11-13) | L4: 5 disjoint untouched repos (seeds 14-16)</text>
+
+  <!-- Y axis grid for Panel A (y=165 is 100%, y=385 is 0%; height=220) -->
+  <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3">
+    <line x1="82" y1="165" x2="525" y2="165"/>
+    <line x1="82" y1="220" x2="525" y2="220"/>
+    <line x1="82" y1="275" x2="525" y2="275"/>
+    <line x1="82" y1="330" x2="525" y2="330"/>
+  </g>
+  <line x1="82" y1="385" x2="525" y2="385" stroke="#94a3b8" stroke-width="1.2"/>
+  <g font-size="11" fill="#64748b" text-anchor="end">
+    <text x="74" y="169">100%</text>
+    <text x="74" y="224">75%</text>
+    <text x="74" y="279">50%</text>
+    <text x="74" y="334">25%</text>
+    <text x="74" y="389">0%</text>
+  </g>
+
+  <!-- L3 Bars (X=50.0%, Y=100.0%, Z=100.0%) -->
+  <rect x="108" y="275" width="46" height="110" rx="4" fill="#94a3b8"/>
+  <text x="131" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">50.0%</text>
+  <text x="131" y="401" text-anchor="middle" font-size="11" fill="#475569">X (Text)</text>
+
+  <rect x="164" y="165" width="46" height="220" rx="4" fill="#3b82f6"/>
+  <text x="187" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">100.0%</text>
+  <text x="187" y="401" text-anchor="middle" font-size="11" fill="#1d4ed8">Y (Human)</text>
+
+  <rect x="220" y="165" width="46" height="220" rx="4" fill="#10b981"/>
+  <text x="243" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">100.0%</text>
+  <text x="243" y="401" text-anchor="middle" font-size="11" fill="#047857">Z (Agent)</text>
+
+  <text x="187" y="423" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">L3_v3.1 (Seeds 11–13)</text>
+  <text x="187" y="440" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">Z−X: +50.00 pp [+44.79, +55.21]</text>
+  <text x="187" y="456" text-anchor="middle" font-size="10.5" fill="#475569">Z−Y: 0.00 pp (96/96 exact tie; CI deg.)</text>
+  <text x="187" y="470" text-anchor="middle" font-size="10" fill="#64748b">3/3 seeds discovered 4/4 families</text>
+
+  <!-- Divider -->
+  <line x1="296" y1="150" x2="296" y2="465" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+  <!-- L4 Bars (X=46.88%, Y=98.96%, Z=91.67%) -->
+  <rect x="326" y="281.9" width="46" height="103.1" rx="4" fill="#94a3b8"/>
+  <text x="349" y="275" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">46.9%</text>
+  <text x="349" y="401" text-anchor="middle" font-size="11" fill="#475569">X (Text)</text>
+
+  <rect x="382" y="167.3" width="46" height="217.7" rx="4" fill="#3b82f6"/>
+  <text x="405" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">99.0%</text>
+  <text x="405" y="401" text-anchor="middle" font-size="11" fill="#1d4ed8">Y (Human)</text>
+
+  <rect x="438" y="183.3" width="46" height="201.7" rx="4" fill="#10b981"/>
+  <text x="461" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">91.7%</text>
+  <text x="461" y="401" text-anchor="middle" font-size="11" fill="#047857">Z (Agent)</text>
+
+  <text x="405" y="423" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">L4_v3.1 (Seeds 14–16)</text>
+  <text x="405" y="440" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">Z−X: +44.79 pp [+34.38, +55.21]</text>
+  <text x="405" y="456" text-anchor="middle" font-size="10.5" fill="#b45309">Z−Y: −7.29 pp (s14: 3/4 tools → 75%)</text>
+  <text x="405" y="470" text-anchor="middle" font-size="10" fill="#64748b">s15 &amp; s16: 4/4 tools → 100.0% (64/64)</text>
+
+  <!-- Right Panel: Blind Mean Tokens & Seed Discovery Breakdown -->
+  <rect x="570" y="88" width="520" height="390" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="590" y="116" font-size="15" font-weight="700" fill="#1e293b">B. Blind Mean Tokens / Task &amp; Amortization Break-Even</text>
+  <text x="590" y="134" font-size="11.5" fill="#64748b">Lower is better | Hard per-run cap = 16,000 tokens | Break-even: ~33 (L3) / ~45 (L4) tasks</text>
+
+  <!-- Horizontal bars for tokens (max=9000 -> width=320px from x=715 to x=1035) -->
+  <!-- L3 section -->
+  <text x="592" y="168" font-size="12" font-weight="700" fill="#0f172a">L3_v3.1 Blind Mean Tokens</text>
+  <text x="706" y="191" text-anchor="end" font-size="11.5" fill="#475569">X (Text)</text>
+  <rect x="715" y="178" width="292.6" height="19" rx="4" fill="#94a3b8"/>
+  <text x="1014" y="191" font-size="11" font-weight="700" fill="#475569">8,230</text>
+
+  <text x="706" y="218" text-anchor="end" font-size="11.5" fill="#1d4ed8">Y (Human)</text>
+  <rect x="715" y="205" width="81.5" height="19" rx="4" fill="#3b82f6"/>
+  <text x="803" y="218" font-size="11" font-weight="700" fill="#1d4ed8">2,293 (−72.1%)</text>
+
+  <text x="706" y="245" text-anchor="end" font-size="11.5" fill="#047857">Z (Agent)</text>
+  <rect x="715" y="232" width="58.2" height="19" rx="4" fill="#10b981"/>
+  <text x="780" y="245" font-size="11" font-weight="700" fill="#047857">1,638 (−80.1%, $0.00025/task)</text>
+
+  <!-- L4 section -->
+  <text x="592" y="284" font-size="12" font-weight="700" fill="#0f172a">L4_v3.1 Blind Mean Tokens</text>
+  <text x="706" y="307" text-anchor="end" font-size="11.5" fill="#475569">X (Text)</text>
+  <rect x="715" y="294" width="292.7" height="19" rx="4" fill="#94a3b8"/>
+  <text x="1014" y="307" font-size="11" font-weight="700" fill="#475569">8,233</text>
+
+  <text x="706" y="334" text-anchor="end" font-size="11.5" fill="#1d4ed8">Y (Human)</text>
+  <rect x="715" y="321" width="75.7" height="19" rx="4" fill="#3b82f6"/>
+  <text x="797" y="334" font-size="11" font-weight="700" fill="#1d4ed8">2,130 (−74.1%)</text>
+
+  <text x="706" y="361" text-anchor="end" font-size="11.5" fill="#047857">Z (Agent)</text>
+  <rect x="715" y="348" width="85.0" height="19" rx="4" fill="#10b981"/>
+  <text x="807" y="361" font-size="11" font-weight="700" fill="#047857">2,391 (−71.0%, s15-16: ~1,678)</text>
+
+  <!-- Seed-level Mechanistic Callout Box -->
+  <rect x="590" y="384" width="480" height="78" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="604" y="403" font-size="12" font-weight="700" fill="#0f172a">Mechanistic Finding (24 Family-Seed Pairs across 6 Online Seeds)</text>
+  <text x="604" y="421" font-size="11" fill="#334155">• 23/24 covered family-seed pairs (5/6 full seeds + 3/4 of s14): <tspan font-weight="700" fill="#047857">184/184 (100.0%) Blind EM</tspan></text>
+  <text x="604" y="438" font-size="11" fill="#334155">• 1/24 uncovered (L4 s14 Q4): <tspan font-weight="700" fill="#b45309">0/8 (0%)</tspan> → stochastic discovery completeness is the key gap</text>
+  <text x="604" y="454" font-size="10.5" fill="#64748b">• Retained v3.0 L1 (Spec→DSL, independent parser): 32/32 Dev, 32/32 RegVal, 32/32 Blind</text>
+
+  <!-- Footer -->
+  <text x="36" y="512" font-size="11" fill="#64748b">Protocol: agent_evo_v3_1_CLEAN_CONFIRMATION_FROZEN (Gate 0 digest faa37f57) | Model: deepseek-v4.1-flash (Qwen3-8B) | 425 envelope emissions cleanly unwrapped across X/Y/Z</text>
+</svg>

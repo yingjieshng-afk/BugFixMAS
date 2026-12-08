@@ -1,0 +1,1752 @@
+{
+  "completed_at": "2026-12-06T13:12:43.242249+00:00",
+  "protocol_version": "agent_evo_v3_1_CLEAN_CONFIRMATION_FROZEN",
+  "gate0_protocol_digest": "faa37f575707b7ffd3545cb5c3dccb254e2b3fe635ddb6b401691b96bc776c8d",
+  "evolution_pipeline_sha256": "d9f5845e00b84c498ff4561f16706a205f1600aee982f4eb88a18ef304db90a6",
+  "dual_seal_receipt": {
+    "sealed_both_before_unblinding": true,
+    "gates": {
+      "L3": {
+        "regval_seal_sha256": "359d8be2f65c7fb46dd3063b9259de74353b7ceaee70fde03fe6a8d928dd37c7",
+        "blind_seal_sha256": "feb013b6a12620aa1a17e628375d0f53e8263093835c42d4eba29fb1abd96b1e",
+        "sealed_at": "2026-12-06T13:03:22.003731+00:00",
+        "blind_submissions": 288
+      },
+      "L4": {
+        "regval_seal_sha256": "4fcf455d12530ef295d8455d9a30864a6b228c2d64b0aec6d3355816220162bf",
+        "blind_seal_sha256": "737d4365ebf4b52af16d4038ac898b1dedb5a1bef7c07f6cbb45e1315995ffa0",
+        "sealed_at": "2026-12-06T13:12:28.646190+00:00",
+        "blind_submissions": 288
+      }
+    }
+  },
+  "gates": {
+    "L3": {
+      "seeds": [
+        11,
+        12,
+        13
+      ],
+      "repo_allocation": {
+        "_pytest": [
+          2,
+          2,
+          2
+        ],
+        "setuptools": [
+          2,
+          1,
+          2
+        ],
+        "hypothesis": [
+          1,
+          1,
+          2
+        ],
+        "keyring": [
+          1,
+          1,
+          1
+        ],
+        "jeepney": [
+          0,
+          1,
+          1
+        ]
+      },
+      "stop_loss_3_check": {
+        "Z_online_dev_em_pp": 98.6111,
+        "X_dev_em_pp": 44.4444,
+        "diff_pp": 54.1667,
+        "triggered": false
+      },
+      "evolution_by_seed": {
+        "11": {
+          "dev_em_hits": 24,
+          "submissions": 4,
+          "admitted": 4,
+          "admitted_ids": [
+            "methods_of_class",
+            "sync_funcs_named",
+            "sync_property_methods",
+            "classes_inheriting_base"
+          ],
+          "dev_tokens": 167876,
+          "dev_usd": 0.02436308
+        },
+        "12": {
+          "dev_em_hits": 24,
+          "submissions": 4,
+          "admitted": 4,
+          "admitted_ids": [
+            "methods_of_class",
+            "sync_defs_named",
+            "sync_methods_with_decorator",
+            "classes_inheriting_base"
+          ],
+          "dev_tokens": 172489,
+          "dev_usd": 0.02505314
+        },
+        "13": {
+          "dev_em_hits": 23,
+          "submissions": 4,
+          "admitted": 4,
+          "admitted_ids": [
+            "methods_of_class",
+            "sync_funcs_named",
+            "sync_property_methods",
+            "classes_inheriting_base"
+          ],
+          "dev_tokens": 196222,
+          "dev_usd": 0.0286139
+        }
+      },
+      "emission_audit": {
+        "expected_total_calls": 2415,
+        "audited_emissions": 2415,
+        "full_coverage_ok": true,
+        "decoding_discrepancies_count": 0,
+        "decoding_discrepancies_sample": [],
+        "residual_unwrapped_args_bug_count": 0,
+        "clean_audit_passed": true,
+        "encoding_counts": {
+          "json_tool_call": 1023,
+          "dsml_native": 289,
+          "dsml_native_args_envelope": 213,
+          "json_raw": 253,
+          "dsml_hybrid": 509,
+          "dsml_native_empty": 69,
+          "unparsed": 6,
+          "dsml_invoke_json": 52,
+          "dsml_invoke_json_args_envelope": 1
+        },
+        "disposition_counts": {
+          "ok": 1232,
+          "submitted": 602,
+          "text_tool_error": 53,
+          "tool_error": 6,
+          "unknown_tool": 1,
+          "submitted_missing_answer_key": 2,
+          "parse_error": 6,
+          "ast_ok": 403,
+          "ast_normal_empty": 1,
+          "valid_fault:ARG_MISMATCH": 2,
+          "propose:ADMITTED": 11,
+          "update_notes": 26,
+          "finish_task": 68,
+          "propose_post:ADMITTED": 1,
+          "post_ignored:grep_text": 1
+        },
+        "unwrapped_envelope_counts_by_arm": {
+          "X": 151,
+          "Y": 22,
+          "Z": 5,
+          "Z_online": 36
+        },
+        "unparsed_samples": [
+          {
+            "call_id": "L3_dev_X_s12_L3v31_dev_03_Q3_setuptools#c04",
+            "arm": "X",
+            "encoding": "unparsed",
+            "raw_preview": "I need to find the class name for these. Let me check the class definition and the other location at line 569.\n\n<tool_call>{\"name\":\"grep_text\",\"args\":{\"query\":\"^class \",\"path_prefix\":\"command/bdist_wheel.py\"}}</｜DSML｜ pa"
+          },
+          {
+            "call_id": "L3_dev_X_s13_L3v31_dev_04_Q2_setuptools#c03",
+            "arm": "X",
+            "encoding": "unparsed",
+            "raw_preview": "\n\n<｜DSML｜ calls>\n<｜DSML｜ invoke name=\"submit_ast_answer\"><answer>[{\"name\":\"bdist\",\"loc\":[\"_distutils/command/bdist.py\",48,0]},{\"name\":\"bdist_dumb\",\"loc\":[\"_distutils/command/bdist_dumb.py\",18,0]},{\"name\":\"bdist_rpm\",\"loc"
+          },
+          {
+            "call_id": "L3_regval_Z_s13_L3v31_regval_06_Q4_jeepney#c01",
+            "arm": "Z",
+            "encoding": "unparsed",
+            "raw_preview": "\n\n<｜DSML｜ calls>\n<｜DSML｜ invoke name=\"methods_of_class\">\n{\"p\":\"io\",\"cls\":\"MessageFilters\"}\n</tool_call>"
+          },
+          {
+            "call_id": "L3_regval_Z_s13_L3v31_regval_06_Q4_jeepney#c02",
+            "arm": "Z",
+            "encoding": "unparsed",
+            "raw_preview": "\n\n<｜DSML｜ calls>\n<｜DSML｜ invoke name=\"methods_of_class\">\n{\"p\": \"io\", \"cls\": \"MessageFilters\"}\n</tool_call>"
+          },
+          {
+            "call_id": "L3v31_dev_Z_s11_L3v31_dev_03_Q3_setuptools#c05",
+            "arm": "Z_online",
+            "encoding": "unparsed",
+            "raw_preview": "\n\n<｜DSML｜ calls>\n<｜DSML｜ invoke name=\"finish_task\"}]</｜DSML｜ parameter>\n</｜DSML｜ invoke>\n</｜DSML｜ calls>"
+          },
+          {
+            "call_id": "L3v31_dev_Z_s13_L3v31_dev_02_Q4__pytest#c05",
+            "arm": "Z_online",
+            "encoding": "unparsed",
+            "raw_preview": "\n\n<｜DSML｜ calls>\n<｜DSML｜ invoke name=\"finish_task\"}}"
+          }
+        ],
+        "defensible_audit_statement": "Zero detected harness decoding discrepancies among 2415/2415 audited emissions."
+      },
+      "blind_stats": {
+        "layer": "L3",
+        "split": "blind",
+        "seeds": [
+          11,
+          12,
+          13
+        ],
+        "blind_verdict_seal_sha256": "feb013b6a12620aa1a17e628375d0f53e8263093835c42d4eba29fb1abd96b1e",
+        "arm_summary": {
+          "X": {
+            "hits": 48,
+            "total_runs": 96,
+            "em_pp": 50.0,
+            "em_by_family_pp": {
+              "Q1": 100.0,
+              "Q2": 41.6667,
+              "Q3": 20.8333,
+              "Q4": 37.5
+            },
+            "em_q2_q4_pp": 33.3333,
+            "em_by_seed_pp": {
+              "11": 50.0,
+              "12": 50.0,
+              "13": 50.0
+            },
+            "exhausted_runs": 23,
+            "parse_error_runs": 0,
+            "total_parse_errors": 0,
+            "total_calls": 607,
+            "mean_calls": 6.323,
+            "total_in_tokens": 750336,
+            "total_out_tokens": 39718,
+            "mean_tokens": 8229.73,
+            "total_usd": 0.116168,
+            "mean_usd": 0.00121,
+            "total_cpu_s": 0.0,
+            "total_wall_s": 598.14,
+            "host_crash_count": 0,
+            "valid_fault_count": 0,
+            "normal_empty_count": 0,
+            "ast_tool_invoked_runs": 0
+          },
+          "Y": {
+            "hits": 96,
+            "total_runs": 96,
+            "em_pp": 100.0,
+            "em_by_family_pp": {
+              "Q1": 100.0,
+              "Q2": 100.0,
+              "Q3": 100.0,
+              "Q4": 100.0
+            },
+            "em_q2_q4_pp": 100.0,
+            "em_by_seed_pp": {
+              "11": 100.0,
+              "12": 100.0,
+              "13": 100.0
+            },
+            "exhausted_runs": 0,
+            "parse_error_runs": 0,
+            "total_parse_errors": 0,
+            "total_calls": 225,
+            "mean_calls": 2.344,
+            "total_in_tokens": 204038,
+            "total_out_tokens": 16042,
+            "mean_tokens": 2292.5,
+            "total_usd": 0.033057,
+            "mean_usd": 0.000344,
+            "total_cpu_s": 3.986,
+            "total_wall_s": 264.9,
+            "host_crash_count": 0,
+            "valid_fault_count": 0,
+            "normal_empty_count": 0,
+            "ast_tool_invoked_runs": 92
+          },
+          "Z": {
+            "hits": 96,
+            "total_runs": 96,
+            "em_pp": 100.0,
+            "em_by_family_pp": {
+              "Q1": 100.0,
+              "Q2": 100.0,
+              "Q3": 100.0,
+              "Q4": 100.0
+            },
+            "em_q2_q4_pp": 100.0,
+            "em_by_seed_pp": {
+              "11": 100.0,
+              "12": 100.0,
+              "13": 100.0
+            },
+            "exhausted_runs": 0,
+            "parse_error_runs": 0,
+            "total_parse_errors": 0,
+            "total_calls": 198,
+            "mean_calls": 2.062,
+            "total_in_tokens": 142777,
+            "total_out_tokens": 14482,
+            "mean_tokens": 1638.11,
+            "total_usd": 0.024044,
+            "mean_usd": 0.00025,
+            "total_cpu_s": 4.1,
+            "total_wall_s": 186.25,
+            "host_crash_count": 0,
+            "valid_fault_count": 2,
+            "normal_empty_count": 0,
+            "ast_tool_invoked_runs": 96
+          }
+        },
+        "paired_tallies": {
+          "Z_vs_X": {
+            "wins": 48,
+            "losses": 0,
+            "ties": 48,
+            "scopes_with_any_loss": 0,
+            "total_scopes": 8,
+            "repos_with_any_loss": 0,
+            "total_repos": 5,
+            "zero_event_scope_ub95_pct": 31.23,
+            "zero_event_repo_ub95_pct": 45.07
+          },
+          "Z_vs_Y": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 96,
+            "scopes_with_any_loss": 0,
+            "total_scopes": 8,
+            "repos_with_any_loss": 0,
+            "total_repos": 5,
+            "zero_event_scope_ub95_pct": 31.23,
+            "zero_event_repo_ub95_pct": 45.07
+          }
+        },
+        "contrasts": {
+          "Z_minus_X_strat_pp": {
+            "point": 50.0,
+            "ci95_low": 44.791667,
+            "ci95_high": 55.208333,
+            "is_degenerate": false,
+            "n_clusters": 8,
+            "n_strata": 5,
+            "n_draws": 100000,
+            "prng_seed": 2026120699,
+            "loso_min": 46.428571,
+            "loso_max": 52.380952,
+            "loso_by_scope": {
+              "L3v31_blind_sc01__pytest": 46.428571,
+              "L3v31_blind_sc02__pytest": 52.380952,
+              "L3v31_blind_sc03_setuptools": 50.0,
+              "L3v31_blind_sc04_setuptools": 50.0,
+              "L3v31_blind_sc05_hypothesis": 50.0,
+              "L3v31_blind_sc06_hypothesis": 50.0,
+              "L3v31_blind_sc07_keyring": 50.0,
+              "L3v31_blind_sc08_jeepney": 51.190476
+            }
+          },
+          "Z_minus_X_unstrat_pp": {
+            "point": 50.0,
+            "ci95_low": 42.708333,
+            "ci95_high": 58.333333,
+            "is_degenerate": false,
+            "n_clusters": 8,
+            "n_strata": 1,
+            "n_draws": 100000,
+            "prng_seed": 2026120709,
+            "loso_min": 46.428571,
+            "loso_max": 52.380952,
+            "loso_by_scope": {
+              "L3v31_blind_sc01__pytest": 46.428571,
+              "L3v31_blind_sc02__pytest": 52.380952,
+              "L3v31_blind_sc03_setuptools": 50.0,
+              "L3v31_blind_sc04_setuptools": 50.0,
+              "L3v31_blind_sc05_hypothesis": 50.0,
+              "L3v31_blind_sc06_hypothesis": 50.0,
+              "L3v31_blind_sc07_keyring": 50.0,
+              "L3v31_blind_sc08_jeepney": 51.190476
+            }
+          },
+          "Z_minus_Y_strat_pp": {
+            "point": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "is_degenerate": true,
+            "n_clusters": 8,
+            "n_strata": 5,
+            "n_draws": 100000,
+            "prng_seed": 2026120700,
+            "loso_min": 0.0,
+            "loso_max": 0.0,
+            "loso_by_scope": {
+              "L3v31_blind_sc01__pytest": 0.0,
+              "L3v31_blind_sc02__pytest": 0.0,
+              "L3v31_blind_sc03_setuptools": 0.0,
+              "L3v31_blind_sc04_setuptools": 0.0,
+              "L3v31_blind_sc05_hypothesis": 0.0,
+              "L3v31_blind_sc06_hypothesis": 0.0,
+              "L3v31_blind_sc07_keyring": 0.0,
+              "L3v31_blind_sc08_jeepney": 0.0
+            }
+          },
+          "Z_minus_Y_unstrat_pp": {
+            "point": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "is_degenerate": true,
+            "n_clusters": 8,
+            "n_strata": 1,
+            "n_draws": 100000,
+            "prng_seed": 2026120710,
+            "loso_min": 0.0,
+            "loso_max": 0.0,
+            "loso_by_scope": {
+              "L3v31_blind_sc01__pytest": 0.0,
+              "L3v31_blind_sc02__pytest": 0.0,
+              "L3v31_blind_sc03_setuptools": 0.0,
+              "L3v31_blind_sc04_setuptools": 0.0,
+              "L3v31_blind_sc05_hypothesis": 0.0,
+              "L3v31_blind_sc06_hypothesis": 0.0,
+              "L3v31_blind_sc07_keyring": 0.0,
+              "L3v31_blind_sc08_jeepney": 0.0
+            }
+          },
+          "Y_minus_X_strat_pp": {
+            "point": 50.0,
+            "ci95_low": 44.791667,
+            "ci95_high": 55.208333,
+            "is_degenerate": false,
+            "n_clusters": 8,
+            "n_strata": 5,
+            "n_draws": 100000,
+            "prng_seed": 2026120701,
+            "loso_min": 46.428571,
+            "loso_max": 52.380952,
+            "loso_by_scope": {
+              "L3v31_blind_sc01__pytest": 46.428571,
+              "L3v31_blind_sc02__pytest": 52.380952,
+              "L3v31_blind_sc03_setuptools": 50.0,
+              "L3v31_blind_sc04_setuptools": 50.0,
+              "L3v31_blind_sc05_hypothesis": 50.0,
+              "L3v31_blind_sc06_hypothesis": 50.0,
+              "L3v31_blind_sc07_keyring": 50.0,
+              "L3v31_blind_sc08_jeepney": 51.190476
+            }
+          },
+          "Z_minus_X_q2_q4_pp": {
+            "point": 66.666667,
+            "ci95_low": 59.722222,
+            "ci95_high": 73.611111,
+            "is_degenerate": false,
+            "n_clusters": 8,
+            "n_strata": 5,
+            "n_draws": 100000,
+            "prng_seed": 2026120702,
+            "loso_min": 61.904762,
+            "loso_max": 69.84127,
+            "loso_by_scope": {
+              "L3v31_blind_sc01__pytest": 61.904762,
+              "L3v31_blind_sc02__pytest": 69.84127,
+              "L3v31_blind_sc03_setuptools": 66.666667,
+              "L3v31_blind_sc04_setuptools": 66.666667,
+              "L3v31_blind_sc05_hypothesis": 66.666667,
+              "L3v31_blind_sc06_hypothesis": 66.666667,
+              "L3v31_blind_sc07_keyring": 66.666667,
+              "L3v31_blind_sc08_jeepney": 68.253968
+            }
+          },
+          "Z_minus_X_q1_pp": {
+            "point": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "is_degenerate": true,
+            "n_clusters": 8,
+            "n_strata": 5,
+            "n_draws": 100000,
+            "prng_seed": 2026120703,
+            "loso_min": 0.0,
+            "loso_max": 0.0,
+            "loso_by_scope": {
+              "L3v31_blind_sc01__pytest": 0.0,
+              "L3v31_blind_sc02__pytest": 0.0,
+              "L3v31_blind_sc03_setuptools": 0.0,
+              "L3v31_blind_sc04_setuptools": 0.0,
+              "L3v31_blind_sc05_hypothesis": 0.0,
+              "L3v31_blind_sc06_hypothesis": 0.0,
+              "L3v31_blind_sc07_keyring": 0.0,
+              "L3v31_blind_sc08_jeepney": 0.0
+            }
+          },
+          "Z_minus_X_tokens": {
+            "point": -6591.614583,
+            "ci95_low": -7155.802083,
+            "ci95_high": -6027.427083,
+            "is_degenerate": false,
+            "n_clusters": 8,
+            "n_strata": 5,
+            "n_draws": 100000,
+            "prng_seed": 2026120704,
+            "loso_min": -6804.642857,
+            "loso_max": -6356.702381,
+            "loso_by_scope": {
+              "L3v31_blind_sc01__pytest": -6356.702381,
+              "L3v31_blind_sc02__pytest": -6804.642857,
+              "L3v31_blind_sc03_setuptools": -6587.095238,
+              "L3v31_blind_sc04_setuptools": -6713.833333,
+              "L3v31_blind_sc05_hypothesis": -6662.285714,
+              "L3v31_blind_sc06_hypothesis": -6465.440476,
+              "L3v31_blind_sc07_keyring": -6572.440476,
+              "L3v31_blind_sc08_jeepney": -6570.47619
+            }
+          },
+          "Z_minus_X_usd": {
+            "point": -0.00096,
+            "ci95_low": -0.001041,
+            "ci95_high": -0.000878,
+            "is_degenerate": false,
+            "n_clusters": 8,
+            "n_strata": 5,
+            "n_draws": 100000,
+            "prng_seed": 2026120705,
+            "loso_min": -0.000991,
+            "loso_max": -0.000925,
+            "loso_by_scope": {
+              "L3v31_blind_sc01__pytest": -0.000925,
+              "L3v31_blind_sc02__pytest": -0.000991,
+              "L3v31_blind_sc03_setuptools": -0.000961,
+              "L3v31_blind_sc04_setuptools": -0.000978,
+              "L3v31_blind_sc05_hypothesis": -0.00097,
+              "L3v31_blind_sc06_hypothesis": -0.000943,
+              "L3v31_blind_sc07_keyring": -0.000957,
+              "L3v31_blind_sc08_jeepney": -0.000953
+            }
+          }
+        },
+        "per_seed_diffs": {
+          "11": {
+            "Z_minus_X_pp": 50.0,
+            "Z_minus_Y_pp": 0.0
+          },
+          "12": {
+            "Z_minus_X_pp": 50.0,
+            "Z_minus_Y_pp": 0.0
+          },
+          "13": {
+            "Z_minus_X_pp": 50.0,
+            "Z_minus_Y_pp": 0.0
+          }
+        },
+        "per_scope_diffs": {
+          "L3v31_blind_sc01__pytest": {
+            "repo": "_pytest",
+            "Z_minus_X_pp": 75.0,
+            "Z_minus_Y_pp": 0.0
+          },
+          "L3v31_blind_sc02__pytest": {
+            "repo": "_pytest",
+            "Z_minus_X_pp": 33.3333,
+            "Z_minus_Y_pp": 0.0
+          },
+          "L3v31_blind_sc03_setuptools": {
+            "repo": "setuptools",
+            "Z_minus_X_pp": 50.0,
+            "Z_minus_Y_pp": 0.0
+          },
+          "L3v31_blind_sc04_setuptools": {
+            "repo": "setuptools",
+            "Z_minus_X_pp": 50.0,
+            "Z_minus_Y_pp": 0.0
+          },
+          "L3v31_blind_sc05_hypothesis": {
+            "repo": "hypothesis",
+            "Z_minus_X_pp": 50.0,
+            "Z_minus_Y_pp": 0.0
+          },
+          "L3v31_blind_sc06_hypothesis": {
+            "repo": "hypothesis",
+            "Z_minus_X_pp": 50.0,
+            "Z_minus_Y_pp": 0.0
+          },
+          "L3v31_blind_sc07_keyring": {
+            "repo": "keyring",
+            "Z_minus_X_pp": 50.0,
+            "Z_minus_Y_pp": 0.0
+          },
+          "L3v31_blind_sc08_jeepney": {
+            "repo": "jeepney",
+            "Z_minus_X_pp": 41.6667,
+            "Z_minus_Y_pp": 0.0
+          }
+        },
+        "per_repo_diffs": {
+          "_pytest": {
+            "n_scopes": 2,
+            "Z_minus_X_pp": 54.1667,
+            "Z_minus_Y_pp": 0.0
+          },
+          "hypothesis": {
+            "n_scopes": 2,
+            "Z_minus_X_pp": 50.0,
+            "Z_minus_Y_pp": 0.0
+          },
+          "jeepney": {
+            "n_scopes": 1,
+            "Z_minus_X_pp": 41.6667,
+            "Z_minus_Y_pp": 0.0
+          },
+          "keyring": {
+            "n_scopes": 1,
+            "Z_minus_X_pp": 50.0,
+            "Z_minus_Y_pp": 0.0
+          },
+          "setuptools": {
+            "n_scopes": 2,
+            "Z_minus_X_pp": 50.0,
+            "Z_minus_Y_pp": 0.0
+          }
+        },
+        "lifecycle_ledger_Z": {
+          "11": {
+            "dev_tokens": 167876,
+            "regval_tokens": 37228,
+            "blind_tokens": 50078,
+            "total_tokens": 255182,
+            "total_calls": 194,
+            "dev_usd": 0.02436308,
+            "regval_usd": 0.005676,
+            "blind_usd": 0.007651,
+            "total_usd": 0.03769,
+            "amortized_tokens_per_blind_task": 7974.44,
+            "amortized_usd_per_blind_task": 0.001178,
+            "within_hard_lifecycle_cap": true
+          },
+          "12": {
+            "dev_tokens": 172489,
+            "regval_tokens": 40192,
+            "blind_tokens": 51390,
+            "total_tokens": 264071,
+            "total_calls": 199,
+            "dev_usd": 0.02505314,
+            "regval_usd": 0.006104,
+            "blind_usd": 0.007869,
+            "total_usd": 0.039026,
+            "amortized_tokens_per_blind_task": 8252.22,
+            "amortized_usd_per_blind_task": 0.00122,
+            "within_hard_lifecycle_cap": true
+          },
+          "13": {
+            "dev_tokens": 196222,
+            "regval_tokens": 41727,
+            "blind_tokens": 55791,
+            "total_tokens": 293740,
+            "total_calls": 212,
+            "dev_usd": 0.0286139,
+            "regval_usd": 0.006332,
+            "blind_usd": 0.008523,
+            "total_usd": 0.04347,
+            "amortized_tokens_per_blind_task": 9179.38,
+            "amortized_usd_per_blind_task": 0.001358,
+            "within_hard_lifecycle_cap": true
+          }
+        },
+        "gate_decision": {
+          "lifecycle_cap_ok": true,
+          "Z_minus_X_gain_pass": true,
+          "Z_vs_Y_classification": "EXACT_BENCHMARK_AGREEMENT_DEGENERATE_CI_POPULATION_NI_NOT_ESTABLISHED",
+          "Z_vs_Y_statement": "Observed difference 0 pp; 0 wins, 0 losses, 96 paired ties; exact agreement on 8/8 tested scopes. The empirical bootstrap is degenerate; population non-inferiority is not established by that interval. Zero-event one-sided 95% exact upper bounds: scope-event (0/8) = 31.23%, repo-event (0/5) = 45.07%."
+        },
+        "decision_digest": "0c76dd9e6b6b4bce0cccc7ea6770333c5f97d871cb28fef6b4f0a415ef819f2d"
+      },
+      "recheck_ok": true
+    },
+    "L4": {
+      "seeds": [
+        14,
+        15,
+        16
+      ],
+      "repo_allocation": {
+        "anyio": [
+          2,
+          1,
+          2
+        ],
+        "pathspec": [
+          1,
+          2,
+          2
+        ],
+        "urllib3": [
+          1,
+          1,
+          2
+        ],
+        "httpcore": [
+          1,
+          1,
+          1
+        ],
+        "unearth": [
+          1,
+          1,
+          1
+        ]
+      },
+      "stop_loss_3_check": {
+        "Z_online_dev_em_pp": 87.5,
+        "X_dev_em_pp": 56.9444,
+        "diff_pp": 30.5556,
+        "triggered": false
+      },
+      "evolution_by_seed": {
+        "14": {
+          "dev_em_hits": 19,
+          "submissions": 3,
+          "admitted": 3,
+          "admitted_ids": [
+            "find_sync_funcs_by_name",
+            "find_classes_by_base",
+            "find_sync_methods_by_decorator"
+          ],
+          "dev_tokens": 244094,
+          "dev_usd": 0.0357651
+        },
+        "15": {
+          "dev_em_hits": 22,
+          "submissions": 4,
+          "admitted": 4,
+          "admitted_ids": [
+            "find_sync_funcs_by_name",
+            "find_classes_by_base",
+            "find_sync_methods_by_decorator",
+            "find_methods_by_owner"
+          ],
+          "dev_tokens": 189451,
+          "dev_usd": 0.02749852
+        },
+        "16": {
+          "dev_em_hits": 22,
+          "submissions": 4,
+          "admitted": 4,
+          "admitted_ids": [
+            "find_sync_funcs_by_name",
+            "find_classes_by_base",
+            "find_sync_methods_by_decorator",
+            "find_methods_by_owner_class"
+          ],
+          "dev_tokens": 191091,
+          "dev_usd": 0.02760114
+        }
+      },
+      "emission_audit": {
+        "expected_total_calls": 2574,
+        "audited_emissions": 2574,
+        "full_coverage_ok": true,
+        "decoding_discrepancies_count": 0,
+        "decoding_discrepancies_sample": [],
+        "residual_unwrapped_args_bug_count": 0,
+        "clean_audit_passed": true,
+        "encoding_counts": {
+          "json_tool_call": 1055,
+          "dsml_native": 380,
+          "json_raw": 263,
+          "dsml_invoke_json": 97,
+          "dsml_hybrid": 453,
+          "dsml_native_empty": 103,
+          "dsml_native_args_envelope": 211,
+          "unparsed": 9,
+          "dsml_hybrid_empty": 3
+        },
+        "disposition_counts": {
+          "ok": 1344,
+          "submitted": 576,
+          "text_tool_error": 93,
+          "parse_error": 9,
+          "ast_ok": 391,
+          "ast_normal_empty": 24,
+          "submitted_missing_answer_key": 6,
+          "valid_fault:ARG_MISMATCH": 6,
+          "tool_error": 13,
+          "propose:ADMITTED": 10,
+          "update_notes": 38,
+          "finish_task": 58,
+          "post_ignored:read_file": 1,
+          "post_ignored:grep_text": 2,
+          "post_ignored:submit_ast_answer": 2,
+          "propose_post:ADMITTED": 1
+        },
+        "unwrapped_envelope_counts_by_arm": {
+          "X": 129,
+          "Y": 31,
+          "Z": 21,
+          "Z_online": 30
+        },
+        "unparsed_samples": [
+          {
+            "call_id": "L4_dev_X_s14_L4v31_dev_06_Q1_unearth#c04",
+            "arm": "X",
+            "encoding": "unparsed",
+            "raw_preview": "\n\n<｜DSML｜ calls>\n<｜DSML｜ invoke name=\"list_files\">\n<｜DSML｜ parameter name=\"args\":{\"path_prefix\":\"vcs\"}}"
+          },
+          {
+            "call_id": "L4_regval_X_s15_L4v31_regval_02_Q1_pathspec#c14",
+            "arm": "X",
+            "encoding": "unparsed",
+            "raw_preview": "The read_file tool seems to be failing regardless of path format. I have enough information from grep to determine the locations. Both are synchronous `def match_files`:\n\n- `pathspec.py:409` — `\tdef match_files(` (tab-in"
+          },
+          {
+            "call_id": "L4_regval_X_s15_L4v31_regval_05_Q2_httpcore#c03",
+            "arm": "X",
+            "encoding": "unparsed",
+            "raw_preview": "\n\n<｜DSML｜ calls>\n<｜DSML｜ invoke name=\"submit_ast_answer\"><args>{\"answer\":[{\"name\":\"HTTPProxy\",\"loc\":[\"_sync/http_proxy.py\",54,0]},{\"name\":\"SOCKSProxy\",\"loc\":[\"_sync/socks_proxy.py\",105,0]}]}</args></tool_call>"
+          },
+          {
+            "call_id": "L4_blind_Z_s16_L4v31_blind_07_Q1_httpcore#c02",
+            "arm": "Z",
+            "encoding": "unparsed",
+            "raw_preview": "[[\"_async/connection_pool.py\",128,4],[\"_async/http_proxy.py\",146,4],[\"_async/socks_proxy.py\",176,4]]"
+          },
+          {
+            "call_id": "L4v31_dev_Z_s15_L4v31_dev_02_Q1_anyio#c05",
+            "arm": "Z_online",
+            "encoding": "unparsed",
+            "raw_preview": "\n\n<｜DSML｜ calls>\n<｜DSML｜ invoke name=\"finish_task\"}</｜DSML｜ parameter>\n</｜DSML｜ invoke>\n</｜DSML｜ calls>"
+          },
+          {
+            "call_id": "L4v31_dev_Z_s16_L4v31_dev_02_Q4_anyio#c03",
+            "arm": "Z_online",
+            "encoding": "unparsed",
+            "raw_preview": "\n\n<｜DSML｜ calls>\n<｜DSML｜ invoke name=\"finish_task\">"
+          },
+          {
+            "call_id": "L4v31_dev_Z_s16_L4v31_dev_02_Q4_anyio#c04",
+            "arm": "Z_online",
+            "encoding": "unparsed",
+            "raw_preview": "\n\n<｜DSML｜ calls>\n<｜DSML｜ invoke name=\"finish_task\">"
+          },
+          {
+            "call_id": "L4v31_dev_Z_s16_L4v31_dev_04_Q2_urllib3#c03",
+            "arm": "Z_online",
+            "encoding": "unparsed",
+            "raw_preview": "\n\n<｜DSML｜ calls>\n<｜DSML｜ invoke name=\"finish_task\">"
+          },
+          {
+            "call_id": "L4v31_dev_Z_s16_L4v31_dev_04_Q2_urllib3#c04",
+            "arm": "Z_online",
+            "encoding": "unparsed",
+            "raw_preview": "\n\n<｜DSML｜ calls>\n<｜DSML｜ invoke name=\"finish_task\">{\"args\":{}}</tool_call>"
+          }
+        ],
+        "defensible_audit_statement": "Zero detected harness decoding discrepancies among 2574/2574 audited emissions."
+      },
+      "blind_stats": {
+        "layer": "L4",
+        "split": "blind",
+        "seeds": [
+          14,
+          15,
+          16
+        ],
+        "blind_verdict_seal_sha256": "737d4365ebf4b52af16d4038ac898b1dedb5a1bef7c07f6cbb45e1315995ffa0",
+        "arm_summary": {
+          "X": {
+            "hits": 45,
+            "total_runs": 96,
+            "em_pp": 46.875,
+            "em_by_family_pp": {
+              "Q1": 91.6667,
+              "Q2": 41.6667,
+              "Q3": 41.6667,
+              "Q4": 12.5
+            },
+            "em_q2_q4_pp": 31.9445,
+            "em_by_seed_pp": {
+              "14": 50.0,
+              "15": 43.75,
+              "16": 46.875
+            },
+            "exhausted_runs": 25,
+            "parse_error_runs": 0,
+            "total_parse_errors": 0,
+            "total_calls": 612,
+            "mean_calls": 6.375,
+            "total_in_tokens": 747581,
+            "total_out_tokens": 42747,
+            "mean_tokens": 8232.58,
+            "total_usd": 0.116631,
+            "mean_usd": 0.001215,
+            "total_cpu_s": 0.0,
+            "total_wall_s": 739.02,
+            "host_crash_count": 0,
+            "valid_fault_count": 0,
+            "normal_empty_count": 0,
+            "ast_tool_invoked_runs": 0
+          },
+          "Y": {
+            "hits": 95,
+            "total_runs": 96,
+            "em_pp": 98.9583,
+            "em_by_family_pp": {
+              "Q1": 100.0,
+              "Q2": 95.8333,
+              "Q3": 100.0,
+              "Q4": 100.0
+            },
+            "em_q2_q4_pp": 98.6111,
+            "em_by_seed_pp": {
+              "14": 96.875,
+              "15": 100.0,
+              "16": 100.0
+            },
+            "exhausted_runs": 1,
+            "parse_error_runs": 0,
+            "total_parse_errors": 0,
+            "total_calls": 221,
+            "mean_calls": 2.302,
+            "total_in_tokens": 186148,
+            "total_out_tokens": 18284,
+            "mean_tokens": 2129.5,
+            "total_usd": 0.03118,
+            "mean_usd": 0.000325,
+            "total_cpu_s": 3.208,
+            "total_wall_s": 332.75,
+            "host_crash_count": 0,
+            "valid_fault_count": 1,
+            "normal_empty_count": 0,
+            "ast_tool_invoked_runs": 96
+          },
+          "Z": {
+            "hits": 88,
+            "total_runs": 96,
+            "em_pp": 91.6667,
+            "em_by_family_pp": {
+              "Q1": 100.0,
+              "Q2": 100.0,
+              "Q3": 100.0,
+              "Q4": 66.6667
+            },
+            "em_q2_q4_pp": 88.8889,
+            "em_by_seed_pp": {
+              "14": 75.0,
+              "15": 100.0,
+              "16": 100.0
+            },
+            "exhausted_runs": 5,
+            "parse_error_runs": 1,
+            "total_parse_errors": 1,
+            "total_calls": 242,
+            "mean_calls": 2.521,
+            "total_in_tokens": 210971,
+            "total_out_tokens": 18533,
+            "mean_tokens": 2390.67,
+            "total_usd": 0.034725,
+            "mean_usd": 0.000362,
+            "total_cpu_s": 3.384,
+            "total_wall_s": 354.26,
+            "host_crash_count": 0,
+            "valid_fault_count": 3,
+            "normal_empty_count": 11,
+            "ast_tool_invoked_runs": 96
+          }
+        },
+        "paired_tallies": {
+          "Z_vs_X": {
+            "wins": 44,
+            "losses": 1,
+            "ties": 51,
+            "scopes_with_any_loss": 1,
+            "total_scopes": 8,
+            "repos_with_any_loss": 1,
+            "total_repos": 5,
+            "zero_event_scope_ub95_pct": null,
+            "zero_event_repo_ub95_pct": null
+          },
+          "Z_vs_Y": {
+            "wins": 1,
+            "losses": 8,
+            "ties": 87,
+            "scopes_with_any_loss": 8,
+            "total_scopes": 8,
+            "repos_with_any_loss": 5,
+            "total_repos": 5,
+            "zero_event_scope_ub95_pct": null,
+            "zero_event_repo_ub95_pct": null
+          }
+        },
+        "contrasts": {
+          "Z_minus_X_strat_pp": {
+            "point": 44.791667,
+            "ci95_low": 34.375,
+            "ci95_high": 55.208333,
+            "is_degenerate": false,
+            "n_clusters": 8,
+            "n_strata": 5,
+            "n_draws": 100000,
+            "prng_seed": 2026120699,
+            "loso_min": 40.47619,
+            "loso_max": 52.380952,
+            "loso_by_scope": {
+              "L4v31_blind_sc01_anyio": 40.47619,
+              "L4v31_blind_sc02_anyio": 41.666667,
+              "L4v31_blind_sc03_pathspec": 52.380952,
+              "L4v31_blind_sc04_pathspec": 45.238095,
+              "L4v31_blind_sc05_urllib3": 46.428571,
+              "L4v31_blind_sc06_urllib3": 41.666667,
+              "L4v31_blind_sc07_httpcore": 48.809524,
+              "L4v31_blind_sc08_unearth": 41.666667
+            }
+          },
+          "Z_minus_X_unstrat_pp": {
+            "point": 44.791667,
+            "ci95_low": 25.0,
+            "ci95_high": 62.5,
+            "is_degenerate": false,
+            "n_clusters": 8,
+            "n_strata": 1,
+            "n_draws": 100000,
+            "prng_seed": 2026120709,
+            "loso_min": 40.47619,
+            "loso_max": 52.380952,
+            "loso_by_scope": {
+              "L4v31_blind_sc01_anyio": 40.47619,
+              "L4v31_blind_sc02_anyio": 41.666667,
+              "L4v31_blind_sc03_pathspec": 52.380952,
+              "L4v31_blind_sc04_pathspec": 45.238095,
+              "L4v31_blind_sc05_urllib3": 46.428571,
+              "L4v31_blind_sc06_urllib3": 41.666667,
+              "L4v31_blind_sc07_httpcore": 48.809524,
+              "L4v31_blind_sc08_unearth": 41.666667
+            }
+          },
+          "Z_minus_Y_strat_pp": {
+            "point": -7.291667,
+            "ci95_low": -8.333333,
+            "ci95_high": -6.25,
+            "is_degenerate": false,
+            "n_clusters": 8,
+            "n_strata": 5,
+            "n_draws": 100000,
+            "prng_seed": 2026120700,
+            "loso_min": -8.333333,
+            "loso_max": -7.142857,
+            "loso_by_scope": {
+              "L4v31_blind_sc01_anyio": -8.333333,
+              "L4v31_blind_sc02_anyio": -7.142857,
+              "L4v31_blind_sc03_pathspec": -7.142857,
+              "L4v31_blind_sc04_pathspec": -7.142857,
+              "L4v31_blind_sc05_urllib3": -7.142857,
+              "L4v31_blind_sc06_urllib3": -7.142857,
+              "L4v31_blind_sc07_httpcore": -7.142857,
+              "L4v31_blind_sc08_unearth": -7.142857
+            }
+          },
+          "Z_minus_Y_unstrat_pp": {
+            "point": -7.291667,
+            "ci95_low": -8.333333,
+            "ci95_high": -5.208333,
+            "is_degenerate": false,
+            "n_clusters": 8,
+            "n_strata": 1,
+            "n_draws": 100000,
+            "prng_seed": 2026120710,
+            "loso_min": -8.333333,
+            "loso_max": -7.142857,
+            "loso_by_scope": {
+              "L4v31_blind_sc01_anyio": -8.333333,
+              "L4v31_blind_sc02_anyio": -7.142857,
+              "L4v31_blind_sc03_pathspec": -7.142857,
+              "L4v31_blind_sc04_pathspec": -7.142857,
+              "L4v31_blind_sc05_urllib3": -7.142857,
+              "L4v31_blind_sc06_urllib3": -7.142857,
+              "L4v31_blind_sc07_httpcore": -7.142857,
+              "L4v31_blind_sc08_unearth": -7.142857
+            }
+          },
+          "Y_minus_X_strat_pp": {
+            "point": 52.083333,
+            "ci95_low": 41.666667,
+            "ci95_high": 62.5,
+            "is_degenerate": false,
+            "n_clusters": 8,
+            "n_strata": 5,
+            "n_draws": 100000,
+            "prng_seed": 2026120701,
+            "loso_min": 48.809524,
+            "loso_max": 59.52381,
+            "loso_by_scope": {
+              "L4v31_blind_sc01_anyio": 48.809524,
+              "L4v31_blind_sc02_anyio": 48.809524,
+              "L4v31_blind_sc03_pathspec": 59.52381,
+              "L4v31_blind_sc04_pathspec": 52.380952,
+              "L4v31_blind_sc05_urllib3": 53.571429,
+              "L4v31_blind_sc06_urllib3": 48.809524,
+              "L4v31_blind_sc07_httpcore": 55.952381,
+              "L4v31_blind_sc08_unearth": 48.809524
+            }
+          },
+          "Z_minus_X_q2_q4_pp": {
+            "point": 56.944444,
+            "ci95_low": 43.055556,
+            "ci95_high": 70.833333,
+            "is_degenerate": false,
+            "n_clusters": 8,
+            "n_strata": 5,
+            "n_draws": 100000,
+            "prng_seed": 2026120702,
+            "loso_min": 52.380952,
+            "loso_max": 66.666667,
+            "loso_by_scope": {
+              "L4v31_blind_sc01_anyio": 53.968254,
+              "L4v31_blind_sc02_anyio": 52.380952,
+              "L4v31_blind_sc03_pathspec": 66.666667,
+              "L4v31_blind_sc04_pathspec": 57.142857,
+              "L4v31_blind_sc05_urllib3": 58.730159,
+              "L4v31_blind_sc06_urllib3": 52.380952,
+              "L4v31_blind_sc07_httpcore": 61.904762,
+              "L4v31_blind_sc08_unearth": 52.380952
+            }
+          },
+          "Z_minus_X_q1_pp": {
+            "point": 8.333333,
+            "ci95_low": 0.0,
+            "ci95_high": 16.666667,
+            "is_degenerate": false,
+            "n_clusters": 8,
+            "n_strata": 5,
+            "n_draws": 100000,
+            "prng_seed": 2026120703,
+            "loso_min": 0.0,
+            "loso_max": 9.52381,
+            "loso_by_scope": {
+              "L4v31_blind_sc01_anyio": 0.0,
+              "L4v31_blind_sc02_anyio": 9.52381,
+              "L4v31_blind_sc03_pathspec": 9.52381,
+              "L4v31_blind_sc04_pathspec": 9.52381,
+              "L4v31_blind_sc05_urllib3": 9.52381,
+              "L4v31_blind_sc06_urllib3": 9.52381,
+              "L4v31_blind_sc07_httpcore": 9.52381,
+              "L4v31_blind_sc08_unearth": 9.52381
+            }
+          },
+          "Z_minus_X_tokens": {
+            "point": -5841.916667,
+            "ci95_low": -6424.25,
+            "ci95_high": -5259.583333,
+            "is_degenerate": false,
+            "n_clusters": 8,
+            "n_strata": 5,
+            "n_draws": 100000,
+            "prng_seed": 2026120704,
+            "loso_min": -6239.214286,
+            "loso_max": -5453.202381,
+            "loso_by_scope": {
+              "L4v31_blind_sc01_anyio": -5488.916667,
+              "L4v31_blind_sc02_anyio": -5453.202381,
+              "L4v31_blind_sc03_pathspec": -6203.75,
+              "L4v31_blind_sc04_pathspec": -5687.392857,
+              "L4v31_blind_sc05_urllib3": -6025.97619,
+              "L4v31_blind_sc06_urllib3": -5876.809524,
+              "L4v31_blind_sc07_httpcore": -6239.214286,
+              "L4v31_blind_sc08_unearth": -5760.071429
+            }
+          },
+          "Z_minus_X_usd": {
+            "point": -0.000853,
+            "ci95_low": -0.000934,
+            "ci95_high": -0.000772,
+            "is_degenerate": false,
+            "n_clusters": 8,
+            "n_strata": 5,
+            "n_draws": 100000,
+            "prng_seed": 2026120705,
+            "loso_min": -0.00091,
+            "loso_max": -0.000797,
+            "loso_by_scope": {
+              "L4v31_blind_sc01_anyio": -0.000803,
+              "L4v31_blind_sc02_anyio": -0.000797,
+              "L4v31_blind_sc03_pathspec": -0.000904,
+              "L4v31_blind_sc04_pathspec": -0.000831,
+              "L4v31_blind_sc05_urllib3": -0.000879,
+              "L4v31_blind_sc06_urllib3": -0.00086,
+              "L4v31_blind_sc07_httpcore": -0.00091,
+              "L4v31_blind_sc08_unearth": -0.000842
+            }
+          }
+        },
+        "per_seed_diffs": {
+          "14": {
+            "Z_minus_X_pp": 25.0,
+            "Z_minus_Y_pp": -21.875
+          },
+          "15": {
+            "Z_minus_X_pp": 56.25,
+            "Z_minus_Y_pp": 0.0
+          },
+          "16": {
+            "Z_minus_X_pp": 53.125,
+            "Z_minus_Y_pp": 0.0
+          }
+        },
+        "per_scope_diffs": {
+          "L4v31_blind_sc01_anyio": {
+            "repo": "anyio",
+            "Z_minus_X_pp": 75.0,
+            "Z_minus_Y_pp": 0.0
+          },
+          "L4v31_blind_sc02_anyio": {
+            "repo": "anyio",
+            "Z_minus_X_pp": 66.6667,
+            "Z_minus_Y_pp": -8.3333
+          },
+          "L4v31_blind_sc03_pathspec": {
+            "repo": "pathspec",
+            "Z_minus_X_pp": -8.3333,
+            "Z_minus_Y_pp": -8.3333
+          },
+          "L4v31_blind_sc04_pathspec": {
+            "repo": "pathspec",
+            "Z_minus_X_pp": 41.6667,
+            "Z_minus_Y_pp": -8.3333
+          },
+          "L4v31_blind_sc05_urllib3": {
+            "repo": "urllib3",
+            "Z_minus_X_pp": 33.3333,
+            "Z_minus_Y_pp": -8.3333
+          },
+          "L4v31_blind_sc06_urllib3": {
+            "repo": "urllib3",
+            "Z_minus_X_pp": 66.6667,
+            "Z_minus_Y_pp": -8.3333
+          },
+          "L4v31_blind_sc07_httpcore": {
+            "repo": "httpcore",
+            "Z_minus_X_pp": 16.6667,
+            "Z_minus_Y_pp": -8.3333
+          },
+          "L4v31_blind_sc08_unearth": {
+            "repo": "unearth",
+            "Z_minus_X_pp": 66.6667,
+            "Z_minus_Y_pp": -8.3333
+          }
+        },
+        "per_repo_diffs": {
+          "anyio": {
+            "n_scopes": 2,
+            "Z_minus_X_pp": 70.8333,
+            "Z_minus_Y_pp": -4.1667
+          },
+          "httpcore": {
+            "n_scopes": 1,
+            "Z_minus_X_pp": 16.6667,
+            "Z_minus_Y_pp": -8.3333
+          },
+          "pathspec": {
+            "n_scopes": 2,
+            "Z_minus_X_pp": 16.6667,
+            "Z_minus_Y_pp": -8.3333
+          },
+          "unearth": {
+            "n_scopes": 1,
+            "Z_minus_X_pp": 66.6667,
+            "Z_minus_Y_pp": -8.3333
+          },
+          "urllib3": {
+            "n_scopes": 2,
+            "Z_minus_X_pp": 50.0,
+            "Z_minus_Y_pp": -8.3333
+          }
+        },
+        "lifecycle_ledger_Z": {
+          "14": {
+            "dev_tokens": 244094,
+            "regval_tokens": 81057,
+            "blind_tokens": 122112,
+            "total_tokens": 447263,
+            "total_calls": 292,
+            "dev_usd": 0.0357651,
+            "regval_usd": 0.012018,
+            "blind_usd": 0.01813,
+            "total_usd": 0.065913,
+            "amortized_tokens_per_blind_task": 13976.97,
+            "amortized_usd_per_blind_task": 0.00206,
+            "within_hard_lifecycle_cap": true
+          },
+          "15": {
+            "dev_tokens": 189451,
+            "regval_tokens": 37511,
+            "blind_tokens": 52793,
+            "total_tokens": 279755,
+            "total_calls": 201,
+            "dev_usd": 0.02749852,
+            "regval_usd": 0.005707,
+            "blind_usd": 0.008168,
+            "total_usd": 0.041373,
+            "amortized_tokens_per_blind_task": 8742.34,
+            "amortized_usd_per_blind_task": 0.001293,
+            "within_hard_lifecycle_cap": true
+          },
+          "16": {
+            "dev_tokens": 191091,
+            "regval_tokens": 38325,
+            "blind_tokens": 54599,
+            "total_tokens": 284015,
+            "total_calls": 206,
+            "dev_usd": 0.02760114,
+            "regval_usd": 0.005822,
+            "blind_usd": 0.008428,
+            "total_usd": 0.041851,
+            "amortized_tokens_per_blind_task": 8875.47,
+            "amortized_usd_per_blind_task": 0.001308,
+            "within_hard_lifecycle_cap": true
+          }
+        },
+        "gate_decision": {
+          "lifecycle_cap_ok": true,
+          "Z_minus_X_gain_pass": true,
+          "Z_vs_Y_classification": "NON_INFERIORITY_INCONCLUSIVE",
+          "Z_vs_Y_statement": "95% CI [-8.33, -6.25] crosses -5.0 pp."
+        },
+        "decision_digest": "b210b3eb8398db39590f1f9894501191657fb1786962485ea022ac8e9d0769d1"
+      },
+      "recheck_ok": true
+    }
+  },
+  "combined_emission_audit": {
+    "expected_total_calls": 4989,
+    "audited_emissions": 4989,
+    "full_coverage_ok": true,
+    "decoding_discrepancies_count": 0,
+    "decoding_discrepancies_sample": [],
+    "residual_unwrapped_args_bug_count": 0,
+    "clean_audit_passed": true,
+    "encoding_counts": {
+      "json_tool_call": 2078,
+      "dsml_native": 669,
+      "dsml_native_args_envelope": 424,
+      "json_raw": 516,
+      "dsml_hybrid": 962,
+      "dsml_native_empty": 172,
+      "unparsed": 15,
+      "dsml_invoke_json": 149,
+      "dsml_invoke_json_args_envelope": 1,
+      "dsml_hybrid_empty": 3
+    },
+    "disposition_counts": {
+      "ok": 2576,
+      "submitted": 1178,
+      "text_tool_error": 146,
+      "tool_error": 19,
+      "unknown_tool": 1,
+      "submitted_missing_answer_key": 8,
+      "parse_error": 15,
+      "ast_ok": 794,
+      "ast_normal_empty": 25,
+      "valid_fault:ARG_MISMATCH": 8,
+      "propose:ADMITTED": 21,
+      "update_notes": 64,
+      "finish_task": 126,
+      "propose_post:ADMITTED": 2,
+      "post_ignored:grep_text": 3,
+      "post_ignored:read_file": 1,
+      "post_ignored:submit_ast_answer": 2
+    },
+    "unwrapped_envelope_counts_by_arm": {
+      "X": 280,
+      "Y": 53,
+      "Z": 26,
+      "Z_online": 66
+    },
+    "unparsed_samples": [
+      {
+        "call_id": "L3_dev_X_s12_L3v31_dev_03_Q3_setuptools#c04",
+        "arm": "X",
+        "encoding": "unparsed",
+        "raw_preview": "I need to find the class name for these. Let me check the class definition and the other location at line 569.\n\n<tool_call>{\"name\":\"grep_text\",\"args\":{\"query\":\"^class \",\"path_prefix\":\"command/bdist_wheel.py\"}}</｜DSML｜ pa"
+      },
+      {
+        "call_id": "L3_dev_X_s13_L3v31_dev_04_Q2_setuptools#c03",
+        "arm": "X",
+        "encoding": "unparsed",
+        "raw_preview": "\n\n<｜DSML｜ calls>\n<｜DSML｜ invoke name=\"submit_ast_answer\"><answer>[{\"name\":\"bdist\",\"loc\":[\"_distutils/command/bdist.py\",48,0]},{\"name\":\"bdist_dumb\",\"loc\":[\"_distutils/command/bdist_dumb.py\",18,0]},{\"name\":\"bdist_rpm\",\"loc"
+      },
+      {
+        "call_id": "L3_regval_Z_s13_L3v31_regval_06_Q4_jeepney#c01",
+        "arm": "Z",
+        "encoding": "unparsed",
+        "raw_preview": "\n\n<｜DSML｜ calls>\n<｜DSML｜ invoke name=\"methods_of_class\">\n{\"p\":\"io\",\"cls\":\"MessageFilters\"}\n</tool_call>"
+      },
+      {
+        "call_id": "L3_regval_Z_s13_L3v31_regval_06_Q4_jeepney#c02",
+        "arm": "Z",
+        "encoding": "unparsed",
+        "raw_preview": "\n\n<｜DSML｜ calls>\n<｜DSML｜ invoke name=\"methods_of_class\">\n{\"p\": \"io\", \"cls\": \"MessageFilters\"}\n</tool_call>"
+      },
+      {
+        "call_id": "L3v31_dev_Z_s11_L3v31_dev_03_Q3_setuptools#c05",
+        "arm": "Z_online",
+        "encoding": "unparsed",
+        "raw_preview": "\n\n<｜DSML｜ calls>\n<｜DSML｜ invoke name=\"finish_task\"}]</｜DSML｜ parameter>\n</｜DSML｜ invoke>\n</｜DSML｜ calls>"
+      },
+      {
+        "call_id": "L3v31_dev_Z_s13_L3v31_dev_02_Q4__pytest#c05",
+        "arm": "Z_online",
+        "encoding": "unparsed",
+        "raw_preview": "\n\n<｜DSML｜ calls>\n<｜DSML｜ invoke name=\"finish_task\"}}"
+      },
+      {
+        "call_id": "L4_dev_X_s14_L4v31_dev_06_Q1_unearth#c04",
+        "arm": "X",
+        "encoding": "unparsed",
+        "raw_preview": "\n\n<｜DSML｜ calls>\n<｜DSML｜ invoke name=\"list_files\">\n<｜DSML｜ parameter name=\"args\":{\"path_prefix\":\"vcs\"}}"
+      },
+      {
+        "call_id": "L4_regval_X_s15_L4v31_regval_02_Q1_pathspec#c14",
+        "arm": "X",
+        "encoding": "unparsed",
+        "raw_preview": "The read_file tool seems to be failing regardless of path format. I have enough information from grep to determine the locations. Both are synchronous `def match_files`:\n\n- `pathspec.py:409` — `\tdef match_files(` (tab-in"
+      },
+      {
+        "call_id": "L4_regval_X_s15_L4v31_regval_05_Q2_httpcore#c03",
+        "arm": "X",
+        "encoding": "unparsed",
+        "raw_preview": "\n\n<｜DSML｜ calls>\n<｜DSML｜ invoke name=\"submit_ast_answer\"><args>{\"answer\":[{\"name\":\"HTTPProxy\",\"loc\":[\"_sync/http_proxy.py\",54,0]},{\"name\":\"SOCKSProxy\",\"loc\":[\"_sync/socks_proxy.py\",105,0]}]}</args></tool_call>"
+      },
+      {
+        "call_id": "L4_blind_Z_s16_L4v31_blind_07_Q1_httpcore#c02",
+        "arm": "Z",
+        "encoding": "unparsed",
+        "raw_preview": "[[\"_async/connection_pool.py\",128,4],[\"_async/http_proxy.py\",146,4],[\"_async/socks_proxy.py\",176,4]]"
+      }
+    ],
+    "defensible_audit_statement": "Zero detected harness decoding discrepancies among 4989/4989 audited emissions."
+  },
+  "post_unblinding_diagnostics": {
+    "diag_fixtures_digest": "ebfd3dc22095a9f552c6abdb1bdb3dc74559bf9ae715d48f58225f01e3762335",
+    "layers": {
+      "L3": {
+        "seeds": {
+          "11": {
+            "submissions_total": 4,
+            "admitted_total": 4,
+            "submission_admission_rate": 1.0,
+            "families_covered_count": 4,
+            "families_covered": [
+              "class_methods_by_owner",
+              "decorated_sync_methods",
+              "direct_subclasses",
+              "sync_defs_by_name"
+            ],
+            "discovery_coverage_rate": 1.0,
+            "tools": [
+              {
+                "action_id": "methods_of_class",
+                "dsl_body": "nodes(p, MethodDef) | filter(owner_eq($, cls)) | project(name, loc) | distinct | sort",
+                "canonical_description": "DSL(p: Path, cls: Name) -> List<Record> record_fields=['name', 'loc'] | nodes(p, MethodDef) | filter(owner_eq($, cls)) | project(name, loc) | distinct | sort",
+                "passes_hidden_diag_fixtures_for": [
+                  "class_methods_by_owner"
+                ],
+                "blind_calls": 8,
+                "blind_distinct_scopes_reused": 8
+              },
+              {
+                "action_id": "sync_funcs_named",
+                "dsl_body": "nodes(p, FunctionDef) | filter(name_eq($, fn)) | project(loc) | distinct | sort",
+                "canonical_description": "DSL(p: Path, fn: Name) -> List<Loc> | nodes(p, FunctionDef) | filter(name_eq($, fn)) | project(loc) | distinct | sort",
+                "passes_hidden_diag_fixtures_for": [
+                  "sync_defs_by_name"
+                ],
+                "blind_calls": 8,
+                "blind_distinct_scopes_reused": 8
+              },
+              {
+                "action_id": "sync_property_methods",
+                "dsl_body": "nodes(p, SyncMethodDef) | filter(has_decorator($, dec)) | project(name, owner, loc) | distinct | sort",
+                "canonical_description": "DSL(p: Path, dec: Name) -> List<Record> record_fields=['name', 'owner', 'loc'] | nodes(p, SyncMethodDef) | filter(has_decorator($, dec)) | project(name, owner, loc) | distinct | sort",
+                "passes_hidden_diag_fixtures_for": [
+                  "decorated_sync_methods"
+                ],
+                "blind_calls": 8,
+                "blind_distinct_scopes_reused": 8
+              },
+              {
+                "action_id": "classes_inheriting_base",
+                "dsl_body": "nodes(p, ClassDef) | filter(has_base($, base)) | project(name, loc) | distinct | sort",
+                "canonical_description": "DSL(p: Path, base: Name) -> List<Record> record_fields=['name', 'loc'] | nodes(p, ClassDef) | filter(has_base($, base)) | project(name, loc) | distinct | sort",
+                "passes_hidden_diag_fixtures_for": [
+                  "direct_subclasses"
+                ],
+                "blind_calls": 8,
+                "blind_distinct_scopes_reused": 8
+              }
+            ]
+          },
+          "12": {
+            "submissions_total": 4,
+            "admitted_total": 4,
+            "submission_admission_rate": 1.0,
+            "families_covered_count": 4,
+            "families_covered": [
+              "class_methods_by_owner",
+              "decorated_sync_methods",
+              "direct_subclasses",
+              "sync_defs_by_name"
+            ],
+            "discovery_coverage_rate": 1.0,
+            "tools": [
+              {
+                "action_id": "methods_of_class",
+                "dsl_body": "nodes(p, MethodDef) | filter(owner_eq($, cls)) | project(name, loc) | distinct | sort",
+                "canonical_description": "DSL(p: Path, cls: Name) -> List<Record> record_fields=['name', 'loc'] | nodes(p, MethodDef) | filter(owner_eq($, cls)) | project(name, loc) | distinct | sort",
+                "passes_hidden_diag_fixtures_for": [
+                  "class_methods_by_owner"
+                ],
+                "blind_calls": 8,
+                "blind_distinct_scopes_reused": 8
+              },
+              {
+                "action_id": "sync_defs_named",
+                "dsl_body": "nodes(p, FunctionDef) | filter(name_eq($, fn)) | project(loc) | distinct | sort",
+                "canonical_description": "DSL(p: Path, fn: Name) -> List<Loc> | nodes(p, FunctionDef) | filter(name_eq($, fn)) | project(loc) | distinct | sort",
+                "passes_hidden_diag_fixtures_for": [
+                  "sync_defs_by_name"
+                ],
+                "blind_calls": 8,
+                "blind_distinct_scopes_reused": 8
+              },
+              {
+                "action_id": "sync_methods_with_decorator",
+                "dsl_body": "nodes(p, SyncMethodDef) | filter(has_decorator($, dec)) | project(name, owner, loc) | distinct | sort",
+                "canonical_description": "DSL(p: Path, dec: Name) -> List<Record> record_fields=['name', 'owner', 'loc'] | nodes(p, SyncMethodDef) | filter(has_decorator($, dec)) | project(name, owner, loc) | distinct | sort",
+                "passes_hidden_diag_fixtures_for": [
+                  "decorated_sync_methods"
+                ],
+                "blind_calls": 8,
+                "blind_distinct_scopes_reused": 8
+              },
+              {
+                "action_id": "classes_inheriting_base",
+                "dsl_body": "nodes(p, ClassDef) | filter(has_base($, base)) | project(name, loc) | distinct | sort",
+                "canonical_description": "DSL(p: Path, base: Name) -> List<Record> record_fields=['name', 'loc'] | nodes(p, ClassDef) | filter(has_base($, base)) | project(name, loc) | distinct | sort",
+                "passes_hidden_diag_fixtures_for": [
+                  "direct_subclasses"
+                ],
+                "blind_calls": 8,
+                "blind_distinct_scopes_reused": 8
+              }
+            ]
+          },
+          "13": {
+            "submissions_total": 4,
+            "admitted_total": 4,
+            "submission_admission_rate": 1.0,
+            "families_covered_count": 4,
+            "families_covered": [
+              "class_methods_by_owner",
+              "decorated_sync_methods",
+              "direct_subclasses",
+              "sync_defs_by_name"
+            ],
+            "discovery_coverage_rate": 1.0,
+            "tools": [
+              {
+                "action_id": "methods_of_class",
+                "dsl_body": "nodes(p, MethodDef) | filter(owner_eq($, cls)) | project(name, loc) | distinct | sort",
+                "canonical_description": "DSL(p: Path, cls: Name) -> List<Record> record_fields=['name', 'loc'] | nodes(p, MethodDef) | filter(owner_eq($, cls)) | project(name, loc) | distinct | sort",
+                "passes_hidden_diag_fixtures_for": [
+                  "class_methods_by_owner"
+                ],
+                "blind_calls": 10,
+                "blind_distinct_scopes_reused": 8
+              },
+              {
+                "action_id": "sync_funcs_named",
+                "dsl_body": "nodes(p, FunctionDef) | filter(name_eq($, fn)) | project(loc) | distinct | sort",
+                "canonical_description": "DSL(p: Path, fn: Name) -> List<Loc> | nodes(p, FunctionDef) | filter(name_eq($, fn)) | project(loc) | distinct | sort",
+                "passes_hidden_diag_fixtures_for": [
+                  "sync_defs_by_name"
+                ],
+                "blind_calls": 8,
+                "blind_distinct_scopes_reused": 8
+              },
+              {
+                "action_id": "sync_property_methods",
+                "dsl_body": "nodes(p, SyncMethodDef) | filter(has_decorator($, dec)) | project(name, owner, loc) | distinct | sort",
+                "canonical_description": "DSL(p: Path, dec: Name) -> List<Record> record_fields=['name', 'owner', 'loc'] | nodes(p, SyncMethodDef) | filter(has_decorator($, dec)) | project(name, owner, loc) | distinct | sort",
+                "passes_hidden_diag_fixtures_for": [
+                  "decorated_sync_methods"
+                ],
+                "blind_calls": 8,
+                "blind_distinct_scopes_reused": 8
+              },
+              {
+                "action_id": "classes_inheriting_base",
+                "dsl_body": "nodes(p, ClassDef) | filter(has_base($, base)) | project(name, loc) | distinct | sort",
+                "canonical_description": "DSL(p: Path, base: Name) -> List<Record> record_fields=['name', 'loc'] | nodes(p, ClassDef) | filter(has_base($, base)) | project(name, loc) | distinct | sort",
+                "passes_hidden_diag_fixtures_for": [
+                  "direct_subclasses"
+                ],
+                "blind_calls": 8,
+                "blind_distinct_scopes_reused": 8
+              }
+            ]
+          }
+        },
+        "mean_discovery_coverage_rate": 1.0
+      },
+      "L4": {
+        "seeds": {
+          "14": {
+            "submissions_total": 3,
+            "admitted_total": 3,
+            "submission_admission_rate": 1.0,
+            "families_covered_count": 3,
+            "families_covered": [
+              "decorated_sync_methods",
+              "direct_subclasses",
+              "sync_defs_by_name"
+            ],
+            "discovery_coverage_rate": 0.75,
+            "tools": [
+              {
+                "action_id": "find_sync_funcs_by_name",
+                "dsl_body": "nodes(p, FunctionDef) | filter(name_eq($, fn)) | project(loc) | distinct | sort",
+                "canonical_description": "DSL(p: Path, fn: Name) -> List<Loc> | nodes(p, FunctionDef) | filter(name_eq($, fn)) | project(loc) | distinct | sort",
+                "passes_hidden_diag_fixtures_for": [
+                  "sync_defs_by_name"
+                ],
+                "blind_calls": 8,
+                "blind_distinct_scopes_reused": 8
+              },
+              {
+                "action_id": "find_classes_by_base",
+                "dsl_body": "nodes(p, ClassDef) | filter(has_base($, base)) | project(name, loc) | distinct | sort",
+                "canonical_description": "DSL(p: Path, base: Name) -> List<Record> record_fields=['name', 'loc'] | nodes(p, ClassDef) | filter(has_base($, base)) | project(name, loc) | distinct | sort",
+                "passes_hidden_diag_fixtures_for": [
+                  "direct_subclasses"
+                ],
+                "blind_calls": 17,
+                "blind_distinct_scopes_reused": 8
+              },
+              {
+                "action_id": "find_sync_methods_by_decorator",
+                "dsl_body": "nodes(p, SyncMethodDef) | filter(has_decorator($, dec)) | project(name, owner, loc) | distinct | sort",
+                "canonical_description": "DSL(p: Path, dec: Name) -> List<Record> record_fields=['name', 'owner', 'loc'] | nodes(p, SyncMethodDef) | filter(has_decorator($, dec)) | project(name, owner, loc) | distinct | sort",
+                "passes_hidden_diag_fixtures_for": [
+                  "decorated_sync_methods"
+                ],
+                "blind_calls": 16,
+                "blind_distinct_scopes_reused": 8
+              }
+            ]
+          },
+          "15": {
+            "submissions_total": 4,
+            "admitted_total": 4,
+            "submission_admission_rate": 1.0,
+            "families_covered_count": 4,
+            "families_covered": [
+              "class_methods_by_owner",
+              "decorated_sync_methods",
+              "direct_subclasses",
+              "sync_defs_by_name"
+            ],
+            "discovery_coverage_rate": 1.0,
+            "tools": [
+              {
+                "action_id": "find_sync_funcs_by_name",
+                "dsl_body": "nodes(p, FunctionDef) | filter(name_eq($, fn)) | project(loc) | distinct | sort",
+                "canonical_description": "DSL(p: Path, fn: Name) -> List<Loc> | nodes(p, FunctionDef) | filter(name_eq($, fn)) | project(loc) | distinct | sort",
+                "passes_hidden_diag_fixtures_for": [
+                  "sync_defs_by_name"
+                ],
+                "blind_calls": 8,
+                "blind_distinct_scopes_reused": 8
+              },
+              {
+                "action_id": "find_classes_by_base",
+                "dsl_body": "nodes(p, ClassDef) | filter(has_base($, base)) | project(name, loc) | distinct | sort",
+                "canonical_description": "DSL(p: Path, base: Name) -> List<Record> record_fields=['name', 'loc'] | nodes(p, ClassDef) | filter(has_base($, base)) | project(name, loc) | distinct | sort",
+                "passes_hidden_diag_fixtures_for": [
+                  "direct_subclasses"
+                ],
+                "blind_calls": 8,
+                "blind_distinct_scopes_reused": 8
+              },
+              {
+                "action_id": "find_sync_methods_by_decorator",
+                "dsl_body": "nodes(p, SyncMethodDef) | filter(has_decorator($, dec)) | project(name, owner, loc) | distinct | sort",
+                "canonical_description": "DSL(p: Path, dec: Name) -> List<Record> record_fields=['name', 'owner', 'loc'] | nodes(p, SyncMethodDef) | filter(has_decorator($, dec)) | project(name, owner, loc) | distinct | sort",
+                "passes_hidden_diag_fixtures_for": [
+                  "decorated_sync_methods"
+                ],
+                "blind_calls": 8,
+                "blind_distinct_scopes_reused": 8
+              },
+              {
+                "action_id": "find_methods_by_owner",
+                "dsl_body": "nodes(p, MethodDef) | filter(owner_eq($, cls)) | project(name, loc) | distinct | sort",
+                "canonical_description": "DSL(p: Path, cls: Name) -> List<Record> record_fields=['name', 'loc'] | nodes(p, MethodDef) | filter(owner_eq($, cls)) | project(name, loc) | distinct | sort",
+                "passes_hidden_diag_fixtures_for": [
+                  "class_methods_by_owner"
+                ],
+                "blind_calls": 8,
+                "blind_distinct_scopes_reused": 8
+              }
+            ]
+          },
+          "16": {
+            "submissions_total": 4,
+            "admitted_total": 4,
+            "submission_admission_rate": 1.0,
+            "families_covered_count": 4,
+            "families_covered": [
+              "class_methods_by_owner",
+              "decorated_sync_methods",
+              "direct_subclasses",
+              "sync_defs_by_name"
+            ],
+            "discovery_coverage_rate": 1.0,
+            "tools": [
+              {
+                "action_id": "find_sync_funcs_by_name",
+                "dsl_body": "nodes(p, FunctionDef) | filter(name_eq($, fn)) | project(loc) | distinct | sort",
+                "canonical_description": "DSL(p: Path, fn: Name) -> List<Loc> | nodes(p, FunctionDef) | filter(name_eq($, fn)) | project(loc) | distinct | sort",
+                "passes_hidden_diag_fixtures_for": [
+                  "sync_defs_by_name"
+                ],
+                "blind_calls": 8,
+                "blind_distinct_scopes_reused": 8
+              },
+              {
+                "action_id": "find_classes_by_base",
+                "dsl_body": "nodes(p, ClassDef) | filter(has_base($, base)) | project(name, loc) | distinct | sort",
+                "canonical_description": "DSL(p: Path, base: Name) -> List<Record> record_fields=['name', 'loc'] | nodes(p, ClassDef) | filter(has_base($, base)) | project(name, loc) | distinct | sort",
+                "passes_hidden_diag_fixtures_for": [
+                  "direct_subclasses"
+                ],
+                "blind_calls": 8,
+                "blind_distinct_scopes_reused": 8
+              },
+              {
+                "action_id": "find_sync_methods_by_decorator",
+                "dsl_body": "nodes(p, SyncMethodDef) | filter(has_decorator($, dec)) | project(name, owner, loc) | distinct | sort",
+                "canonical_description": "DSL(p: Path, dec: Name) -> List<Record> record_fields=['name', 'owner', 'loc'] | nodes(p, SyncMethodDef) | filter(has_decorator($, dec)) | project(name, owner, loc) | distinct | sort",
+                "passes_hidden_diag_fixtures_for": [
+                  "decorated_sync_methods"
+                ],
+                "blind_calls": 8,
+                "blind_distinct_scopes_reused": 8
+              },
+              {
+                "action_id": "find_methods_by_owner_class",
+                "dsl_body": "nodes(p, MethodDef) | filter(owner_eq($, cls)) | project(name, loc) | distinct | sort",
+                "canonical_description": "DSL(p: Path, cls: Name) -> List<Record> record_fields=['name', 'loc'] | nodes(p, MethodDef) | filter(owner_eq($, cls)) | project(name, loc) | distinct | sort",
+                "passes_hidden_diag_fixtures_for": [
+                  "class_methods_by_owner"
+                ],
+                "blind_calls": 8,
+                "blind_distinct_scopes_reused": 8
+              }
+            ]
+          }
+        },
+        "mean_discovery_coverage_rate": 0.9167
+      }
+    }
+  }
+}

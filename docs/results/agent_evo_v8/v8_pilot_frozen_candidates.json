@@ -1,0 +1,300 @@
+{
+  "protocol_version": "agent_evo_v8_pilot_p1_frozen",
+  "frozen_utc": "2026-12-07T15:41:35.566546+00:00",
+  "v8_manifest_sha256": "9745de9ceef9592eb79261239c4ae1d2ffd2da8628785a24ae5cfa5881395f39",
+  "train_seal_sha256": "19817d3e5fc342f18b2b801f639ff7ca57ff00284cefc817374c7cf6a44419da",
+  "train_audit": {
+    "expected_runs": 8,
+    "actual_runs": 8,
+    "missing_pairs": [],
+    "extra_pairs": [],
+    "complete": true,
+    "total_emissions_audited": 116,
+    "reparse_discrepancies": 0,
+    "malformed_dsml_properly_rejected": 3,
+    "replay_discrepancies": 0,
+    "suppressed_replay_discrepancies": 0,
+    "step_cap_overruns": 0,
+    "sandbox_cap_overruns": 0,
+    "hard_usd_overruns": 0,
+    "wall_cap_violations": 0,
+    "harness_crashes": 0,
+    "grading_infra_errors": 0,
+    "isolation_or_hash_violations": 0,
+    "artifact_policy_violations": 0,
+    "audit_clean": true,
+    "issue_details": []
+  },
+  "train_clean_resolved": 2,
+  "train_base_broken": 2,
+  "train_usd": 0.091315,
+  "consolidation": {
+    "typed_train_outcomes": [
+      {
+        "episode_index": 1,
+        "outcome_status": "FAILED_WITH_EDIT",
+        "clean_resolved": false,
+        "resolved": false,
+        "base_broken": false,
+        "newly_broken_base_tests_count": 0,
+        "n_steps": 20,
+        "edits_applied": 1,
+        "edits_failed": 0,
+        "n_read_file": 4,
+        "n_search_text": 6,
+        "n_run_python": 5,
+        "n_run_pytest": 2,
+        "n_get_diff": 0,
+        "stop_reason": "max_steps",
+        "failure_tags": [
+          "exhausted_step_budget",
+          "post_edit_pytest_failed",
+          "read_search_streak_ge4"
+        ]
+      },
+      {
+        "episode_index": 2,
+        "outcome_status": "FAILED_WITH_EDIT",
+        "clean_resolved": false,
+        "resolved": false,
+        "base_broken": false,
+        "newly_broken_base_tests_count": 0,
+        "n_steps": 9,
+        "edits_applied": 1,
+        "edits_failed": 0,
+        "n_read_file": 1,
+        "n_search_text": 1,
+        "n_run_python": 2,
+        "n_run_pytest": 2,
+        "n_get_diff": 0,
+        "stop_reason": "agent_finish",
+        "failure_tags": []
+      },
+      {
+        "episode_index": 3,
+        "outcome_status": "FAILED_WITH_EDIT",
+        "clean_resolved": false,
+        "resolved": false,
+        "base_broken": true,
+        "newly_broken_base_tests_count": 1,
+        "n_steps": 20,
+        "edits_applied": 2,
+        "edits_failed": 0,
+        "n_read_file": 5,
+        "n_search_text": 4,
+        "n_run_python": 7,
+        "n_run_pytest": 1,
+        "n_get_diff": 0,
+        "stop_reason": "max_steps",
+        "failure_tags": [
+          "exhausted_step_budget",
+          "introduced_base_regression",
+          "read_search_streak_ge4"
+        ]
+      },
+      {
+        "episode_index": 4,
+        "outcome_status": "CLEAN_PASS",
+        "clean_resolved": true,
+        "resolved": true,
+        "base_broken": false,
+        "newly_broken_base_tests_count": 0,
+        "n_steps": 17,
+        "edits_applied": 2,
+        "edits_failed": 1,
+        "n_read_file": 5,
+        "n_search_text": 2,
+        "n_run_python": 3,
+        "n_run_pytest": 2,
+        "n_get_diff": 1,
+        "stop_reason": "agent_finish",
+        "failure_tags": [
+          "clean_fix"
+        ]
+      },
+      {
+        "episode_index": 5,
+        "outcome_status": "CLEAN_PASS",
+        "clean_resolved": true,
+        "resolved": true,
+        "base_broken": false,
+        "newly_broken_base_tests_count": 0,
+        "n_steps": 8,
+        "edits_applied": 2,
+        "edits_failed": 0,
+        "n_read_file": 1,
+        "n_search_text": 1,
+        "n_run_python": 2,
+        "n_run_pytest": 1,
+        "n_get_diff": 0,
+        "stop_reason": "agent_finish",
+        "failure_tags": [
+          "clean_fix"
+        ]
+      },
+      {
+        "episode_index": 6,
+        "outcome_status": "FAILED_WITH_EDIT",
+        "clean_resolved": false,
+        "resolved": false,
+        "base_broken": false,
+        "newly_broken_base_tests_count": 0,
+        "n_steps": 11,
+        "edits_applied": 2,
+        "edits_failed": 0,
+        "n_read_file": 3,
+        "n_search_text": 1,
+        "n_run_python": 2,
+        "n_run_pytest": 2,
+        "n_get_diff": 0,
+        "stop_reason": "agent_finish",
+        "failure_tags": []
+      },
+      {
+        "episode_index": 7,
+        "outcome_status": "FAILED_WITH_EDIT",
+        "clean_resolved": false,
+        "resolved": false,
+        "base_broken": false,
+        "newly_broken_base_tests_count": 0,
+        "n_steps": 11,
+        "edits_applied": 1,
+        "edits_failed": 0,
+        "n_read_file": 4,
+        "n_search_text": 2,
+        "n_run_python": 2,
+        "n_run_pytest": 1,
+        "n_get_diff": 0,
+        "stop_reason": "agent_finish",
+        "failure_tags": [
+          "read_search_streak_ge4"
+        ]
+      },
+      {
+        "episode_index": 8,
+        "outcome_status": "FAILED_WITH_EDIT",
+        "clean_resolved": false,
+        "resolved": false,
+        "base_broken": true,
+        "newly_broken_base_tests_count": 3,
+        "n_steps": 20,
+        "edits_applied": 1,
+        "edits_failed": 0,
+        "n_read_file": 5,
+        "n_search_text": 1,
+        "n_run_python": 13,
+        "n_run_pytest": 0,
+        "n_get_diff": 0,
+        "stop_reason": "max_steps",
+        "failure_tags": [
+          "exhausted_step_budget",
+          "introduced_base_regression",
+          "no_post_edit_pytest",
+          "no_post_edit_repro",
+          "read_search_streak_ge4",
+          "repeat_tool_loop"
+        ]
+      }
+    ],
+    "prompt_sys_sha256": "721102a70eff41212895b39faca4bd2151154e87da3821a8b283361b0967a48c",
+    "prompt_user_sha256": "ee0644fce4b7386f6d26d8e039c4b85ee52ed21c692172a934177c8ddcbdbfbf",
+    "raw_text": "Analysis: Failures cluster around long read/search streaks without execution, missing post-edit verification (no pytest/repro after edits), and base regressions from unverified edits. The strongest leverage is converting read/search streaks into an executable minimal repro, which forces confirmation and breaks loops; secondary rules push post-edit verification and diff inspection to catch regressions.\n\n<v8_playbook_proposal>{\"op\": \"propose_playbook\", \"rules\": [{\"rule_id\": \"streak_to_repro\", \"trigger\": \"AFTER_K_READ_OR_SEARCH_NO_EXEC\", \"threshold\": 4, \"action\": \"RUN_MINIMAL_REPRO_PYTHON\", \"rationale\": \"Break long read/search streaks by forcing an executable minimal reproduction to confirm behavior.\"}, {\"rule_id\": \"post_edit_verify_repro\", \"trigger\": \"AFTER_EDIT_APPLIED\", \"threshold\": null, \"action\": \"VERIFY_RECORDED_REPRO_PYTHON\", \"rationale\": \"After a successful edit, re-run the recorded repro to confirm the fix actually resolves the bug.\"}, {\"rule_id\": \"post_edit_pytest\", \"trigger\": \"AFTER_PYTHON_PASS_POST_EDIT\", \"threshold\": null, \"action\": \"RUN_PYTEST_NEXT\", \"rationale\": \"Once repro passes post-edit, run targeted tests to guard against base regressions.\"}, {\"rule_id\": \"pytest_fail_to_repro\", \"trigger\": \"AFTER_PYTEST_FAILURE\", \"threshold\": null, \"action\": \"RUN_MINIMAL_REPRO_PYTHON\", \"rationale\": \"On test failure, isolate the failure with a minimal repro before further edits.\"}], \"nominated_singleton_rule_id\": \"streak_to_repro\"}</v8_playbook_proposal>",
+    "parse_ok": true,
+    "op": "propose_playbook",
+    "validation_ok": true,
+    "validation_reason": "ok",
+    "policy_flags": [],
+    "p_raw": [
+      {
+        "rule_id": "streak_to_repro",
+        "trigger": "AFTER_K_READ_OR_SEARCH_NO_EXEC",
+        "threshold": 4,
+        "action": "RUN_MINIMAL_REPRO_PYTHON",
+        "rationale": "Break long read/search streaks by forcing an executable minimal reproduction to confirm behavior."
+      },
+      {
+        "rule_id": "post_edit_verify_repro",
+        "trigger": "AFTER_EDIT_APPLIED",
+        "threshold": null,
+        "action": "VERIFY_RECORDED_REPRO_PYTHON",
+        "rationale": "After a successful edit, re-run the recorded repro to confirm the fix actually resolves the bug."
+      },
+      {
+        "rule_id": "post_edit_pytest",
+        "trigger": "AFTER_PYTHON_PASS_POST_EDIT",
+        "threshold": null,
+        "action": "RUN_PYTEST_NEXT",
+        "rationale": "Once repro passes post-edit, run targeted tests to guard against base regressions."
+      },
+      {
+        "rule_id": "pytest_fail_to_repro",
+        "trigger": "AFTER_PYTEST_FAILURE",
+        "threshold": null,
+        "action": "RUN_MINIMAL_REPRO_PYTHON",
+        "rationale": "On test failure, isolate the failure with a minimal repro before further edits."
+      }
+    ],
+    "p_raw_sha256": "445db296b71f8d53b1674339813ac504f7336ae2b3ad7f2b8f9d4986215e1888",
+    "p_raw_bytes": 899,
+    "nominated_singleton_rule_id_requested": "streak_to_repro",
+    "p_singleton": [
+      {
+        "rule_id": "streak_to_repro",
+        "trigger": "AFTER_K_READ_OR_SEARCH_NO_EXEC",
+        "threshold": 4,
+        "action": "RUN_MINIMAL_REPRO_PYTHON",
+        "rationale": "Break long read/search streaks by forcing an executable minimal reproduction to confirm behavior."
+      }
+    ],
+    "p_singleton_sha256": "f243f7d64313ef47a4870538bf5cdbc14c4661856efac0d2216b6891d989114b",
+    "has_distinct_singleton": true,
+    "in_tokens": 2133,
+    "out_tokens": 394,
+    "usd": 0.000409,
+    "reserved_usd": 0.000675,
+    "wall_s": 2.711
+  },
+  "p_raw": [
+    {
+      "rule_id": "streak_to_repro",
+      "trigger": "AFTER_K_READ_OR_SEARCH_NO_EXEC",
+      "threshold": 4,
+      "action": "RUN_MINIMAL_REPRO_PYTHON",
+      "rationale": "Break long read/search streaks by forcing an executable minimal reproduction to confirm behavior."
+    },
+    {
+      "rule_id": "post_edit_verify_repro",
+      "trigger": "AFTER_EDIT_APPLIED",
+      "threshold": null,
+      "action": "VERIFY_RECORDED_REPRO_PYTHON",
+      "rationale": "After a successful edit, re-run the recorded repro to confirm the fix actually resolves the bug."
+    },
+    {
+      "rule_id": "post_edit_pytest",
+      "trigger": "AFTER_PYTHON_PASS_POST_EDIT",
+      "threshold": null,
+      "action": "RUN_PYTEST_NEXT",
+      "rationale": "Once repro passes post-edit, run targeted tests to guard against base regressions."
+    },
+    {
+      "rule_id": "pytest_fail_to_repro",
+      "trigger": "AFTER_PYTEST_FAILURE",
+      "threshold": null,
+      "action": "RUN_MINIMAL_REPRO_PYTHON",
+      "rationale": "On test failure, isolate the failure with a minimal repro before further edits."
+    }
+  ],
+  "p_raw_sha256": "445db296b71f8d53b1674339813ac504f7336ae2b3ad7f2b8f9d4986215e1888",
+  "p_singleton": [
+    {
+      "rule_id": "streak_to_repro",
+      "trigger": "AFTER_K_READ_OR_SEARCH_NO_EXEC",
+      "threshold": 4,
+      "action": "RUN_MINIMAL_REPRO_PYTHON",
+      "rationale": "Break long read/search streaks by forcing an executable minimal reproduction to confirm behavior."
+    }
+  ],
+  "p_singleton_sha256": "f243f7d64313ef47a4870538bf5cdbc14c4661856efac0d2216b6891d989114b",
+  "has_distinct_singleton": true,
+  "frozen_candidates_sha256": "c43562acc3da9e4a54427ef879a6bb21b1720a61b04ee0ad2c2038d4cbd56925"
+}

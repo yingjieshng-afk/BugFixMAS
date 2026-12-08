@@ -1,0 +1,68 @@
+{
+  "protocol_version": "agent_evo_v4_0_DISCOVERY_RELIABILITY_FROZEN",
+  "gate0_passed": true,
+  "frozen_at": "2026-12-06T13:50:57.891300+00:00",
+  "gate0_protocol_digest": "8174a683aa5270c9d4dc5d74bb20b9f7514525e8252fe78a5a1b2cff7a8dc29f",
+  "evolution_pipeline_sha256": "c217298293c82aca5240ec86b105666ecea6d1f2025fca4b13bd65e68fe93e4c",
+  "private_oracle_digest": "b9039b90a9e9b06a165b3d2b9de01244c08d01a79f4fe8bb36fe9a2c41403f44",
+  "private_diag_fixtures_digest": "6f2b9511b42d6aaca902df4807dca1ea1a64d36ef1336f8305bcf3d4863c6362",
+  "design_counts": {
+    "pilot_pairs": 4,
+    "pilot_dev_tasks_per_run": 18,
+    "pilot_blind_tasks_per_run": 24,
+    "conf_pairs": 24,
+    "conf_dev_tasks_per_run": 18,
+    "conf_blind_tasks_per_run": 36,
+    "total_unique_repos": 26,
+    "total_unique_scopes": 94,
+    "total_curated_tasks": 564
+  },
+  "isolation_checks_passed": {
+    "zero_overlap_with_v2_v30_v31_repos": true,
+    "zero_overlap_across_pilot_dev_blind_panels": true,
+    "zero_dev_scope_reuse_across_pairs": true,
+    "zero_same_repo_within_any_pair": true,
+    "zero_nested_scopes": true,
+    "zero_duplicate_substantial_files": true,
+    "block1_latin_balanced_confirmatory": true,
+    "offline_runtime_oracle_aligned_count": 564,
+    "offline_runtime_oracle_total_count": 564,
+    "adjudicator_6of6_and_all_5of6_verified": true
+  },
+  "repo_panels": {
+    "pilot_dev": [
+      "curl_cffi",
+      "dateutil",
+      "imageio",
+      "llvmlite",
+      "shapely",
+      "wheel"
+    ],
+    "pilot_blind": [
+      "joblib",
+      "tqdm"
+    ],
+    "conf_dev": [
+      "fontTools",
+      "hbutils",
+      "narwhals",
+      "numba",
+      "onnxruntime",
+      "pandas",
+      "polars",
+      "scipy",
+      "sklearn",
+      "torch",
+      "triton",
+      "ultralytics"
+    ],
+    "conf_blind": [
+      "bs4",
+      "huggingface_hub",
+      "matplotlib",
+      "mpmath",
+      "networkx",
+      "skimage"
+    ]
+  }
+}

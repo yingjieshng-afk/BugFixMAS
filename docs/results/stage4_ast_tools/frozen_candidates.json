@@ -1,0 +1,109 @@
+{
+  "created_at": "2026-12-06T05:10:49.033426+00:00",
+  "dev_acceptance_k_of_4": "4/4",
+  "policy": {
+    "max_scanned_nodes": 50000,
+    "max_output_items": 500,
+    "max_files": 2000,
+    "max_wall_ms": 4000,
+    "max_memory_mb": 256
+  },
+  "model": "deepseek-v4.1-flash",
+  "temperature": 0.2,
+  "candidates": {
+    "defs_by_name": {
+      "suite_id": "defs_by_name",
+      "dev_origin_task_id": "requests__requests-7309",
+      "pack": {
+        "id": "defs_by_name",
+        "version": "v1",
+        "source": "new_op",
+        "signature": {
+          "params": [
+            {
+              "name": "p",
+              "type": "Path"
+            },
+            {
+              "name": "fn",
+              "type": "Name"
+            }
+          ],
+          "return_type": "List<Loc>"
+        },
+        "preconditions": [
+          "indexed(p)"
+        ],
+        "permissions": [
+          "ast.read"
+        ],
+        "tests": [],
+        "body": "nodes(p, FunctionDef) | filter(name_eq($, fn)) | project(loc) | distinct | sort",
+        "description": "Find all synchronous function definitions named fn under path p, returning sorted distinct locations.",
+        "content_hash": "040e9796a8849fb9639bd0bd3fc0d116222e9cc9184d358f3906375c03f636f5"
+      },
+      "pack_hash": "040e9796a8849fb9639bd0bd3fc0d116222e9cc9184d358f3906375c03f636f5",
+      "source": "new_op",
+      "verdict": {
+        "timestamp": "2026-12-06T05:10:48.740215+00:00",
+        "passed": true,
+        "pack_hash": "040e9796a8849fb9639bd0bd3fc0d116222e9cc9184d358f3906375c03f636f5",
+        "suite_id": "defs_by_name",
+        "public_status": "PASS",
+        "public_category": "VERIFIED",
+        "cases_total": 14,
+        "cases_passed": 14,
+        "failures": []
+      }
+    },
+    "subclasses_by_base": {
+      "suite_id": "subclasses_by_base",
+      "dev_origin_task_id": "requests__requests-6628",
+      "pack": {
+        "id": "subclasses_by_base",
+        "version": "v1",
+        "source": "new_op",
+        "signature": {
+          "params": [
+            {
+              "name": "p",
+              "type": "Path"
+            },
+            {
+              "name": "base",
+              "type": "Name"
+            }
+          ],
+          "return_type": "List<Record>",
+          "record_fields": [
+            "name",
+            "loc"
+          ]
+        },
+        "preconditions": [
+          "indexed(p)"
+        ],
+        "permissions": [
+          "ast.read"
+        ],
+        "tests": [],
+        "body": "nodes(p, ClassDef) | filter(has_base($, base)) | project(name, loc) | distinct | sort",
+        "description": "Find all ClassDef nodes under path p that directly inherit from base, returning (name, loc) records, deduplicated and sorted ascending.",
+        "content_hash": "bd8deff10a9ba8a1b58ee74f251c13d63ee30e190f5c2e778d9c854c4cef7e79"
+      },
+      "pack_hash": "bd8deff10a9ba8a1b58ee74f251c13d63ee30e190f5c2e778d9c854c4cef7e79",
+      "source": "new_op",
+      "verdict": {
+        "timestamp": "2026-12-06T05:10:49.033420+00:00",
+        "passed": true,
+        "pack_hash": "bd8deff10a9ba8a1b58ee74f251c13d63ee30e190f5c2e778d9c854c4cef7e79",
+        "suite_id": "subclasses_by_base",
+        "public_status": "PASS",
+        "public_category": "VERIFIED",
+        "cases_total": 13,
+        "cases_passed": 13,
+        "failures": []
+      }
+    }
+  }
+}

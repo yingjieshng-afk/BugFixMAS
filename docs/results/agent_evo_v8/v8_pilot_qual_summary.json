@@ -1,0 +1,101 @@
+{
+  "v8_manifest_sha256": "9745de9ceef9592eb79261239c4ae1d2ffd2da8628785a24ae5cfa5881395f39",
+  "frozen_candidates_sha256": "c43562acc3da9e4a54427ef879a6bb21b1720a61b04ee0ad2c2038d4cbd56925",
+  "qual_seal_sha256": "2b57ca57125627bb8e1d82b89c072c6ec42dbe874a38574a5be93d9991f63ee0",
+  "qual_audit": {
+    "expected_runs": 60,
+    "actual_runs": 60,
+    "missing_pairs": [],
+    "extra_pairs": [],
+    "complete": true,
+    "total_emissions_audited": 1079,
+    "reparse_discrepancies": 0,
+    "malformed_dsml_properly_rejected": 7,
+    "replay_discrepancies": 0,
+    "suppressed_replay_discrepancies": 0,
+    "step_cap_overruns": 0,
+    "sandbox_cap_overruns": 0,
+    "hard_usd_overruns": 0,
+    "wall_cap_violations": 0,
+    "harness_crashes": 0,
+    "grading_infra_errors": 0,
+    "isolation_or_hash_violations": 0,
+    "artifact_policy_violations": 0,
+    "audit_clean": true,
+    "issue_details": []
+  },
+  "adherence_by_arm": {
+    "reset": {
+      "hits": 0,
+      "opps": 0,
+      "rate": null
+    },
+    "raw": {
+      "hits": 14,
+      "opps": 18,
+      "rate": 0.7778
+    },
+    "singleton": {
+      "hits": 16,
+      "opps": 18,
+      "rate": 0.8889
+    }
+  },
+  "raw_vs_reset": {
+    "n_paired_tasks": 20,
+    "cand_clean": 4,
+    "base_clean": 4,
+    "W_cand_only_clean": 1,
+    "L_base_only_clean": 1,
+    "both_clean": 3,
+    "neither_clean": 15,
+    "W_minus_L": 0,
+    "net_clean_diff_rate": 0.0,
+    "cand_base_broken": 0,
+    "base_base_broken": 2,
+    "cand_only_base_broken": 0,
+    "base_only_base_broken": 2,
+    "both_base_broken": 0,
+    "net_base_broken": -2,
+    "cand_usd": 0.310396,
+    "base_usd": 0.271422,
+    "cost_ratio_cand_over_base": 1.1436
+  },
+  "singleton_vs_reset": {
+    "n_paired_tasks": 20,
+    "cand_clean": 4,
+    "base_clean": 4,
+    "W_cand_only_clean": 1,
+    "L_base_only_clean": 1,
+    "both_clean": 3,
+    "neither_clean": 15,
+    "W_minus_L": 0,
+    "net_clean_diff_rate": 0.0,
+    "cand_base_broken": 1,
+    "base_base_broken": 2,
+    "cand_only_base_broken": 1,
+    "base_only_base_broken": 2,
+    "both_base_broken": 0,
+    "net_base_broken": -1,
+    "cand_usd": 0.30701,
+    "base_usd": 0.271422,
+    "cost_ratio_cand_over_base": 1.1311
+  },
+  "qualification_decision": {
+    "verdict": "QUALIFICATION_STOP_NO_ADMITTED_RULE",
+    "admitted_label": null,
+    "admitted_playbook": [],
+    "admitted_playbook_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "open_blind_eval": false,
+    "rationale": "Neither P_raw nor singleton cleared Qualification -> REJECT_FALLBACK_RESET; Blind set remains sealed.",
+    "raw_eligible": false,
+    "raw_rejection_reasons": [
+      "W_minus_L=0<2"
+    ],
+    "singleton_eligible": false,
+    "singleton_rejection_reasons": [
+      "W_minus_L=0<2",
+      "pilot_safety_veto:cand_only_base_broken=1>0"
+    ]
+  }
+}

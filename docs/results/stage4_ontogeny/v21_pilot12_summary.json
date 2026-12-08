@@ -1,0 +1,542 @@
+{
+  "protocol_version": "ontogeny-v2.1-PILOT-FROZEN",
+  "manifest_summary": {
+    "n_tasks": 12,
+    "by_repo": {
+      "astropy": 1,
+      "sqlfluff": 2,
+      "sympy": 9
+    },
+    "by_stratum": {
+      "MF": 5,
+      "NC": 3,
+      "R35": 4
+    },
+    "enriched_mf_fraction": 0.4167
+  },
+  "end_to_end": {
+    "arm_stats": {
+      "FREE": {
+        "n": 36,
+        "mean_progress": 0.223519,
+        "effective_rate": 0.388889,
+        "effective_count": 14,
+        "resolved_rate": 0.083333,
+        "resolved_count": 3,
+        "p2p_regressions": 3,
+        "mean_steps": 16.89,
+        "mean_usd": 0.017501,
+        "total_usd": 0.630023,
+        "mask_violation_rate": 0.0,
+        "chosen_actions": {},
+        "event_counts": {
+          "E1_cross_file_frame": 5,
+          "E2_primary_innermost": 9,
+          "E3_edit_blocked": 2,
+          "E3_post_edit_same_fail": 3,
+          "E4_multi_def": 2,
+          "E6_post_primary_dep_stall": 5,
+          "E_consume_half": 2
+        },
+        "stop_reasons": {
+          "agent_finish": 17,
+          "max_steps": 17,
+          "no_progress_repeat": 1,
+          "usd_cap": 1
+        }
+      },
+      "ALWAYS_CUR": {
+        "n": 36,
+        "mean_progress": 0.214259,
+        "effective_rate": 0.388889,
+        "effective_count": 14,
+        "resolved_rate": 0.055556,
+        "resolved_count": 2,
+        "p2p_regressions": 3,
+        "mean_steps": 14.44,
+        "mean_usd": 0.015348,
+        "total_usd": 0.552525,
+        "mask_violation_rate": 0.0346,
+        "chosen_actions": {
+          "CUR": 60
+        },
+        "event_counts": {
+          "E1_cross_file_frame": 3,
+          "E2_primary_innermost": 7,
+          "E3_post_edit_same_fail": 1,
+          "E4_multi_def": 1,
+          "E5_repro_turned_green": 7,
+          "E6_post_primary_dep_stall": 7
+        },
+        "stop_reasons": {
+          "agent_finish": 24,
+          "max_steps": 10,
+          "no_progress_repeat": 1,
+          "usd_cap": 1
+        }
+      },
+      "ADAPT_V21": {
+        "n": 36,
+        "mean_progress": 0.251024,
+        "effective_rate": 0.416667,
+        "effective_count": 15,
+        "resolved_rate": 0.083333,
+        "resolved_count": 3,
+        "p2p_regressions": 3,
+        "mean_steps": 15.67,
+        "mean_usd": 0.016354,
+        "total_usd": 0.588756,
+        "mask_violation_rate": 0.0319,
+        "chosen_actions": {
+          "CUR": 50,
+          "DEP": 10
+        },
+        "event_counts": {
+          "E1_cross_file_frame": 1,
+          "E2_primary_innermost": 9,
+          "E4_multi_def": 3,
+          "E5_repro_turned_green": 3,
+          "E6_post_primary_dep_stall": 8,
+          "E_consume_half": 3
+        },
+        "stop_reasons": {
+          "agent_finish": 19,
+          "max_steps": 14,
+          "no_progress_repeat": 2,
+          "usd_cap": 1
+        }
+      }
+    },
+    "contrasts": {
+      "ADAPT_V21_vs_ALWAYS_CUR_progress": {
+        "arm_a": "ADAPT_V21",
+        "arm_b": "ALWAYS_CUR",
+        "metric": "progress_from_base",
+        "mean_a": 0.251024,
+        "mean_b": 0.214259,
+        "delta_pp": 3.68,
+        "ci95_pp": [
+          -2.78,
+          11.02
+        ],
+        "wins": 4,
+        "ties": 6,
+        "losses": 2,
+        "exact_sign_flip": {
+          "m_tasks": 12,
+          "nonzero_tasks": 6,
+          "observed_mean_diff": 0.036765,
+          "p_two_sided": 0.4375,
+          "p_one_sided_gt": 0.21875,
+          "min_achievable_two_sided_p": 0.03125,
+          "method": "exact_sign_flip_2^6"
+        }
+      },
+      "ADAPT_V21_vs_ALWAYS_CUR_effective": {
+        "arm_a": "ADAPT_V21",
+        "arm_b": "ALWAYS_CUR",
+        "metric": "effective_from_base",
+        "mean_a": 0.416667,
+        "mean_b": 0.388889,
+        "delta_pp": 2.78,
+        "ci95_pp": [
+          -8.33,
+          16.67
+        ],
+        "wins": 3,
+        "ties": 7,
+        "losses": 2,
+        "exact_sign_flip": {
+          "m_tasks": 12,
+          "nonzero_tasks": 5,
+          "observed_mean_diff": 0.027778,
+          "p_two_sided": 1.0,
+          "p_one_sided_gt": 0.5,
+          "min_achievable_two_sided_p": 0.0625,
+          "method": "exact_sign_flip_2^5"
+        }
+      },
+      "ADAPT_V21_vs_ALWAYS_CUR_resolved": {
+        "arm_a": "ADAPT_V21",
+        "arm_b": "ALWAYS_CUR",
+        "metric": "resolved_full",
+        "mean_a": 0.083333,
+        "mean_b": 0.055556,
+        "delta_pp": 2.78,
+        "ci95_pp": [
+          0.0,
+          13.89
+        ],
+        "wins": 1,
+        "ties": 11,
+        "losses": 0,
+        "exact_sign_flip": {
+          "m_tasks": 12,
+          "nonzero_tasks": 1,
+          "observed_mean_diff": 0.027778,
+          "p_two_sided": 1.0,
+          "p_one_sided_gt": 0.5,
+          "min_achievable_two_sided_p": 1.0,
+          "method": "exact_sign_flip_2^1"
+        }
+      },
+      "ADAPT_V21_vs_FREE_progress": {
+        "arm_a": "ADAPT_V21",
+        "arm_b": "FREE",
+        "metric": "progress_from_base",
+        "mean_a": 0.251024,
+        "mean_b": 0.223518,
+        "delta_pp": 2.75,
+        "ci95_pp": [
+          -3.24,
+          9.64
+        ],
+        "wins": 3,
+        "ties": 8,
+        "losses": 1,
+        "exact_sign_flip": {
+          "m_tasks": 12,
+          "nonzero_tasks": 4,
+          "observed_mean_diff": 0.027505,
+          "p_two_sided": 0.5,
+          "p_one_sided_gt": 0.25,
+          "min_achievable_two_sided_p": 0.125,
+          "method": "exact_sign_flip_2^4"
+        }
+      },
+      "ADAPT_V21_vs_FREE_resolved": {
+        "arm_a": "ADAPT_V21",
+        "arm_b": "FREE",
+        "metric": "resolved_full",
+        "mean_a": 0.083333,
+        "mean_b": 0.083333,
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          -5.56,
+          8.33
+        ],
+        "wins": 1,
+        "ties": 10,
+        "losses": 1,
+        "exact_sign_flip": {
+          "m_tasks": 12,
+          "nonzero_tasks": 2,
+          "observed_mean_diff": 0.0,
+          "p_two_sided": 1.0,
+          "p_one_sided_gt": 0.75,
+          "min_achievable_two_sided_p": 0.5,
+          "method": "exact_sign_flip_2^2"
+        }
+      },
+      "ALWAYS_CUR_vs_FREE_progress": {
+        "arm_a": "ALWAYS_CUR",
+        "arm_b": "FREE",
+        "metric": "progress_from_base",
+        "mean_a": 0.214259,
+        "mean_b": 0.223518,
+        "delta_pp": -0.93,
+        "ci95_pp": [
+          -4.63,
+          4.17
+        ],
+        "wins": 1,
+        "ties": 9,
+        "losses": 2,
+        "exact_sign_flip": {
+          "m_tasks": 12,
+          "nonzero_tasks": 3,
+          "observed_mean_diff": -0.009259,
+          "p_two_sided": 1.0,
+          "p_one_sided_gt": 0.75,
+          "min_achievable_two_sided_p": 0.25,
+          "method": "exact_sign_flip_2^3"
+        }
+      },
+      "ALWAYS_CUR_vs_FREE_resolved": {
+        "arm_a": "ALWAYS_CUR",
+        "arm_b": "FREE",
+        "metric": "resolved_full",
+        "mean_a": 0.055556,
+        "mean_b": 0.083333,
+        "delta_pp": -2.78,
+        "ci95_pp": [
+          -13.89,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 11,
+        "losses": 1,
+        "exact_sign_flip": {
+          "m_tasks": 12,
+          "nonzero_tasks": 1,
+          "observed_mean_diff": -0.027778,
+          "p_two_sided": 1.0,
+          "p_one_sided_gt": 1.0,
+          "min_achievable_two_sided_p": 1.0,
+          "method": "exact_sign_flip_2^1"
+        }
+      }
+    },
+    "by_type": {
+      "MF": {
+        "FREE": {
+          "n": 15,
+          "progress": 0.3,
+          "effective": 0.5333,
+          "resolved": 0.0667,
+          "mean_usd": 0.016659
+        },
+        "ALWAYS_CUR": {
+          "n": 15,
+          "progress": 0.3,
+          "effective": 0.6,
+          "resolved": 0.0,
+          "mean_usd": 0.015288
+        },
+        "ADAPT_V21": {
+          "n": 15,
+          "progress": 0.3549,
+          "effective": 0.6667,
+          "resolved": 0.0,
+          "mean_usd": 0.014742
+        }
+      },
+      "SF": {
+        "FREE": {
+          "n": 21,
+          "progress": 0.1689,
+          "effective": 0.2857,
+          "resolved": 0.0952,
+          "mean_usd": 0.018102
+        },
+        "ALWAYS_CUR": {
+          "n": 21,
+          "progress": 0.153,
+          "effective": 0.2381,
+          "resolved": 0.0952,
+          "mean_usd": 0.015391
+        },
+        "ADAPT_V21": {
+          "n": 21,
+          "progress": 0.1768,
+          "effective": 0.2381,
+          "resolved": 0.1429,
+          "mean_usd": 0.017506
+        }
+      }
+    },
+    "adapt_over_free_cost_ratio": 0.9345,
+    "always_cur_over_free_cost_ratio": 0.877
+  },
+  "forks": {
+    "n_pairs": 60,
+    "sha256_verified_rate": 1.0,
+    "within_cap_18_rate": 1.0,
+    "total_fork_usd": 0.655754,
+    "total_switches_dep": 10,
+    "switch_rate_overall": 0.1667,
+    "switch_rate_MF_rM": 0.3077,
+    "switch_rate_SF_rS": 0.0588,
+    "dep_only_wins_total": 2,
+    "dep_only_wins_captured": 0,
+    "cur_only_wins_total": 7,
+    "cur_only_wins_sacrificed": 0,
+    "zero_both_rate": 0.7667,
+    "fork_E_CUR_SF": 0.1471,
+    "fork_E_DEP_SF": 0.0294,
+    "fork_E_CUR_MF": 0.2692,
+    "fork_E_DEP_MF": 0.2308,
+    "G_effective_edit_pp": 0.0,
+    "G_ci95_pp": [
+      0.0,
+      0.0
+    ],
+    "exact_sign_flip_G": {
+      "m_tasks": 12,
+      "nonzero_tasks": 0,
+      "observed_mean_diff": 0.0,
+      "p_two_sided": 1.0,
+      "p_one_sided_gt": 1.0,
+      "method": "exact_all_zero"
+    },
+    "n_pos_tasks": 0,
+    "n_zero_tasks": 12,
+    "n_neg_tasks": 0,
+    "G_progress_pp": 0.0,
+    "G_progress_ci95_pp": [
+      0.0,
+      0.0
+    ],
+    "exact_sign_flip_Gp": {
+      "m_tasks": 12,
+      "nonzero_tasks": 0,
+      "observed_mean_diff": 0.0,
+      "p_two_sided": 1.0,
+      "p_one_sided_gt": 1.0,
+      "method": "exact_all_zero"
+    },
+    "delta_vs_fixed50_policy_pp": 6.81,
+    "replay_live_mean_e": 0.2167,
+    "replay_rec_mean_e": 0.2,
+    "task_ledger": [
+      {
+        "task_id": "astropy__astropy-c278a6870",
+        "repo": "astropy",
+        "stratum": "R35",
+        "n_forks": 6,
+        "n_switches_dep": 1,
+        "dep_wins_captured": 0,
+        "cur_wins_sacrificed": 0,
+        "dep_wins_missed": 0,
+        "cur_wins_kept": 0,
+        "g_e_pp": 0.0,
+        "g_p_pp": 0.0
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-8477",
+        "repo": "sqlfluff",
+        "stratum": "MF",
+        "n_forks": 5,
+        "n_switches_dep": 2,
+        "dep_wins_captured": 0,
+        "cur_wins_sacrificed": 0,
+        "dep_wins_missed": 1,
+        "cur_wins_kept": 1,
+        "g_e_pp": 0.0,
+        "g_p_pp": 0.0
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-8697",
+        "repo": "sqlfluff",
+        "stratum": "R35",
+        "n_forks": 6,
+        "n_switches_dep": 1,
+        "dep_wins_captured": 0,
+        "cur_wins_sacrificed": 0,
+        "dep_wins_missed": 0,
+        "cur_wins_kept": 0,
+        "g_e_pp": 0.0,
+        "g_p_pp": 0.0
+      },
+      {
+        "task_id": "sympy__sympy-30646",
+        "repo": "sympy",
+        "stratum": "R35",
+        "n_forks": 5,
+        "n_switches_dep": 0,
+        "dep_wins_captured": 0,
+        "cur_wins_sacrificed": 0,
+        "dep_wins_missed": 0,
+        "cur_wins_kept": 0,
+        "g_e_pp": 0.0,
+        "g_p_pp": 0.0
+      },
+      {
+        "task_id": "sympy__sympy-30754",
+        "repo": "sympy",
+        "stratum": "NC",
+        "n_forks": 6,
+        "n_switches_dep": 0,
+        "dep_wins_captured": 0,
+        "cur_wins_sacrificed": 0,
+        "dep_wins_missed": 0,
+        "cur_wins_kept": 0,
+        "g_e_pp": 0.0,
+        "g_p_pp": 0.0
+      },
+      {
+        "task_id": "sympy__sympy-30768",
+        "repo": "sympy",
+        "stratum": "MF",
+        "n_forks": 7,
+        "n_switches_dep": 3,
+        "dep_wins_captured": 0,
+        "cur_wins_sacrificed": 0,
+        "dep_wins_missed": 0,
+        "cur_wins_kept": 0,
+        "g_e_pp": 0.0,
+        "g_p_pp": 0.0
+      },
+      {
+        "task_id": "sympy__sympy-30932",
+        "repo": "sympy",
+        "stratum": "MF",
+        "n_forks": 6,
+        "n_switches_dep": 1,
+        "dep_wins_captured": 0,
+        "cur_wins_sacrificed": 0,
+        "dep_wins_missed": 0,
+        "cur_wins_kept": 1,
+        "g_e_pp": 0.0,
+        "g_p_pp": 0.0
+      },
+      {
+        "task_id": "sympy__sympy-30952",
+        "repo": "sympy",
+        "stratum": "NC",
+        "n_forks": 3,
+        "n_switches_dep": 0,
+        "dep_wins_captured": 0,
+        "cur_wins_sacrificed": 0,
+        "dep_wins_missed": 0,
+        "cur_wins_kept": 1,
+        "g_e_pp": 0.0,
+        "g_p_pp": 0.0
+      },
+      {
+        "task_id": "sympy__sympy-31191",
+        "repo": "sympy",
+        "stratum": "NC",
+        "n_forks": 3,
+        "n_switches_dep": 0,
+        "dep_wins_captured": 0,
+        "cur_wins_sacrificed": 0,
+        "dep_wins_missed": 0,
+        "cur_wins_kept": 3,
+        "g_e_pp": 0.0,
+        "g_p_pp": 0.0
+      },
+      {
+        "task_id": "sympy__sympy-cadfdae0b",
+        "repo": "sympy",
+        "stratum": "MF",
+        "n_forks": 5,
+        "n_switches_dep": 2,
+        "dep_wins_captured": 0,
+        "cur_wins_sacrificed": 0,
+        "dep_wins_missed": 1,
+        "cur_wins_kept": 0,
+        "g_e_pp": 0.0,
+        "g_p_pp": 0.0
+      },
+      {
+        "task_id": "sympy__sympy-cb07fce58",
+        "repo": "sympy",
+        "stratum": "MF",
+        "n_forks": 3,
+        "n_switches_dep": 0,
+        "dep_wins_captured": 0,
+        "cur_wins_sacrificed": 0,
+        "dep_wins_missed": 0,
+        "cur_wins_kept": 1,
+        "g_e_pp": 0.0,
+        "g_p_pp": 0.0
+      },
+      {
+        "task_id": "sympy__sympy-cd1fcb436",
+        "repo": "sympy",
+        "stratum": "R35",
+        "n_forks": 5,
+        "n_switches_dep": 0,
+        "dep_wins_captured": 0,
+        "cur_wins_sacrificed": 0,
+        "dep_wins_missed": 0,
+        "cur_wins_kept": 0,
+        "g_e_pp": 0.0,
+        "g_p_pp": 0.0
+      }
+    ]
+  },
+  "guardrails_ok": true,
+  "continuation_verdict": "STOP_NO_ADAPTATION_LIFT"
+}
