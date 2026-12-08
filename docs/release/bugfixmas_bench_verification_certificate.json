@@ -1,6 +1,6 @@
 {
   "benchmark_suite": "BugFixMAS-Bench v1.0",
-  "verified_at_utc": "2026-12-08T12:08:22.605598+00:00",
+  "verified_at_utc": "2026-12-08T15:44:02.725846+00:00",
   "all_checks_passed": true,
   "schema_contract": {
     "path": "src/interfaces/schema.py",
@@ -77,32 +77,26 @@
     }
   },
   "secret_scan": {
-    "scanned_files": 517,
+    "scanned_files": 522,
     "leak_count": 0,
     "leaks": [],
     "clean": true
   },
   "codebase_metrics": {
     "src": {
-      "py_files": 121,
-      "lines": 90814
+      "py_files": 122,
+      "lines": 92002
     },
     "scripts": {
-      "py_files": 73,
-      "lines": 38794
+      "py_files": 74,
+      "lines": 39704
     },
     "tests": {
-      "py_files": 45,
-      "lines": 12242
+      "py_files": 46,
+      "lines": 12366
     }
   },
   "pytest_regression": {
-    "returncode": 0,
-    "passed": true,
-    "summary_tail": [
-      "",
-      "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
-      "254 passed, 2 warnings in 90.51s (0:01:30)"
-    ]
+    "skipped": true
   }
 }

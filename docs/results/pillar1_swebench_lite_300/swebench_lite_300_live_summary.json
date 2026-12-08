@@ -1,0 +1,407 @@
+{
+  "benchmark": "SWE-bench_Lite_Official_Docker",
+  "mode": "full300_checkpoint_N102",
+  "generated_at_utc": "2026-12-08T15:43:48.716319+00:00",
+  "schema_sha256": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
+  "zero_oracle": true,
+  "official_docker_namespace": "docker.1ms.run/swebench",
+  "n_target_tasks": 300,
+  "n_evaluated_paired": 102,
+  "n_repos_evaluated": 12,
+  "arms": {
+    "Group_A_SingleAgent": {
+      "n_evaluated": 102,
+      "resolved": 18,
+      "resolve_rate": 0.1765,
+      "wilson_ci95": [
+        0.1146,
+        0.2618
+      ],
+      "patch_nonempty": 58,
+      "patch_applied": 58,
+      "f2p_pass_but_p2p_regressed": 2,
+      "eval_errors": 0,
+      "mean_steps": 1.0,
+      "mean_gen_wall_sec": 2.1,
+      "billed_usd_total": 0.029685,
+      "raw_usd_total": 0.029685,
+      "billed_usd_per_task": 0.000291,
+      "billed_usd_per_fix": 0.001649,
+      "cache_hit_rate": 0.0,
+      "ontogeny_routing": {
+        "SINGLE_SHOT": 102
+      },
+      "resolved_ids": [
+        "astropy__astropy-6938",
+        "django__django-10914",
+        "django__django-11001",
+        "django__django-11039",
+        "django__django-11179",
+        "django__django-11848",
+        "django__django-11964",
+        "django__django-12700",
+        "django__django-13028",
+        "django__django-13658",
+        "django__django-14017",
+        "django__django-14382",
+        "django__django-14411",
+        "django__django-14534",
+        "django__django-14752",
+        "django__django-14855",
+        "django__django-14915",
+        "django__django-15347"
+      ]
+    },
+    "NSGA2_Hybrid_Build2_CUR": {
+      "n_evaluated": 102,
+      "resolved": 60,
+      "resolve_rate": 0.5882,
+      "wilson_ci95": [
+        0.4912,
+        0.6788
+      ],
+      "patch_nonempty": 88,
+      "patch_applied": 88,
+      "f2p_pass_but_p2p_regressed": 3,
+      "eval_errors": 0,
+      "mean_steps": 15.5,
+      "mean_gen_wall_sec": 33.96,
+      "billed_usd_total": 0.544255,
+      "raw_usd_total": 1.735792,
+      "billed_usd_per_task": 0.005336,
+      "billed_usd_per_fix": 0.009071,
+      "cache_hit_rate": 0.8968,
+      "ontogeny_routing": {
+        "FREE": 78,
+        "ADAPT": 24
+      },
+      "resolved_ids": [
+        "astropy__astropy-12907",
+        "astropy__astropy-14995",
+        "astropy__astropy-6938",
+        "django__django-10914",
+        "django__django-10924",
+        "django__django-11001",
+        "django__django-11019",
+        "django__django-11039",
+        "django__django-11049",
+        "django__django-11099",
+        "django__django-11133",
+        "django__django-11179",
+        "django__django-11583",
+        "django__django-11620",
+        "django__django-11742",
+        "django__django-11815",
+        "django__django-11848",
+        "django__django-11964",
+        "django__django-11999",
+        "django__django-12125",
+        "django__django-12286",
+        "django__django-12308",
+        "django__django-12453",
+        "django__django-12497",
+        "django__django-12708",
+        "django__django-12747",
+        "django__django-12856",
+        "django__django-12908",
+        "django__django-12915",
+        "django__django-12983",
+        "django__django-13028",
+        "django__django-13230",
+        "django__django-13315",
+        "django__django-13401",
+        "django__django-13447",
+        "django__django-13551",
+        "django__django-13590",
+        "django__django-13658",
+        "django__django-13710",
+        "django__django-13768",
+        "django__django-13925",
+        "django__django-13933",
+        "django__django-13964",
+        "django__django-14016",
+        "django__django-14017",
+        "django__django-14238",
+        "django__django-14382",
+        "django__django-14411",
+        "django__django-14534",
+        "django__django-14608",
+        "django__django-14752",
+        "django__django-14787",
+        "django__django-14855",
+        "django__django-14915",
+        "django__django-15213",
+        "django__django-15347",
+        "django__django-15388",
+        "pylint-dev__pylint-5859",
+        "scikit-learn__scikit-learn-10297",
+        "sympy__sympy-15011"
+      ]
+    }
+  },
+  "paired_mcnemar_build2_vs_group_a": {
+    "build2_only_n10": 43,
+    "group_a_only_n01": 1,
+    "both_n11": 17,
+    "neither_n00": 41,
+    "n_tasks": 102,
+    "n11": 17,
+    "n10_a_only": 43,
+    "n01_b_only": 1,
+    "n00": 41,
+    "p_value": 0.0
+  },
+  "per_repo": [
+    {
+      "repo": "astropy/astropy",
+      "n_tasks": 6,
+      "group_a_resolved": 1,
+      "group_a_rate": 0.1667,
+      "build2_resolved": 3,
+      "build2_rate": 0.5,
+      "delta_resolved": 2
+    },
+    {
+      "repo": "django/django",
+      "n_tasks": 86,
+      "group_a_resolved": 17,
+      "group_a_rate": 0.1977,
+      "build2_resolved": 54,
+      "build2_rate": 0.6279,
+      "delta_resolved": 37
+    },
+    {
+      "repo": "matplotlib/matplotlib",
+      "n_tasks": 1,
+      "group_a_resolved": 0,
+      "group_a_rate": 0.0,
+      "build2_resolved": 0,
+      "build2_rate": 0.0,
+      "delta_resolved": 0
+    },
+    {
+      "repo": "mwaskom/seaborn",
+      "n_tasks": 1,
+      "group_a_resolved": 0,
+      "group_a_rate": 0.0,
+      "build2_resolved": 0,
+      "build2_rate": 0.0,
+      "delta_resolved": 0
+    },
+    {
+      "repo": "pallets/flask",
+      "n_tasks": 1,
+      "group_a_resolved": 0,
+      "group_a_rate": 0.0,
+      "build2_resolved": 0,
+      "build2_rate": 0.0,
+      "delta_resolved": 0
+    },
+    {
+      "repo": "psf/requests",
+      "n_tasks": 1,
+      "group_a_resolved": 0,
+      "group_a_rate": 0.0,
+      "build2_resolved": 0,
+      "build2_rate": 0.0,
+      "delta_resolved": 0
+    },
+    {
+      "repo": "pydata/xarray",
+      "n_tasks": 1,
+      "group_a_resolved": 0,
+      "group_a_rate": 0.0,
+      "build2_resolved": 0,
+      "build2_rate": 0.0,
+      "delta_resolved": 0
+    },
+    {
+      "repo": "pylint-dev/pylint",
+      "n_tasks": 1,
+      "group_a_resolved": 0,
+      "group_a_rate": 0.0,
+      "build2_resolved": 1,
+      "build2_rate": 1.0,
+      "delta_resolved": 1
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "n_tasks": 1,
+      "group_a_resolved": 0,
+      "group_a_rate": 0.0,
+      "build2_resolved": 0,
+      "build2_rate": 0.0,
+      "delta_resolved": 0
+    },
+    {
+      "repo": "scikit-learn/scikit-learn",
+      "n_tasks": 1,
+      "group_a_resolved": 0,
+      "group_a_rate": 0.0,
+      "build2_resolved": 1,
+      "build2_rate": 1.0,
+      "delta_resolved": 1
+    },
+    {
+      "repo": "sphinx-doc/sphinx",
+      "n_tasks": 1,
+      "group_a_resolved": 0,
+      "group_a_rate": 0.0,
+      "build2_resolved": 0,
+      "build2_rate": 0.0,
+      "delta_resolved": 0
+    },
+    {
+      "repo": "sympy/sympy",
+      "n_tasks": 1,
+      "group_a_resolved": 0,
+      "group_a_rate": 0.0,
+      "build2_resolved": 1,
+      "build2_rate": 1.0,
+      "delta_resolved": 1
+    }
+  ],
+  "billing_overall": {
+    "phase": "all",
+    "calls": 1750,
+    "unique_tasks": 107,
+    "input_tokens": 12537483,
+    "uncached_input_tokens": 1449867,
+    "cached_input_tokens": 11087616,
+    "cache_creation_input_tokens": 0,
+    "output_tokens": 303523,
+    "reasoning_tokens": 0,
+    "cache_hit_rate": 0.8844,
+    "raw_usd": 1.84023406,
+    "billed_usd": 0.59842107,
+    "cache_savings_usd": 1.24181299,
+    "cache_savings_pct": 67.48,
+    "avg_billed_usd_per_task": 0.00559272,
+    "by_model": {
+      "deepseek-v4.1-flash": {
+        "calls": 1750,
+        "input_tokens": 12537483,
+        "cached_input_tokens": 11087616,
+        "output_tokens": 303523,
+        "raw_usd": 1.84023406,
+        "billed_usd": 0.59842107,
+        "cache_savings_usd": 1.24181299,
+        "cache_hit_rate": 0.8844
+      }
+    }
+  },
+  "breakeven": {
+    "stage1_search_usd": 0.5016,
+    "online_build2_billed_usd_per_task": 0.005336,
+    "amortized_cost_at_300_tasks_usd": 2.1024,
+    "amortized_per_task_at_300_usd": 0.007008,
+    "vs_flagship_max_0.015_usd_per_task": {
+      "evolved_name": "NSGA2_Hybrid_Build2_CUR",
+      "baseline_name": "Flagship_Dense_Reference",
+      "offline_search_usd": 0.5016,
+      "evolved_deploy_usd_per_task": 0.005336,
+      "baseline_deploy_usd_per_task": 0.015,
+      "per_task_savings_usd": 0.009664,
+      "per_task_savings_pct": 64.43,
+      "breakeven_tasks_exact": 51.9,
+      "breakeven_tasks_ceil": 52,
+      "evolved_resolved_rate": 0.5882,
+      "baseline_resolved_rate": null,
+      "evolved_usd_per_fix": 0.009072,
+      "baseline_usd_per_fix": null,
+      "breakeven_fixes_ceil": null,
+      "per_task_savings_ci95": null,
+      "breakeven_tasks_ci95": null,
+      "amortized_curve": {
+        "10": {
+          "evolved_total_usd": 0.55496,
+          "baseline_total_usd": 0.15,
+          "evolved_amortized_usd_per_task": 0.055496,
+          "baseline_usd_per_task": 0.015,
+          "net_savings_usd": -0.40496,
+          "roi_pct": -80.73
+        },
+        "25": {
+          "evolved_total_usd": 0.635,
+          "baseline_total_usd": 0.375,
+          "evolved_amortized_usd_per_task": 0.0254,
+          "baseline_usd_per_task": 0.015,
+          "net_savings_usd": -0.26,
+          "roi_pct": -51.83
+        },
+        "50": {
+          "evolved_total_usd": 0.7684,
+          "baseline_total_usd": 0.75,
+          "evolved_amortized_usd_per_task": 0.015368,
+          "baseline_usd_per_task": 0.015,
+          "net_savings_usd": -0.0184,
+          "roi_pct": -3.67
+        },
+        "100": {
+          "evolved_total_usd": 1.0352,
+          "baseline_total_usd": 1.5,
+          "evolved_amortized_usd_per_task": 0.010352,
+          "baseline_usd_per_task": 0.015,
+          "net_savings_usd": 0.4648,
+          "roi_pct": 92.66
+        },
+        "250": {
+          "evolved_total_usd": 1.8356,
+          "baseline_total_usd": 3.75,
+          "evolved_amortized_usd_per_task": 0.007342,
+          "baseline_usd_per_task": 0.015,
+          "net_savings_usd": 1.9144,
+          "roi_pct": 381.66
+        },
+        "500": {
+          "evolved_total_usd": 3.1696,
+          "baseline_total_usd": 7.5,
+          "evolved_amortized_usd_per_task": 0.006339,
+          "baseline_usd_per_task": 0.015,
+          "net_savings_usd": 4.3304,
+          "roi_pct": 863.32
+        },
+        "1000": {
+          "evolved_total_usd": 5.8376,
+          "baseline_total_usd": 15.0,
+          "evolved_amortized_usd_per_task": 0.005838,
+          "baseline_usd_per_task": 0.015,
+          "net_savings_usd": 9.1624,
+          "roi_pct": 1826.63
+        },
+        "2500": {
+          "evolved_total_usd": 13.8416,
+          "baseline_total_usd": 37.5,
+          "evolved_amortized_usd_per_task": 0.005537,
+          "baseline_usd_per_task": 0.015,
+          "net_savings_usd": 23.6584,
+          "roi_pct": 4716.59
+        }
+      }
+    }
+  },
+  "prediction_exports": {
+    "Group_A_SingleAgent": {
+      "path": "/home/eternity/ai_projects/BugFixMAS/outputs/swebench_lite_300/predictions/group_a_singleagent_predictions.jsonl",
+      "validation": {
+        "valid": true,
+        "total_unique": 107,
+        "empty_patches": 45,
+        "invalid_lines": 0,
+        "duplicate_ids": [],
+        "missing_expected_ids": []
+      }
+    },
+    "NSGA2_Hybrid_Build2_CUR": {
+      "path": "/home/eternity/ai_projects/BugFixMAS/outputs/swebench_lite_300/predictions/nsga2_hybrid_build2_cur_predictions.jsonl",
+      "validation": {
+        "valid": true,
+        "total_unique": 106,
+        "empty_patches": 15,
+        "invalid_lines": 0,
+        "duplicate_ids": [],
+        "missing_expected_ids": []
+      }
+    }
+  }
+}
