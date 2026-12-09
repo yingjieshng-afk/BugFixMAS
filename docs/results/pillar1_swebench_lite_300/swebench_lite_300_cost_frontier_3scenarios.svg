@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="480" viewBox="0 0 920 480">
+<rect width="100%" height="100%" fill="#0f172a"/>
+<text x="28" y="34" fill="#f8fafc" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold">Official SWE-bench Lite (N=300): API Cost vs. Resolution Frontier (Actual vs. No-Cache Replay)</text>
+<text x="28" y="55" fill="#94a3b8" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">Solid circles = Actual Billed API USD/task (with DashScope prompt caching)  |  Hollow circles = No-Cache Counterfactual (0% discount)</text>
+<line x1="84" y1="408.0" x2="864" y2="408.0" stroke="#1e293b" stroke-width="1"/>
+<text x="74" y="412.0" fill="#94a3b8" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="end">0%</text>
+<line x1="84" y1="352.3" x2="864" y2="352.3" stroke="#1e293b" stroke-width="1"/>
+<text x="74" y="356.3" fill="#94a3b8" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="end">10%</text>
+<line x1="84" y1="296.7" x2="864" y2="296.7" stroke="#1e293b" stroke-width="1"/>
+<text x="74" y="300.7" fill="#94a3b8" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="end">20%</text>
+<line x1="84" y1="241.0" x2="864" y2="241.0" stroke="#1e293b" stroke-width="1"/>
+<text x="74" y="245.0" fill="#94a3b8" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="end">30%</text>
+<line x1="84" y1="185.3" x2="864" y2="185.3" stroke="#1e293b" stroke-width="1"/>
+<text x="74" y="189.3" fill="#94a3b8" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="end">40%</text>
+<line x1="84" y1="129.7" x2="864" y2="129.7" stroke="#1e293b" stroke-width="1"/>
+<text x="74" y="133.7" fill="#94a3b8" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="end">50%</text>
+<line x1="84" y1="74.0" x2="864" y2="74.0" stroke="#1e293b" stroke-width="1"/>
+<text x="74" y="78.0" fill="#94a3b8" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="end">60%</text>
+<line x1="84.0" y1="74" x2="84.0" y2="408" stroke="#1e293b" stroke-width="1"/>
+<text x="84.0" y="428" fill="#94a3b8" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle">$0.000</text>
+<line x1="240.0" y1="74" x2="240.0" y2="408" stroke="#1e293b" stroke-width="1"/>
+<text x="240.0" y="428" fill="#94a3b8" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle">$0.004</text>
+<line x1="396.0" y1="74" x2="396.0" y2="408" stroke="#1e293b" stroke-width="1"/>
+<text x="396.0" y="428" fill="#94a3b8" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle">$0.008</text>
+<line x1="552.0" y1="74" x2="552.0" y2="408" stroke="#1e293b" stroke-width="1"/>
+<text x="552.0" y="428" fill="#94a3b8" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle">$0.012</text>
+<line x1="708.0" y1="74" x2="708.0" y2="408" stroke="#1e293b" stroke-width="1"/>
+<text x="708.0" y="428" fill="#94a3b8" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle">$0.016</text>
+<line x1="864.0" y1="74" x2="864.0" y2="408" stroke="#1e293b" stroke-width="1"/>
+<text x="864.0" y="428" fill="#94a3b8" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle">$0.020</text>
+<text x="474.0" y="462" fill="#cbd5e1" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle">Mean API Cost per Task (USD, deepseek-v4.1-flash)</text>
+<text x="24" y="241.0" fill="#cbd5e1" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" transform="rotate(-90 24 241.0)">Official Docker Resolved Rate (%)</text>
+<polyline points="96.2,335.6 141.1,270.7 287.8,124.1" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,4" opacity="0.8"/>
+<circle cx="96.2" cy="335.6" r="7.5" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5"/>
+<text x="108.2" y="321.6" fill="#f8fafc" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start">Group_A (Single-Shot): 13.0% ($0.00031)</text>
+<circle cx="141.1" cy="270.7" r="7.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+<text x="153.1" y="256.7" fill="#f8fafc" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start">Group_B4 (4-Stage Static): 24.7% ($0.00146)</text>
+<line x1="775.4" y1="129.7" x2="308.5" y2="129.7" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,3" opacity="0.7"/>
+<circle cx="775.4" cy="129.7" r="6" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+<text x="775.4" y="118.7" fill="#94a3b8" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle">no-cache $0.0177</text>
+<circle cx="299.5" cy="129.7" r="7.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+<text x="299.5" y="149.7" fill="#f8fafc" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Full_Bundled (18-step): 50.0% ($0.00553)</text>
+<line x1="739.6" y1="124.1" x2="296.8" y2="124.1" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="3,3" opacity="0.7"/>
+<circle cx="739.6" cy="124.1" r="6" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
+<text x="739.6" y="113.1" fill="#94a3b8" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle">no-cache $0.0168</text>
+<circle cx="287.8" cy="124.1" r="7.5" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"/>
+<text x="287.8" y="110.1" fill="#f8fafc" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Build2_Vanilla (18-step): 51.0% ($0.00523)</text>
+</svg>

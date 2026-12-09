@@ -1,0 +1,1403 @@
+{
+  "generated_at_utc": "2026-12-09T13:36:14.813807+00:00",
+  "total_flips": 51,
+  "vanilla_only_wins": 27,
+  "full_only_wins": 24,
+  "divergence_when_vanilla_wins": {
+    "edited_different_file": 6,
+    "empty_patch_premature_agent_finish": 6,
+    "same_file_max_steps_unfinished": 5,
+    "same_file_wrong_patch_logic": 5,
+    "f2p_passed_but_p2p_regressed": 3,
+    "empty_patch_max_steps_exhausted": 2
+  },
+  "divergence_when_full_wins": {
+    "same_file_wrong_patch_logic": 8,
+    "empty_patch_max_steps_exhausted": 5,
+    "partial_file_overlap_wrong_scope": 3,
+    "edited_different_file": 3,
+    "empty_patch_no_progress": 2,
+    "same_file_max_steps_unfinished": 2,
+    "f2p_passed_but_p2p_regressed": 1
+  },
+  "stratified_by_ontogeny_mode": {
+    "ADAPT": {
+      "n_tasks": 74,
+      "vanilla_resolved": 46,
+      "vanilla_rate": 0.6216,
+      "full_resolved": 35,
+      "full_rate": 0.473,
+      "vanilla_only_wins": 15,
+      "full_only_wins": 4,
+      "both_resolved": 31,
+      "neither_resolved": 24,
+      "vanilla_minus_full": 0.1486,
+      "ci95": [
+        0.0383,
+        0.259
+      ],
+      "p_mcnemar": 0.0192108154296875
+    },
+    "FREE": {
+      "n_tasks": 226,
+      "vanilla_resolved": 107,
+      "vanilla_rate": 0.4735,
+      "full_resolved": 115,
+      "full_rate": 0.5088,
+      "vanilla_only_wins": 12,
+      "full_only_wins": 20,
+      "both_resolved": 95,
+      "neither_resolved": 99,
+      "vanilla_minus_full": -0.0354,
+      "ci95": [
+        -0.0842,
+        0.0134
+      ],
+      "p_mcnemar": 0.21532714972272515
+    }
+  },
+  "stratified_2x2_posthoc_loc": {
+    "ADAPT__loc_hit_gold": {
+      "mode": "ADAPT",
+      "loc_status": "loc_hit_gold",
+      "n_tasks": 44,
+      "vanilla_resolved": 30,
+      "vanilla_rate": 0.6818,
+      "full_resolved": 28,
+      "full_rate": 0.6364,
+      "vanilla_only_wins": 4,
+      "full_only_wins": 2,
+      "vanilla_minus_full": 0.0455,
+      "ci95": [
+        -0.0628,
+        0.1537
+      ],
+      "p_mcnemar": 0.6875,
+      "full_empty_premature_agent_finish": 0,
+      "vanilla_empty_premature_agent_finish": 0
+    },
+    "ADAPT__loc_miss_gold": {
+      "mode": "ADAPT",
+      "loc_status": "loc_miss_gold",
+      "n_tasks": 30,
+      "vanilla_resolved": 16,
+      "vanilla_rate": 0.5333,
+      "full_resolved": 7,
+      "full_rate": 0.2333,
+      "vanilla_only_wins": 11,
+      "full_only_wins": 2,
+      "vanilla_minus_full": 0.3,
+      "ci95": [
+        0.0903,
+        0.5097
+      ],
+      "p_mcnemar": 0.0224609375,
+      "full_empty_premature_agent_finish": 10,
+      "vanilla_empty_premature_agent_finish": 0
+    },
+    "FREE__loc_hit_gold": {
+      "mode": "FREE",
+      "loc_status": "loc_hit_gold",
+      "n_tasks": 89,
+      "vanilla_resolved": 51,
+      "vanilla_rate": 0.573,
+      "full_resolved": 55,
+      "full_rate": 0.618,
+      "vanilla_only_wins": 5,
+      "full_only_wins": 9,
+      "vanilla_minus_full": -0.0449,
+      "ci95": [
+        -0.1268,
+        0.0369
+      ],
+      "p_mcnemar": 0.4239501953125,
+      "full_empty_premature_agent_finish": 1,
+      "vanilla_empty_premature_agent_finish": 0
+    },
+    "FREE__loc_miss_gold": {
+      "mode": "FREE",
+      "loc_status": "loc_miss_gold",
+      "n_tasks": 137,
+      "vanilla_resolved": 56,
+      "vanilla_rate": 0.4088,
+      "full_resolved": 60,
+      "full_rate": 0.438,
+      "vanilla_only_wins": 7,
+      "full_only_wins": 11,
+      "vanilla_minus_full": -0.0292,
+      "ci95": [
+        -0.0897,
+        0.0313
+      ],
+      "p_mcnemar": 0.480682373046875,
+      "full_empty_premature_agent_finish": 0,
+      "vanilla_empty_premature_agent_finish": 0
+    }
+  },
+  "full_ast_mechanism_telemetry": {
+    "turn0_briefing_injected_tasks": 300,
+    "on_demand_ast_tool_called_tasks": 0,
+    "on_demand_ast_tool_resolved_full": 0,
+    "on_demand_ast_tool_resolved_vanilla": 0
+  },
+  "flips": [
+    {
+      "instance_id": "astropy__astropy-12907",
+      "repo": "astropy/astropy",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "same_file_wrong_patch_logic",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "astropy/modeling/separable.py",
+      "full_loc_primary_in_gold": true,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 11,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "astropy/modeling/separable.py"
+      ],
+      "loser_steps": 17,
+      "loser_stop": "agent_finish",
+      "loser_files_edited": [
+        "astropy/modeling/separable.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 2,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "astropy__astropy-14365",
+      "repo": "astropy/astropy",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "same_file_max_steps_unfinished",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "astropy/io/ascii/qdp.py",
+      "full_loc_primary_in_gold": true,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 16,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "astropy/io/ascii/qdp.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [
+        "astropy/io/ascii/qdp.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 1,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "django__django-11019",
+      "repo": "django/django",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "same_file_wrong_patch_logic",
+      "full_ontogeny_arm": "ADAPT",
+      "full_loc_primary": "django/forms/widgets.py",
+      "full_loc_primary_in_gold": true,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "max_steps",
+      "winner_files_edited": [
+        "django/forms/widgets.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [
+        "django/forms/widgets.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 16,
+      "loser_p2p_failed": 43
+    },
+    {
+      "instance_id": "django__django-11742",
+      "repo": "django/django",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "partial_file_overlap_wrong_scope",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "django/db/models/fields/__init__.py",
+      "full_loc_primary_in_gold": true,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "max_steps",
+      "winner_files_edited": [
+        "django/db/models/fields/__init__.py",
+        "docs/ref/checks.txt"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "agent_finish",
+      "loser_files_edited": [
+        "django/db/models/fields/__init__.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 2,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "django__django-12184",
+      "repo": "django/django",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "edited_different_file",
+      "full_ontogeny_arm": "ADAPT",
+      "full_loc_primary": "django/core/handlers/base.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 13,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "django/urls/resolvers.py"
+      ],
+      "loser_steps": 14,
+      "loser_stop": "agent_finish",
+      "loser_files_edited": [
+        "django/core/handlers/base.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 1,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "django__django-12284",
+      "repo": "django/django",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "f2p_passed_but_p2p_regressed",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "django/contrib/admin/models.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 13,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "django/db/models/fields/__init__.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [
+        "django/db/models/fields/__init__.py"
+      ],
+      "loser_f2p_passed": 1,
+      "loser_f2p_failed": 0,
+      "loser_p2p_failed": 1
+    },
+    {
+      "instance_id": "django__django-12308",
+      "repo": "django/django",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "same_file_wrong_patch_logic",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "django/contrib/admin/utils.py",
+      "full_loc_primary_in_gold": true,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 12,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "django/contrib/admin/utils.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "agent_finish",
+      "loser_files_edited": [
+        "django/contrib/admin/utils.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 2,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "django__django-12700",
+      "repo": "django/django",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "same_file_wrong_patch_logic",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "django/views/debug.py",
+      "full_loc_primary_in_gold": true,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 10,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "django/views/debug.py"
+      ],
+      "loser_steps": 11,
+      "loser_stop": "agent_finish",
+      "loser_files_edited": [
+        "django/views/debug.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 1,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "django__django-12747",
+      "repo": "django/django",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "empty_patch_max_steps_exhausted",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "django/template/defaulttags.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "max_steps",
+      "winner_files_edited": [
+        "django/db/models/deletion.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [
+        "django/db/models/deletion.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 0,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "django__django-13033",
+      "repo": "django/django",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "edited_different_file",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "django/db/models/fields/__init__.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 14,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "django/db/models/sql/compiler.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [
+        "django/db/models/sql/datastructures.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 1,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "django__django-13660",
+      "repo": "django/django",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "f2p_passed_but_p2p_regressed",
+      "full_ontogeny_arm": "ADAPT",
+      "full_loc_primary": "django/core/management/__init__.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "django/core/management/commands/shell.py"
+      ],
+      "loser_steps": 13,
+      "loser_stop": "agent_finish",
+      "loser_files_edited": [
+        "django/core/management/commands/shell.py"
+      ],
+      "loser_f2p_passed": 2,
+      "loser_f2p_failed": 0,
+      "loser_p2p_failed": 2
+    },
+    {
+      "instance_id": "django__django-13757",
+      "repo": "django/django",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "same_file_wrong_patch_logic",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "django/db/models/fields/json.py",
+      "full_loc_primary_in_gold": true,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "max_steps",
+      "winner_files_edited": [
+        "django/db/models/fields/json.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [
+        "django/db/models/fields/json.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 1,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "django__django-13925",
+      "repo": "django/django",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "empty_patch_no_progress",
+      "full_ontogeny_arm": "ADAPT",
+      "full_loc_primary": "django/db/models/__init__.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "django/db/models/__init__.py"
+      ],
+      "loser_steps": 13,
+      "loser_stop": "no_progress_repeat",
+      "loser_files_edited": [],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 0,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "django__django-14411",
+      "repo": "django/django",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "same_file_wrong_patch_logic",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "django/contrib/auth/forms.py",
+      "full_loc_primary_in_gold": true,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 16,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "django/contrib/auth/forms.py"
+      ],
+      "loser_steps": 16,
+      "loser_stop": "agent_finish",
+      "loser_files_edited": [
+        "django/contrib/auth/forms.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 1,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "django__django-14534",
+      "repo": "django/django",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "same_file_wrong_patch_logic",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "django/forms/boundfield.py",
+      "full_loc_primary_in_gold": true,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 16,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "django/forms/boundfield.py"
+      ],
+      "loser_steps": 17,
+      "loser_stop": "agent_finish",
+      "loser_files_edited": [
+        "django/forms/boundfield.py"
+      ],
+      "loser_f2p_passed": 1,
+      "loser_f2p_failed": 1,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "django__django-14580",
+      "repo": "django/django",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "empty_patch_premature_agent_finish",
+      "full_ontogeny_arm": "ADAPT",
+      "full_loc_primary": "django/db/__init__.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 16,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "django/db/migrations/serializer.py"
+      ],
+      "loser_steps": 11,
+      "loser_stop": "agent_finish",
+      "loser_files_edited": [],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 0,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "django__django-14672",
+      "repo": "django/django",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "empty_patch_premature_agent_finish",
+      "full_ontogeny_arm": "ADAPT",
+      "full_loc_primary": "django/core/management/base.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 12,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "django/db/models/fields/reverse_related.py"
+      ],
+      "loser_steps": 9,
+      "loser_stop": "agent_finish",
+      "loser_files_edited": [],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 0,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "django__django-14787",
+      "repo": "django/django",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "same_file_max_steps_unfinished",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "django/utils/decorators.py",
+      "full_loc_primary_in_gold": true,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 14,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "django/utils/decorators.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [
+        "django/utils/decorators.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 1,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "django__django-14999",
+      "repo": "django/django",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "empty_patch_max_steps_exhausted",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "django/contrib/postgres/constraints.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "max_steps",
+      "winner_files_edited": [
+        "django/db/migrations/operations/models.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [
+        "django/db/migrations/operations/models.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 0,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "django__django-15388",
+      "repo": "django/django",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "empty_patch_max_steps_exhausted",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "django/core/mail/backends/base.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "max_steps",
+      "winner_files_edited": [
+        "django/template/autoreload.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 0,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "django__django-15498",
+      "repo": "django/django",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "edited_different_file",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "django/template/defaulttags.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "django/views/static.py"
+      ],
+      "loser_steps": 12,
+      "loser_stop": "agent_finish",
+      "loser_files_edited": [
+        "django/utils/cache.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 1,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "django__django-16400",
+      "repo": "django/django",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "partial_file_overlap_wrong_scope",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "django/conf/__init__.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "max_steps",
+      "winner_files_edited": [
+        "django/contrib/auth/management/__init__.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [
+        "django/contrib/contenttypes/models.py",
+        "django/contrib/auth/management/__init__.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 1,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "django__django-16595",
+      "repo": "django/django",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "empty_patch_premature_agent_finish",
+      "full_ontogeny_arm": "ADAPT",
+      "full_loc_primary": "django/db/models/fields/__init__.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 15,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "django/db/migrations/operations/fields.py"
+      ],
+      "loser_steps": 10,
+      "loser_stop": "agent_finish",
+      "loser_files_edited": [],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 0,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "django__django-16816",
+      "repo": "django/django",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "empty_patch_premature_agent_finish",
+      "full_ontogeny_arm": "ADAPT",
+      "full_loc_primary": "django/template/base.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "django/contrib/admin/checks.py"
+      ],
+      "loser_steps": 9,
+      "loser_stop": "agent_finish",
+      "loser_files_edited": [],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 0,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "django__django-17051",
+      "repo": "django/django",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "same_file_wrong_patch_logic",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "django/db/models/query.py",
+      "full_loc_primary_in_gold": true,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "max_steps",
+      "winner_files_edited": [
+        "django/db/models/query.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [
+        "django/db/models/query.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 5,
+      "loser_p2p_failed": 3
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-23987",
+      "repo": "matplotlib/matplotlib",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "f2p_passed_but_p2p_regressed",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "lib/matplotlib/pyplot.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 16,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "lib/matplotlib/figure.py"
+      ],
+      "loser_steps": 17,
+      "loser_stop": "agent_finish",
+      "loser_files_edited": [
+        "lib/matplotlib/figure.py"
+      ],
+      "loser_f2p_passed": 1,
+      "loser_f2p_failed": 0,
+      "loser_p2p_failed": 1
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-25332",
+      "repo": "matplotlib/matplotlib",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "same_file_max_steps_unfinished",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "lib/matplotlib/figure.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "lib/matplotlib/cbook.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [
+        "lib/matplotlib/cbook.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 1,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "mwaskom__seaborn-3010",
+      "repo": "mwaskom/seaborn",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "edited_different_file",
+      "full_ontogeny_arm": "ADAPT",
+      "full_loc_primary": "seaborn/_core/plot.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 17,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "seaborn/_stats/regression.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "agent_finish",
+      "loser_files_edited": [
+        "seaborn/_core/plot.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 1,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "mwaskom__seaborn-3190",
+      "repo": "mwaskom/seaborn",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "edited_different_file",
+      "full_ontogeny_arm": "ADAPT",
+      "full_loc_primary": "seaborn/_core/plot.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "seaborn/_core/plot.py",
+        "seaborn/_core/scales.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [
+        "seaborn/_core/properties.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 1,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "mwaskom__seaborn-3407",
+      "repo": "mwaskom/seaborn",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "same_file_max_steps_unfinished",
+      "full_ontogeny_arm": "ADAPT",
+      "full_loc_primary": "seaborn/axisgrid.py",
+      "full_loc_primary_in_gold": true,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "seaborn/axisgrid.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [
+        "seaborn/axisgrid.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 1,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "pylint-dev__pylint-5859",
+      "repo": "pylint-dev/pylint",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "empty_patch_no_progress",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "pylint/checkers/base.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 15,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "pylint/checkers/misc.py"
+      ],
+      "loser_steps": 9,
+      "loser_stop": "no_progress_repeat",
+      "loser_files_edited": [],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 0,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "pylint-dev__pylint-7993",
+      "repo": "pylint-dev/pylint",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "empty_patch_max_steps_exhausted",
+      "full_ontogeny_arm": "ADAPT",
+      "full_loc_primary": "pylint/reporters/text.py",
+      "full_loc_primary_in_gold": true,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "pylint/reporters/text.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [
+        "pylint/reporters/text.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 0,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7168",
+      "repo": "pytest-dev/pytest",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "same_file_wrong_patch_logic",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "src/_pytest/_io/saferepr.py",
+      "full_loc_primary_in_gold": true,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 12,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "src/_pytest/_io/saferepr.py"
+      ],
+      "loser_steps": 9,
+      "loser_stop": "agent_finish",
+      "loser_files_edited": [
+        "src/_pytest/_io/saferepr.py"
+      ],
+      "loser_f2p_passed": 10,
+      "loser_f2p_failed": 1,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "pytest-dev__pytest-8906",
+      "repo": "pytest-dev/pytest",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "partial_file_overlap_wrong_scope",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "src/_pytest/mark/structures.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "max_steps",
+      "winner_files_edited": [
+        "src/_pytest/python.py",
+        "src/_pytest/outcomes.py",
+        "src/pytest/__init__.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [
+        "src/_pytest/outcomes.py",
+        "src/pytest/__init__.py",
+        "doc/en/how-to/skipping.rst"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 1,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "pytest-dev__pytest-9359",
+      "repo": "pytest-dev/pytest",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "same_file_wrong_patch_logic",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "src/_pytest/pytester.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "max_steps",
+      "winner_files_edited": [
+        "src/_pytest/_code/source.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [
+        "src/_pytest/_code/source.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 1,
+      "loser_p2p_failed": 54
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-14087",
+      "repo": "scikit-learn/scikit-learn",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "same_file_max_steps_unfinished",
+      "full_ontogeny_arm": "ADAPT",
+      "full_loc_primary": "sklearn/linear_model/logistic.py",
+      "full_loc_primary_in_gold": true,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "sklearn/linear_model/logistic.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [
+        "sklearn/linear_model/logistic.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 3,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-25570",
+      "repo": "scikit-learn/scikit-learn",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "empty_patch_premature_agent_finish",
+      "full_ontogeny_arm": "ADAPT",
+      "full_loc_primary": "sklearn/pipeline.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "max_steps",
+      "winner_files_edited": [
+        "sklearn/compose/_column_transformer.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "agent_finish",
+      "loser_files_edited": [],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 0,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8627",
+      "repo": "sphinx-doc/sphinx",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "empty_patch_premature_agent_finish",
+      "full_ontogeny_arm": "ADAPT",
+      "full_loc_primary": "sphinx/ext/__init__.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "max_steps",
+      "winner_files_edited": [
+        "sphinx/util/typing.py"
+      ],
+      "loser_steps": 10,
+      "loser_stop": "agent_finish",
+      "loser_files_edited": [],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 0,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-11445",
+      "repo": "sphinx-doc/sphinx",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "same_file_max_steps_unfinished",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "sphinx/application.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 17,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "sphinx/util/rst.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [
+        "sphinx/util/rst.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 2,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "sympy__sympy-12454",
+      "repo": "sympy/sympy",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "same_file_wrong_patch_logic",
+      "full_ontogeny_arm": "ADAPT",
+      "full_loc_primary": "sympy/matrices/matrices.py",
+      "full_loc_primary_in_gold": true,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "sympy/matrices/matrices.py"
+      ],
+      "loser_steps": 17,
+      "loser_stop": "agent_finish",
+      "loser_files_edited": [
+        "sympy/matrices/matrices.py"
+      ],
+      "loser_f2p_passed": 1,
+      "loser_f2p_failed": 1,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "sympy__sympy-22714",
+      "repo": "sympy/sympy",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "edited_different_file",
+      "full_ontogeny_arm": "ADAPT",
+      "full_loc_primary": "sympy/parsing/sympy_parser.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 16,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "sympy/geometry/point.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [
+        "sympy/parsing/sympy_parser.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 1,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "sympy__sympy-22840",
+      "repo": "sympy/sympy",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "edited_different_file",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "sympy/printing/ccode.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "max_steps",
+      "winner_files_edited": [
+        "sympy/simplify/cse_main.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [
+        "sympy/printing/c.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 2,
+      "loser_p2p_failed": 3
+    },
+    {
+      "instance_id": "sympy__sympy-23262",
+      "repo": "sympy/sympy",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "empty_patch_max_steps_exhausted",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "sympy/utilities/lambdify.py",
+      "full_loc_primary_in_gold": true,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "max_steps",
+      "winner_files_edited": [
+        "sympy/utilities/lambdify.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 0,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "sympy__sympy-15346",
+      "repo": "sympy/sympy",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "edited_different_file",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "sympy/physics/vector/vector.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "max_steps",
+      "winner_files_edited": [
+        "sympy/simplify/trigsimp.py"
+      ],
+      "loser_steps": 16,
+      "loser_stop": "agent_finish",
+      "loser_files_edited": [
+        "sympy/simplify/simplify.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 1,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "sympy__sympy-15678",
+      "repo": "sympy/sympy",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "same_file_max_steps_unfinished",
+      "full_ontogeny_arm": "ADAPT",
+      "full_loc_primary": "sympy/geometry/util.py",
+      "full_loc_primary_in_gold": true,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 17,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "sympy/geometry/util.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [
+        "sympy/geometry/util.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 1,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "sympy__sympy-16792",
+      "repo": "sympy/sympy",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "f2p_passed_but_p2p_regressed",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "sympy/utilities/autowrap.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "max_steps",
+      "winner_files_edited": [
+        "sympy/utilities/codegen.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [
+        "sympy/utilities/codegen.py"
+      ],
+      "loser_f2p_passed": 1,
+      "loser_f2p_failed": 0,
+      "loser_p2p_failed": 1
+    },
+    {
+      "instance_id": "sympy__sympy-17022",
+      "repo": "sympy/sympy",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "empty_patch_max_steps_exhausted",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "sympy/utilities/lambdify.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "max_steps",
+      "winner_files_edited": [
+        "sympy/printing/pycode.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 0,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "sympy__sympy-18057",
+      "repo": "sympy/sympy",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "edited_different_file",
+      "full_ontogeny_arm": "ADAPT",
+      "full_loc_primary": "sympy/parsing/sympy_parser.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "sympy/core/expr.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "agent_finish",
+      "loser_files_edited": [
+        "sympy/parsing/sympy_parser.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 1,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "sympy__sympy-18698",
+      "repo": "sympy/sympy",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "empty_patch_max_steps_exhausted",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "sympy/ntheory/factor_.py",
+      "full_loc_primary_in_gold": false,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "max_steps",
+      "winner_files_edited": [
+        "sympy/polys/polytools.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 0,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "sympy__sympy-19007",
+      "repo": "sympy/sympy",
+      "winner": "NSGA2_Hybrid_Build2_CUR",
+      "loser": "Build2_Vanilla_Ablation",
+      "first_divergence": "same_file_wrong_patch_logic",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "sympy/matrices/expressions/blockmatrix.py",
+      "full_loc_primary_in_gold": true,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 18,
+      "winner_stop": "max_steps",
+      "winner_files_edited": [
+        "sympy/matrices/expressions/blockmatrix.py"
+      ],
+      "loser_steps": 18,
+      "loser_stop": "max_steps",
+      "loser_files_edited": [
+        "sympy/matrices/expressions/blockmatrix.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 3,
+      "loser_p2p_failed": 0
+    },
+    {
+      "instance_id": "sympy__sympy-21847",
+      "repo": "sympy/sympy",
+      "winner": "Build2_Vanilla_Ablation",
+      "loser": "NSGA2_Hybrid_Build2_CUR",
+      "first_divergence": "same_file_wrong_patch_logic",
+      "full_ontogeny_arm": "FREE",
+      "full_loc_primary": "sympy/polys/monomials.py",
+      "full_loc_primary_in_gold": true,
+      "full_ast_tool_calls": 0,
+      "full_ast_turn0_sec_count": 2,
+      "winner_steps": 13,
+      "winner_stop": "agent_finish",
+      "winner_files_edited": [
+        "sympy/polys/monomials.py"
+      ],
+      "loser_steps": 10,
+      "loser_stop": "agent_finish",
+      "loser_files_edited": [
+        "sympy/polys/monomials.py"
+      ],
+      "loser_f2p_passed": 0,
+      "loser_f2p_failed": 1,
+      "loser_p2p_failed": 0
+    }
+  ]
+}
