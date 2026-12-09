@@ -1,7 +1,7 @@
 # BugFixMAS 会议论文投稿蓝图与全量实证溯源矩阵（SE / AI 顶会标准）
 
-> **建议投稿目标**：ASE / ISSTA / ICSE-SEIP / FSE / NeurIPS Datasets & Benchmarks Track  
-> **核心叙事主线**：以**官方全量 `SWE-bench_Lite` 12 仓 300 题零泄漏 Docker 实证（`150/300 = 50.00%` vs `39/300 = 13.00%`，`113:2`，`p = 3.212e-31`，全集实付仅 `$1.66`）**为旗舰主证，结合**严格等预算多目标帕累托前沿 + 题级簇统计检验 + 真实搜索/部署盈亏平衡分账 + 跨仓选流特征负迁移规律 + 复现门禁与个体进化边界测绘**构成高严谨度实证系统论文。
+> **建议投稿目标**：ASE / ICSE / FSE / TOSEM / SANER / ICSME  
+> **核心叙事主线（采纳 Astra Area Chair 终审定调）**：围绕**「在固定轻量基座与可审计真实 API 预算下，何时值得为仓库级缺陷修复增加一轮交互或一次执行验证？」**展开，以**官方全量 `SWE-bench_Lite` 12 仓 300 题 × 4 架构 = 1,200 场官方 Docker 评测（0 报错、无 gold 路径输入）**为旗舰主证：从单轮 `13.00% ($0.00031/题)` → 强 4 阶段静态验证流 `24.67% ($0.00147/题, p_holm=2.44e-6)` → 有界 18 步执行交互 `51.00% ($0.00523/题, 90.3% 缓存命中, p_holm=2.12e-20)`，并诚实披露「完整打包增强版 `50.00%` vs 无约束原生交互 `51.00%`（`27:24`, `p_holm=0.780`）」的零差消融、等预算 2D 帕累托工作流演化与跨仓选流负迁移边界。
 
 ---
 
@@ -25,7 +25,7 @@
 
 | 论文表/图 | 内容与核心统计数字 | 仓库唯一真源产物路径 |
 | :--- | :--- | :--- |
-| **Table 1 (Main Flagship)** | **官方 `SWE-bench_Lite` 12 仓 300 题全量零泄漏 Docker 主榜**（`150/300 = 50.00%` vs `39/300 = 13.00%`, `113:2`, `p=3.212e-31`, 0/600 报错, `89.84%` 缓存命中, `$1.6576` 实付）+ 12 仓逐仓对比图 | `docs/results/pillar1_swebench_lite_300/SWEBENCH_LITE_300_LIVE_DOCKER_REPORT.md`、`swebench_lite_300_live_summary.json`、`swebench_lite_300_per_repo_chart.svg` |
+| **Table 1 (Main Flagship)** | **官方 `SWE-bench_Lite` 12 仓 300 题 × 4 架构（1,200 场官方 Docker 0 报错）**：`Group_A 13.00% ($0.09)` → `Group_B4 24.67% ($0.44, p_holm=2.44e-6)` → `NSGA2_Hybrid_Build2_CUR 50.00% ($1.66)` vs `Build2_Vanilla 51.00% ($1.57, 90.3% 缓存, vs B4 82:3 p_holm=2.12e-20, vs CUR 27:24 p_holm=0.780)`；含 12 仓宏平均（`39.37%`）、去 Django 186 题（`45.16%`）与严格未见 270 题（`51.48%`） | `docs/results/pillar1_swebench_lite_300/SWEBENCH_LITE_300_LIVE_DOCKER_REPORT.md`、`swebench_lite_300_live_summary.json`、`swebench_lite_300_4arm_rigor_audit.json`、`swebench_lite_300_per_repo_chart.svg` |
 | **Table 2** | Stage 1 真·等预算 2D 留出前沿（`M=15/35`, 3 seeds, HV BCa 95% CI）与 Stage 4 混合前沿 `NSGA-II × Build2 ALWAYS_CUR`（`75.0%`, `−19.9%` USD） | `docs/results/phase9_breakthroughs/frontier_coverage_report.json`、`docs/results/stage4_hybrid_frontier/STAGE4_HYBRID_FRONTIER_REPORT.md` |
 | **Table 3** | 官方严格未见 `SWE-bench_Lite` `N=30` × 4 架构 120 场真机对照（`NSGA2_Hybrid_Build2_CUR 60.0%` 击败 `Group_A 20.0% [p=0.0042**]` 与 `Group_B4 30.0% [p=0.0352*]`，单修复 `$0.00786` 反便宜于 `B-4 $0.01005`） | `docs/results/hardbone2_swebench_lite_live/HARDBONE2_SWEBENCH_LITE_LIVE_REPORT.md` |
 | **Table 4 & Fig 1** | 真实逐调用缓存折扣探针 + 离线搜索/在线部署分账与盈亏平衡 `N*`（`54/118/209` 题） | `docs/results/pillar3_billing_breakeven/PILLAR3_BILLING_BREAKEVEN_REPORT.md`、`breakeven_amortized_cost_curve.svg` |
@@ -37,6 +37,6 @@
 
 ## 三、Threats to Validity（评审预判与坦诚回应清单）
 
-1. **全量 300 题单基座与强静态对比范围**：本轮官方 300 题全量零泄漏 Docker 主榜（`N=300 × 2 臂 = 600 场`）采用轻量高性价比基座 `deepseek-v4.1-flash` 对照单轮基线 `Group_A_SingleAgent`；多架构 4 臂对比（含 `Group_B4` 与 `NSGA2_Compact`）在严格未见子集（`N=30 × 4 臂 = 120 场`）完成显著性检验，后续投稿按需可在 300 题上补跑 `Group_B4` 进一步加固。
-2. **老旧仓库环境与残余回归边界**：在 12 个官方仓库中，`psf/requests`（6 道 2012–2013 年遗留环境题）双臂均为 `0/6`；另有 `7/300` 题通过 F2P 但触发 P2P 回归，反映单文件局部修改对跨模块隐式契约仍有盲区，需持续强化多文件回归测试覆盖。
-3. **聚类相关性与负结果透明披露**：严格按“独立缺陷题”聚类执行精确置换检验、BCa Bootstrap 与配对 McNemar 检验；完整报告 Niche 专才槽位未触发、Holdout-15 复现门禁跨 4 流簇聚合 `p=0.1484`、S1 域语义词袋在 LORO 下负迁移，以及轻量模型 `v5.1–v9` 推理期过程规则/可选诊断工具未获净收益并正式止损封存两批独立盲测集。
+1. **全量 300 题 4 臂完整配对与外部基线边界**：已完成官方 300 题 × 4 架构（`Group_A` 单轮、`Group_B4` 4 阶段静态验证流、`NSGA2_Hybrid_Build2_CUR` 完整增强交互、`Build2_Vanilla_Ablation` 原生无约束交互，共 1,200 场官方 Docker 评测 0 报错）并报告 Holm 校正、12 仓宏平均、去 Django 敏感性与剔除旧 30 题后的严格未见 270 题纯净分；后续冲 CCF-A 主会时建议再补 1 条同基座外部开源框架（如 `SWE-agent`）对照以进一步增强外部效度。
+2. **诚实披露打包机制零差消融与老仓边界**：在 300 题全集上，`Build2_Vanilla`（`153/300 = 51.00%`, `$1.568`）与完整打包版（`150/300 = 50.00%`, `$1.658`）在统计上打平（`27:24`, `p_holm=0.780`），表明在以单文件缺陷为主的 SWE-bench Lite 上，**干净的有界执行交互 + 90% 提示词缓存**贡献了相对 4 阶段静态流的全部 `+26.3 pp` 跃升，而额外启发式提示/模式锁反而增加了 5.4% 令牌开销；此外 `psf/requests`（6 道 2012–2013 年老环境题）四臂均为 `0/6`。
+3. **术语严谨性与负结果透明披露**：统一采用“无 gold 路径输入”（不越界宣称排除预训练记忆）、“官方测试套件判定解决”与“实付 API 费用”（单列容器算力与时延）；完整报告 Niche 专才槽位未触发、S1 域语义词袋在 LORO 下负迁移，以及轻量模型 `v5.1–v9` 推理期过程规则/可选诊断工具未获净收益并正式止损封存两批独立盲测集。

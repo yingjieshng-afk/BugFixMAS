@@ -1,7 +1,7 @@
 {
   "benchmark": "SWE-bench_Lite_Official_Docker",
   "mode": "full300",
-  "generated_at_utc": "2026-12-09T05:41:07.179855+00:00",
+  "generated_at_utc": "2026-12-09T12:46:34.458702+00:00",
   "schema_sha256": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
   "zero_oracle": true,
   "official_docker_namespace": "docker.1ms.run/swebench",
@@ -69,6 +69,105 @@
         "sympy__sympy-18189",
         "sympy__sympy-20212",
         "sympy__sympy-22714",
+        "sympy__sympy-24152",
+        "sympy__sympy-24213"
+      ]
+    },
+    "Group_B4_Standard4Stage": {
+      "n_evaluated": 300,
+      "resolved": 74,
+      "resolve_rate": 0.2467,
+      "wilson_ci95": [
+        0.2013,
+        0.2984
+      ],
+      "patch_nonempty": 239,
+      "patch_applied": 239,
+      "f2p_pass_but_p2p_regressed": 8,
+      "eval_errors": 0,
+      "mean_steps": 4.0,
+      "mean_gen_wall_sec": 10.29,
+      "billed_usd_total": 0.439362,
+      "raw_usd_total": 0.439362,
+      "billed_usd_per_task": 0.001465,
+      "billed_usd_per_fix": 0.005937,
+      "cache_hit_rate": 0.0,
+      "ontogeny_routing": {
+        "STATIC_4STAGE": 300
+      },
+      "resolved_ids": [
+        "astropy__astropy-14995",
+        "astropy__astropy-6938",
+        "django__django-10914",
+        "django__django-10924",
+        "django__django-11039",
+        "django__django-11049",
+        "django__django-11099",
+        "django__django-11179",
+        "django__django-11583",
+        "django__django-11815",
+        "django__django-11848",
+        "django__django-11964",
+        "django__django-11999",
+        "django__django-12286",
+        "django__django-12453",
+        "django__django-12700",
+        "django__django-12915",
+        "django__django-12983",
+        "django__django-13315",
+        "django__django-13447",
+        "django__django-13551",
+        "django__django-13658",
+        "django__django-13710",
+        "django__django-13757",
+        "django__django-14016",
+        "django__django-14238",
+        "django__django-14382",
+        "django__django-14672",
+        "django__django-14752",
+        "django__django-14787",
+        "django__django-14855",
+        "django__django-14915",
+        "django__django-15347",
+        "django__django-15789",
+        "django__django-15790",
+        "django__django-15814",
+        "django__django-16041",
+        "django__django-16046",
+        "django__django-16139",
+        "django__django-16255",
+        "django__django-16379",
+        "django__django-16527",
+        "django__django-16595",
+        "django__django-16873",
+        "matplotlib__matplotlib-23314",
+        "matplotlib__matplotlib-23562",
+        "matplotlib__matplotlib-23964",
+        "matplotlib__matplotlib-24149",
+        "matplotlib__matplotlib-24334",
+        "matplotlib__matplotlib-26020",
+        "mwaskom__seaborn-3010",
+        "mwaskom__seaborn-3190",
+        "pallets__flask-4992",
+        "pytest-dev__pytest-5227",
+        "pytest-dev__pytest-6116",
+        "pytest-dev__pytest-7373",
+        "pytest-dev__pytest-7432",
+        "scikit-learn__scikit-learn-13142",
+        "scikit-learn__scikit-learn-13497",
+        "sphinx-doc__sphinx-8713",
+        "sympy__sympy-13480",
+        "sympy__sympy-14774",
+        "sympy__sympy-15345",
+        "sympy__sympy-16988",
+        "sympy__sympy-17139",
+        "sympy__sympy-17655",
+        "sympy__sympy-18189",
+        "sympy__sympy-18532",
+        "sympy__sympy-18621",
+        "sympy__sympy-20442",
+        "sympy__sympy-21055",
+        "sympy__sympy-23117",
         "sympy__sympy-24152",
         "sympy__sympy-24213"
       ]
@@ -248,11 +347,193 @@
         "sympy__sympy-24152",
         "sympy__sympy-24213"
       ]
+    },
+    "Build2_Vanilla_Ablation": {
+      "n_evaluated": 300,
+      "resolved": 153,
+      "resolve_rate": 0.51,
+      "wilson_ci95": [
+        0.4537,
+        0.5661
+      ],
+      "patch_nonempty": 273,
+      "patch_applied": 273,
+      "f2p_pass_but_p2p_regressed": 4,
+      "eval_errors": 0,
+      "mean_steps": 16.04,
+      "mean_gen_wall_sec": 32.45,
+      "billed_usd_total": 1.568018,
+      "raw_usd_total": 5.043093,
+      "billed_usd_per_task": 0.005227,
+      "billed_usd_per_fix": 0.010248,
+      "cache_hit_rate": 0.9032,
+      "ontogeny_routing": {
+        "NONE_ABLATION": 300
+      },
+      "resolved_ids": [
+        "astropy__astropy-14365",
+        "astropy__astropy-14995",
+        "astropy__astropy-6938",
+        "django__django-10914",
+        "django__django-10924",
+        "django__django-11001",
+        "django__django-11039",
+        "django__django-11049",
+        "django__django-11099",
+        "django__django-11133",
+        "django__django-11179",
+        "django__django-11583",
+        "django__django-11620",
+        "django__django-11815",
+        "django__django-11848",
+        "django__django-11964",
+        "django__django-11999",
+        "django__django-12125",
+        "django__django-12184",
+        "django__django-12284",
+        "django__django-12286",
+        "django__django-12453",
+        "django__django-12497",
+        "django__django-12700",
+        "django__django-12708",
+        "django__django-12856",
+        "django__django-12908",
+        "django__django-12915",
+        "django__django-12983",
+        "django__django-13028",
+        "django__django-13033",
+        "django__django-13230",
+        "django__django-13315",
+        "django__django-13401",
+        "django__django-13447",
+        "django__django-13551",
+        "django__django-13590",
+        "django__django-13658",
+        "django__django-13660",
+        "django__django-13710",
+        "django__django-13757",
+        "django__django-13768",
+        "django__django-13933",
+        "django__django-13964",
+        "django__django-14016",
+        "django__django-14017",
+        "django__django-14238",
+        "django__django-14382",
+        "django__django-14580",
+        "django__django-14608",
+        "django__django-14672",
+        "django__django-14752",
+        "django__django-14855",
+        "django__django-14915",
+        "django__django-14999",
+        "django__django-15213",
+        "django__django-15347",
+        "django__django-15789",
+        "django__django-15790",
+        "django__django-15814",
+        "django__django-15851",
+        "django__django-15902",
+        "django__django-16041",
+        "django__django-16046",
+        "django__django-16139",
+        "django__django-16255",
+        "django__django-16379",
+        "django__django-16527",
+        "django__django-16595",
+        "django__django-16816",
+        "django__django-16873",
+        "django__django-17087",
+        "matplotlib__matplotlib-23314",
+        "matplotlib__matplotlib-23562",
+        "matplotlib__matplotlib-23964",
+        "matplotlib__matplotlib-23987",
+        "matplotlib__matplotlib-24149",
+        "matplotlib__matplotlib-24334",
+        "matplotlib__matplotlib-24970",
+        "matplotlib__matplotlib-25311",
+        "matplotlib__matplotlib-25442",
+        "matplotlib__matplotlib-26011",
+        "matplotlib__matplotlib-26020",
+        "mwaskom__seaborn-3010",
+        "mwaskom__seaborn-3407",
+        "pallets__flask-4992",
+        "pydata__xarray-5131",
+        "pytest-dev__pytest-11143",
+        "pytest-dev__pytest-5227",
+        "pytest-dev__pytest-5692",
+        "pytest-dev__pytest-6116",
+        "pytest-dev__pytest-7373",
+        "pytest-dev__pytest-7432",
+        "pytest-dev__pytest-7490",
+        "pytest-dev__pytest-9359",
+        "scikit-learn__scikit-learn-10297",
+        "scikit-learn__scikit-learn-12471",
+        "scikit-learn__scikit-learn-13142",
+        "scikit-learn__scikit-learn-13241",
+        "scikit-learn__scikit-learn-13439",
+        "scikit-learn__scikit-learn-13496",
+        "scikit-learn__scikit-learn-13497",
+        "scikit-learn__scikit-learn-13584",
+        "scikit-learn__scikit-learn-13779",
+        "scikit-learn__scikit-learn-14087",
+        "scikit-learn__scikit-learn-14092",
+        "scikit-learn__scikit-learn-14894",
+        "scikit-learn__scikit-learn-14983",
+        "scikit-learn__scikit-learn-15512",
+        "scikit-learn__scikit-learn-15535",
+        "scikit-learn__scikit-learn-25570",
+        "sphinx-doc__sphinx-10325",
+        "sphinx-doc__sphinx-11445",
+        "sphinx-doc__sphinx-8435",
+        "sphinx-doc__sphinx-8595",
+        "sphinx-doc__sphinx-8627",
+        "sphinx-doc__sphinx-8713",
+        "sphinx-doc__sphinx-8721",
+        "sphinx-doc__sphinx-8801",
+        "sympy__sympy-12419",
+        "sympy__sympy-12454",
+        "sympy__sympy-12481",
+        "sympy__sympy-13471",
+        "sympy__sympy-13480",
+        "sympy__sympy-13971",
+        "sympy__sympy-14396",
+        "sympy__sympy-14774",
+        "sympy__sympy-15011",
+        "sympy__sympy-15345",
+        "sympy__sympy-15346",
+        "sympy__sympy-15678",
+        "sympy__sympy-16988",
+        "sympy__sympy-17655",
+        "sympy__sympy-18057",
+        "sympy__sympy-18189",
+        "sympy__sympy-18532",
+        "sympy__sympy-18621",
+        "sympy__sympy-19487",
+        "sympy__sympy-20154",
+        "sympy__sympy-20212",
+        "sympy__sympy-20442",
+        "sympy__sympy-20590",
+        "sympy__sympy-21055",
+        "sympy__sympy-21379",
+        "sympy__sympy-21614",
+        "sympy__sympy-21847",
+        "sympy__sympy-22005",
+        "sympy__sympy-22714",
+        "sympy__sympy-23117",
+        "sympy__sympy-23262",
+        "sympy__sympy-24066",
+        "sympy__sympy-24152",
+        "sympy__sympy-24213"
+      ]
     }
   },
   "paired_mcnemar_build2_vs_group_a": {
+    "arm_hi": "NSGA2_Hybrid_Build2_CUR",
+    "arm_lo": "Group_A_SingleAgent",
     "build2_only_n10": 113,
     "group_a_only_n01": 2,
+    "hi_only_n10": 113,
+    "lo_only_n01": 2,
     "both_n11": 37,
     "neither_n00": 148,
     "n_tasks": 300,
@@ -263,6 +544,59 @@
     "p_value": 0.0,
     "p_value_exact": 3.2119696647518126e-31
   },
+  "pairwise_mcnemar": {
+    "NSGA2_Hybrid_Build2_CUR_vs_Group_A_SingleAgent": {
+      "arm_hi": "NSGA2_Hybrid_Build2_CUR",
+      "arm_lo": "Group_A_SingleAgent",
+      "build2_only_n10": 113,
+      "group_a_only_n01": 2,
+      "hi_only_n10": 113,
+      "lo_only_n01": 2,
+      "both_n11": 37,
+      "neither_n00": 148,
+      "n_tasks": 300,
+      "n11": 37,
+      "n10_a_only": 113,
+      "n01_b_only": 2,
+      "n00": 148,
+      "p_value": 0.0,
+      "p_value_exact": 3.2119696647518126e-31
+    },
+    "NSGA2_Hybrid_Build2_CUR_vs_Group_B4_Standard4Stage": {
+      "arm_hi": "NSGA2_Hybrid_Build2_CUR",
+      "arm_lo": "Group_B4_Standard4Stage",
+      "build2_only_n10": 82,
+      "group_a_only_n01": 6,
+      "hi_only_n10": 82,
+      "lo_only_n01": 6,
+      "both_n11": 68,
+      "neither_n00": 144,
+      "n_tasks": 300,
+      "n11": 68,
+      "n10_a_only": 82,
+      "n01_b_only": 6,
+      "n00": 144,
+      "p_value": 0.0,
+      "p_value_exact": 3.7711198441363256e-18
+    },
+    "NSGA2_Hybrid_Build2_CUR_vs_Build2_Vanilla_Ablation": {
+      "arm_hi": "NSGA2_Hybrid_Build2_CUR",
+      "arm_lo": "Build2_Vanilla_Ablation",
+      "build2_only_n10": 24,
+      "group_a_only_n01": 27,
+      "hi_only_n10": 24,
+      "lo_only_n01": 27,
+      "both_n11": 126,
+      "neither_n00": 123,
+      "n_tasks": 300,
+      "n11": 126,
+      "n10_a_only": 24,
+      "n01_b_only": 27,
+      "n00": 123,
+      "p_value": 0.779768,
+      "p_value_exact": 0.7797679305530743
+    }
+  },
   "per_repo": [
     {
       "repo": "astropy/astropy",
@@ -271,7 +605,13 @@
       "group_a_rate": 0.1667,
       "build2_resolved": 3,
       "build2_rate": 0.5,
-      "delta_resolved": 2
+      "delta_resolved": 2,
+      "by_arm_resolved": {
+        "Group_A_SingleAgent": 1,
+        "Group_B4_Standard4Stage": 2,
+        "NSGA2_Hybrid_Build2_CUR": 3,
+        "Build2_Vanilla_Ablation": 3
+      }
     },
     {
       "repo": "django/django",
@@ -280,7 +620,13 @@
       "group_a_rate": 0.2281,
       "build2_resolved": 70,
       "build2_rate": 0.614,
-      "delta_resolved": 44
+      "delta_resolved": 44,
+      "by_arm_resolved": {
+        "Group_A_SingleAgent": 26,
+        "Group_B4_Standard4Stage": 42,
+        "NSGA2_Hybrid_Build2_CUR": 70,
+        "Build2_Vanilla_Ablation": 69
+      }
     },
     {
       "repo": "matplotlib/matplotlib",
@@ -289,7 +635,13 @@
       "group_a_rate": 0.0,
       "build2_resolved": 11,
       "build2_rate": 0.4783,
-      "delta_resolved": 11
+      "delta_resolved": 11,
+      "by_arm_resolved": {
+        "Group_A_SingleAgent": 0,
+        "Group_B4_Standard4Stage": 6,
+        "NSGA2_Hybrid_Build2_CUR": 11,
+        "Build2_Vanilla_Ablation": 11
+      }
     },
     {
       "repo": "mwaskom/seaborn",
@@ -298,7 +650,13 @@
       "group_a_rate": 0.0,
       "build2_resolved": 1,
       "build2_rate": 0.25,
-      "delta_resolved": 1
+      "delta_resolved": 1,
+      "by_arm_resolved": {
+        "Group_A_SingleAgent": 0,
+        "Group_B4_Standard4Stage": 2,
+        "NSGA2_Hybrid_Build2_CUR": 1,
+        "Build2_Vanilla_Ablation": 2
+      }
     },
     {
       "repo": "pallets/flask",
@@ -307,7 +665,13 @@
       "group_a_rate": 0.0,
       "build2_resolved": 1,
       "build2_rate": 0.3333,
-      "delta_resolved": 1
+      "delta_resolved": 1,
+      "by_arm_resolved": {
+        "Group_A_SingleAgent": 0,
+        "Group_B4_Standard4Stage": 1,
+        "NSGA2_Hybrid_Build2_CUR": 1,
+        "Build2_Vanilla_Ablation": 1
+      }
     },
     {
       "repo": "psf/requests",
@@ -316,7 +680,13 @@
       "group_a_rate": 0.0,
       "build2_resolved": 0,
       "build2_rate": 0.0,
-      "delta_resolved": 0
+      "delta_resolved": 0,
+      "by_arm_resolved": {
+        "Group_A_SingleAgent": 0,
+        "Group_B4_Standard4Stage": 0,
+        "NSGA2_Hybrid_Build2_CUR": 0,
+        "Build2_Vanilla_Ablation": 0
+      }
     },
     {
       "repo": "pydata/xarray",
@@ -325,7 +695,13 @@
       "group_a_rate": 0.0,
       "build2_resolved": 1,
       "build2_rate": 0.2,
-      "delta_resolved": 1
+      "delta_resolved": 1,
+      "by_arm_resolved": {
+        "Group_A_SingleAgent": 0,
+        "Group_B4_Standard4Stage": 0,
+        "NSGA2_Hybrid_Build2_CUR": 1,
+        "Build2_Vanilla_Ablation": 1
+      }
     },
     {
       "repo": "pylint-dev/pylint",
@@ -334,7 +710,13 @@
       "group_a_rate": 0.0,
       "build2_resolved": 2,
       "build2_rate": 0.3333,
-      "delta_resolved": 2
+      "delta_resolved": 2,
+      "by_arm_resolved": {
+        "Group_A_SingleAgent": 0,
+        "Group_B4_Standard4Stage": 0,
+        "NSGA2_Hybrid_Build2_CUR": 2,
+        "Build2_Vanilla_Ablation": 0
+      }
     },
     {
       "repo": "pytest-dev/pytest",
@@ -343,7 +725,13 @@
       "group_a_rate": 0.0588,
       "build2_resolved": 9,
       "build2_rate": 0.5294,
-      "delta_resolved": 8
+      "delta_resolved": 8,
+      "by_arm_resolved": {
+        "Group_A_SingleAgent": 1,
+        "Group_B4_Standard4Stage": 4,
+        "NSGA2_Hybrid_Build2_CUR": 9,
+        "Build2_Vanilla_Ablation": 8
+      }
     },
     {
       "repo": "scikit-learn/scikit-learn",
@@ -352,7 +740,13 @@
       "group_a_rate": 0.1304,
       "build2_resolved": 14,
       "build2_rate": 0.6087,
-      "delta_resolved": 11
+      "delta_resolved": 11,
+      "by_arm_resolved": {
+        "Group_A_SingleAgent": 3,
+        "Group_B4_Standard4Stage": 2,
+        "NSGA2_Hybrid_Build2_CUR": 14,
+        "Build2_Vanilla_Ablation": 16
+      }
     },
     {
       "repo": "sphinx-doc/sphinx",
@@ -361,7 +755,13 @@
       "group_a_rate": 0.0,
       "build2_resolved": 6,
       "build2_rate": 0.375,
-      "delta_resolved": 6
+      "delta_resolved": 6,
+      "by_arm_resolved": {
+        "Group_A_SingleAgent": 0,
+        "Group_B4_Standard4Stage": 1,
+        "NSGA2_Hybrid_Build2_CUR": 6,
+        "Build2_Vanilla_Ablation": 8
+      }
     },
     {
       "repo": "sympy/sympy",
@@ -370,35 +770,41 @@
       "group_a_rate": 0.1039,
       "build2_resolved": 32,
       "build2_rate": 0.4156,
-      "delta_resolved": 24
+      "delta_resolved": 24,
+      "by_arm_resolved": {
+        "Group_A_SingleAgent": 8,
+        "Group_B4_Standard4Stage": 14,
+        "NSGA2_Hybrid_Build2_CUR": 32,
+        "Build2_Vanilla_Ablation": 34
+      }
     }
   ],
   "billing_overall": {
     "phase": "all",
-    "calls": 4982,
+    "calls": 10995,
     "unique_tasks": 300,
-    "input_tokens": 36906228,
-    "uncached_input_tokens": 4222068,
-    "cached_input_tokens": 32684160,
+    "input_tokens": 73706121,
+    "uncached_input_tokens": 9994505,
+    "cached_input_tokens": 63711616,
     "cache_creation_input_tokens": 0,
-    "output_tokens": 874571,
+    "output_tokens": 2054820,
     "reasoning_tokens": 0,
-    "cache_hit_rate": 0.8856,
-    "raw_usd": 5.4117518,
-    "billed_usd": 1.75112588,
-    "cache_savings_usd": 3.66062592,
-    "cache_savings_pct": 67.64,
-    "avg_billed_usd_per_task": 0.00583709,
+    "cache_hit_rate": 0.8644,
+    "raw_usd": 10.89420654,
+    "billed_usd": 3.75850555,
+    "cache_savings_usd": 7.13570099,
+    "cache_savings_pct": 65.5,
+    "avg_billed_usd_per_task": 0.01252835,
     "by_model": {
       "deepseek-v4.1-flash": {
-        "calls": 4982,
-        "input_tokens": 36906228,
-        "cached_input_tokens": 32684160,
-        "output_tokens": 874571,
-        "raw_usd": 5.4117518,
-        "billed_usd": 1.75112588,
-        "cache_savings_usd": 3.66062592,
-        "cache_hit_rate": 0.8856
+        "calls": 10995,
+        "input_tokens": 73706121,
+        "cached_input_tokens": 63711616,
+        "output_tokens": 2054820,
+        "raw_usd": 10.89420654,
+        "billed_usd": 3.75850555,
+        "cache_savings_usd": 7.13570099,
+        "cache_hit_rate": 0.8644
       }
     }
   },
@@ -504,12 +910,34 @@
         "missing_expected_ids": []
       }
     },
+    "Group_B4_Standard4Stage": {
+      "path": "/home/eternity/ai_projects/BugFixMAS/outputs/swebench_lite_300/predictions/group_b4_standard4stage_predictions.jsonl",
+      "validation": {
+        "valid": true,
+        "total_unique": 300,
+        "empty_patches": 61,
+        "invalid_lines": 0,
+        "duplicate_ids": [],
+        "missing_expected_ids": []
+      }
+    },
     "NSGA2_Hybrid_Build2_CUR": {
       "path": "/home/eternity/ai_projects/BugFixMAS/outputs/swebench_lite_300/predictions/nsga2_hybrid_build2_cur_predictions.jsonl",
       "validation": {
         "valid": true,
         "total_unique": 300,
         "empty_patches": 34,
+        "invalid_lines": 0,
+        "duplicate_ids": [],
+        "missing_expected_ids": []
+      }
+    },
+    "Build2_Vanilla_Ablation": {
+      "path": "/home/eternity/ai_projects/BugFixMAS/outputs/swebench_lite_300/predictions/build2_vanilla_ablation_predictions.jsonl",
+      "validation": {
+        "valid": true,
+        "total_unique": 300,
+        "empty_patches": 27,
         "invalid_lines": 0,
         "duplicate_ids": [],
         "missing_expected_ids": []

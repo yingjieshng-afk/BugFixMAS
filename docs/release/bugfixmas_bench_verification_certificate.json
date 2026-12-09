@@ -1,6 +1,6 @@
 {
   "benchmark_suite": "BugFixMAS-Bench v1.0",
-  "verified_at_utc": "2026-12-09T05:50:05.810029+00:00",
+  "verified_at_utc": "2026-12-09T12:47:18.803352+00:00",
   "all_checks_passed": true,
   "schema_contract": {
     "path": "src/interfaces/schema.py",
@@ -77,7 +77,7 @@
     }
   },
   "secret_scan": {
-    "scanned_files": 522,
+    "scanned_files": 523,
     "leak_count": 0,
     "leaks": [],
     "clean": true
@@ -85,15 +85,15 @@
   "codebase_metrics": {
     "src": {
       "py_files": 122,
-      "lines": 92049
+      "lines": 92355
     },
     "scripts": {
       "py_files": 74,
-      "lines": 39718
+      "lines": 39815
     },
     "tests": {
       "py_files": 46,
-      "lines": 12366
+      "lines": 12381
     }
   },
   "pytest_regression": {

@@ -1,0 +1,118 @@
+{
+  "total_official_docker_runs": 1200,
+  "eval_errors": 0,
+  "hardbone2_overlap_count": 30,
+  "subgroups": {
+    "Group_A_SingleAgent": {
+      "full300_resolved": 39,
+      "full300_rate": 0.13,
+      "macro12_rate": 0.0573,
+      "no_django_resolved": 13,
+      "no_django_total": 186,
+      "no_django_rate": 0.0699,
+      "unseen270_resolved": 36,
+      "unseen270_total": 270,
+      "unseen270_rate": 0.1333
+    },
+    "Group_B4_Standard4Stage": {
+      "full300_resolved": 74,
+      "full300_rate": 0.2467,
+      "macro12_rate": 0.1969,
+      "no_django_resolved": 32,
+      "no_django_total": 186,
+      "no_django_rate": 0.172,
+      "unseen270_resolved": 66,
+      "unseen270_total": 270,
+      "unseen270_rate": 0.2444
+    },
+    "NSGA2_Hybrid_Build2_CUR": {
+      "full300_resolved": 150,
+      "full300_rate": 0.5,
+      "macro12_rate": 0.3865,
+      "no_django_resolved": 80,
+      "no_django_total": 186,
+      "no_django_rate": 0.4301,
+      "unseen270_resolved": 135,
+      "unseen270_total": 270,
+      "unseen270_rate": 0.5
+    },
+    "Build2_Vanilla_Ablation": {
+      "full300_resolved": 153,
+      "full300_rate": 0.51,
+      "macro12_rate": 0.3937,
+      "no_django_resolved": 84,
+      "no_django_total": 186,
+      "no_django_rate": 0.4516,
+      "unseen270_resolved": 139,
+      "unseen270_total": 270,
+      "unseen270_rate": 0.5148
+    }
+  },
+  "all_pairs_mcnemar_holm": [
+    {
+      "arm_hi": "Build2_Vanilla_Ablation",
+      "arm_lo": "Group_A_SingleAgent",
+      "n10": 116,
+      "n01": 2,
+      "n11": 37,
+      "n00": 145,
+      "p_raw": 4.2262125217147407e-32,
+      "p_holm": 2.5357275130288444e-31
+    },
+    {
+      "arm_hi": "NSGA2_Hybrid_Build2_CUR",
+      "arm_lo": "Group_A_SingleAgent",
+      "n10": 113,
+      "n01": 2,
+      "n11": 37,
+      "n00": 148,
+      "p_raw": 3.2119696647518126e-31,
+      "p_holm": 1.6059848323759063e-30
+    },
+    {
+      "arm_hi": "Build2_Vanilla_Ablation",
+      "arm_lo": "Group_B4_Standard4Stage",
+      "n10": 82,
+      "n01": 3,
+      "n11": 71,
+      "n00": 144,
+      "p_raw": 5.295300088834776e-21,
+      "p_holm": 2.1181200355339103e-20
+    },
+    {
+      "arm_hi": "NSGA2_Hybrid_Build2_CUR",
+      "arm_lo": "Group_B4_Standard4Stage",
+      "n10": 82,
+      "n01": 6,
+      "n11": 68,
+      "n00": 144,
+      "p_raw": 3.7711198441363256e-18,
+      "p_holm": 1.1313359532408977e-17
+    },
+    {
+      "arm_hi": "Group_B4_Standard4Stage",
+      "arm_lo": "Group_A_SingleAgent",
+      "n10": 44,
+      "n01": 9,
+      "n11": 30,
+      "n00": 217,
+      "p_raw": 1.220851017613711e-06,
+      "p_holm": 2.441702035227422e-06
+    },
+    {
+      "arm_hi": "Build2_Vanilla_Ablation",
+      "arm_lo": "NSGA2_Hybrid_Build2_CUR",
+      "n10": 27,
+      "n01": 24,
+      "n11": 126,
+      "n00": 123,
+      "p_raw": 0.7797679305530743,
+      "p_holm": 0.7797679305530743
+    }
+  ],
+  "marginal_api_cost_per_net_new_fix_usd": {
+    "Group_A_to_Group_B4": 0.00988,
+    "Group_B4_to_Build2_Vanilla": 0.01429,
+    "Group_A_to_Build2_Vanilla": 0.01293
+  }
+}
