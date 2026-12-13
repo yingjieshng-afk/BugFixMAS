@@ -1,0 +1,166 @@
+{
+  "benchmark": "BugFixMAS Safe Subgraph Crossover vs. Raw Crossover Compatibility Audit",
+  "generated_at_utc": "2026-12-13T06:42:10.455513+00:00",
+  "schema_sha256": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
+  "zero_api_cost": true,
+  "workflow_pool_size": 18,
+  "workflow_pool_ids": [
+    "wf_minimal_2stage",
+    "wf_repair_baseline",
+    "wf_deep_5stage",
+    "wf_minimal_2stage__g0004",
+    "wf_minimal_2stage__g0003",
+    "wf_4sg_standard",
+    "wf_ast_enriched_loc",
+    "wf_sparse_loc_output",
+    "wf_diff_format_variant",
+    "wf_interactive_loc_writer",
+    "wf_shared_ids_deep",
+    "wf_repro_guarded",
+    "wf_reviewer_refiner_writer",
+    "wf_evolved_compact_a",
+    "wf_evolved_compact_b",
+    "wf_evolved_hybrid_c",
+    "wf_evolved_review_d",
+    "wf_evolved_multi_e"
+  ],
+  "seeds": [
+    42,
+    100,
+    2025,
+    2026,
+    7777
+  ],
+  "trials_per_seed": 100,
+  "total_paired_trials": 500,
+  "total_child_workflows_per_regime": 1000,
+  "regimes": {
+    "naive_bare_swap": {
+      "pair_valid_count": 72,
+      "pair_valid_rate": 0.144,
+      "pair_valid_ci95": [
+        0.1159,
+        0.1775
+      ],
+      "child_valid_count": 193,
+      "child_valid_rate": 0.193,
+      "failure_breakdown_by_child_occurrences": {
+        "port_field_incompatible": 775,
+        "subgraph_type_mismatch": 674,
+        "missing_write_repo_node": 264,
+        "dual_write_repo_conflict": 264,
+        "port_format_mismatch": 68,
+        "node_id_collision": 58
+      }
+    },
+    "type_matched_raw_swap": {
+      "pair_valid_count": 204,
+      "pair_valid_rate": 0.408,
+      "pair_valid_ci95": [
+        0.3658,
+        0.4516
+      ],
+      "child_valid_count": 546,
+      "child_valid_rate": 0.546,
+      "failure_breakdown_by_child_occurrences": {
+        "port_field_incompatible": 270,
+        "dual_write_repo_conflict": 74,
+        "missing_write_repo_node": 74,
+        "port_format_mismatch": 62,
+        "node_id_collision": 4
+      }
+    },
+    "bugfixmas_safe_subgraph_crossover": {
+      "pair_valid_count": 500,
+      "pair_valid_rate": 1.0,
+      "pair_valid_ci95": [
+        0.9924,
+        1.0
+      ],
+      "child_valid_count": 1000,
+      "child_valid_rate": 1.0,
+      "effective_swap_count": 314,
+      "effective_swap_rate": 0.628,
+      "effective_swap_ci95": [
+        0.5848,
+        0.6692
+      ],
+      "safe_fallback_count": 186,
+      "safe_fallback_rate": 0.372,
+      "illegal_child_escape_count": 0
+    }
+  },
+  "paired_statistical_tests": {
+    "safe_valid_vs_naive_valid": {
+      "n_tasks": 500,
+      "n11": 72,
+      "n10_a_only": 428,
+      "n01_b_only": 0,
+      "n00": 0,
+      "p_value": 0.0
+    },
+    "safe_valid_vs_type_matched_valid": {
+      "n_tasks": 500,
+      "n11": 204,
+      "n10_a_only": 296,
+      "n01_b_only": 0,
+      "n00": 0,
+      "p_value": 0.0
+    },
+    "safe_effective_swap_vs_type_matched_valid": {
+      "n_tasks": 500,
+      "n11": 204,
+      "n10_a_only": 110,
+      "n01_b_only": 0,
+      "n00": 186,
+      "p_value": 0.0
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "trials": 100,
+      "naive_pair_valid_rate": 0.09,
+      "type_matched_pair_valid_rate": 0.36,
+      "safe_pair_valid_rate": 1.0,
+      "safe_effective_swap_rate": 0.59,
+      "safe_fallback_rate": 0.41
+    },
+    {
+      "seed": 100,
+      "trials": 100,
+      "naive_pair_valid_rate": 0.12,
+      "type_matched_pair_valid_rate": 0.42,
+      "safe_pair_valid_rate": 1.0,
+      "safe_effective_swap_rate": 0.63,
+      "safe_fallback_rate": 0.37
+    },
+    {
+      "seed": 2025,
+      "trials": 100,
+      "naive_pair_valid_rate": 0.12,
+      "type_matched_pair_valid_rate": 0.34,
+      "safe_pair_valid_rate": 1.0,
+      "safe_effective_swap_rate": 0.66,
+      "safe_fallback_rate": 0.34
+    },
+    {
+      "seed": 2026,
+      "trials": 100,
+      "naive_pair_valid_rate": 0.17,
+      "type_matched_pair_valid_rate": 0.48,
+      "safe_pair_valid_rate": 1.0,
+      "safe_effective_swap_rate": 0.65,
+      "safe_fallback_rate": 0.35
+    },
+    {
+      "seed": 7777,
+      "trials": 100,
+      "naive_pair_valid_rate": 0.22,
+      "type_matched_pair_valid_rate": 0.44,
+      "safe_pair_valid_rate": 1.0,
+      "safe_effective_swap_rate": 0.61,
+      "safe_fallback_rate": 0.39
+    }
+  ]
+}
