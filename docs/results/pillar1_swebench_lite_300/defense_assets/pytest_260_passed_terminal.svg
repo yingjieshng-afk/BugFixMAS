@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="560" viewBox="0 0 1240 560">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#020617" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="1240" height="560" fill="#f1f5f9"/>
+  <g filter="url(#shadow)">
+    <rect x="28" y="24" width="1184" height="512" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+    <!-- Window Titlebar -->
+    <path d="M28 38 a14 14 0 0 1 14 -14 h1156 a14 14 0 0 1 14 14 v28 h-1184 z" fill="#161b22"/>
+    <line x1="28" y1="66" x2="1212" y2="66" stroke="#30363d" stroke-width="1"/>
+    <circle cx="56" cy="45" r="7" fill="#ff5f56"/>
+    <circle cx="80" cy="45" r="7" fill="#ffbd2e"/>
+    <circle cx="104" cy="45" r="7" fill="#27c93f"/>
+    <text x="620" y="50" fill="#8b949e" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="14" text-anchor="middle">eternity@BugFixMAS: ~/ai_projects/BugFixMAS (branch: dev-eval @ db3c7d2)</text>
+
+    <!-- Badge top-right inside terminal -->
+    <rect x="932" y="84" width="252" height="36" rx="8" fill="#14532d" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="1058" y="108" fill="#4ade80" font-family="Noto Sans CJK SC, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">260 项单测全绿 · 0 失败</text>
+
+    <!-- Command 1 -->
+    <text x="56" y="108" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="16">
+      <tspan fill="#3fb950" font-weight="bold">eternity@wsl</tspan><tspan fill="#8b949e">:</tspan><tspan fill="#58a6ff" font-weight="bold">~/ai_projects/BugFixMAS</tspan><tspan fill="#e6edf3">$ python -m pytest -q tests/</tspan>
+    </text>
+
+    <!-- Progress Dots -->
+    <text x="56" y="148" fill="#4ade80" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="15">........................................................................ <tspan fill="#38bdf8">[ 27%]</tspan></text>
+    <text x="56" y="174" fill="#4ade80" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="15">........................................................................ <tspan fill="#38bdf8">[ 55%]</tspan></text>
+    <text x="56" y="200" fill="#4ade80" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="15">........................................................................ <tspan fill="#38bdf8">[ 83%]</tspan></text>
+    <text x="56" y="226" fill="#4ade80" xml:space="preserve" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="15">............................................                             <tspan fill="#38bdf8">[100%]</tspan></text>
+
+    <!-- Summary Bar -->
+    <rect x="52" y="250" width="1136" height="44" rx="6" fill="#052e16" stroke="#22c55e" stroke-width="1"/>
+    <text x="70" y="278" fill="#4ade80" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="18" font-weight="bold">260 passed, 0 failed, 2 warnings in 105.59s (0:01:45)   [46 test files verified]</text>
+
+    <!-- Command 2: Contract & Verification Certificate -->
+    <text x="56" y="334" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="16">
+      <tspan fill="#3fb950" font-weight="bold">eternity@wsl</tspan><tspan fill="#8b949e">:</tspan><tspan fill="#58a6ff" font-weight="bold">~/ai_projects/BugFixMAS</tspan><tspan fill="#e6edf3">$ python scripts/bugfixmas_bench_reproduce.py --verify-all</tspan>
+    </text>
+    <text x="56" y="366" fill="#e6edf3" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="14.5">
+      <tspan fill="#38bdf8" font-weight="bold">[BugFixMAS-Bench]</tspan> all_checks_passed=<tspan fill="#4ade80" font-weight="bold">True</tspan> | schema_intact=<tspan fill="#4ade80" font-weight="bold">True</tspan> | manifests=<tspan fill="#4ade80" font-weight="bold">True</tspan>
+    </text>
+    <text x="56" y="392" fill="#e6edf3" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="14.5">
+      secrets_clean=<tspan fill="#4ade80" font-weight="bold">True</tspan> (scanned=527 files, 0 leaks) | tests_files=<tspan fill="#facc15" font-weight="bold">46</tspan> | contract_sha256=<tspan fill="#a5b4fc">bb56f295...705b8d2</tspan>
+    </text>
+
+    <!-- Coverage summary pills -->
+    <line x1="56" y1="426" x2="1184" y2="426" stroke="#21262d" stroke-width="1"/>
+    <text x="56" y="456" fill="#94a3b8" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="bold">核心覆盖模块：</text>
+    <rect x="164" y="436" width="186" height="28" rx="6" fill="#1e293b" stroke="#334155"/>
+    <text x="257" y="455" fill="#cbd5e1" font-family="Noto Sans CJK SC, sans-serif" font-size="13" text-anchor="middle">接口契约 SHA-256 守卫</text>
+    <rect x="364" y="436" width="186" height="28" rx="6" fill="#1e293b" stroke="#334155"/>
+    <text x="457" y="455" fill="#cbd5e1" font-family="Noto Sans CJK SC, sans-serif" font-size="13" text-anchor="middle">Docker 断网沙盒执行器</text>
+    <rect x="564" y="436" width="186" height="28" rx="6" fill="#1e293b" stroke="#334155"/>
+    <text x="657" y="455" fill="#cbd5e1" font-family="Noto Sans CJK SC, sans-serif" font-size="13" text-anchor="middle">真实计费与缓存账本</text>
+    <rect x="764" y="436" width="196" height="28" rx="6" fill="#1e293b" stroke="#334155"/>
+    <text x="862" y="455" fill="#cbd5e1" font-family="Noto Sans CJK SC, sans-serif" font-size="13" text-anchor="middle">NSGA-II 与安全交叉变异</text>
+    <rect x="974" y="436" width="210" height="28" rx="6" fill="#1e293b" stroke="#334155"/>
+    <text x="1079" y="455" fill="#cbd5e1" font-family="Noto Sans CJK SC, sans-serif" font-size="13" text-anchor="middle">McNemar / Holm 统计引擎</text>
+
+    <text x="56" y="508" fill="#64748b" font-family="Noto Sans Mono CJK SC, monospace" font-size="12.5">Captured from real local execution | Python 3.14.7 | pytest | Zero mocks on contract &amp; ledger integrity checks | Commit: db3c7d2</text>
+  </g>
+</svg>

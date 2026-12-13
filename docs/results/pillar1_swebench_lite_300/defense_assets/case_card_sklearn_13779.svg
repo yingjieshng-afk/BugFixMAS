@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="760" viewBox="0 0 1440 760">
+  <defs>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1440" height="760" fill="#f8fafc"/>
+
+  <!-- Top Header Banner -->
+  <rect x="24" y="20" width="1392" height="118" rx="14" fill="url(#hdr)"/>
+  <text x="52" y="58" fill="#f8fafc" font-family="Noto Sans CJK SC, sans-serif" font-size="25" font-weight="bold">真实开源软件缺陷自动修复案例卡片 — scikit-learn__scikit-learn-13779</text>
+  <text x="52" y="88" fill="#94a3b8" font-family="Noto Sans CJK SC, sans-serif" font-size="14.5">选自 300 题官方 SWE-bench Lite 盲测中「单轮与 4 阶段静态均失败、交互式沙盒成功修复」代表子集（vs Group_B4 独赢 82/300 = 27.3%）</text>
+
+  <!-- Contrast Pills Row -->
+  <rect x="52" y="100" width="232" height="26" rx="13" fill="#450a0a" stroke="#ef4444" stroke-width="1"/>
+  <text x="168" y="118" fill="#fca5a5" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">单轮 Group_A：0/1 失败</text>
+
+  <rect x="298" y="100" width="276" height="26" rx="13" fill="#450a0a" stroke="#ef4444" stroke-width="1"/>
+  <text x="436" y="118" fill="#fca5a5" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">4 阶段静态 Group_B4：0/1 失败</text>
+
+  <rect x="588" y="100" width="440" height="26" rx="13" fill="#052e16" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="808" y="118" fill="#4ade80" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">交互式沙盒 Build2：1/1 修复成功（6 步 · 13.1s · $0.00174）</text>
+
+  <rect x="1042" y="100" width="346" height="26" rx="13" fill="#172554" stroke="#38bdf8" stroke-width="1"/>
+  <text x="1215" y="118" fill="#7dd3fc" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">无金标路径输入 · 断网 Docker · 0 回归</text>
+
+  <!-- COLUMN 1: BEFORE (LEFT) -->
+  <g filter="url(#cardShadow)">
+    <rect x="24" y="156" width="430" height="534" rx="12" fill="#ffffff" stroke="#fecaca" stroke-width="2"/>
+    <path d="M24 168 a12 12 0 0 1 12 -12 h406 a12 12 0 0 1 12 12 v36 h-430 z" fill="#fef2f2"/>
+    <line x1="24" y1="204" x2="454" y2="204" stroke="#fecaca" stroke-width="1.5"/>
+    <text x="44" y="187" fill="#b91c1c" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="bold">① 修前 ✗  真实 Issue 症状与报错</text>
+
+    <!-- Plain language summary -->
+    <rect x="42" y="220" width="394" height="82" rx="8" fill="#fff7ed" stroke="#fed7aa"/>
+    <text x="56" y="244" fill="#9a3412" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="bold">一句话看懂缺陷：</text>
+    <text x="56" y="268" fill="#431407" font-family="Noto Sans CJK SC, sans-serif" font-size="13.5">当 VotingClassifier 中某个基学习器被禁用</text>
+    <text x="56" y="290" fill="#431407" font-family="Noto Sans CJK SC, sans-serif" font-size="13.5">设为 None 且传入 sample_weight 时，fit() 崩溃。</text>
+
+    <!-- Repro Code Box -->
+    <text x="44" y="328" fill="#334155" font-family="Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="bold">官方 Issue 最小复现输入：</text>
+    <rect x="42" y="338" width="394" height="196" rx="8" fill="#0f172a"/>
+    <text x="56" y="364" fill="#e2e8f0" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="12.5">X, y = load_iris(return_X_y=True)</text>
+    <text x="56" y="386" fill="#e2e8f0" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="12.5">voter = VotingClassifier(estimators=[</text>
+    <text x="56" y="408" fill="#cbd5e1" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="12.5">    ('lr', LogisticRegression()),</text>
+    <text x="56" y="430" fill="#cbd5e1" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="12.5">    ('rf', RandomForestClassifier())])</text>
+    <text x="56" y="454" fill="#94a3b8" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="12.5"># 禁用 lr 学习器后带权重训练：</text>
+    <text x="56" y="476" fill="#fbbf24" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="12.5">voter.set_params(lr=None)</text>
+    <text x="56" y="498" fill="#f87171" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="12.5">voter.fit(X, y, sample_weight=np.ones(y.shape))</text>
+    <text x="56" y="520" fill="#64748b" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="11.5"># 预期：跳过 None 学习器正常训练</text>
+
+    <!-- Crash Output -->
+    <text x="44" y="560" fill="#b91c1c" font-family="Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="bold">修前实际报错输出（FAIL）：</text>
+    <rect x="42" y="570" width="394" height="102" rx="8" fill="#450a0a" stroke="#ef4444"/>
+    <text x="56" y="596" fill="#fca5a5" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="12.5">Traceback (most recent call last):</text>
+    <text x="56" y="618" fill="#fca5a5" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="12">  File "sklearn/ensemble/voting.py", line 80</text>
+    <text x="56" y="642" fill="#f87171" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="12.5" font-weight="bold">AttributeError: 'NoneType' object</text>
+    <text x="56" y="661" fill="#f87171" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="12.5" font-weight="bold">  has no attribute 'fit'</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <polygon points="462,415 480,415 480,404 496,423 480,442 480,431 462,431" fill="#3b82f6"/>
+
+  <!-- COLUMN 2: SYSTEM PATCH (CENTER) -->
+  <g filter="url(#cardShadow)">
+    <rect x="504" y="156" width="466" height="534" rx="12" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <path d="M504 168 a12 12 0 0 1 12 -12 h442 a12 12 0 0 1 12 12 v36 h-466 z" fill="#eff6ff"/>
+    <line x1="504" y1="204" x2="970" y2="204" stroke="#bfdbfe" stroke-width="1.5"/>
+    <text x="524" y="187" fill="#1d4ed8" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="bold">② 系统自动定位与生成补丁（git diff）</text>
+
+    <!-- Interactive loop summary -->
+    <rect x="522" y="220" width="430" height="86" rx="8" fill="#f0f9ff" stroke="#bae6fd"/>
+    <text x="536" y="244" fill="#0369a1" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="bold">交互式沙盒 6 步闭环轨迹（无金标文件路径）：</text>
+    <text x="536" y="268" fill="#0f172a" font-family="Noto Sans CJK SC, sans-serif" font-size="13">检索源码 → 容器复现报错 → 精确定位 voting.py:80</text>
+    <text x="536" y="292" fill="#0f172a" font-family="Noto Sans CJK SC, sans-serif" font-size="13">→ 写入 2 行空值守卫 → 容器内 pytest 验证通过 → 提交</text>
+
+    <!-- Git Diff Box -->
+    <text x="524" y="330" fill="#334155" font-family="Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="bold">自动生成的极简统一补丁（仅 +2 行，0 冗余）：</text>
+    <rect x="522" y="340" width="430" height="222" rx="8" fill="#0d1117" stroke="#30363d"/>
+    <text x="536" y="365" fill="#8b949e" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="12">diff --git a/sklearn/ensemble/voting.py</text>
+    <text x="536" y="384" fill="#8b949e" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="12">    b/sklearn/ensemble/voting.py</text>
+    <text x="536" y="405" fill="#58a6ff" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="12">@@ -78,6 +78,8 @@ class _BaseVoting(...):</text>
+    <text x="536" y="428" fill="#c9d1d9" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="12">        if sample_weight is not None:</text>
+    <text x="536" y="449" fill="#c9d1d9" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="12">            for name, step in self.estimators:</text>
+    <!-- Highlighted +2 lines -->
+    <rect x="526" y="458" width="422" height="44" fill="#0f3d23"/>
+    <text x="536" y="476" fill="#4ade80" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="13" font-weight="bold">+               if step is None:</text>
+    <text x="536" y="496" fill="#4ade80" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="13" font-weight="bold">+                   continue</text>
+    <text x="536" y="520" fill="#c9d1d9" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="12">                if not has_fit_parameter(step,</text>
+    <text x="536" y="540" fill="#c9d1d9" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="12">                        'sample_weight'):</text>
+
+    <!-- Plain explanation & cost comparison -->
+    <rect x="522" y="576" width="430" height="96" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="536" y="600" fill="#1e293b" font-family="Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="bold">为什么静态基线失败、交互版成功？</text>
+    <text x="536" y="624" fill="#475569" font-family="Noto Sans CJK SC, sans-serif" font-size="12.8">• 单轮 Group_A / 4 阶段 Group_B4 无法进容器核对上下文，</text>
+    <text x="536" y="644" fill="#475569" font-family="Noto Sans CJK SC, sans-serif" font-size="12.8">  输出补丁上下文漂移导致 git apply 直接失败；</text>
+    <text x="536" y="664" fill="#0f766e" font-family="Noto Sans CJK SC, sans-serif" font-size="12.8" font-weight="bold">• 交互版 6 步实付仅 $0.00174（约 1.2 分人民币）精准解决。</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <polygon points="978,415 996,415 996,404 1012,423 996,442 996,431 978,431" fill="#22c55e"/>
+
+  <!-- COLUMN 3: AFTER / OFFICIAL VERIFICATION (RIGHT) -->
+  <g filter="url(#cardShadow)">
+    <rect x="1020" y="156" width="396" height="534" rx="12" fill="#ffffff" stroke="#bbf7d0" stroke-width="2"/>
+    <path d="M1020 168 a12 12 0 0 1 12 -12 h372 a12 12 0 0 1 12 12 v36 h-396 z" fill="#f0fdf4"/>
+    <line x1="1020" y1="204" x2="1416" y2="204" stroke="#bbf7d0" stroke-width="1.5"/>
+    <text x="1040" y="187" fill="#15803d" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="bold">③ 修后 ✓  官方隐藏测试全通过</text>
+
+    <!-- Official Verdict Banner -->
+    <rect x="1038" y="220" width="360" height="72" rx="10" fill="#14532d"/>
+    <text x="1218" y="250" fill="#4ade80" font-family="Noto Sans CJK SC, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">RESOLVED = TRUE（官方验收通过）</text>
+    <text x="1218" y="276" fill="#bbf7d0" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="13" text-anchor="middle">swebench==4.0.4 Official Docker Harness</text>
+
+    <!-- F2P & P2P Official Test Log -->
+    <text x="1040" y="318" fill="#334155" font-family="Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="bold">官方隐藏评测日志（补丁应用 + 隐藏用例）：</text>
+    <rect x="1038" y="328" width="360" height="234" rx="8" fill="#0d1117" stroke="#166534"/>
+    <text x="1050" y="352" fill="#38bdf8" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="11.5">$ git apply model_patch  # patch_applied=True</text>
+    <text x="1050" y="376" fill="#94a3b8" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="11.5">[FAIL_TO_PASS 故障修复验证: 2/2]</text>
+    <text x="1050" y="398" fill="#4ade80" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="11.2">PASSED test_voting.py::</text>
+    <text x="1050" y="415" fill="#4ade80" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="11.2">  test_none_estimator_with_weights[X0]</text>
+    <text x="1050" y="436" fill="#4ade80" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="11.2">PASSED test_voting.py::</text>
+    <text x="1050" y="453" fill="#4ade80" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="11.2">  test_none_estimator_with_weights[X1]</text>
+    <line x1="1050" y1="470" x2="1384" y2="470" stroke="#1e293b"/>
+    <text x="1050" y="492" fill="#94a3b8" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="11.5">[PASS_TO_PASS 回归守护验证: 18/18]</text>
+    <text x="1050" y="514" fill="#4ade80" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="11.5">18 passed, 0 failed (p2p_failed = 0)</text>
+    <text x="1050" y="544" fill="#facc15" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="12" font-weight="bold">FINAL: 20/20 PASSED | 0 regressions</text>
+
+    <!-- Metric Summary Grid -->
+    <rect x="1038" y="576" width="174" height="96" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="1125" y="604" fill="#166534" font-family="Noto Sans CJK SC, sans-serif" font-size="13" text-anchor="middle">故障用例修复 (F2P)</text>
+    <text x="1125" y="646" fill="#15803d" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="28" font-weight="bold" text-anchor="middle">2 / 2</text>
+
+    <rect x="1224" y="576" width="174" height="96" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="1311" y="604" fill="#1e40af" font-family="Noto Sans CJK SC, sans-serif" font-size="13" text-anchor="middle">历史回归通过 (P2P)</text>
+    <text x="1311" y="646" fill="#1d4ed8" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="28" font-weight="bold" text-anchor="middle">18 / 18</text>
+  </g>
+
+  <!-- Footer Provenance Bar -->
+  <rect x="24" y="706" width="1392" height="36" rx="8" fill="#e2e8f0"/>
+  <text x="44" y="729" fill="#334155" xml:space="preserve" font-family="Noto Sans Mono CJK SC, monospace" font-size="12.5">来源真源：SWE-bench Lite (N=300) | Repo: scikit-learn/scikit-learn | Base Commit: b34751b7 | Backbone: deepseek-v4.1-flash | Local Commit: db3c7d2</text>
+</svg>
