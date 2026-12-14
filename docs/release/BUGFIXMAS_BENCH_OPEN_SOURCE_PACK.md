@@ -23,5 +23,4 @@
 2. `docs/results/pillar1_swebench_lite_300/swebench_lite_300_live_summary.json`：官方 300 题全量 Docker 评测结构化总表（含逐仓、统计检验与真实账单）。
 3. `docs/results/pillar2_multifile_ast_context/multifile_verified_50_manifest.json` & `multifile_local_33_manifest.json`：多文件真实缺陷冻结清册。
 4. `docs/results/phase9_breakthroughs/frozen_frontier_manifest.json`：Stage 1 等预算 2D 帕累托前沿冻结清册（`M=15/35`）。
-5. `docs/results/agent_evo_v8/BLIND16_ESCROW_LEDGER.json` & `docs/results/agent_evo_v9/BLIND16_ESCROW_LEDGER.json`：两批完好封存的独立盲测台账。
-6. `docs/release/bugfixmas_bench_verification_certificate.json`：自动化完整性与零密钥扫描验证证书。
+5. `docs/release/bugfixmas_bench_verification_certificate.json`：自动化完整性与零密钥扫描验证证书。
