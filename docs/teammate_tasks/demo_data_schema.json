@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BugFixMAS Demo Visualization Data Schema v1.0",
+  "description": "Standard read-only JSON contract for the BugFixMAS lightweight visualization dashboard. New experiment batches simply replace the JSON data file without changing frontend code.",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "workflows", "pareto_points", "repo_breakdown", "sample_trajectories"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "project_title": { "type": "string" },
+    "workflows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["workflow_id", "display_name", "category", "is_dag_valid", "single_writer_enforced", "nodes", "edges"],
+        "properties": {
+          "workflow_id": { "type": "string" },
+          "display_name": { "type": "string" },
+          "category": { "type": "string", "enum": ["baseline", "evolved_pareto", "routed"] },
+          "is_dag_valid": { "type": "boolean" },
+          "single_writer_enforced": { "type": "boolean" },
+          "summary_note": { "type": "string" },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "label", "role", "can_write_code"],
+              "properties": {
+                "id": { "type": "string" },
+                "label": { "type": "string" },
+                "role": { "type": "string" },
+                "can_write_code": { "type": "boolean" }
+              }
+            }
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["source", "target", "port"],
+              "properties": {
+                "source": { "type": "string" },
+                "target": { "type": "string" },
+                "port": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pareto_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["benchmark", "arm_id", "display_name", "n_issues", "resolve_rate_pct", "mean_cost_usd", "is_pareto_optimal"],
+        "properties": {
+          "benchmark": { "type": "string" },
+          "arm_id": { "type": "string" },
+          "display_name": { "type": "string" },
+          "n_issues": { "type": "integer" },
+          "resolve_rate_pct": { "type": "number" },
+          "regression_rate_pct": { "type": "number" },
+          "mean_cost_usd": { "type": "number" },
+          "kv_cache_hit_pct": { "type": "number" },
+          "is_pareto_optimal": { "type": "boolean" }
+        }
+      }
+    },
+    "repo_breakdown": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["repo", "n_issues", "arm_scores"],
+        "properties": {
+          "repo": { "type": "string" },
+          "n_issues": { "type": "integer" },
+          "arm_scores": {
+            "type": "object",
+            "additionalProperties": { "type": "number" }
+          }
+        }
+      }
+    },
+    "sample_trajectories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["issue_id", "repo", "workflow_id", "resolved", "total_steps", "total_cost_usd", "steps"],
+        "properties": {
+          "issue_id": { "type": "string" },
+          "repo": { "type": "string" },
+          "workflow_id": { "type": "string" },
+          "resolved": { "type": "boolean" },
+          "base_regression": { "type": "boolean" },
+          "total_steps": { "type": "integer" },
+          "kv_cache_hit_pct": { "type": "number" },
+          "total_cost_usd": { "type": "number" },
+          "patch_summary": { "type": "string" },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["step", "agent_role", "action_type", "summary", "cum_cost_usd"],
+              "properties": {
+                "step": { "type": "integer" },
+                "agent_role": { "type": "string" },
+                "action_type": { "type": "string" },
+                "summary": { "type": "string" },
+                "cum_cost_usd": { "type": "number" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

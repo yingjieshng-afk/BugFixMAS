@@ -1,0 +1,143 @@
+{
+  "schema_version": "bugfixmas_demo_v1.0",
+  "generated_at": "2026-12-21",
+  "project_title": "BugFixMAS：面向真实推理成本约束的智能软件缺陷修复工作流优化与跨仓库自适应选择",
+  "workflows": [
+    {
+      "workflow_id": "wf_single_minimal",
+      "display_name": "单智能体最小基线 (Single-Agent Baseline)",
+      "category": "baseline",
+      "is_dag_valid": true,
+      "single_writer_enforced": true,
+      "summary_note": "无额外定位/测试保护的单阶段直接修复基线，用于衡量结构化工作流净增益。",
+      "nodes": [
+        { "id": "n1", "label": "Single Fixer", "role": "editor", "can_write_code": true }
+      ],
+      "edges": []
+    },
+    {
+      "workflow_id": "wf_evolved_pareto_cur",
+      "display_name": "约束进化帕累托工作流 (NSGA-II Evolved DAG)",
+      "category": "evolved_pareto",
+      "is_dag_valid": true,
+      "single_writer_enforced": true,
+      "summary_note": "通过 Schema 无环子图交叉与定向变异演化得到，保证单写者隔离与前缀缓存安全。",
+      "nodes": [
+        { "id": "n1", "label": "AST/Symbol 故障定位", "role": "locator", "can_write_code": false },
+        { "id": "n2", "label": "单写者代码修补 (AST 预检)", "role": "editor", "can_write_code": true },
+        { "id": "n3", "label": "失败触发最小复现测试", "role": "tester", "can_write_code": false },
+        { "id": "n4", "label": "提交前零回归门禁", "role": "guard", "can_write_code": false }
+      ],
+      "edges": [
+        { "source": "n1", "target": "n2", "port": "candidate_symbols" },
+        { "source": "n2", "target": "n3", "port": "patch_diff" },
+        { "source": "n3", "target": "n4", "port": "test_report" }
+      ]
+    },
+    {
+      "workflow_id": "wf_adaptive_router_v3",
+      "display_name": "跨仓库自适应选流器 (Router v3)",
+      "category": "routed",
+      "is_dag_valid": true,
+      "single_writer_enforced": true,
+      "summary_note": "依据仓库特征与早期观测信号动态匹配轻量流或重型验证流，兼顾修复率与成本。",
+      "nodes": [
+        { "id": "r0", "label": "跨仓特征路由决策器", "role": "router", "can_write_code": false },
+        { "id": "n1", "label": "轻量快修分支", "role": "fast_editor", "can_write_code": true },
+        { "id": "n2", "label": "深度定位+复现验证分支", "role": "deep_pipeline", "can_write_code": true }
+      ],
+      "edges": [
+        { "source": "r0", "target": "n1", "port": "low_risk_route" },
+        { "source": "r0", "target": "n2", "port": "high_risk_route" }
+      ]
+    }
+  ],
+  "pareto_points": [
+    {
+      "benchmark": "SWE-bench 12-Repo Docker (N=300)",
+      "arm_id": "Group_A_Minimal",
+      "display_name": "固定最小基线 (Group A)",
+      "n_issues": 300,
+      "resolve_rate_pct": 12.0,
+      "regression_rate_pct": 4.3,
+      "mean_cost_usd": 0.0021,
+      "kv_cache_hit_pct": 85.2,
+      "is_pareto_optimal": true
+    },
+    {
+      "benchmark": "SWE-bench 12-Repo Docker (N=300)",
+      "arm_id": "Group_B4_Structured",
+      "display_name": "固定结构化工作流 (Group B4)",
+      "n_issues": 300,
+      "resolve_rate_pct": 24.7,
+      "regression_rate_pct": 2.3,
+      "mean_cost_usd": 0.0055,
+      "kv_cache_hit_pct": 91.8,
+      "is_pareto_optimal": true
+    },
+    {
+      "benchmark": "4-Repo Pilot NSGA-II (N=99)",
+      "arm_id": "Static_Heavy_5Stage",
+      "display_name": "重型静态五阶段流",
+      "n_issues": 99,
+      "resolve_rate_pct": 46.5,
+      "regression_rate_pct": 3.0,
+      "mean_cost_usd": 0.0336,
+      "kv_cache_hit_pct": 74.0,
+      "is_pareto_optimal": false
+    },
+    {
+      "benchmark": "4-Repo Pilot NSGA-II (N=99)",
+      "arm_id": "NSGA2_Pareto_Knee",
+      "display_name": "NSGA-II 进化膝点个体 (降本 16.8x)",
+      "n_issues": 99,
+      "resolve_rate_pct": 45.5,
+      "regression_rate_pct": 1.0,
+      "mean_cost_usd": 0.0020,
+      "kv_cache_hit_pct": 92.4,
+      "is_pareto_optimal": true
+    }
+  ],
+  "repo_breakdown": [
+    {
+      "repo": "django/django",
+      "n_issues": 40,
+      "arm_scores": { "Group_A_Minimal": 15.0, "Group_B4_Structured": 30.0 }
+    },
+    {
+      "repo": "sympy/sympy",
+      "n_issues": 30,
+      "arm_scores": { "Group_A_Minimal": 10.0, "Group_B4_Structured": 23.3 }
+    },
+    {
+      "repo": "matplotlib/matplotlib",
+      "n_issues": 20,
+      "arm_scores": { "Group_A_Minimal": 10.0, "Group_B4_Structured": 20.0 }
+    },
+    {
+      "repo": "sphinx-doc/sphinx",
+      "n_issues": 20,
+      "arm_scores": { "Group_A_Minimal": 15.0, "Group_B4_Structured": 25.0 }
+    }
+  ],
+  "sample_trajectories": [
+    {
+      "issue_id": "django__django-sample-01",
+      "repo": "django/django",
+      "workflow_id": "wf_evolved_pareto_cur",
+      "resolved": true,
+      "base_regression": false,
+      "total_steps": 12,
+      "kv_cache_hit_pct": 92.5,
+      "total_cost_usd": 0.0042,
+      "patch_summary": "修正 QuerySet 边界条件校验逻辑，通过全部目标回归与既有测试。",
+      "steps": [
+        { "step": 1, "agent_role": "locator", "action_type": "symbol_search", "summary": "基于报错栈与 AST 索引定位至核心模型查询模块。", "cum_cost_usd": 0.0004 },
+        { "step": 4, "agent_role": "locator", "action_type": "read_file", "summary": "读取目标函数 180 行上下文，确认空参数分支遗漏。", "cum_cost_usd": 0.0012 },
+        { "step": 7, "agent_role": "editor", "action_type": "line_edit_ast_check", "summary": "执行行级精准修补并通过内存 AST 语法预检。", "cum_cost_usd": 0.0024 },
+        { "step": 10, "agent_role": "tester", "action_type": "pytest_repro", "summary": "运行最小复现脚本及模块单元测试，全部通过。", "cum_cost_usd": 0.0036 },
+        { "step": 12, "agent_role": "guard", "action_type": "final_guard_submit", "summary": "确认补丁非空且无既有测试破坏，提交最终补丁。", "cum_cost_usd": 0.0042 }
+      ]
+    }
+  ]
+}
