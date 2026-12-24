@@ -1,0 +1,87 @@
+diff --git a/pylint/pyreverse/inspector.py b/pylint/pyreverse/inspector.py
+index 8fa122022..d8e9ac0f3 100644
+--- a/pylint/pyreverse/inspector.py
++++ b/pylint/pyreverse/inspector.py
+@@ -166,6 +166,18 @@ class Linker(IdGeneratorMixIn, utils.LocalsVisitor):
+             for assignattr in assignattrs:
+                 if not isinstance(assignattr, astroid.Unknown):
+                     self.handle_assignattr_type(assignattr, node)
++        # resolve instance attributes from type annotations (PEP 484)
++        for func_node in node.mymethods():
++            if not isinstance(func_node, astroid.FunctionDef):
++                continue
++            for arg_name, annotation in utils.get_arg_annotations(func_node).items():
++                if arg_name not in node.instance_attrs:
++                    continue
++                values = utils.infer_node(annotation)
++                if not values:
++                    continue
++                current = set(node.instance_attrs_type[arg_name])
++                node.instance_attrs_type[arg_name] = list(current | values)
+         # resolve implemented interface
+         try:
+             node.implements = list(interfaces(node, self.inherited_interfaces))
+diff --git a/pylint/pyreverse/utils.py b/pylint/pyreverse/utils.py
+index a24d227ee..04d7c8351 100644
+--- a/pylint/pyreverse/utils.py
++++ b/pylint/pyreverse/utils.py
+@@ -20,6 +20,8 @@ import os
+ import re
+ import sys
+ 
++import astroid
++
+ RCFILE = ".pyreverserc"
+ 
+ 
+@@ -93,6 +95,50 @@ def is_exception(node):
+     return node.type == "exception"
+ 
+ 
++def infer_node(node):
++    """Return a set containing the node inference.
++
++    If an inference error occurs, simply return an empty set instead.
++    """
++    try:
++        return set(node.infer())
++    except astroid.InferenceError:
++        return set()
++
++
++def get_annotation_label(annotation):
++    """Return the label of an annotation node (e.g. 'str' for 'str')."""
++    if isinstance(annotation, astroid.Name):
++        return annotation.name
++    if isinstance(annotation, astroid.Attribute):
++        return annotation.attrname
++    if isinstance(annotation, astroid.Subscript):
++        return get_annotation_label(annotation.value)
++    return getattr(annotation, "name", None) or str(annotation)
++
++
++def get_arg_annotations(node):
++    """Return a mapping of argument name to annotation node for a function.
++
++    Only arguments that are explicitly annotated are included.
++    """
++    annotations = {}
++    args = node.args
++    all_args = list(getattr(args, "posonlyargs", None) or []) + list(args.args or [])
++    all_annotations = list(
++        getattr(args, "posonlyargs_annotations", None) or []
++    ) + list(args.annotations or [])
++    for arg, annotation in zip(all_args, all_annotations):
++        if annotation is not None:
++            annotations[arg.name] = annotation
++    for arg, annotation in zip(
++        args.kwonlyargs or [], args.kwonlyargs_annotations or []
++    ):
++        if annotation is not None:
++            annotations[arg.name] = annotation
++    return annotations
++
++
+ # Helpers #####################################################################
+ 
+ _CONSTRUCTOR = 1

@@ -1,0 +1,22 @@
+diff --git a/seaborn/_core/scales.py b/seaborn/_core/scales.py
+index 55874bf2..4aa61ab5 100644
+--- a/seaborn/_core/scales.py
++++ b/seaborn/_core/scales.py
+@@ -381,6 +381,17 @@ class ContinuousBase(Scale):
+             labels = axis.major.formatter.format_ticks(locs)
+             new._legend = list(locs), list(labels)
+ 
++            # Track the offset that the formatter may be using to abbreviate
++            # large (or small) values, so that it can be shown in the legend
++            formatter = axis.major.formatter
++            if isinstance(formatter, ScalarFormatter):
++                offset = formatter.get_offset()
++                if offset:
++                    new._legend = (
++                        new._legend[0],
++                        [f"{label} ({offset})" for label in new._legend[1]],
++                    )
++
+         return new
+ 
+     def _get_transform(self):

@@ -1,0 +1,33 @@
+diff --git a/pylint/pyreverse/utils.py b/pylint/pyreverse/utils.py
+index a24d227ee..9acdd06cc 100644
+--- a/pylint/pyreverse/utils.py
++++ b/pylint/pyreverse/utils.py
+@@ -20,6 +20,8 @@ import os
+ import re
+ import sys
+ 
++import astroid
++
+ RCFILE = ".pyreverserc"
+ 
+ 
+@@ -93,6 +95,19 @@ def is_exception(node):
+     return node.type == "exception"
+ 
+ 
++def get_annotation_label(annotation):
++    """return the label of an annotation node (e.g. 'str' for 'a: str')"""
++    if isinstance(annotation, astroid.Name):
++        return annotation.name
++    if isinstance(annotation, astroid.Attribute):
++        return annotation.attrname
++    if isinstance(annotation, astroid.Subscript):
++        return get_annotation_label(annotation.value)
++    if isinstance(annotation, astroid.Const):
++        return annotation.value
++    return None
++
++
+ # Helpers #####################################################################
+ 
+ _CONSTRUCTOR = 1

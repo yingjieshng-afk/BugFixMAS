@@ -1,0 +1,28 @@
+diff --git a/astropy/timeseries/core.py b/astropy/timeseries/core.py
+index c279f35f87..23c6293b93 100644
+--- a/astropy/timeseries/core.py
++++ b/astropy/timeseries/core.py
+@@ -76,6 +76,23 @@ class BaseTimeSeries(QTable):
+ 
+             elif self.colnames[:len(required_columns)] != required_columns:
+ 
++                if self.colnames[0] == required_columns[0]:
++                    # The first required column is present but one or more of
++                    # the other required columns are missing or out of order.
++                    missing = [name for name in required_columns
++                               if name not in self.colnames]
++                    if missing:
++                        raise ValueError("{} object is invalid - missing required "
++                                         "column{}: {}"
++                                         .format(self.__class__.__name__, plural,
++                                                 ', '.join(f"'{name}'" for name in missing)))
++                    raise ValueError("{} object is invalid - expected {} as the "
++                                     "first column{} but found {}"
++                                     .format(self.__class__.__name__,
++                                             ', '.join(f"'{name}'" for name in required_columns),
++                                             plural,
++                                             ', '.join(f"'{name}'" for name in self.colnames[:len(required_columns)])))
++
+                 raise ValueError("{} object is invalid - expected '{}' "
+                                  "as the first column{} but found '{}'"
+                                  .format(self.__class__.__name__, required_columns[0], plural, self.colnames[0]))

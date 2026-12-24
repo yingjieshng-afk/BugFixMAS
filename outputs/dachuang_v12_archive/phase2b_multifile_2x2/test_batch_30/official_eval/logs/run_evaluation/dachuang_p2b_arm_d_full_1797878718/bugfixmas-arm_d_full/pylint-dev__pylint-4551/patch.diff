@@ -1,0 +1,18 @@
+diff --git a/pylint/pyreverse/inspector.py b/pylint/pyreverse/inspector.py
+index 8fa122022..eb70738f3 100644
+--- a/pylint/pyreverse/inspector.py
++++ b/pylint/pyreverse/inspector.py
+@@ -235,6 +235,13 @@ class Linker(IdGeneratorMixIn, utils.LocalsVisitor):
+             parent.instance_attrs_type[node.attrname] = list(current | values)
+         except astroid.InferenceError:
+             pass
++        # also take PEP 484 type hints into account, so that attributes
++        # whose inferred value is not a class (e.g. ``None``) are still
++        # associated with the annotated type
++        annotation = _get_annotation(node)
++        if annotation is not None:
++            current = set(parent.instance_attrs_type[node.attrname])
++            parent.instance_attrs_type[node.attrname] = list(current | {annotation})
+ 
+     def visit_import(self, node):
+         """visit an astroid.Import node

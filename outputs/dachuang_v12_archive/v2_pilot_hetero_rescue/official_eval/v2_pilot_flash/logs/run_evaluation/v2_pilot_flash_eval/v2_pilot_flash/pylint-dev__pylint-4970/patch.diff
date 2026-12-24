@@ -1,0 +1,15 @@
+diff --git a/pylint/checkers/similar.py b/pylint/checkers/similar.py
+index c65b1c893..c00ada0de 100644
+--- a/pylint/checkers/similar.py
++++ b/pylint/checkers/similar.py
+@@ -396,6 +396,10 @@ class Similar:
+         """compute similarities in appended files"""
+         no_duplicates: Dict[int, List[Set[LinesChunkLimits_T]]] = defaultdict(list)
+ 
++        if self.min_lines <= 0:
++            # A non-positive minimum number of similar lines disables the check.
++            return []
++
+         for commonality in self._iter_sims():
+             num = commonality.cmn_lines_nb
+             lineset1 = commonality.fst_lset

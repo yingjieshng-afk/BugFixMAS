@@ -1,0 +1,4976 @@
+{
+  "generated_at_utc": "2026-12-21T17:03:48.873732+00:00",
+  "provenance": {
+    "generated_at_utc": "2026-12-21T17:02:15.057042+00:00",
+    "schema_sha256": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
+    "verified_67_to_50_selection_rule": "From 500 official SWE-bench_Verified tasks, excluding Dev-99 and SWE-bench_Lite-300 yields 67 eligible 2-4 prod-file tasks across 10 repos. All 36 non-Django tasks across 9 repos were retained intact, plus top 14 Django tasks sorted deterministically by (-n_prod_files, instance_id), excluding 17 excess Django tasks to preserve 10-repo diversity.",
+    "hardbone1_16_composition": {
+      "total": 16,
+      "from_local33": 12,
+      "from_verified50": 4,
+      "verified50_overlap_ids": [
+        "sympy__sympy-17318",
+        "sympy__sympy-19783",
+        "sympy__sympy-20438",
+        "sympy__sympy-22080"
+      ]
+    },
+    "strict_dev_test_split": {
+      "dev_local33_n": 33,
+      "dev_local33_sha256": "972057e058c66d6df6461ed37a0657449a2a62f12cedfd60e5628d2fc7b9390d",
+      "dev_hb1_verified4_n": 4,
+      "test_verified_clean46_n": 46,
+      "test_verified_clean46_sha256": "8f0cf4894881d2b1be1fc33a1f003f158e6c41ec15f9eafc99a5ffa1678e3273",
+      "prereg_clean46_sha256_match": true,
+      "sealed_corpus_note": "Overlap with sealed external corpora is unchecked by policy (zero read of sealed files)."
+    }
+  },
+  "dev_local33": {
+    "subset": "DEV_MultiFile_Local_33",
+    "n_tasks": 33,
+    "total_secondary_gold_files": 42,
+    "single_file_flat_recall": 0.0,
+    "methods": {
+      "lexical": {
+        "secondary_file_recall_at3": 0.2619,
+        "secondary_file_recall_at5": 0.3095,
+        "task_any_hit_at3": "9/33",
+        "task_any_hit_rate_at3": 0.2727,
+        "task_any_hit_at5": "11/33",
+        "task_any_hit_rate_at5": 0.3333,
+        "task_full_coverage_at3": "7/33",
+        "task_full_coverage_rate_at3": 0.2121,
+        "task_full_coverage_at5": "7/33",
+        "task_full_coverage_rate_at5": 0.2121,
+        "layer2_dep_edge_recall_at3": 0.0,
+        "layer2_dep_edge_precision_at3": 0.0
+      },
+      "ast_v1": {
+        "secondary_file_recall_at3": 0.3333,
+        "secondary_file_recall_at5": 0.4286,
+        "task_any_hit_at3": "13/33",
+        "task_any_hit_rate_at3": 0.3939,
+        "task_any_hit_at5": "17/33",
+        "task_any_hit_rate_at5": 0.5152,
+        "task_full_coverage_at3": "11/33",
+        "task_full_coverage_rate_at3": 0.3333,
+        "task_full_coverage_at5": "13/33",
+        "task_full_coverage_rate_at5": 0.3939,
+        "layer2_dep_edge_recall_at3": 0.2857,
+        "layer2_dep_edge_precision_at3": 0.1379
+      },
+      "ast_v2": {
+        "secondary_file_recall_at3": 0.4048,
+        "secondary_file_recall_at5": 0.5238,
+        "task_any_hit_at3": "16/33",
+        "task_any_hit_rate_at3": 0.4848,
+        "task_any_hit_at5": "19/33",
+        "task_any_hit_rate_at5": 0.5758,
+        "task_full_coverage_at3": "12/33",
+        "task_full_coverage_rate_at3": 0.3636,
+        "task_full_coverage_at5": "17/33",
+        "task_full_coverage_rate_at5": 0.5152,
+        "layer2_dep_edge_recall_at3": 0.4048,
+        "layer2_dep_edge_precision_at3": 0.1848
+      }
+    },
+    "mcnemar_v2_vs_lexical_any_at3": {
+      "n": 33,
+      "n11": 6,
+      "n10_a_only": 10,
+      "n01_b_only": 3,
+      "n00": 14,
+      "delta_pp": 21.21,
+      "p_value": 0.092285
+    },
+    "mcnemar_v2_vs_v1_any_at3": {
+      "n": 33,
+      "n11": 11,
+      "n10_a_only": 5,
+      "n01_b_only": 2,
+      "n00": 15,
+      "delta_pp": 9.09,
+      "p_value": 0.453125
+    },
+    "mcnemar_v2_vs_v1_any_at5": {
+      "n": 33,
+      "n11": 13,
+      "n10_a_only": 6,
+      "n01_b_only": 4,
+      "n00": 10,
+      "delta_pp": 6.06,
+      "p_value": 0.753906
+    },
+    "by_repo": {
+      "astropy": {
+        "tasks": 2,
+        "sec_total": 2,
+        "lex_h3": 1,
+        "v1_h3": 1,
+        "v2_h3": 2,
+        "v2_h5": 2,
+        "lex_r3": 0.5,
+        "v1_r3": 0.5,
+        "v2_r3": 1.0,
+        "v2_r5": 1.0
+      },
+      "sqlfluff": {
+        "tasks": 7,
+        "sec_total": 10,
+        "lex_h3": 2,
+        "v1_h3": 2,
+        "v2_h3": 3,
+        "v2_h5": 3,
+        "lex_r3": 0.2,
+        "v1_r3": 0.2,
+        "v2_r3": 0.3,
+        "v2_r5": 0.3
+      },
+      "sympy": {
+        "tasks": 24,
+        "sec_total": 30,
+        "lex_h3": 8,
+        "v1_h3": 11,
+        "v2_h3": 12,
+        "v2_h5": 17,
+        "lex_r3": 0.2667,
+        "v1_r3": 0.3667,
+        "v2_r3": 0.4,
+        "v2_r5": 0.5667
+      }
+    },
+    "per_task": [
+      {
+        "task_id": "astropy__astropy-c28ab34da",
+        "repo": "astropy",
+        "seed_file": "astropy/units/function/core.py",
+        "secondary_gold": [
+          "astropy/units/function/logarithmic.py"
+        ],
+        "lex_top5": [
+          "astropy/coordinates/spectral_quantity.py",
+          "astropy/units/quantity.py",
+          "astropy/units/quantity_helper/__init__.py",
+          "astropy/units/quantity_helper/converters.py",
+          "astropy/units/quantity_helper/erfa.py"
+        ],
+        "v1_top5": [
+          "astropy/units/function/logarithmic.py",
+          "astropy/units/__init__.py",
+          "astropy/units/cds.py",
+          "astropy/units/deprecated.py",
+          "astropy/units/imperial.py"
+        ],
+        "v2_top5": [
+          "astropy/units/quantity.py",
+          "astropy/units/function/logarithmic.py",
+          "astropy/units/core.py",
+          "astropy/units/typing.py",
+          "astropy/units/structured.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "astropy/units/quantity.py",
+            48.464,
+            "reexport_via:units/__init__.py;reexport_sym:quantity;reexport_issue:quantity;reexport_mod:quantity; reexport_via:units/__init__.py;reexport_"
+          ],
+          [
+            "astropy/units/function/logarithmic.py",
+            33.106,
+            "sibling_imports_seed;shared_imports:1; direct_importer(_quantity_class,physical_unit); prebug_cochange:9c"
+          ],
+          [
+            "astropy/units/core.py",
+            12.875,
+            "prebug_cochange:9c"
+          ]
+        ],
+        "v2_edges_count": 11,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "astropy__astropy-ce6180fef",
+        "repo": "astropy",
+        "seed_file": "astropy/utils/compat/__init__.py",
+        "secondary_gold": [
+          "astropy/utils/compat/numpycompat.py"
+        ],
+        "lex_top5": [
+          "astropy/utils/compat/numpycompat.py",
+          "astropy/utils/compat/optional_deps.py",
+          ".github/workflows/update_astropy_iers_data_pin.py",
+          ".pyinstaller/hooks/hook-astropy_iers_data.py",
+          ".pyinstaller/run_astropy_tests.py"
+        ],
+        "v1_top5": [
+          "astropy/utils/decorators.py",
+          "astropy/io/fits/convenience.py",
+          "astropy/time/core.py",
+          "astropy/units/quantity.py",
+          "astropy/utils/compat/numpycompat.py"
+        ],
+        "v2_top5": [
+          "astropy/utils/compat/numpycompat.py",
+          "astropy/utils/__init__.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "astropy/utils/compat/numpycompat.py",
+            8.8,
+            "reexport_via:compat/__init__.py; direct_import;path_overlap:astropy"
+          ],
+          [
+            "astropy/utils/__init__.py",
+            3.3,
+            "prebug_cochange:2c"
+          ]
+        ],
+        "v2_edges_count": 2,
+        "lexical_hits_at3": 1,
+        "lexical_hits_at5": 1,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-6430",
+        "repo": "sqlfluff",
+        "seed_file": "src/sqlfluff/dialects/dialect_greenplum.py",
+        "secondary_gold": [
+          "src/sqlfluff/dialects/dialect_postgres.py"
+        ],
+        "lex_top5": [
+          "src/sqlfluff/dialects/dialect_postgres.py",
+          "src/sqlfluff/dialects/dialect_postgres_keywords.py",
+          "src/sqlfluff/core/parser/types.py",
+          "src/sqlfluff/core/types.py",
+          "src/sqlfluff/rules/postgres/PG01.py"
+        ],
+        "v1_top5": [
+          "src/sqlfluff/dialects/dialect_postgres.py",
+          "src/sqlfluff/dialects/dialect_duckdb.py",
+          "src/sqlfluff/dialects/dialect_materialize.py",
+          "src/sqlfluff/dialects/dialect_redshift.py",
+          "src/sqlfluff/core/dialects/__init__.py"
+        ],
+        "v2_top5": [
+          "src/sqlfluff/dialects/dialect_postgres.py",
+          "src/sqlfluff/core/parser/types.py",
+          "src/sqlfluff/dialects/dialect_postgres_keywords.py",
+          "src/sqlfluff/dialects/dialect_duckdb.py",
+          "src/sqlfluff/dialects/dialect_materialize.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "src/sqlfluff/dialects/dialect_postgres.py",
+            15.675,
+            "direct_import;path_overlap:postgres,sqlfluff; shared_imports:5; caller(postgres_dialect)"
+          ],
+          [
+            "src/sqlfluff/core/parser/types.py",
+            13.8,
+            "reexport_via:parser/__init__.py;reexport_sym:ParseMode;reexport_mod:types"
+          ],
+          [
+            "src/sqlfluff/dialects/dialect_postgres_keywords.py",
+            11.35,
+            "direct_import;path_overlap:keywords,postgres"
+          ]
+        ],
+        "v2_edges_count": 4,
+        "lexical_hits_at3": 1,
+        "lexical_hits_at5": 1,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-8477",
+        "repo": "sqlfluff",
+        "seed_file": "src/sqlfluff/core/config/toml.py",
+        "secondary_gold": [
+          "src/sqlfluff/core/linter/discovery.py",
+          "src/sqlfluff/core/types.py"
+        ],
+        "lex_top5": [
+          "src/sqlfluff/core/config/__init__.py",
+          "src/sqlfluff/core/config/file.py",
+          "src/sqlfluff/core/config/fluffconfig.py",
+          "src/sqlfluff/core/config/ini.py",
+          "src/sqlfluff/core/config/loader.py"
+        ],
+        "v1_top5": [
+          "src/sqlfluff/core/helpers/dict.py",
+          "src/sqlfluff/core/config/file.py",
+          "src/sqlfluff/core/errors.py",
+          "src/sqlfluff/core/types.py",
+          "src/sqlfluff/dialects/dialect_ansi.py"
+        ],
+        "v2_top5": [
+          "src/sqlfluff/core/helpers/dict.py",
+          "src/sqlfluff/core/config/file.py",
+          "src/sqlfluff/core/types.py",
+          "src/sqlfluff/core/config/removed.py",
+          "src/sqlfluff/core/errors.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "src/sqlfluff/core/helpers/dict.py",
+            21.85,
+            "direct_import;callee:NestedDictRecord;callee:iter_records_from_nested_dict;callee:records_to_nested_dict;path_overlap:sqlfluff"
+          ],
+          [
+            "src/sqlfluff/core/config/file.py",
+            13.725,
+            "sibling_imports_seed;shared_imports:1; direct_importer(load_toml_file_config)"
+          ],
+          [
+            "src/sqlfluff/core/types.py",
+            11.1,
+            "direct_import;callee:ConfigMappingType;path_overlap:sqlfluff"
+          ]
+        ],
+        "v2_edges_count": 8,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-8529",
+        "repo": "sqlfluff",
+        "seed_file": "src/sqlfluff/cli/formatters.py",
+        "secondary_gold": [
+          "src/sqlfluff/cli/helpers.py"
+        ],
+        "lex_top5": [
+          "src/sqlfluff/core/rules/fix.py",
+          "plugins/sqlfluff-plugin-example/src/sqlfluff_plugin_example/rules.py",
+          "src/sqlfluff/core/linter/fix.py",
+          "src/sqlfluff/core/rules/__init__.py",
+          "src/sqlfluff/core/rules/base.py"
+        ],
+        "v1_top5": [
+          "src/sqlfluff/cli/commands.py",
+          "src/sqlfluff/core/types.py",
+          "src/sqlfluff/core/__init__.py",
+          "src/sqlfluff/core/formatter.py",
+          "src/sqlfluff/cli/helpers.py"
+        ],
+        "v2_top5": [
+          "src/sqlfluff/cli/commands.py",
+          "src/sqlfluff/cli/outputstream.py",
+          "src/sqlfluff/core/types.py",
+          "src/sqlfluff/core/formatter.py",
+          "src/sqlfluff/core/timing.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "src/sqlfluff/cli/commands.py",
+            39.5,
+            "sibling_imports_seed;shared_imports:6;sibling_def:fix,rules; direct_importer(format_rules,colorize)"
+          ],
+          [
+            "src/sqlfluff/cli/outputstream.py",
+            13.1,
+            "direct_import;callee:OutputKind;path_overlap:sqlfluff; shared_imports:2"
+          ],
+          [
+            "src/sqlfluff/core/types.py",
+            12.5,
+            "direct_import;callee:Color;path_overlap:sqlfluff; caller(colorize)"
+          ]
+        ],
+        "v2_edges_count": 8,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-8615",
+        "repo": "sqlfluff",
+        "seed_file": "src/sqlfluff/core/linter/patch.py",
+        "secondary_gold": [
+          "src/sqlfluff/core/parser/helpers.py",
+          "src/sqlfluff/core/parser/segments/base.py"
+        ],
+        "lex_top5": [
+          "src/sqlfluff/core/templaters/jinja.py",
+          "src/sqlfluff/rules/jinja/JJ01.py",
+          "src/sqlfluff/rules/jinja/__init__.py",
+          "src/sqlfluff/core/linter/__init__.py",
+          "src/sqlfluff/core/linter/common.py"
+        ],
+        "v1_top5": [
+          "src/sqlfluff/core/linter/linter.py",
+          "src/sqlfluff/core/templaters/__init__.py",
+          "src/sqlfluff/core/parser/__init__.py",
+          "src/sqlfluff/core/templaters/slicers/tracer.py",
+          "src/sqlfluff/cli/formatters.py"
+        ],
+        "v2_top5": [
+          "src/sqlfluff/core/templaters/base.py",
+          "src/sqlfluff/core/linter/linter.py",
+          "src/sqlfluff/core/helpers/slice.py",
+          "src/sqlfluff/core/linter/linted_file.py",
+          "src/sqlfluff/core/templaters/jinja.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "src/sqlfluff/core/templaters/base.py",
+            9.775,
+            "reexport_via:templaters/__init__.py;reexport_sym:TemplatedFile"
+          ],
+          [
+            "src/sqlfluff/core/linter/linter.py",
+            8.05,
+            "sibling_imports_seed;shared_imports:2"
+          ],
+          [
+            "src/sqlfluff/core/helpers/slice.py",
+            6.95,
+            "direct_import;path_overlap:sqlfluff"
+          ]
+        ],
+        "v2_edges_count": 4,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-8620",
+        "repo": "sqlfluff",
+        "seed_file": "src/sqlfluff/dialects/dialect_bigquery.py",
+        "secondary_gold": [
+          "src/sqlfluff/utils/analysis/select.py"
+        ],
+        "lex_top5": [
+          "src/sqlfluff/dialects/dialect_bigquery_keywords.py",
+          "src/sqlfluff/dialects/__init__.py",
+          "src/sqlfluff/dialects/dialect_ansi.py",
+          "src/sqlfluff/dialects/dialect_ansi_keywords.py",
+          "src/sqlfluff/dialects/dialect_athena.py"
+        ],
+        "v1_top5": [
+          "src/sqlfluff/dialects/dialect_ansi.py",
+          "src/sqlfluff/core/dialects/__init__.py",
+          "src/sqlfluff/core/dialects/common.py",
+          "src/sqlfluff/dialects/dialect_bigquery_keywords.py",
+          "src/sqlfluff/dialects/dialect_mariadb.py"
+        ],
+        "v2_top5": [
+          "src/sqlfluff/dialects/dialect_ansi.py",
+          "src/sqlfluff/core/parser/lexer.py",
+          "src/sqlfluff/core/parser/parsers.py",
+          "src/sqlfluff/core/parser/matchable.py",
+          "src/sqlfluff/dialects/dialect_clickhouse.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "src/sqlfluff/dialects/dialect_ansi.py",
+            18.95,
+            "direct_import;path_overlap:sqlfluff; shared_imports:5; caller(iter_raw_references,extract_possible_multipart_references)"
+          ],
+          [
+            "src/sqlfluff/core/parser/lexer.py",
+            15.8,
+            "reexport_via:parser/__init__.py;reexport_sym:RegexLexer,StringLexer"
+          ],
+          [
+            "src/sqlfluff/core/parser/parsers.py",
+            15.8,
+            "reexport_via:parser/__init__.py;reexport_sym:MultiStringParser,RegexParser"
+          ]
+        ],
+        "v2_edges_count": 5,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-8789",
+        "repo": "sqlfluff",
+        "seed_file": "src/sqlfluff/core/templaters/builtins/dbt.py",
+        "secondary_gold": [
+          "src/sqlfluff/core/templaters/jinja.py"
+        ],
+        "lex_top5": [
+          "src/sqlfluff/core/linter/fix.py",
+          "src/sqlfluff/core/rules/fix.py",
+          "src/sqlfluff/core/templaters/jinja.py",
+          "src/sqlfluff/rules/jinja/JJ01.py",
+          "src/sqlfluff/rules/jinja/__init__.py"
+        ],
+        "v1_top5": [
+          "src/sqlfluff/core/templaters/jinja.py",
+          "src/sqlfluff/core/templaters/builtins/common.py",
+          "plugins/sqlfluff-templater-sqlmesh/sqlfluff_templater_sqlmesh/templater.py",
+          "plugins/sqlfluff-templater-dbt/sqlfluff_templater_dbt/templater.py",
+          "src/sqlfluff/core/config/ini.py"
+        ],
+        "v2_top5": [
+          "src/sqlfluff/core/templaters/builtins/common.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "src/sqlfluff/core/templaters/builtins/common.py",
+            4.89,
+            "direct_import;path_overlap:sqlfluff"
+          ]
+        ],
+        "v2_edges_count": 0,
+        "lexical_hits_at3": 1,
+        "lexical_hits_at5": 1,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "sqlfluff__sqlfluff-9005",
+        "repo": "sqlfluff",
+        "seed_file": "src/sqlfluff/core/linter/linter.py",
+        "secondary_gold": [
+          "src/sqlfluff/core/rules/base.py",
+          "src/sqlfluff/core/rules/noqa.py"
+        ],
+        "lex_top5": [
+          "src/sqlfluff/core/rules/fix.py",
+          "src/sqlfluff/core/linter/fix.py",
+          "plugins/sqlfluff-plugin-example/src/sqlfluff_plugin_example/rules.py",
+          "src/sqlfluff/core/rules/__init__.py",
+          "src/sqlfluff/core/rules/base.py"
+        ],
+        "v1_top5": [
+          "src/sqlfluff/core/config/__init__.py",
+          "src/sqlfluff/core/errors.py",
+          "src/sqlfluff/core/parser/segments/base.py",
+          "src/sqlfluff/core/rules/__init__.py",
+          "src/sqlfluff/core/rules/fix.py"
+        ],
+        "v2_top5": [
+          "src/sqlfluff/core/rules/base.py",
+          "src/sqlfluff/core/templaters/base.py",
+          "src/sqlfluff/core/linter/linted_dir.py",
+          "src/sqlfluff/core/linter/linted_file.py",
+          "src/sqlfluff/core/linter/runner.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "src/sqlfluff/core/rules/base.py",
+            26.075,
+            "reexport_via:rules/__init__.py;reexport_sym:BaseRule,RulePack; prebug_cochange:1c"
+          ],
+          [
+            "src/sqlfluff/core/templaters/base.py",
+            25.775,
+            "reexport_via:templaters/__init__.py;reexport_sym:RawTemplater,TemplatedFile; prebug_cochange:1c"
+          ],
+          [
+            "src/sqlfluff/core/linter/linted_dir.py",
+            15.919,
+            "direct_import;path_overlap:sqlfluff; shared_imports:4; prebug_cochange:1c"
+          ]
+        ],
+        "v2_edges_count": 7,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 1,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "sympy__sympy-30563",
+        "repo": "sympy",
+        "seed_file": "sympy/algebras/quaternion.py",
+        "secondary_gold": [
+          "sympy/simplify/trigsimp.py"
+        ],
+        "lex_top5": [
+          "sympy/assumptions/ask_generated.py",
+          "sympy/core/assumptions_generated.py",
+          "sympy/tensor/array/expressions/simplification.py",
+          "sympy/algebras/__init__.py",
+          "bin/get_sympy.py"
+        ],
+        "v1_top5": [
+          "sympy/functions/elementary/trigonometric.py",
+          "sympy/integrals/integrals.py",
+          "sympy/core/sympify.py",
+          "sympy/functions/elementary/complexes.py",
+          "sympy/matrices/matrixbase.py"
+        ],
+        "v2_top5": [
+          "sympy/functions/elementary/trigonometric.py",
+          "sympy/integrals/integrals.py",
+          "sympy/matrices/matrixbase.py",
+          "sympy/functions/elementary/complexes.py",
+          "sympy/core/logic.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/functions/elementary/trigonometric.py",
+            33.95,
+            "direct_import;callee:acos;callee:asin;callee:atan2;path_overlap:sympy; direct_import;callee:cos;callee:sin;path_overlap:sympy"
+          ],
+          [
+            "sympy/integrals/integrals.py",
+            25.777,
+            "direct_import;callee:integrate;path_overlap:sympy; direct_import;callee:SymbolLimits;path_overlap:sympy; prebug_cochange:1c"
+          ],
+          [
+            "sympy/matrices/matrixbase.py",
+            23.837,
+            "caller(norm,normalize); prebug_cochange:2c"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "sympy__sympy-30590",
+        "repo": "sympy",
+        "seed_file": "sympy/functions/elementary/hyperbolic.py",
+        "secondary_gold": [
+          "sympy/functions/elementary/trigonometric.py"
+        ],
+        "lex_top5": [
+          "sympy/geometry/point.py",
+          "sympy/physics/vector/point.py",
+          "sympy/strategies/branch/__init__.py",
+          "sympy/strategies/branch/core.py",
+          "sympy/strategies/branch/tools.py"
+        ],
+        "v1_top5": [
+          "sympy/functions/elementary/trigonometric.py",
+          "sympy/core/logic.py",
+          "sympy/calculus/accumulationbounds.py",
+          "sympy/integrals/manualintegrate.py",
+          "sympy/series/order.py"
+        ],
+        "v2_top5": [
+          "sympy/functions/elementary/trigonometric.py",
+          "sympy/functions/elementary/exponential.py",
+          "sympy/core/logic.py",
+          "sympy/functions/elementary/complexes.py",
+          "sympy/functions/elementary/miscellaneous.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/functions/elementary/trigonometric.py",
+            72.4,
+            "direct_import;callee:acot;issue_sym:acot;callee:_imaginary_unit_as_coefficient;path_overlap:sympy; direct_import;path_overlap:sympy; sibling"
+          ],
+          [
+            "sympy/functions/elementary/exponential.py",
+            32.614,
+            "direct_import;callee:log;path_overlap:sympy; sibling_imports_seed;shared_imports:20;sibling_def:eval; prebug_cochange:6c"
+          ],
+          [
+            "sympy/core/logic.py",
+            24.166,
+            "direct_import;callee:fuzzy_or;callee:fuzzy_and;callee:fuzzy_not;path_overlap:sympy; prebug_cochange:2c"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "sympy__sympy-30605",
+        "repo": "sympy",
+        "seed_file": "sympy/physics/mechanics/joint.py",
+        "secondary_gold": [
+          "sympy/simplify/trigsimp.py"
+        ],
+        "lex_top5": [
+          "sympy/simplify/trigsimp.py",
+          "sympy/physics/mechanics/__init__.py",
+          "sympy/physics/mechanics/actuator.py",
+          "sympy/physics/mechanics/body.py",
+          "sympy/physics/mechanics/body_base.py"
+        ],
+        "v1_top5": [
+          "sympy/physics/mechanics/actuator.py",
+          "sympy/vector/basisdependent.py",
+          "sympy/core/expr.py",
+          "sympy/__init__.py",
+          "sympy/core/relational.py"
+        ],
+        "v2_top5": [
+          "sympy/simplify/trigsimp.py",
+          "sympy/physics/mechanics/actuator.py",
+          "sympy/physics/vector/functions.py",
+          "sympy/physics/mechanics/system.py",
+          "sympy/physics/vector/vector.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/simplify/trigsimp.py",
+            20.0,
+            "reexport_via:sympy/__init__.py;reexport_sym:trigsimp;reexport_issue:trigsimp;reexport_mod:trigsimp"
+          ],
+          [
+            "sympy/physics/mechanics/actuator.py",
+            16.85,
+            "sibling_imports_seed;shared_imports:2; direct_importer(parent_interframe,child_interframe)"
+          ],
+          [
+            "sympy/physics/vector/functions.py",
+            16.15,
+            "reexport_via:vector/__init__.py;reexport_sym:cross,dynamicsymbols"
+          ]
+        ],
+        "v2_edges_count": 7,
+        "lexical_hits_at3": 1,
+        "lexical_hits_at5": 1,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "sympy__sympy-30680",
+        "repo": "sympy",
+        "seed_file": "sympy/polys/euclidtools.py",
+        "secondary_gold": [
+          "sympy/polys/rings.py"
+        ],
+        "lex_top5": [
+          "sympy/polys/__init__.py",
+          "sympy/polys/appellseqs.py",
+          "sympy/polys/compatibility.py",
+          "sympy/polys/constructor.py",
+          "sympy/polys/densearith.py"
+        ],
+        "v1_top5": [
+          "sympy/polys/densearith.py",
+          "sympy/polys/densebasic.py",
+          "sympy/polys/densetools.py",
+          "sympy/polys/compatibility.py",
+          "sympy/polys/galoistools.py"
+        ],
+        "v2_top5": [
+          "sympy/polys/densearith.py",
+          "sympy/polys/densetools.py",
+          "sympy/polys/polyclasses.py",
+          "sympy/polys/compatibility.py",
+          "sympy/polys/galoistools.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/polys/densearith.py",
+            49.581,
+            "direct_import;callee:dup_mul;callee:dmp_mul;callee:dup_quo;callee:dmp_quo;callee:dup_mul_ground;callee:dmp_mul_ground;path_overlap:polys,sym"
+          ],
+          [
+            "sympy/polys/densetools.py",
+            42.343,
+            "direct_import;callee:dup_primitive;callee:dmp_ground_primitive;path_overlap:polys,sympy; sibling_imports_seed;shared_imports:5; direct_impor"
+          ],
+          [
+            "sympy/polys/polyclasses.py",
+            38.5,
+            "sibling_imports_seed;shared_imports:7;sibling_def:lcm; direct_importer(dmp_resultant); prebug_cochange:12c"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "sympy__sympy-30768",
+        "repo": "sympy",
+        "seed_file": "sympy/core/expr.py",
+        "secondary_gold": [
+          "sympy/core/numbers.py"
+        ],
+        "lex_top5": [
+          "sympy/core/__init__.py",
+          "sympy/core/_print_helpers.py",
+          "sympy/core/add.py",
+          "sympy/core/alphabets.py",
+          "sympy/core/assumptions.py"
+        ],
+        "v1_top5": [
+          "sympy/core/numbers.py",
+          "sympy/core/relational.py",
+          "sympy/functions/elementary/complexes.py",
+          "sympy/core/add.py",
+          "sympy/functions/elementary/integers.py"
+        ],
+        "v2_top5": [
+          "sympy/core/numbers.py",
+          "sympy/core/function.py",
+          "sympy/core/mul.py",
+          "sympy/functions/elementary/complexes.py",
+          "sympy/core/relational.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/core/numbers.py",
+            73.4,
+            "direct_import;callee:Integer;path_overlap:sympy; direct_import;path_overlap:sympy; sibling_imports_seed;shared_imports:33;sibling_def:__ceil"
+          ],
+          [
+            "sympy/core/function.py",
+            47.535,
+            "direct_import;path_overlap:sympy; sibling_imports_seed;shared_imports:43; direct_importer(as_coeff_Mul); prebug_cochange:6c"
+          ],
+          [
+            "sympy/core/mul.py",
+            41.105,
+            "direct_import;callee:Mul;path_overlap:sympy; direct_import;path_overlap:sympy; sibling_imports_seed;shared_imports:37; direct_importer(as_co"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "sympy__sympy-30882",
+        "repo": "sympy",
+        "seed_file": "sympy/core/add.py",
+        "secondary_gold": [
+          "sympy/core/exprtools.py"
+        ],
+        "lex_top5": [
+          "sympy/core/numbers.py",
+          "sympy/combinatorics/group_numbers.py",
+          "sympy/core/benchmarks/bench_numbers.py",
+          "sympy/functions/combinatorial/numbers.py",
+          "sympy/logic/inference.py"
+        ],
+        "v1_top5": [
+          "sympy/core/numbers.py",
+          "sympy/core/exprtools.py",
+          "sympy/core/mul.py",
+          "sympy/core/function.py",
+          "sympy/core/expr.py"
+        ],
+        "v2_top5": [
+          "sympy/core/numbers.py",
+          "sympy/core/mul.py",
+          "sympy/core/exprtools.py",
+          "sympy/core/power.py",
+          "sympy/core/function.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/core/numbers.py",
+            78.725,
+            "direct_import;callee:Rational;issue_sym:Rational;path_overlap:numbers,sympy; direct_import;path_overlap:numbers,sympy; sibling_imports_seed;"
+          ],
+          [
+            "sympy/core/mul.py",
+            49.85,
+            "direct_import;callee:Mul;callee:_keep_coeff;path_overlap:sympy; sibling_imports_seed;shared_imports:30; direct_importer(_eval_is_rational_fu"
+          ],
+          [
+            "sympy/core/exprtools.py",
+            40.7,
+            "direct_import;path_overlap:sympy; sibling_imports_seed;shared_imports:10; direct_importer(as_content_primitive,primitive)"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "sympy__sympy-30905",
+        "repo": "sympy",
+        "seed_file": "sympy/printing/numpy.py",
+        "secondary_gold": [
+          "sympy/printing/pycode.py"
+        ],
+        "lex_top5": [
+          "sympy/printing/__init__.py",
+          "sympy/printing/aesaracode.py",
+          "sympy/printing/c.py",
+          "sympy/printing/codeprinter.py",
+          "sympy/printing/conventions.py"
+        ],
+        "v1_top5": [
+          "sympy/printing/pycode.py",
+          "sympy/printing/mathml.py",
+          "sympy/printing/c.py",
+          "sympy/printing/octave.py",
+          "sympy/printing/codeprinter.py"
+        ],
+        "v2_top5": [
+          "sympy/printing/pycode.py",
+          "sympy/printing/latex.py",
+          "sympy/printing/mathml.py",
+          "sympy/printing/str.py",
+          "sympy/printing/c.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/printing/pycode.py",
+            50.3,
+            "direct_import;callee:PythonCodePrinter;issue_sym:PythonCodePrinter;path_overlap:sympy; shared_imports:3;sibling_def:PythonCodePrinter; calle"
+          ],
+          [
+            "sympy/printing/latex.py",
+            21.0,
+            "shared_imports:5;sibling_def:parenthesize; caller(_print_Min,_print_Max)"
+          ],
+          [
+            "sympy/printing/mathml.py",
+            21.0,
+            "sibling_def:parenthesize; caller(_print_NegativeInfinity,_print_Min)"
+          ]
+        ],
+        "v2_edges_count": 8,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "sympy__sympy-30932",
+        "repo": "sympy",
+        "seed_file": "sympy/printing/latex.py",
+        "secondary_gold": [
+          "sympy/printing/precedence.py"
+        ],
+        "lex_top5": [
+          "sympy/printing/pretty/__init__.py",
+          "sympy/printing/pretty/pretty.py",
+          "sympy/printing/pretty/pretty_symbology.py",
+          "sympy/printing/pretty/stringpict.py",
+          "sympy/printing/__init__.py"
+        ],
+        "v1_top5": [
+          "sympy/printing/printer.py",
+          "sympy/printing/preview.py",
+          "sympy/printing/precedence.py",
+          "sympy/__init__.py",
+          "sympy/printing/__init__.py"
+        ],
+        "v2_top5": [
+          "sympy/printing/precedence.py",
+          "sympy/physics/control/lti.py",
+          "sympy/printing/printer.py",
+          "sympy/printing/pretty/pretty.py",
+          "sympy/core/symbol.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/printing/precedence.py",
+            44.498,
+            "direct_import;path_overlap:precedence,printing; shared_imports:1;sibling_stem:precedence;sibling_def:precedence_Mul; prebug_cochange:2c; iss"
+          ],
+          [
+            "sympy/physics/control/lti.py",
+            32.573,
+            "direct_import;path_overlap:sympy; reexport_via:control/__init__.py;reexport_sym:TransferFunction,Series; reexport_via:control/__init__.py;re"
+          ],
+          [
+            "sympy/printing/printer.py",
+            20.65,
+            "direct_import;callee:print_function;path_overlap:printing,sympy; shared_imports:1; caller(latex,print_latex)"
+          ]
+        ],
+        "v2_edges_count": 9,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "sympy__sympy-30982",
+        "repo": "sympy",
+        "seed_file": "sympy/printing/latex.py",
+        "secondary_gold": [
+          "sympy/printing/mathml.py",
+          "sympy/printing/pretty/pretty.py"
+        ],
+        "lex_top5": [
+          "sympy/printing/mathml.py",
+          "sympy/printing/pretty/__init__.py",
+          "sympy/printing/pretty/pretty.py",
+          "sympy/printing/pretty/pretty_symbology.py",
+          "sympy/printing/pretty/stringpict.py"
+        ],
+        "v1_top5": [
+          "sympy/printing/printer.py",
+          "sympy/printing/mathml.py",
+          "sympy/printing/precedence.py",
+          "sympy/__init__.py",
+          "sympy/printing/__init__.py"
+        ],
+        "v2_top5": [
+          "sympy/printing/mathml.py",
+          "sympy/physics/control/lti.py",
+          "sympy/printing/precedence.py",
+          "sympy/printing/pretty/pretty.py",
+          "sympy/printing/printer.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/printing/mathml.py",
+            48.5,
+            "reexport_via:sympy/__init__.py;reexport_sym:mathml;reexport_issue:mathml;reexport_mod:mathml; shared_imports:13;sibling_stem:mathml;sibling_"
+          ],
+          [
+            "sympy/physics/control/lti.py",
+            32.98,
+            "direct_import;path_overlap:sympy; reexport_via:control/__init__.py;reexport_sym:TransferFunction,Series; reexport_via:control/__init__.py;re"
+          ],
+          [
+            "sympy/printing/precedence.py",
+            26.048,
+            "direct_import;callee:precedence_traditional;path_overlap:printing,sympy; direct_import;path_overlap:printing,sympy; shared_imports:1; prebug"
+          ]
+        ],
+        "v2_edges_count": 11,
+        "lexical_hits_at3": 2,
+        "lexical_hits_at5": 2,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 2
+      },
+      {
+        "task_id": "sympy__sympy-31012",
+        "repo": "sympy",
+        "seed_file": "sympy/matrices/expressions/applyfunc.py",
+        "secondary_gold": [
+          "sympy/tensor/array/expressions/array_expressions.py"
+        ],
+        "lex_top5": [
+          "sympy/core/function.py",
+          "sympy/core/rules.py",
+          "sympy/matrices/expressions/__init__.py",
+          "sympy/matrices/expressions/_shape.py",
+          "sympy/matrices/expressions/adjoint.py"
+        ],
+        "v1_top5": [
+          "sympy/core/function.py",
+          "sympy/matrices/expressions/hadamard.py",
+          "sympy/matrices/expressions/matexpr.py",
+          "sympy/matrices/expressions/transpose.py",
+          "sympy/matrices/expressions/kronecker.py"
+        ],
+        "v2_top5": [
+          "sympy/matrices/expressions/matexpr.py",
+          "sympy/core/function.py",
+          "sympy/matrices/expressions/hadamard.py",
+          "sympy/matrices/expressions/transpose.py",
+          "sympy/matrices/expressions/matmul.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/matrices/expressions/matexpr.py",
+            44.025,
+            "reexport_via:expressions/__init__.py;reexport_sym:MatrixExpr; sibling_imports_seed;shared_imports:5; direct_importer(function,_eval_derivati"
+          ],
+          [
+            "sympy/core/function.py",
+            39.233,
+            "direct_import;callee:Function;issue_sym:Function;callee:Lambda;path_overlap:function,sympy; caller(function,_eval_derivative); prebug_cochan"
+          ],
+          [
+            "sympy/matrices/expressions/hadamard.py",
+            33.664,
+            "direct_import;callee:hadamard_product;path_overlap:sympy; shared_imports:4; caller(function,_eval_derivative); prebug_cochange:6c"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "sympy__sympy-31044",
+        "repo": "sympy",
+        "seed_file": "sympy/printing/codeprinter.py",
+        "secondary_gold": [
+          "sympy/printing/str.py"
+        ],
+        "lex_top5": [
+          "sympy/core/function.py",
+          "sympy/core/mod.py",
+          "sympy/printing/__init__.py",
+          "sympy/printing/aesaracode.py",
+          "sympy/printing/c.py"
+        ],
+        "v1_top5": [
+          "sympy/printing/rust.py",
+          "sympy/printing/c.py",
+          "sympy/printing/str.py",
+          "sympy/printing/latex.py",
+          "sympy/printing/lambdarepr.py"
+        ],
+        "v2_top5": [
+          "sympy/core/function.py",
+          "sympy/printing/c.py",
+          "sympy/printing/rust.py",
+          "sympy/printing/fortran.py",
+          "sympy/printing/pycode.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/core/function.py",
+            36.9,
+            "reexport_via:core/__init__.py;reexport_sym:Function;reexport_issue:Function;reexport_mod:function; direct_import;callee:Lambda;path_overlap:"
+          ],
+          [
+            "sympy/printing/c.py",
+            34.063,
+            "direct_import;path_overlap:sympy; sibling_imports_seed;shared_imports:3; direct_importer(_print_Function,_print_CodeBlock); prebug_cochange:"
+          ],
+          [
+            "sympy/printing/rust.py",
+            33.441,
+            "direct_import;path_overlap:sympy; sibling_imports_seed;shared_imports:5; direct_importer(_print_Function,_print_Idx); prebug_cochange:5c"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "sympy__sympy-31061",
+        "repo": "sympy",
+        "seed_file": "sympy/physics/control/lti.py",
+        "secondary_gold": [
+          "sympy/printing/str.py"
+        ],
+        "lex_top5": [
+          "sympy/interactive/printing.py",
+          "sympy/physics/vector/printing.py",
+          "sympy/printing/__init__.py",
+          "sympy/printing/aesaracode.py",
+          "sympy/printing/c.py"
+        ],
+        "v1_top5": [
+          "sympy/codegen/ast.py",
+          "sympy/__init__.py",
+          "sympy/testing/runtests.py",
+          "sympy/functions/__init__.py",
+          "sympy/integrals/risch.py"
+        ],
+        "v2_top5": [
+          "sympy/polys/polytools.py",
+          "sympy/solvers/solveset.py",
+          "sympy/functions/elementary/complexes.py",
+          "sympy/matrices/dense.py",
+          "sympy/series/limits.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/polys/polytools.py",
+            30.198,
+            "reexport_via:polys/__init__.py;reexport_sym:Poly,poly; direct_import;path_overlap:sympy; prebug_cochange:8c"
+          ],
+          [
+            "sympy/solvers/solveset.py",
+            18.125,
+            "reexport_via:sympy/__init__.py;reexport_sym:solveset;reexport_mod:solveset; direct_import;path_overlap:sympy"
+          ],
+          [
+            "sympy/functions/elementary/complexes.py",
+            17.8,
+            "reexport_via:functions/__init__.py;reexport_sym:Abs; reexport_via:functions/__init__.py;reexport_sym:arg"
+          ]
+        ],
+        "v2_edges_count": 7,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "sympy__sympy-31147",
+        "repo": "sympy",
+        "seed_file": "sympy/assumptions/handlers/order.py",
+        "secondary_gold": [
+          "sympy/assumptions/handlers/sets.py"
+        ],
+        "lex_top5": [
+          "sympy/assumptions/handlers/__init__.py",
+          "sympy/assumptions/handlers/calculus.py",
+          "sympy/assumptions/handlers/common.py",
+          "sympy/assumptions/handlers/matrices.py",
+          "sympy/assumptions/handlers/ntheory.py"
+        ],
+        "v1_top5": [
+          "sympy/assumptions/ask.py",
+          "sympy/assumptions/predicates/order.py",
+          "sympy/core/function.py",
+          "sympy/core/logic.py",
+          "sympy/core/numbers.py"
+        ],
+        "v2_top5": [
+          "sympy/assumptions/ask.py",
+          "sympy/assumptions/predicates/order.py",
+          "sympy/functions/elementary/exponential.py",
+          "sympy/core/assumptions.py",
+          "sympy/functions/elementary/trigonometric.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/assumptions/ask.py",
+            32.213,
+            "reexport_via:assumptions/__init__.py;reexport_sym:Q; direct_import;callee:_ask_recursive;path_overlap:assumptions,sympy; prebug_cochange:14c"
+          ],
+          [
+            "sympy/assumptions/predicates/order.py",
+            26.371,
+            "direct_import;callee:NegativePredicate;callee:NonZeroPredicate;path_overlap:assumptions,sympy; prebug_cochange:7c"
+          ],
+          [
+            "sympy/functions/elementary/exponential.py",
+            20.413,
+            "reexport_via:functions/__init__.py;reexport_sym:exp,log; prebug_cochange:2c"
+          ]
+        ],
+        "v2_edges_count": 10,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "sympy__sympy-c2056b30d",
+        "repo": "sympy",
+        "seed_file": "sympy/printing/latex.py",
+        "secondary_gold": [
+          "sympy/printing/pretty/pretty.py"
+        ],
+        "lex_top5": [
+          "sympy/tensor/array/array_derivatives.py",
+          "sympy/tensor/array/expressions/arrayexpr_derivatives.py",
+          "sympy/tensor/array/expressions/conv_array_to_matrix.py",
+          "sympy/tensor/array/expressions/conv_matrix_to_array.py",
+          "sympy/tensor/array/expressions/from_array_to_matrix.py"
+        ],
+        "v1_top5": [
+          "sympy/printing/precedence.py",
+          "sympy/tensor/array/expressions/array_expressions.py",
+          "sympy/matrices/__init__.py",
+          "sympy/concrete/products.py",
+          "sympy/printing/pycode.py"
+        ],
+        "v2_top5": [
+          "sympy/physics/control/lti.py",
+          "sympy/tensor/array/expressions/array_expressions.py",
+          "sympy/printing/precedence.py",
+          "sympy/printing/pretty/pretty.py",
+          "sympy/printing/str.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/physics/control/lti.py",
+            33.81,
+            "direct_import;path_overlap:sympy; reexport_via:control/__init__.py;reexport_sym:TransferFunction,Series; reexport_via:control/__init__.py;re"
+          ],
+          [
+            "sympy/tensor/array/expressions/array_expressions.py",
+            25.855,
+            "direct_import;callee:ArrayAdd;path_overlap:sympy,tensor; prebug_cochange:2c; issue_def:ArrayTensorProduct"
+          ],
+          [
+            "sympy/printing/precedence.py",
+            22.058,
+            "direct_import;path_overlap:printing,sympy; shared_imports:1; prebug_cochange:2c"
+          ]
+        ],
+        "v2_edges_count": 11,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "sympy__sympy-c3e21eaf1",
+        "repo": "sympy",
+        "seed_file": "sympy/printing/latex.py",
+        "secondary_gold": [
+          "sympy/printing/pretty/pretty.py"
+        ],
+        "lex_top5": [
+          "sympy/tensor/array/__init__.py",
+          "sympy/tensor/array/array_comprehension.py",
+          "sympy/tensor/array/array_derivatives.py",
+          "sympy/tensor/array/arrayop.py",
+          "sympy/tensor/array/dense_ndim_array.py"
+        ],
+        "v1_top5": [
+          "sympy/printing/printer.py",
+          "sympy/__init__.py",
+          "sympy/concrete/products.py",
+          "sympy/printing/__init__.py",
+          "sympy/codegen/ast.py"
+        ],
+        "v2_top5": [
+          "sympy/physics/control/lti.py",
+          "sympy/tensor/array/expressions/array_expressions.py",
+          "sympy/printing/printer.py",
+          "sympy/printing/precedence.py",
+          "sympy/printing/pretty/pretty.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/physics/control/lti.py",
+            34.363,
+            "direct_import;path_overlap:sympy; reexport_via:control/__init__.py;reexport_sym:TransferFunction,Series; reexport_via:control/__init__.py;re"
+          ],
+          [
+            "sympy/tensor/array/expressions/array_expressions.py",
+            21.069,
+            "prebug_cochange:2c; issue_def:ArrayTensorProduct,ArrayAdd"
+          ],
+          [
+            "sympy/printing/printer.py",
+            18.45,
+            "direct_import;callee:print_function;path_overlap:sympy; shared_imports:1; caller(latex,print_latex)"
+          ]
+        ],
+        "v2_edges_count": 9,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "sympy__sympy-c4e0321ae",
+        "repo": "sympy",
+        "seed_file": "sympy/integrals/prde.py",
+        "secondary_gold": [
+          "sympy/integrals/rde.py",
+          "sympy/integrals/risch.py"
+        ],
+        "lex_top5": [
+          "sympy/integrals/risch.py",
+          "sympy/functions/elementary/_trigonometric_special.py",
+          "sympy/functions/elementary/trigonometric.py",
+          "sympy/polys/agca/modules.py",
+          "sympy/polys/numberfields/modules.py"
+        ],
+        "v1_top5": [
+          "sympy/integrals/risch.py",
+          "sympy/integrals/rde.py",
+          "sympy/polys/__init__.py",
+          "sympy/core/intfunc.py",
+          "sympy/polys/polymatrix.py"
+        ],
+        "v2_top5": [
+          "sympy/integrals/risch.py",
+          "sympy/integrals/rde.py",
+          "sympy/polys/polytools.py",
+          "sympy/core/add.py",
+          "sympy/core/mul.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/integrals/risch.py",
+            66.0,
+            "direct_import;callee:gcdex_diophantine;callee:frac_in;callee:derivation;callee:DecrementLevel;path_overlap:risch,sympy; sibling_imports_seed"
+          ],
+          [
+            "sympy/integrals/rde.py",
+            38.025,
+            "direct_import;path_overlap:sympy; sibling_imports_seed;shared_imports:3; direct_importer(prde_no_cancel_b_small,parametric_log_deriv); prebu"
+          ],
+          [
+            "sympy/polys/polytools.py",
+            17.375,
+            "reexport_via:polys/__init__.py;reexport_sym:Poly,lcm"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 1,
+        "lexical_hits_at5": 1,
+        "ast_v1_hits_at3": 2,
+        "ast_v1_hits_at5": 2,
+        "ast_v2_hits_at3": 2,
+        "ast_v2_hits_at5": 2
+      },
+      {
+        "task_id": "sympy__sympy-c6c27595d",
+        "repo": "sympy",
+        "seed_file": "sympy/core/add.py",
+        "secondary_gold": [
+          "sympy/core/relational.py",
+          "sympy/printing/smtlib.py"
+        ],
+        "lex_top5": [
+          "sympy/parsing/latex/errors.py",
+          "sympy/polys/matrices/_typing.py",
+          "sympy/sets/handlers/add.py",
+          "sympy/core/__init__.py",
+          "sympy/core/_print_helpers.py"
+        ],
+        "v1_top5": [
+          "sympy/core/exprtools.py",
+          "sympy/core/numbers.py",
+          "sympy/core/mul.py",
+          "sympy/core/expr.py",
+          "sympy/core/relational.py"
+        ],
+        "v2_top5": [
+          "sympy/core/exprtools.py",
+          "sympy/core/mul.py",
+          "sympy/core/function.py",
+          "sympy/core/operations.py",
+          "sympy/core/power.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/core/exprtools.py",
+            59.85,
+            "direct_import;callee:_monotonic_sign;path_overlap:sympy; direct_import;callee:factor_terms;path_overlap:sympy; sibling_imports_seed;shared_i"
+          ],
+          [
+            "sympy/core/mul.py",
+            57.175,
+            "direct_import;callee:Mul;callee:_keep_coeff;callee:_unevaluated_Mul;path_overlap:sympy; sibling_imports_seed;shared_imports:30;shared_base:A"
+          ],
+          [
+            "sympy/core/function.py",
+            42.952,
+            "direct_import;callee:expand_mul;path_overlap:sympy; direct_import;callee:expand_multinomial;path_overlap:sympy; sibling_imports_seed;shared_"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "sympy__sympy-c933d3a07",
+        "repo": "sympy",
+        "seed_file": "sympy/polys/matrices/_dfm.py",
+        "secondary_gold": [
+          "sympy/polys/matrices/ddm.py",
+          "sympy/polys/matrices/sdm.py"
+        ],
+        "lex_top5": [
+          "sympy/polys/matrices/__init__.py",
+          "sympy/polys/matrices/_typing.py",
+          "sympy/polys/matrices/ddm.py",
+          "sympy/polys/matrices/dense.py",
+          "sympy/polys/matrices/dfm.py"
+        ],
+        "v1_top5": [
+          "sympy/polys/matrices/ddm.py",
+          "sympy/polys/matrices/exceptions.py",
+          "sympy/functions/special/gamma_functions.py",
+          "sympy/algebras/quaternion.py",
+          "sympy/polys/domains/__init__.py"
+        ],
+        "v2_top5": [
+          "sympy/polys/matrices/ddm.py",
+          "sympy/polys/matrices/dfm.py",
+          "sympy/polys/matrices/domainmatrix.py",
+          "sympy/polys/matrices/sdm.py",
+          "sympy/polys/domains/integerring.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/polys/matrices/ddm.py",
+            36.136,
+            "direct_import;path_overlap:matrices,polys; shared_imports:4; caller(_supports_domain); prebug_cochange:10c"
+          ],
+          [
+            "sympy/polys/matrices/dfm.py",
+            17.754,
+            "sibling_imports_seed;shared_imports:1; direct_importer(_supports_domain); prebug_cochange:3c"
+          ],
+          [
+            "sympy/polys/matrices/domainmatrix.py",
+            16.159,
+            "shared_imports:6; caller(_supports_domain); prebug_cochange:7c"
+          ]
+        ],
+        "v2_edges_count": 9,
+        "lexical_hits_at3": 1,
+        "lexical_hits_at5": 1,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 2
+      },
+      {
+        "task_id": "sympy__sympy-c957269ef",
+        "repo": "sympy",
+        "seed_file": "sympy/functions/special/error_functions.py",
+        "secondary_gold": [
+          "sympy/printing/latex.py",
+          "sympy/printing/pretty/pretty.py"
+        ],
+        "lex_top5": [
+          "sympy/printing/latex.py",
+          "sympy/printing/pretty/__init__.py",
+          "sympy/printing/pretty/pretty.py",
+          "sympy/printing/pretty/pretty_symbology.py",
+          "sympy/printing/pretty/stringpict.py"
+        ],
+        "v1_top5": [
+          "sympy/integrals/integrals.py",
+          "sympy/functions/special/gamma_functions.py",
+          "sympy/series/order.py",
+          "sympy/core/function.py",
+          "sympy/core/symbol.py"
+        ],
+        "v2_top5": [
+          "sympy/functions/special/gamma_functions.py",
+          "sympy/integrals/integrals.py",
+          "sympy/series/order.py",
+          "sympy/functions/special/hyper.py",
+          "sympy/functions/elementary/trigonometric.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/functions/special/gamma_functions.py",
+            78.274,
+            "direct_import;path_overlap:functions,sympy; sibling_imports_seed;shared_imports:17;shared_base:DefinedFunction; prebug_cochange:5c"
+          ],
+          [
+            "sympy/integrals/integrals.py",
+            68.675,
+            "direct_import;callee:Integral;path_overlap:sympy"
+          ],
+          [
+            "sympy/series/order.py",
+            47.875,
+            "direct_import;path_overlap:sympy"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 2,
+        "lexical_hits_at5": 2,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "sympy__sympy-cadfdae0b",
+        "repo": "sympy",
+        "seed_file": "sympy/matrices/expressions/inverse.py",
+        "secondary_gold": [
+          "sympy/matrices/expressions/trace.py"
+        ],
+        "lex_top5": [
+          "sympy/matrices/expressions/trace.py",
+          "sympy/matrices/inverse.py",
+          "sympy/matrices/expressions/__init__.py",
+          "sympy/matrices/expressions/_shape.py",
+          "sympy/matrices/expressions/adjoint.py"
+        ],
+        "v1_top5": [
+          "sympy/matrices/expressions/matpow.py",
+          "sympy/matrices/expressions/matexpr.py",
+          "sympy/matrices/expressions/blockmatrix.py",
+          "sympy/matrices/expressions/kronecker.py",
+          "sympy/matrices/expressions/matmul.py"
+        ],
+        "v2_top5": [
+          "sympy/matrices/expressions/matexpr.py",
+          "sympy/matrices/expressions/matpow.py",
+          "sympy/matrices/expressions/matmul.py",
+          "sympy/matrices/expressions/blockmatrix.py",
+          "sympy/matrices/expressions/trace.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/matrices/expressions/matexpr.py",
+            42.489,
+            "sibling_imports_seed;shared_imports:6;sibling_def:inverse; direct_importer(Inverse,_eval_inverse); prebug_cochange:13c"
+          ],
+          [
+            "sympy/matrices/expressions/matpow.py",
+            41.169,
+            "direct_import;callee:MatPow;base:MatPow;path_overlap:matrices,sympy; shared_imports:3; caller(Inverse,_eval_inverse); prebug_cochange:10c"
+          ],
+          [
+            "sympy/matrices/expressions/matmul.py",
+            37.05,
+            "sibling_imports_seed;shared_imports:7; direct_importer(Inverse,_eval_inverse); prebug_cochange:15c"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 1,
+        "lexical_hits_at5": 1,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "sympy__sympy-cb07fce58",
+        "repo": "sympy",
+        "seed_file": "sympy/printing/jscode.py",
+        "secondary_gold": [
+          "sympy/printing/pycode.py"
+        ],
+        "lex_top5": [
+          "sympy/printing/precedence.py",
+          "sympy/printing/__init__.py",
+          "sympy/printing/aesaracode.py",
+          "sympy/printing/c.py",
+          "sympy/printing/codeprinter.py"
+        ],
+        "v1_top5": [
+          "sympy/printing/precedence.py",
+          "sympy/printing/codeprinter.py",
+          "sympy/printing/latex.py",
+          "sympy/printing/mathml.py",
+          "sympy/printing/str.py"
+        ],
+        "v2_top5": [
+          "sympy/printing/precedence.py",
+          "sympy/printing/codeprinter.py",
+          "sympy/printing/latex.py",
+          "sympy/printing/c.py",
+          "sympy/printing/str.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/printing/precedence.py",
+            38.7,
+            "direct_import;callee:precedence;issue_sym:precedence;callee:PRECEDENCE;issue_sym:PRECEDENCE;path_overlap:precedence,printing; sibling_stem:p"
+          ],
+          [
+            "sympy/printing/codeprinter.py",
+            34.875,
+            "direct_import;callee:CodePrinter;base:CodePrinter;path_overlap:printing,sympy; shared_imports:4; prebug_cochange:18c"
+          ],
+          [
+            "sympy/printing/latex.py",
+            30.479,
+            "shared_imports:3;sibling_def:parenthesize; caller(_print_MatrixElement,_print_Pow); prebug_cochange:5c"
+          ]
+        ],
+        "v2_edges_count": 11,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "sympy__sympy-cbb515afe",
+        "repo": "sympy",
+        "seed_file": "sympy/core/basic.py",
+        "secondary_gold": [
+          "sympy/core/function.py"
+        ],
+        "lex_top5": [
+          "sympy/core/__init__.py",
+          "sympy/core/_print_helpers.py",
+          "sympy/core/add.py",
+          "sympy/core/alphabets.py",
+          "sympy/core/assumptions.py"
+        ],
+        "v1_top5": [
+          "sympy/core/function.py",
+          "sympy/core/symbol.py",
+          "sympy/core/relational.py",
+          "sympy/core/numbers.py",
+          "sympy/integrals/manualintegrate.py"
+        ],
+        "v2_top5": [
+          "sympy/core/function.py",
+          "sympy/core/symbol.py",
+          "sympy/core/relational.py",
+          "sympy/core/assumptions.py",
+          "sympy/core/exprtools.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/core/function.py",
+            55.477,
+            "direct_import;path_overlap:sympy; sibling_imports_seed;shared_imports:14;sibling_def:Lambda; direct_importer(atoms,subs); prebug_cochange:3c"
+          ],
+          [
+            "sympy/core/symbol.py",
+            40.102,
+            "direct_import;path_overlap:sympy; sibling_imports_seed;shared_imports:11; prebug_cochange:2c"
+          ],
+          [
+            "sympy/core/relational.py",
+            27.125,
+            "sibling_imports_seed;shared_imports:15; direct_importer(atoms,subs); prebug_cochange:1c"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "sympy__sympy-cc7661ed2",
+        "repo": "sympy",
+        "seed_file": "sympy/matrices/determinant.py",
+        "secondary_gold": [
+          "sympy/polys/polytools.py"
+        ],
+        "lex_top5": [
+          "sympy/polys/__init__.py",
+          "sympy/polys/agca/__init__.py",
+          "sympy/polys/agca/extensions.py",
+          "sympy/polys/agca/homomorphisms.py",
+          "sympy/polys/agca/ideals.py"
+        ],
+        "v1_top5": [
+          "sympy/matrices/matrixbase.py",
+          "sympy/polys/__init__.py",
+          "sympy/matrices/matrices.py",
+          "sympy/polys/matrices/domainmatrix.py",
+          "sympy/core/symbol.py"
+        ],
+        "v2_top5": [
+          "sympy/matrices/matrixbase.py",
+          "sympy/matrices/matrices.py",
+          "sympy/polys/polytools.py",
+          "sympy/matrices/solvers.py",
+          "sympy/polys/matrices/domainmatrix.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/matrices/matrixbase.py",
+            39.404,
+            "direct_import;path_overlap:sympy; sibling_imports_seed;shared_imports:9; direct_importer(_charpoly,_det_berkowitz); prebug_cochange:5c"
+          ],
+          [
+            "sympy/matrices/matrices.py",
+            34.6,
+            "sibling_imports_seed;shared_imports:3; direct_importer(_charpoly,_det_berkowitz); prebug_cochange:13c"
+          ],
+          [
+            "sympy/polys/polytools.py",
+            32.5,
+            "reexport_via:polys/__init__.py;reexport_sym:Poly,PurePoly;reexport_issue:Poly,PurePoly; issue_def:PurePoly"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "sympy__sympy-ce55b95f2",
+        "repo": "sympy",
+        "seed_file": "sympy/assumptions/handlers/matrices.py",
+        "secondary_gold": [
+          "sympy/matrices/expressions/inverse.py",
+          "sympy/matrices/expressions/matmul.py"
+        ],
+        "lex_top5": [
+          "sympy/matrices/benchmarks/bench_matrix.py",
+          "sympy/matrices/expressions/adjoint.py",
+          "sympy/matrices/expressions/conjugate.py",
+          "sympy/matrices/expressions/inverse.py",
+          "sympy/matrices/expressions/transpose.py"
+        ],
+        "v1_top5": [
+          "sympy/assumptions/predicates/matrices.py",
+          "sympy/matrices/expressions/__init__.py",
+          "sympy/functions/elementary/complexes.py",
+          "sympy/matrices/expressions/matexpr.py",
+          "sympy/matrices/expressions/adjoint.py"
+        ],
+        "v2_top5": [
+          "sympy/matrices/expressions/blockmatrix.py",
+          "sympy/assumptions/predicates/matrices.py",
+          "sympy/assumptions/ask.py",
+          "sympy/matrices/expressions/adjoint.py",
+          "sympy/matrices/expressions/conjugate.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/matrices/expressions/blockmatrix.py",
+            33.791,
+            "reexport_via:expressions/__init__.py;reexport_sym:BlockMatrix,BlockDiagMatrix;reexport_mod:blockmatrix; direct_import;path_overlap:matrices,"
+          ],
+          [
+            "sympy/assumptions/predicates/matrices.py",
+            31.3,
+            "direct_import;callee:SymmetricPredicate;callee:OrthogonalPredicate;callee:UnitaryPredicate;callee:FullRankPredicate;callee:PositiveDefiniteP"
+          ],
+          [
+            "sympy/assumptions/ask.py",
+            30.95,
+            "reexport_via:assumptions/__init__.py;reexport_sym:Q; direct_import;callee:_ask_recursive;path_overlap:sympy; prebug_cochange:14c"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 1,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      }
+    ]
+  },
+  "test_verified_clean46": {
+    "subset": "TEST_MultiFile_Verified_Clean_46",
+    "n_tasks": 46,
+    "total_secondary_gold_files": 71,
+    "single_file_flat_recall": 0.0,
+    "methods": {
+      "lexical": {
+        "secondary_file_recall_at3": 0.169,
+        "secondary_file_recall_at5": 0.2254,
+        "task_any_hit_at3": "11/46",
+        "task_any_hit_rate_at3": 0.2391,
+        "task_any_hit_at5": "14/46",
+        "task_any_hit_rate_at5": 0.3043,
+        "task_full_coverage_at3": "8/46",
+        "task_full_coverage_rate_at3": 0.1739,
+        "task_full_coverage_at5": "9/46",
+        "task_full_coverage_rate_at5": 0.1957,
+        "layer2_dep_edge_recall_at3": 0.0,
+        "layer2_dep_edge_precision_at3": 0.0
+      },
+      "ast_v1": {
+        "secondary_file_recall_at3": 0.3521,
+        "secondary_file_recall_at5": 0.4648,
+        "task_any_hit_at3": "24/46",
+        "task_any_hit_rate_at3": 0.5217,
+        "task_any_hit_at5": "30/46",
+        "task_any_hit_rate_at5": 0.6522,
+        "task_full_coverage_at3": "13/46",
+        "task_full_coverage_rate_at3": 0.2826,
+        "task_full_coverage_at5": "15/46",
+        "task_full_coverage_rate_at5": 0.3261,
+        "layer2_dep_edge_recall_at3": 0.3521,
+        "layer2_dep_edge_precision_at3": 0.1984
+      },
+      "ast_v2": {
+        "secondary_file_recall_at3": 0.3803,
+        "secondary_file_recall_at5": 0.4789,
+        "task_any_hit_at3": "24/46",
+        "task_any_hit_rate_at3": 0.5217,
+        "task_any_hit_at5": "29/46",
+        "task_any_hit_rate_at5": 0.6304,
+        "task_full_coverage_at3": "14/46",
+        "task_full_coverage_rate_at3": 0.3043,
+        "task_full_coverage_at5": "16/46",
+        "task_full_coverage_rate_at5": 0.3478,
+        "layer2_dep_edge_recall_at3": 0.3803,
+        "layer2_dep_edge_precision_at3": 0.2
+      }
+    },
+    "mcnemar_v2_vs_lexical_any_at3": {
+      "n": 46,
+      "n11": 8,
+      "n10_a_only": 16,
+      "n01_b_only": 3,
+      "n00": 19,
+      "delta_pp": 28.26,
+      "p_value": 0.004425
+    },
+    "mcnemar_v2_vs_v1_any_at3": {
+      "n": 46,
+      "n11": 19,
+      "n10_a_only": 5,
+      "n01_b_only": 5,
+      "n00": 17,
+      "delta_pp": 0.0,
+      "p_value": 1.0
+    },
+    "mcnemar_v2_vs_v1_any_at5": {
+      "n": 46,
+      "n11": 26,
+      "n10_a_only": 3,
+      "n01_b_only": 4,
+      "n00": 13,
+      "delta_pp": -2.17,
+      "p_value": 1.0
+    },
+    "by_repo": {
+      "astropy/astropy": {
+        "tasks": 3,
+        "sec_total": 5,
+        "lex_h3": 1,
+        "v1_h3": 1,
+        "v2_h3": 1,
+        "v2_h5": 2,
+        "lex_r3": 0.2,
+        "v1_r3": 0.2,
+        "v2_r3": 0.2,
+        "v2_r5": 0.4
+      },
+      "django/django": {
+        "tasks": 14,
+        "sec_total": 26,
+        "lex_h3": 4,
+        "v1_h3": 10,
+        "v2_h3": 12,
+        "v2_h5": 13,
+        "lex_r3": 0.1538,
+        "v1_r3": 0.3846,
+        "v2_r3": 0.4615,
+        "v2_r5": 0.5
+      },
+      "matplotlib/matplotlib": {
+        "tasks": 4,
+        "sec_total": 6,
+        "lex_h3": 0,
+        "v1_h3": 2,
+        "v2_h3": 2,
+        "v2_h5": 3,
+        "lex_r3": 0.0,
+        "v1_r3": 0.3333,
+        "v2_r3": 0.3333,
+        "v2_r5": 0.5
+      },
+      "mwaskom/seaborn": {
+        "tasks": 1,
+        "sec_total": 1,
+        "lex_h3": 0,
+        "v1_h3": 0,
+        "v2_h3": 0,
+        "v2_h5": 1,
+        "lex_r3": 0.0,
+        "v1_r3": 0.0,
+        "v2_r3": 0.0,
+        "v2_r5": 1.0
+      },
+      "pydata/xarray": {
+        "tasks": 5,
+        "sec_total": 5,
+        "lex_h3": 1,
+        "v1_h3": 4,
+        "v2_h3": 4,
+        "v2_h5": 4,
+        "lex_r3": 0.2,
+        "v1_r3": 0.8,
+        "v2_r3": 0.8,
+        "v2_r5": 0.8
+      },
+      "pylint-dev/pylint": {
+        "tasks": 5,
+        "sec_total": 10,
+        "lex_h3": 1,
+        "v1_h3": 4,
+        "v2_h3": 4,
+        "v2_h5": 6,
+        "lex_r3": 0.1,
+        "v1_r3": 0.4,
+        "v2_r3": 0.4,
+        "v2_r5": 0.6
+      },
+      "pytest-dev/pytest": {
+        "tasks": 2,
+        "sec_total": 2,
+        "lex_h3": 1,
+        "v1_h3": 1,
+        "v2_h3": 0,
+        "v2_h5": 0,
+        "lex_r3": 0.5,
+        "v1_r3": 0.5,
+        "v2_r3": 0.0,
+        "v2_r5": 0.0
+      },
+      "scikit-learn/scikit-learn": {
+        "tasks": 2,
+        "sec_total": 2,
+        "lex_h3": 0,
+        "v1_h3": 1,
+        "v2_h3": 1,
+        "v2_h5": 1,
+        "lex_r3": 0.0,
+        "v1_r3": 0.5,
+        "v2_r3": 0.5,
+        "v2_r5": 0.5
+      },
+      "sphinx-doc/sphinx": {
+        "tasks": 8,
+        "sec_total": 11,
+        "lex_h3": 4,
+        "v1_h3": 1,
+        "v2_h3": 3,
+        "v2_h5": 3,
+        "lex_r3": 0.3636,
+        "v1_r3": 0.0909,
+        "v2_r3": 0.2727,
+        "v2_r5": 0.2727
+      },
+      "sympy/sympy": {
+        "tasks": 2,
+        "sec_total": 3,
+        "lex_h3": 0,
+        "v1_h3": 1,
+        "v2_h3": 0,
+        "v2_h5": 1,
+        "lex_r3": 0.0,
+        "v1_r3": 0.3333,
+        "v2_r3": 0.0,
+        "v2_r5": 0.3333
+      }
+    },
+    "per_task": [
+      {
+        "task_id": "astropy__astropy-13398",
+        "repo": "astropy/astropy",
+        "seed_file": "astropy/coordinates/builtin_frames/__init__.py",
+        "secondary_gold": [
+          "astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py",
+          "astropy/coordinates/builtin_frames/itrs.py",
+          "astropy/coordinates/builtin_frames/itrs_observed_transforms.py"
+        ],
+        "lex_top5": [
+          "astropy/coordinates/builtin_frames/altaz.py",
+          "astropy/coordinates/builtin_frames/cirs_observed_transforms.py",
+          "astropy/coordinates/builtin_frames/hadec.py",
+          "astropy/coordinates/builtin_frames/icrs_observed_transforms.py",
+          "astropy/coordinates/builtin_frames/baseradec.py"
+        ],
+        "v1_top5": [
+          "astropy/coordinates/builtin_frames/altaz.py",
+          "astropy/coordinates/builtin_frames/hadec.py",
+          "astropy/coordinates/builtin_frames/cirs_observed_transforms.py",
+          "astropy/coordinates/baseframe.py",
+          "astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py"
+        ],
+        "v2_top5": [
+          "astropy/coordinates/builtin_frames/hadec.py",
+          "astropy/coordinates/builtin_frames/altaz.py",
+          "astropy/coordinates/baseframe.py",
+          "astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py",
+          "astropy/coordinates/builtin_frames/icrs_observed_transforms.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "astropy/coordinates/builtin_frames/hadec.py",
+            57.122,
+            "reexport_via:builtin_frames/__init__.py;reexport_sym:HADec;reexport_issue:HADec;reexport_mod:hadec; direct_import;issue_sym:HADec;path_overl"
+          ],
+          [
+            "astropy/coordinates/builtin_frames/altaz.py",
+            51.4,
+            "reexport_via:builtin_frames/__init__.py;reexport_sym:AltAz;reexport_issue:AltAz;reexport_mod:altaz; direct_import;issue_sym:AltAz;path_overl"
+          ],
+          [
+            "astropy/coordinates/baseframe.py",
+            37.643,
+            "reexport_via:builtin_frames/__init__.py;reexport_issue:frame_transform_graph; direct_import;issue_sym:frame_transform_graph; prebug_cochange"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "astropy__astropy-14369",
+        "repo": "astropy/astropy",
+        "seed_file": "astropy/units/format/cds.py",
+        "secondary_gold": [
+          "astropy/units/format/cds_parsetab.py"
+        ],
+        "lex_top5": [
+          "astropy/units/format/__init__.py",
+          "astropy/units/format/base.py",
+          "astropy/units/format/cds_lextab.py",
+          "astropy/units/format/cds_parsetab.py",
+          "astropy/units/format/console.py"
+        ],
+        "v1_top5": [
+          "astropy/units/__init__.py",
+          "astropy/units/format/generic.py",
+          "astropy/units/format/ogip.py",
+          "astropy/units/format/vounit.py",
+          "astropy/units/format/fits.py"
+        ],
+        "v2_top5": [
+          "astropy/units/function/units.py",
+          "astropy/units/format/generic.py",
+          "astropy/units/format/ogip.py",
+          "astropy/units/format/vounit.py",
+          "astropy/units/format/fits.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "astropy/units/function/units.py",
+            50.5,
+            "reexport_via:units/__init__.py;reexport_sym:units;reexport_issue:units;reexport_mod:units; reexport_via:units/__init__.py;reexport_mod:units"
+          ],
+          [
+            "astropy/units/format/generic.py",
+            28.025,
+            "shared_imports:8; caller(_units,_format_unit_list); prebug_cochange:27c"
+          ],
+          [
+            "astropy/units/format/ogip.py",
+            25.242,
+            "shared_imports:7; caller(_units,_format_unit_list); prebug_cochange:11c"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 1,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "astropy__astropy-8707",
+        "repo": "astropy/astropy",
+        "seed_file": "astropy/io/fits/card.py",
+        "secondary_gold": [
+          "astropy/io/fits/header.py"
+        ],
+        "lex_top5": [
+          "astropy/io/fits/header.py",
+          "astropy/io/ascii/__init__.py",
+          "astropy/io/ascii/basic.py",
+          "astropy/io/ascii/cds.py",
+          "astropy/io/ascii/connect.py"
+        ],
+        "v1_top5": [
+          "astropy/io/fits/header.py",
+          "astropy/io/fits/verify.py",
+          "astropy/io/fits/util.py",
+          "astropy/io/fits/column.py",
+          "astropy/io/fits/hdu/base.py"
+        ],
+        "v2_top5": [
+          "astropy/io/fits/header.py",
+          "astropy/io/fits/column.py",
+          "astropy/io/fits/verify.py",
+          "astropy/io/fits/util.py",
+          "astropy/io/fits/diff.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "astropy/io/fits/header.py",
+            83.5,
+            "reexport_via:fits/__init__.py;reexport_sym:Header;reexport_issue:Header;reexport_mod:header; sibling_imports_seed;shared_imports:2;sibling_s"
+          ],
+          [
+            "astropy/io/fits/column.py",
+            37.31,
+            "sibling_imports_seed;shared_imports:3;sibling_def:ascii; direct_importer(Card,CARD_LENGTH); prebug_cochange:9c"
+          ],
+          [
+            "astropy/io/fits/verify.py",
+            31.474,
+            "direct_import;base:_Verify;callee:_ErrList;callee:VerifyError;callee:VerifyWarning;path_overlap:astropy; shared_imports:1; prebug_cochange:4"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 1,
+        "lexical_hits_at5": 1,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "django__django-10554",
+        "repo": "django/django",
+        "seed_file": "django/db/models/sql/compiler.py",
+        "secondary_gold": [
+          "django/db/models/sql/query.py"
+        ],
+        "lex_top5": [
+          "django/db/models/fields/related.py",
+          "django/db/models/fields/related_descriptors.py",
+          "django/db/models/fields/related_lookups.py",
+          "django/db/models/fields/reverse_related.py",
+          "django/db/models/sql/__init__.py"
+        ],
+        "v1_top5": [
+          "django/db/models/sql/query.py",
+          "django/db/utils.py",
+          "django/db/models/sql/constants.py",
+          "django/db/models/query.py",
+          "django/contrib/admin/utils.py"
+        ],
+        "v2_top5": [
+          "django/db/models/query.py",
+          "django/db/models/sql/query.py",
+          "django/db/models/sql/constants.py",
+          "django/db/models/expressions.py",
+          "django/db/utils.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "django/db/models/query.py",
+            48.9,
+            "caller(execute_sql,has_results); prebug_cochange:15c; issue_def:values_list,order_by; explicit_issue_file:/home/bbt/.virtualenvs/ispnext/lib"
+          ],
+          [
+            "django/db/models/sql/query.py",
+            38.66,
+            "direct_import;callee:get_order_dir;path_overlap:models; shared_imports:6; caller(execute_sql,has_results); prebug_cochange:13c; explicit_iss"
+          ],
+          [
+            "django/db/models/sql/constants.py",
+            29.1,
+            "direct_import;callee:CURSOR;callee:GET_ITERATOR_CHUNK_SIZE;callee:MULTI;callee:NO_RESULTS;callee:SINGLE;path_overlap:models"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "django__django-11138",
+        "repo": "django/django",
+        "seed_file": "django/db/backends/mysql/operations.py",
+        "secondary_gold": [
+          "django/db/backends/oracle/operations.py",
+          "django/db/backends/sqlite3/base.py",
+          "django/db/backends/sqlite3/operations.py"
+        ],
+        "lex_top5": [
+          "django/db/backends/mysql/__init__.py",
+          "django/db/backends/mysql/base.py",
+          "django/db/backends/mysql/client.py",
+          "django/db/backends/mysql/compiler.py",
+          "django/db/backends/mysql/creation.py"
+        ],
+        "v1_top5": [
+          "django/db/backends/base/operations.py",
+          "django/db/backends/oracle/operations.py",
+          "django/db/backends/postgresql/operations.py",
+          "django/db/backends/sqlite3/operations.py",
+          "django/conf/__init__.py"
+        ],
+        "v2_top5": [
+          "django/db/backends/oracle/operations.py",
+          "django/db/backends/base/operations.py",
+          "django/db/backends/sqlite3/operations.py",
+          "django/db/backends/postgresql/operations.py",
+          "django/utils/timezone.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "django/db/backends/oracle/operations.py",
+            27.6,
+            "caller(datetime_cast_date_sql,datetime_cast_time_sql); prebug_cochange:25c; explicit_issue_file://github.com/django/django/blob/stable/1.11."
+          ],
+          [
+            "django/db/backends/base/operations.py",
+            27.584,
+            "direct_import;path_overlap:django; caller(datetime_cast_date_sql,date_interval_sql); prebug_cochange:16c; explicit_issue_file://github.com/d"
+          ],
+          [
+            "django/db/backends/sqlite3/operations.py",
+            23.535,
+            "caller(datetime_cast_date_sql,date_interval_sql); prebug_cochange:17c; explicit_issue_file://github.com/django/django/blob/stable/1.11.x/dja"
+          ]
+        ],
+        "v2_edges_count": 9,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 2,
+        "ast_v2_hits_at3": 2,
+        "ast_v2_hits_at5": 2
+      },
+      {
+        "task_id": "django__django-11333",
+        "repo": "django/django",
+        "seed_file": "django/urls/base.py",
+        "secondary_gold": [
+          "django/urls/resolvers.py"
+        ],
+        "lex_top5": [
+          "django/urls/resolvers.py",
+          "django/urls/__init__.py",
+          "django/urls/conf.py",
+          "django/urls/converters.py",
+          "django/urls/exceptions.py"
+        ],
+        "v1_top5": [
+          "django/urls/resolvers.py",
+          "django/core/handlers/base.py",
+          "django/urls/__init__.py",
+          "django/urls/exceptions.py",
+          "django/db/models/query.py"
+        ],
+        "v2_top5": [
+          "django/urls/resolvers.py",
+          "django/core/handlers/base.py",
+          "django/utils/encoding.py",
+          "django/contrib/staticfiles/handlers.py",
+          "django/template/defaultfilters.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "django/urls/resolvers.py",
+            98.7,
+            "direct_import;callee:get_ns_resolver;callee:get_resolver;issue_sym:get_resolver;path_overlap:django,resolvers; shared_imports:4;sibling_stem"
+          ],
+          [
+            "django/core/handlers/base.py",
+            25.8,
+            "caller(set_urlconf,resolve); issue_def:BaseHandler,get_response"
+          ],
+          [
+            "django/utils/encoding.py",
+            19.29,
+            "direct_import;callee:iri_to_uri;path_overlap:django; prebug_cochange:1c"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 1,
+        "lexical_hits_at5": 1,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "django__django-11400",
+        "repo": "django/django",
+        "seed_file": "django/contrib/admin/filters.py",
+        "secondary_gold": [
+          "django/db/models/fields/__init__.py",
+          "django/db/models/fields/reverse_related.py"
+        ],
+        "lex_top5": [
+          "django/contrib/admin/__init__.py",
+          "django/contrib/admin/actions.py",
+          "django/contrib/admin/apps.py",
+          "django/contrib/admin/checks.py",
+          "django/contrib/admin/decorators.py"
+        ],
+        "v1_top5": [
+          "django/contrib/admin/utils.py",
+          "django/contrib/admin/__init__.py",
+          "django/contrib/admin/options.py",
+          "django/db/models/fields/reverse_related.py",
+          "django/core/exceptions.py"
+        ],
+        "v2_top5": [
+          "django/contrib/admin/options.py",
+          "django/db/models/base.py",
+          "django/db/models/fields/reverse_related.py",
+          "django/contrib/admin/utils.py",
+          "django/db/models/fields/related.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "django/contrib/admin/options.py",
+            41.18,
+            "direct_import;path_overlap:admin,contrib; sibling_imports_seed;shared_imports:5;sibling_def:ModelAdmin; prebug_cochange:7c; issue_def:ModelA"
+          ],
+          [
+            "django/db/models/base.py",
+            22.9,
+            "reexport_via:models/__init__.py;reexport_sym:Model;reexport_issue:Model; issue_def:Model"
+          ],
+          [
+            "django/db/models/fields/reverse_related.py",
+            21.878,
+            "caller(RelatedFieldListFilter); prebug_cochange:2c; issue_def:get_choices"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "django__django-11734",
+        "repo": "django/django",
+        "seed_file": "django/db/models/fields/__init__.py",
+        "secondary_gold": [
+          "django/db/models/fields/related_lookups.py",
+          "django/db/models/sql/query.py"
+        ],
+        "lex_top5": [
+          "django/core/checks/model_checks.py",
+          "django/db/models/query.py",
+          "django/db/models/query_utils.py",
+          "django/db/models/sql/query.py",
+          "django/db/models/fields/files.py"
+        ],
+        "v1_top5": [
+          "django/db/models/expressions.py",
+          "django/db/models/query.py",
+          "django/db/models/sql/query.py",
+          "django/contrib/gis/db/models/fields.py",
+          "django/contrib/admin/options.py"
+        ],
+        "v2_top5": [
+          "django/db/models/expressions.py",
+          "django/db/models/fields/related.py",
+          "django/db/models/query_utils.py",
+          "django/db/models/fields/reverse_related.py",
+          "django/contrib/postgres/fields/array.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "django/db/models/expressions.py",
+            54.3,
+            "reexport_via:fields/__init__.py; reexport_via:fields/__init__.py;reexport_sym:OuterRef;reexport_issue:OuterRef; direct_import; direct_import"
+          ],
+          [
+            "django/db/models/fields/related.py",
+            25.746,
+            "sibling_imports_seed;shared_imports:13; direct_importer(get_prep_value,to_python); prebug_cochange:4c"
+          ],
+          [
+            "django/db/models/query_utils.py",
+            18.966,
+            "reexport_via:fields/__init__.py; direct_import;path_overlap:query; prebug_cochange:2c"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 1,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "django__django-11885",
+        "repo": "django/django",
+        "seed_file": "django/contrib/admin/utils.py",
+        "secondary_gold": [
+          "django/db/models/deletion.py"
+        ],
+        "lex_top5": [
+          "django/db/models/deletion.py",
+          "django/contrib/admin/models.py",
+          "django/contrib/auth/base_user.py",
+          "django/contrib/auth/migrations/0003_alter_user_email_max_length.py",
+          "django/contrib/auth/migrations/0004_alter_user_username_opts.py"
+        ],
+        "v1_top5": [
+          "django/db/models/deletion.py",
+          "django/contrib/admin/options.py",
+          "django/db/models/base.py",
+          "django/utils/translation/__init__.py",
+          "django/contrib/auth/models.py"
+        ],
+        "v2_top5": [
+          "django/db/models/deletion.py",
+          "django/db/models/fields/related.py",
+          "django/contrib/admin/options.py",
+          "django/contrib/admin/models.py",
+          "django/db/models/base.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "django/db/models/deletion.py",
+            50.4,
+            "reexport_via:models/__init__.py;reexport_issue:CASCADE;reexport_mod:deletion; direct_import;callee:Collector;base:Collector;issue_sym:Collec"
+          ],
+          [
+            "django/db/models/fields/related.py",
+            44.24,
+            "reexport_via:models/__init__.py;reexport_sym:ForeignKey,ManyToManyField;reexport_issue:ForeignKey,ManyToManyField; prebug_cochange:5c; issue"
+          ],
+          [
+            "django/contrib/admin/options.py",
+            30.675,
+            "sibling_imports_seed;shared_imports:9; direct_importer(model_ngettext,model_format_dict); prebug_cochange:13c"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 1,
+        "lexical_hits_at5": 1,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "django__django-12155",
+        "repo": "django/django",
+        "seed_file": "django/contrib/admindocs/utils.py",
+        "secondary_gold": [
+          "django/contrib/admindocs/views.py"
+        ],
+        "lex_top5": [
+          "django/contrib/contenttypes/migrations/0002_remove_content_type_name.py",
+          "django/contrib/admindocs/__init__.py",
+          "django/contrib/admindocs/apps.py",
+          "django/contrib/admindocs/middleware.py",
+          "django/contrib/admindocs/urls.py"
+        ],
+        "v1_top5": [
+          "django/contrib/admindocs/views.py",
+          "django/contrib/admindocs/middleware.py",
+          "django/utils/regex_helper.py",
+          "django/utils/safestring.py",
+          "django/contrib/admin/views/main.py"
+        ],
+        "v2_top5": [
+          "django/contrib/admindocs/views.py",
+          "django/contrib/admindocs/middleware.py",
+          "django/urls/base.py",
+          "django/utils/regex_helper.py",
+          "django/utils/safestring.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "django/contrib/admindocs/views.py",
+            30.9,
+            "sibling_imports_seed;shared_imports:1; direct_importer(trim_docstring,parse_docstring); prebug_cochange:2c"
+          ],
+          [
+            "django/contrib/admindocs/middleware.py",
+            18.593,
+            "sibling_imports_seed; direct_importer(get_view_name); prebug_cochange:1c"
+          ],
+          [
+            "django/urls/base.py",
+            11.175,
+            "reexport_via:urls/__init__.py;reexport_sym:reverse"
+          ]
+        ],
+        "v2_edges_count": 7,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "django__django-12325",
+        "repo": "django/django",
+        "seed_file": "django/db/models/base.py",
+        "secondary_gold": [
+          "django/db/models/options.py"
+        ],
+        "lex_top5": [
+          "django/db/models/__init__.py",
+          "django/db/models/aggregates.py",
+          "django/db/models/constants.py",
+          "django/db/models/constraints.py",
+          "django/db/models/deletion.py"
+        ],
+        "v1_top5": [
+          "django/db/models/__init__.py",
+          "django/db/models/fields/related.py",
+          "django/core/exceptions.py",
+          "django/db/models/deletion.py",
+          "django/db/__init__.py"
+        ],
+        "v2_top5": [
+          "django/core/exceptions.py",
+          "django/db/models/fields/related.py",
+          "django/db/models/deletion.py",
+          "django/db/models/query.py",
+          "django/db/models/constraints.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "django/core/exceptions.py",
+            71.4,
+            "reexport_via:conf/__init__.py;reexport_sym:ImproperlyConfigured;reexport_issue:ImproperlyConfigured;reexport_mod:exceptions; direct_import;c"
+          ],
+          [
+            "django/db/models/fields/related.py",
+            70.371,
+            "reexport_via:models/__init__.py;reexport_sym:OneToOneField;reexport_issue:OneToOneField; direct_import;callee:ForeignObjectRel;callee:OneToO"
+          ],
+          [
+            "django/db/models/deletion.py",
+            58.5,
+            "reexport_via:models/__init__.py;reexport_issue:CASCADE,PROTECT; direct_import;callee:CASCADE;issue_sym:CASCADE;callee:Collector;path_overlap"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "django__django-12406",
+        "repo": "django/django",
+        "seed_file": "django/db/models/fields/related.py",
+        "secondary_gold": [
+          "django/forms/models.py"
+        ],
+        "lex_top5": [
+          "django/db/models/fields/__init__.py",
+          "django/db/models/fields/files.py",
+          "django/db/models/fields/mixins.py",
+          "django/db/models/fields/proxy.py",
+          "django/db/models/fields/related_descriptors.py"
+        ],
+        "v1_top5": [
+          "django/db/models/deletion.py",
+          "django/db/models/fields/related_descriptors.py",
+          "django/db/models/fields/reverse_related.py",
+          "django/db/models/base.py",
+          "django/db/models/utils.py"
+        ],
+        "v2_top5": [
+          "django/db/models/base.py",
+          "django/db/models/deletion.py",
+          "django/db/models/fields/related_descriptors.py",
+          "django/db/models/fields/reverse_related.py",
+          "django/db/models/query_utils.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "django/db/models/base.py",
+            58.444,
+            "reexport_via:models/__init__.py;reexport_sym:Model;reexport_issue:Model; direct_import;path_overlap:models; direct_importer(ForeignKey,relat"
+          ],
+          [
+            "django/db/models/deletion.py",
+            45.2,
+            "reexport_via:models/__init__.py;reexport_issue:SET_NULL; direct_import;callee:CASCADE;callee:SET_DEFAULT;callee:SET_NULL;issue_sym:SET_NULL;"
+          ],
+          [
+            "django/db/models/fields/related_descriptors.py",
+            37.3,
+            "direct_import;callee:ForeignKeyDeferredAttribute;path_overlap:fields,models; shared_imports:7; caller(ForeignKey,foreign_related_fields); pr"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "django__django-13121",
+        "repo": "django/django",
+        "seed_file": "django/db/backends/base/operations.py",
+        "secondary_gold": [
+          "django/db/backends/mysql/operations.py",
+          "django/db/backends/sqlite3/operations.py",
+          "django/db/models/expressions.py"
+        ],
+        "lex_top5": [
+          "django/contrib/gis/db/backends/mysql/operations.py",
+          "django/db/backends/mysql/compiler.py",
+          "django/db/backends/mysql/operations.py",
+          "django/contrib/gis/db/backends/base/models.py",
+          "django/contrib/gis/db/backends/base/operations.py"
+        ],
+        "v1_top5": [
+          "django/db/models/fields/__init__.py",
+          "django/db/models/expressions.py",
+          "django/contrib/postgres/fields/array.py",
+          "django/contrib/gis/db/backends/base/operations.py",
+          "django/contrib/gis/db/backends/oracle/operations.py"
+        ],
+        "v2_top5": [
+          "django/db/models/sql/compiler.py",
+          "django/db/models/query.py",
+          "django/db/backends/oracle/operations.py",
+          "django/db/models/sql/query.py",
+          "django/db/backends/sqlite3/operations.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "django/db/models/sql/compiler.py",
+            27.495,
+            "prebug_cochange:14c; issue_def:results_iter; explicit_issue_file:/home/sergey/dev/django/django/db/models/sql/compiler.py"
+          ],
+          [
+            "django/db/models/query.py",
+            25.227,
+            "prebug_cochange:8c; issue_def:_fetch_all; explicit_issue_file:/home/sergey/dev/django/django/db/models/query.py"
+          ],
+          [
+            "django/db/backends/oracle/operations.py",
+            19.725,
+            "prebug_cochange:23c; explicit_issue_file:/home/sergey/dev/django/django/db/backends/base/operations.py"
+          ]
+        ],
+        "v2_edges_count": 7,
+        "lexical_hits_at3": 1,
+        "lexical_hits_at5": 1,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "django__django-13195",
+        "repo": "django/django",
+        "seed_file": "django/contrib/messages/storage/cookie.py",
+        "secondary_gold": [
+          "django/contrib/sessions/middleware.py",
+          "django/http/response.py"
+        ],
+        "lex_top5": [
+          "django/contrib/messages/storage/__init__.py",
+          "django/contrib/messages/storage/base.py",
+          "django/contrib/messages/storage/fallback.py",
+          "django/contrib/messages/storage/session.py",
+          "django/contrib/auth/migrations/0007_alter_validators_add_error_messages.py"
+        ],
+        "v1_top5": [
+          "django/contrib/messages/storage/base.py",
+          "django/http/response.py",
+          "django/utils/crypto.py",
+          "django/utils/safestring.py",
+          "django/http/__init__.py"
+        ],
+        "v2_top5": [
+          "django/http/response.py",
+          "django/contrib/messages/storage/base.py",
+          "django/http/cookie.py",
+          "django/utils/crypto.py",
+          "django/utils/safestring.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "django/http/response.py",
+            34.029,
+            "reexport_via:http/__init__.py;reexport_sym:HttpResponse;reexport_issue:HttpResponse; prebug_cochange:1c; issue_def:HttpResponseBase,set_cook"
+          ],
+          [
+            "django/contrib/messages/storage/base.py",
+            31.3,
+            "direct_import;callee:BaseStorage;base:BaseStorage;callee:Message;issue_sym:Message;path_overlap:messages; shared_imports:1;sibling_def:Messa"
+          ],
+          [
+            "django/http/cookie.py",
+            21.829,
+            "reexport_via:http/__init__.py;reexport_sym:SimpleCookie;reexport_mod:cookie; prebug_cochange:1c"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "django__django-13344",
+        "repo": "django/django",
+        "seed_file": "django/contrib/sessions/middleware.py",
+        "secondary_gold": [
+          "django/middleware/cache.py",
+          "django/middleware/security.py"
+        ],
+        "lex_top5": [
+          "django/conf/global_settings.py",
+          "django/contrib/admindocs/middleware.py",
+          "django/contrib/auth/middleware.py",
+          "django/contrib/auth/migrations/0012_alter_user_first_name_max_length.py",
+          "django/contrib/flatpages/middleware.py"
+        ],
+        "v1_top5": [
+          "django/utils/deprecation.py",
+          "django/conf/global_settings.py",
+          "django/core/exceptions.py",
+          "django/contrib/messages/middleware.py",
+          "django/middleware/cache.py"
+        ],
+        "v2_top5": [
+          "django/utils/deprecation.py",
+          "django/http/response.py",
+          "django/middleware/security.py",
+          "django/conf/global_settings.py",
+          "django/contrib/sessions/backends/base.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "django/utils/deprecation.py",
+            40.715,
+            "direct_import;callee:MiddlewareMixin;base:MiddlewareMixin;issue_sym:MiddlewareMixin;path_overlap:django; caller(process_response,process_req"
+          ],
+          [
+            "django/http/response.py",
+            37.028,
+            "prebug_cochange:3c; issue_def:HttpResponse; dotted_sym_ref:django.http.response.HttpResponse"
+          ],
+          [
+            "django/middleware/security.py",
+            27.8,
+            "caller(process_response,process_request); issue_def:SecurityMiddleware,process_response; dotted_sym_ref:django.middleware.security.SecurityM"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "django__django-15629",
+        "repo": "django/django",
+        "seed_file": "django/db/backends/base/schema.py",
+        "secondary_gold": [
+          "django/db/backends/oracle/features.py",
+          "django/db/backends/sqlite3/schema.py",
+          "django/db/models/fields/related.py"
+        ],
+        "lex_top5": [
+          "django/contrib/admin/models.py",
+          "django/contrib/auth/models.py",
+          "django/contrib/contenttypes/models.py",
+          "django/contrib/flatpages/models.py",
+          "django/contrib/gis/db/backends/base/models.py"
+        ],
+        "v1_top5": [
+          "django/db/backends/ddl_references.py",
+          "django/db/backends/sqlite3/schema.py",
+          "django/db/migrations/state.py",
+          "django/db/models/__init__.py",
+          "django/contrib/postgres/constraints.py"
+        ],
+        "v2_top5": [
+          "django/db/models/fields/related.py",
+          "django/db/backends/sqlite3/schema.py",
+          "django/db/models/base.py",
+          "django/db/models/sql/query.py",
+          "django/db/backends/ddl_references.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "django/db/models/fields/related.py",
+            26.0,
+            "reexport_via:models/__init__.py;reexport_sym:ForeignKey,OneToOneField;reexport_issue:ForeignKey,OneToOneField"
+          ],
+          [
+            "django/db/backends/sqlite3/schema.py",
+            20.35,
+            "direct_importer(remove_constraint,add_constraint); prebug_cochange:11c"
+          ],
+          [
+            "django/db/models/base.py",
+            18.918,
+            "reexport_via:models/__init__.py;reexport_issue:Model; prebug_cochange:6c"
+          ]
+        ],
+        "v2_edges_count": 10,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 2,
+        "ast_v2_hits_at5": 2
+      },
+      {
+        "task_id": "django__django-16263",
+        "repo": "django/django",
+        "seed_file": "django/db/models/expressions.py",
+        "secondary_gold": [
+          "django/db/models/query_utils.py",
+          "django/db/models/sql/query.py",
+          "django/db/models/sql/where.py"
+        ],
+        "lex_top5": [
+          "django/db/models/query.py",
+          "django/db/models/query_utils.py",
+          "django/contrib/admin/filters.py",
+          "django/contrib/gis/db/backends/base/operations.py",
+          "django/contrib/gis/db/backends/mysql/operations.py"
+        ],
+        "v1_top5": [
+          "django/db/models/query.py",
+          "django/db/models/aggregates.py",
+          "django/db/models/sql/query.py",
+          "django/db/models/query_utils.py",
+          "django/db/models/lookups.py"
+        ],
+        "v2_top5": [
+          "django/db/models/query.py",
+          "django/db/models/aggregates.py",
+          "django/db/models/sql/query.py",
+          "django/db/models/sql/compiler.py",
+          "django/db/models/lookups.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "django/db/models/query.py",
+            48.5,
+            "reexport_via:models/__init__.py;reexport_issue:QuerySet;reexport_mod:query; sibling_imports_seed;shared_imports:7;sibling_stem:query;sibling"
+          ],
+          [
+            "django/db/models/aggregates.py",
+            30.806,
+            "sibling_imports_seed;shared_imports:2;sibling_def:Count; prebug_cochange:4c; issue_def:Count"
+          ],
+          [
+            "django/db/models/sql/query.py",
+            24.975,
+            "direct_importer(as_sql,OrderBy); prebug_cochange:17c"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 1,
+        "lexical_hits_at5": 1,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 2,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "matplotlib__matplotlib-14623",
+        "repo": "matplotlib/matplotlib",
+        "seed_file": "lib/matplotlib/axes/_base.py",
+        "secondary_gold": [
+          "lib/matplotlib/ticker.py",
+          "lib/mpl_toolkits/mplot3d/axes3d.py"
+        ],
+        "lex_top5": [
+          "lib/matplotlib/axes/_subplots.py",
+          "examples/images_contours_and_fields/plot_streamplot.py",
+          "examples/pyplots/pyplot_two_subplots.py",
+          "examples/subplots_axes_and_figures/invert_axes.py",
+          "lib/matplotlib/_version.py"
+        ],
+        "v1_top5": [
+          "lib/matplotlib/pyplot.py",
+          "lib/matplotlib/axes/_axes.py",
+          "examples/specialty_plots/leftventricle_bulleye.py",
+          "examples/style_sheets/style_sheets_reference.py",
+          "examples/animation/bayes_update.py"
+        ],
+        "v2_top5": [
+          "lib/matplotlib/axes/_axes.py",
+          "lib/matplotlib/projections/polar.py",
+          "lib/matplotlib/pyplot.py",
+          "lib/mpl_toolkits/mplot3d/axes3d.py",
+          "setupext.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "lib/matplotlib/axes/_axes.py",
+            35.367,
+            "subclasses_seed:_AxesBase;sibling_def:plot; caller(set_ylim,set_yscale); prebug_cochange:9c"
+          ],
+          [
+            "lib/matplotlib/projections/polar.py",
+            31.614,
+            "caller(set_ylim,set_yscale); prebug_cochange:2c; issue_def:set_ylim,set_yscale"
+          ],
+          [
+            "lib/matplotlib/pyplot.py",
+            25.961,
+            "caller(set_ylim,set_yscale); prebug_cochange:5c"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "matplotlib__matplotlib-24870",
+        "repo": "matplotlib/matplotlib",
+        "seed_file": "lib/matplotlib/contour.py",
+        "secondary_gold": [
+          "lib/matplotlib/tri/_tricontour.py"
+        ],
+        "lex_top5": [
+          "examples/lines_bars_and_markers/fill_between_alpha.py",
+          "examples/lines_bars_and_markers/fill_between_demo.py",
+          "examples/lines_bars_and_markers/span_regions.py",
+          "plot_types/arrays/contour.py",
+          "lib/matplotlib/_pylab_helpers.py"
+        ],
+        "v1_top5": [
+          "lib/matplotlib/tri/_tricontour.py",
+          "examples/images_contours_and_fields/contour_demo.py",
+          "examples/images_contours_and_fields/contour_image.py",
+          "examples/images_contours_and_fields/contourf_demo.py",
+          "tutorials/colors/colormapnorms.py"
+        ],
+        "v2_top5": [
+          "lib/matplotlib/axes/_axes.py",
+          "lib/mpl_toolkits/mplot3d/axes3d.py",
+          "lib/matplotlib/collections.py",
+          "lib/matplotlib/figure.py",
+          "lib/matplotlib/quiver.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "lib/matplotlib/axes/_axes.py",
+            11.95,
+            "prebug_cochange:10c"
+          ],
+          [
+            "lib/mpl_toolkits/mplot3d/axes3d.py",
+            10.66,
+            "prebug_cochange:7c"
+          ],
+          [
+            "lib/matplotlib/collections.py",
+            9.027,
+            "prebug_cochange:5c"
+          ]
+        ],
+        "v2_edges_count": 5,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "matplotlib__matplotlib-25479",
+        "repo": "matplotlib/matplotlib",
+        "seed_file": "lib/matplotlib/cm.py",
+        "secondary_gold": [
+          "lib/matplotlib/colors.py"
+        ],
+        "lex_top5": [
+          "lib/matplotlib/artist.py",
+          "lib/matplotlib/pyplot.py",
+          "galleries/examples/color/colormap_reference.py",
+          "galleries/examples/images_contours_and_fields/colormap_interactive_adjustment.py",
+          "galleries/examples/images_contours_and_fields/colormap_normalizations.py"
+        ],
+        "v1_top5": [
+          "lib/matplotlib/image.py",
+          "lib/matplotlib/pyplot.py",
+          "lib/matplotlib/axes/_axes.py",
+          "lib/matplotlib/colorbar.py",
+          "lib/matplotlib/__init__.py"
+        ],
+        "v2_top5": [
+          "lib/matplotlib/pyplot.py",
+          "lib/matplotlib/colors.py",
+          "lib/matplotlib/image.py",
+          "lib/matplotlib/backend_bases.py",
+          "lib/matplotlib/artist.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "lib/matplotlib/pyplot.py",
+            51.488,
+            "caller(register_cmap,get_cmap); prebug_cochange:6c; issue_def:draw_if_interactive,set_cmap; explicit_issue_file:/usr/local/continuum/anacond"
+          ],
+          [
+            "lib/matplotlib/colors.py",
+            47.0,
+            "sibling_def:__init__,Colormap; caller(get_cmap); prebug_cochange:12c; issue_def:from_list"
+          ],
+          [
+            "lib/matplotlib/image.py",
+            42.733,
+            "caller(set_cmap); prebug_cochange:8c; issue_def:set_data,AxesImage; explicit_issue_file:/usr/local/continuum/anaconda/envs/py34/lib/python3."
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "matplotlib__matplotlib-25775",
+        "repo": "matplotlib/matplotlib",
+        "seed_file": "lib/matplotlib/backends/backend_agg.py",
+        "secondary_gold": [
+          "lib/matplotlib/backends/backend_cairo.py",
+          "lib/matplotlib/text.py"
+        ],
+        "lex_top5": [
+          "galleries/examples/text_labels_and_annotations/accented_text.py",
+          "galleries/examples/text_labels_and_annotations/align_ylabels.py",
+          "galleries/examples/text_labels_and_annotations/angle_annotation.py",
+          "galleries/examples/text_labels_and_annotations/angles_on_bracket_arrows.py",
+          "galleries/examples/text_labels_and_annotations/annotate_transform.py"
+        ],
+        "v1_top5": [
+          "lib/matplotlib/backends/backend_cairo.py",
+          "lib/matplotlib/backends/backend_wx.py",
+          "lib/matplotlib/figure.py",
+          "lib/matplotlib/backends/backend_pdf.py",
+          "lib/matplotlib/backends/backend_ps.py"
+        ],
+        "v2_top5": [
+          "lib/matplotlib/backends/backend_cairo.py",
+          "lib/matplotlib/backends/backend_ps.py",
+          "lib/matplotlib/backends/backend_svg.py",
+          "lib/matplotlib/backend_bases.py",
+          "lib/matplotlib/backends/backend_wx.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "lib/matplotlib/backends/backend_cairo.py",
+            25.537,
+            "sibling_def:set_antialiased; caller(draw_text,get_text_width_height_descent); prebug_cochange:6c"
+          ],
+          [
+            "lib/matplotlib/backends/backend_ps.py",
+            22.025,
+            "caller(draw_text,get_text_width_height_descent); prebug_cochange:15c"
+          ],
+          [
+            "lib/matplotlib/backends/backend_svg.py",
+            21.78,
+            "caller(draw_text,get_text_width_height_descent); prebug_cochange:12c"
+          ]
+        ],
+        "v2_edges_count": 10,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "mwaskom__seaborn-3187",
+        "repo": "mwaskom/seaborn",
+        "seed_file": "seaborn/_core/scales.py",
+        "secondary_gold": [
+          "seaborn/utils.py"
+        ],
+        "lex_top5": [
+          "seaborn/_core/plot.py",
+          "seaborn/_marks/dot.py",
+          "seaborn/objects.py",
+          "seaborn/_core/__init__.py",
+          "seaborn/_core/data.py"
+        ],
+        "v1_top5": [
+          "seaborn/_core/plot.py",
+          "seaborn/_core/properties.py",
+          "seaborn/axisgrid.py",
+          "seaborn/_core/typing.py",
+          "seaborn/utils.py"
+        ],
+        "v2_top5": [
+          "seaborn/_core/plot.py",
+          "seaborn/_core/properties.py",
+          "seaborn/objects.py",
+          "seaborn/utils.py",
+          "seaborn/_core/typing.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "seaborn/_core/plot.py",
+            57.0,
+            "sibling_imports_seed;shared_imports:3;sibling_stem:plot;sibling_def:add,plot; direct_importer(Continuous,tick); prebug_cochange:21c"
+          ],
+          [
+            "seaborn/_core/properties.py",
+            48.258,
+            "direct_import;path_overlap:seaborn; sibling_imports_seed;shared_imports:1;sibling_def:Color,Offset; direct_importer(Continuous); prebug_coch"
+          ],
+          [
+            "seaborn/objects.py",
+            20.826,
+            "direct_importer(Continuous); prebug_cochange:4c; dotted_mod_ref:seaborn.objects"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "pydata__xarray-3095",
+        "repo": "pydata/xarray",
+        "seed_file": "xarray/core/indexing.py",
+        "secondary_gold": [
+          "xarray/core/variable.py"
+        ],
+        "lex_top5": [
+          "xarray/core/coordinates.py",
+          "xarray/core/dask_array_compat.py",
+          "xarray/core/dask_array_ops.py",
+          "xarray/core/dataarray.py",
+          "xarray/core/dataset.py"
+        ],
+        "v1_top5": [
+          "xarray/core/dataarray.py",
+          "xarray/core/variable.py",
+          "xarray/core/dataset.py",
+          "xarray/backends/common.py",
+          "xarray/conventions.py"
+        ],
+        "v2_top5": [
+          "xarray/core/dataarray.py",
+          "xarray/core/dataset.py",
+          "xarray/core/variable.py",
+          "xarray/core/coordinates.py",
+          "xarray/backends/pydap_.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "xarray/core/dataarray.py",
+            56.755,
+            "direct_import;issue_sym:DataArray;path_overlap:dataarray,xarray; sibling_imports_seed;shared_imports:4;sibling_stem:dataarray;sibling_def:co"
+          ],
+          [
+            "xarray/core/dataset.py",
+            53.349,
+            "sibling_imports_seed;shared_imports:18;sibling_stem:dataset;sibling_def:coords,copy; prebug_cochange:13c; issue_def:Dataset,data_vars"
+          ],
+          [
+            "xarray/core/variable.py",
+            49.3,
+            "direct_import;path_overlap:xarray; sibling_imports_seed;shared_imports:7;sibling_def:copy,data; prebug_cochange:16c; issue_def:IndexVariable"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "pydata__xarray-3305",
+        "repo": "pydata/xarray",
+        "seed_file": "xarray/core/dataset.py",
+        "secondary_gold": [
+          "xarray/core/variable.py"
+        ],
+        "lex_top5": [
+          "xarray/core/dataarray.py",
+          "xarray/backends/pseudonetcdf_.py",
+          "xarray/util/print_versions.py",
+          "xarray/core/__init__.py",
+          "xarray/core/accessor_dt.py"
+        ],
+        "v1_top5": [
+          "xarray/core/dataarray.py",
+          "xarray/core/variable.py",
+          "xarray/core/missing.py",
+          "xarray/core/options.py",
+          "xarray/core/groupby.py"
+        ],
+        "v2_top5": [
+          "xarray/core/dataarray.py",
+          "xarray/core/variable.py",
+          "xarray/core/groupby.py",
+          "xarray/core/merge.py",
+          "xarray/core/coordinates.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "xarray/core/dataarray.py",
+            196.5,
+            "reexport_via:xarray/__init__.py;reexport_sym:DataArray;reexport_issue:DataArray;reexport_mod:dataarray; direct_import;callee:DataArray;issue"
+          ],
+          [
+            "xarray/core/variable.py",
+            58.721,
+            "direct_import;callee:Variable;path_overlap:xarray; shared_imports:11;sibling_def:attrs,quantile; caller(quantile,attrs); prebug_cochange:12c"
+          ],
+          [
+            "xarray/core/groupby.py",
+            38.771,
+            "direct_import;path_overlap:xarray; sibling_imports_seed;shared_imports:12;sibling_def:quantile; direct_importer(quantile,attrs); prebug_coch"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "pydata__xarray-3993",
+        "repo": "pydata/xarray",
+        "seed_file": "xarray/core/dataarray.py",
+        "secondary_gold": [
+          "xarray/core/dataset.py"
+        ],
+        "lex_top5": [
+          "xarray/core/dataset.py",
+          "xarray/plot/dataset_plot.py",
+          "xarray/core/__init__.py",
+          "xarray/core/accessor_dt.py",
+          "xarray/core/accessor_str.py"
+        ],
+        "v1_top5": [
+          "xarray/core/dataset.py",
+          "xarray/convert.py",
+          "xarray/core/merge.py",
+          "xarray/core/missing.py",
+          "xarray/core/alignment.py"
+        ],
+        "v2_top5": [
+          "xarray/core/dataset.py",
+          "xarray/core/alignment.py",
+          "xarray/convert.py",
+          "xarray/core/missing.py",
+          "xarray/core/merge.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "xarray/core/dataset.py",
+            104.5,
+            "direct_import;callee:Dataset;issue_sym:Dataset;callee:split_indexes;path_overlap:dataset,xarray; direct_import;callee:_get_virtual_variable;"
+          ],
+          [
+            "xarray/core/alignment.py",
+            48.397,
+            "direct_import;callee:_broadcast_helper;callee:_get_broadcast_dims_map_common_coords;callee:align;callee:reindex_like_indexers;path_overlap:x"
+          ],
+          [
+            "xarray/convert.py",
+            45.825,
+            "direct_import;callee:to_cdms2;path_overlap:xarray; direct_import;callee:from_cdms2;path_overlap:xarray; direct_import;callee:to_iris;path_ov"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 1,
+        "lexical_hits_at5": 1,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "pydata__xarray-6938",
+        "repo": "pydata/xarray",
+        "seed_file": "xarray/core/dataset.py",
+        "secondary_gold": [
+          "xarray/core/variable.py"
+        ],
+        "lex_top5": [
+          ".github/workflows/configure-testpypi-version.py",
+          ".github/workflows/parse_logs.py",
+          "asv_bench/benchmarks/dataset_io.py",
+          "doc/examples/_code/accessor_example.py",
+          "xarray/backends/pseudonetcdf_.py"
+        ],
+        "v1_top5": [
+          "xarray/core/dataarray.py",
+          "xarray/core/types.py",
+          "xarray/core/utils.py",
+          "xarray/core/indexes.py",
+          "xarray/core/groupby.py"
+        ],
+        "v2_top5": [
+          "xarray/core/dataarray.py",
+          "xarray/core/types.py",
+          "xarray/core/indexes.py",
+          "xarray/core/groupby.py",
+          "xarray/core/alignment.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "xarray/core/dataarray.py",
+            156.4,
+            "direct_import;callee:DataArray; sibling_imports_seed;shared_imports:42;shared_base:DataWithCoords;sibling_def:reset_coords,reset_index; dire"
+          ],
+          [
+            "xarray/core/types.py",
+            87.442,
+            "direct_import;callee:T_Dataset; direct_import;callee:CFCalendar;callee:CoarsenBoundaryOptions;callee:CombineAttrsOptions;callee:CompatOption"
+          ],
+          [
+            "xarray/core/indexes.py",
+            62.444,
+            "direct_import;callee:Index;callee:Indexes;callee:PandasIndex;callee:PandasMultiIndex;callee:assert_no_index_corrupted;callee:create_default_"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "pydata__xarray-6992",
+        "repo": "pydata/xarray",
+        "seed_file": "xarray/core/dataset.py",
+        "secondary_gold": [
+          "xarray/core/indexes.py"
+        ],
+        "lex_top5": [
+          "xarray/core/variable.py",
+          "xarray/core/__init__.py",
+          "xarray/core/_reductions.py",
+          "xarray/core/_typed_ops.py",
+          "xarray/core/accessor_dt.py"
+        ],
+        "v1_top5": [
+          "xarray/core/dataarray.py",
+          "xarray/core/types.py",
+          "xarray/core/indexes.py",
+          "xarray/core/variable.py",
+          "xarray/core/utils.py"
+        ],
+        "v2_top5": [
+          "xarray/core/dataarray.py",
+          "xarray/core/types.py",
+          "xarray/core/indexes.py",
+          "xarray/core/variable.py",
+          "xarray/core/groupby.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "xarray/core/dataarray.py",
+            189.7,
+            "direct_import;callee:DataArray;path_overlap:core; sibling_imports_seed;shared_imports:42;shared_base:DataWithCoords;sibling_def:__len__,rese"
+          ],
+          [
+            "xarray/core/types.py",
+            98.761,
+            "direct_import;callee:T_Dataset;path_overlap:core; direct_import;callee:CFCalendar;callee:CoarsenBoundaryOptions;callee:CombineAttrsOptions;c"
+          ],
+          [
+            "xarray/core/indexes.py",
+            74.23,
+            "direct_import;callee:Index;issue_sym:Index;callee:Indexes;callee:PandasIndex;callee:PandasMultiIndex;callee:assert_no_index_corrupted;callee"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "pylint-dev__pylint-4551",
+        "repo": "pylint-dev/pylint",
+        "seed_file": "pylint/pyreverse/diagrams.py",
+        "secondary_gold": [
+          "pylint/pyreverse/inspector.py",
+          "pylint/pyreverse/utils.py",
+          "pylint/pyreverse/writer.py"
+        ],
+        "lex_top5": [
+          "pylint/pyreverse/__init__.py",
+          "pylint/pyreverse/diadefslib.py",
+          "pylint/pyreverse/inspector.py",
+          "pylint/pyreverse/main.py",
+          "pylint/pyreverse/utils.py"
+        ],
+        "v1_top5": [
+          "pylint/pyreverse/utils.py",
+          "pylint/checkers/base.py",
+          "pylint/checkers/strings.py",
+          "pylint/config/option_manager_mixin.py",
+          "pylint/extensions/typing.py"
+        ],
+        "v2_top5": [
+          "pylint/pyreverse/diadefslib.py",
+          "pylint/pyreverse/inspector.py",
+          "pylint/pyreverse/writer.py",
+          "pylint/pyreverse/main.py",
+          "pylint/pyreverse/utils.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "pylint/pyreverse/diadefslib.py",
+            36.0,
+            "sibling_imports_seed;shared_imports:1;sibling_def:__init__; direct_importer(add_object); prebug_cochange:3c"
+          ],
+          [
+            "pylint/pyreverse/inspector.py",
+            20.0,
+            "shared_imports:1;sibling_def:__init__; prebug_cochange:3c"
+          ],
+          [
+            "pylint/pyreverse/writer.py",
+            19.644,
+            "shared_imports:1;sibling_def:__init__; prebug_cochange:2c"
+          ]
+        ],
+        "v2_edges_count": 8,
+        "lexical_hits_at3": 1,
+        "lexical_hits_at5": 2,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 2,
+        "ast_v2_hits_at5": 3
+      },
+      {
+        "task_id": "pylint-dev__pylint-4604",
+        "repo": "pylint-dev/pylint",
+        "seed_file": "pylint/checkers/variables.py",
+        "secondary_gold": [
+          "pylint/constants.py"
+        ],
+        "lex_top5": [
+          "pylint/config/find_default_config_files.py",
+          "pylint/extensions/empty_comment.py",
+          "pylint/testutils/output_line.py",
+          "pylint/checkers/__init__.py",
+          "pylint/checkers/async.py"
+        ],
+        "v1_top5": [
+          "pylint/checkers/utils.py",
+          "pylint/checkers/base.py",
+          "pylint/extensions/_check_docs_utils.py",
+          "pylint/extensions/mccabe.py",
+          "pylint/extensions/redefined_variable_type.py"
+        ],
+        "v2_top5": [
+          "pylint/checkers/base.py",
+          "pylint/checkers/imports.py",
+          "pylint/checkers/python3.py",
+          "pylint/checkers/utils.py",
+          "pylint/checkers/classes.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "pylint/checkers/base.py",
+            25.025,
+            "shared_imports:6; caller(visit_module,leave_module); prebug_cochange:10c"
+          ],
+          [
+            "pylint/checkers/imports.py",
+            18.381,
+            "shared_imports:4; caller(leave_module); prebug_cochange:6c"
+          ],
+          [
+            "pylint/checkers/python3.py",
+            17.736,
+            "shared_imports:7; caller(visit_module); prebug_cochange:5c"
+          ]
+        ],
+        "v2_edges_count": 9,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "pylint-dev__pylint-6386",
+        "repo": "pylint-dev/pylint",
+        "seed_file": "pylint/config/argument.py",
+        "secondary_gold": [
+          "pylint/config/arguments_manager.py",
+          "pylint/config/utils.py",
+          "pylint/lint/base_options.py"
+        ],
+        "lex_top5": [
+          "pylint/config/option.py",
+          "pylint/config/option_manager_mixin.py",
+          "pylint/config/option_parser.py",
+          "pylint/config/options_provider_mixin.py",
+          "doc/exts/pylint_options.py"
+        ],
+        "v1_top5": [
+          "pylint/config/arguments_manager.py",
+          "pylint/config/utils.py",
+          "pylint/__init__.py",
+          "pylint/config/callback_actions.py",
+          "pylint/config/deprecation_actions.py"
+        ],
+        "v2_top5": [
+          "pylint/config/arguments_manager.py",
+          "pylint/checkers/similar.py",
+          "pylint/config/option.py",
+          "pylint/config/callback_actions.py",
+          "pylint/config/utils.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "pylint/config/arguments_manager.py",
+            27.725,
+            "sibling_imports_seed;shared_imports:3; direct_importer(_Argument); prebug_cochange:11c"
+          ],
+          [
+            "pylint/checkers/similar.py",
+            22.4,
+            "reexport_via:pylint/__init__.py;reexport_mod:similar; issue_def:Similar"
+          ],
+          [
+            "pylint/config/option.py",
+            20.986,
+            "shared_imports:2;sibling_stem:option;sibling_def:Option; prebug_cochange:2c"
+          ]
+        ],
+        "v2_edges_count": 10,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 2,
+        "ast_v1_hits_at5": 2,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 2
+      },
+      {
+        "task_id": "pylint-dev__pylint-6528",
+        "repo": "pylint-dev/pylint",
+        "seed_file": "pylint/lint/expand_modules.py",
+        "secondary_gold": [
+          "pylint/lint/pylinter.py"
+        ],
+        "lex_top5": [
+          "doc/data/messages/m/missing-module-docstring/bad.py",
+          "doc/data/messages/m/missing-module-docstring/good.py",
+          "pylint/testutils/functional/lint_module_output_update.py",
+          "doc/data/messages/m/missing-class-docstring/bad.py",
+          "doc/data/messages/m/missing-class-docstring/good.py"
+        ],
+        "v1_top5": [
+          "pylint/lint/pylinter.py",
+          "pylint/typing.py",
+          "pylint/lint/utils.py",
+          "doc/data/messages/e/empty-docstring/bad.py",
+          "pylint/utils/utils.py"
+        ],
+        "v2_top5": [
+          "pylint/lint/pylinter.py",
+          "pylint/typing.py",
+          "pylint/lint/utils.py",
+          "pylint/lint/parallel.py",
+          "pylint/lint/run.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "pylint/lint/pylinter.py",
+            26.25,
+            "sibling_imports_seed;shared_imports:1; direct_importer(expand_modules); prebug_cochange:8c"
+          ],
+          [
+            "pylint/typing.py",
+            15.6,
+            "direct_import;callee:ErrorDescriptionDict;callee:ModuleDescriptionDict;path_overlap:pylint"
+          ],
+          [
+            "pylint/lint/utils.py",
+            12.678,
+            "sibling_imports_seed; direct_importer(get_python_path,expand_modules); prebug_cochange:3c"
+          ]
+        ],
+        "v2_edges_count": 10,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "pylint-dev__pylint-8898",
+        "repo": "pylint-dev/pylint",
+        "seed_file": "pylint/config/argument.py",
+        "secondary_gold": [
+          "pylint/utils/__init__.py",
+          "pylint/utils/utils.py"
+        ],
+        "lex_top5": [
+          "pylint/config/_pylint_config/generate_command.py",
+          "pylint/testutils/_primer/primer_command.py",
+          "pylint/testutils/_primer/primer_compare_command.py",
+          "pylint/testutils/_primer/primer_prepare_command.py",
+          "pylint/testutils/_primer/primer_run_command.py"
+        ],
+        "v1_top5": [
+          "pylint/__init__.py",
+          "pylint/config/arguments_manager.py",
+          "pylint/config/config_initialization.py",
+          "pylint/utils/__init__.py",
+          "pylint/lint/__init__.py"
+        ],
+        "v2_top5": [
+          "pylint/config/arguments_manager.py",
+          "pylint/config/config_initialization.py",
+          "pylint/config/callback_actions.py",
+          "pylint/__init__.py",
+          "pylint/config/deprecation_actions.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "pylint/config/arguments_manager.py",
+            48.5,
+            "sibling_imports_seed;shared_imports:2;sibling_stem:arguments_manager;sibling_def:_parse_configuration_file; prebug_cochange:12c; issue_def:_"
+          ],
+          [
+            "pylint/config/config_initialization.py",
+            36.603,
+            "shared_imports:2;sibling_stem:config_initialization;sibling_def:_config_initialization; prebug_cochange:3c; issue_def:_config_initialization"
+          ],
+          [
+            "pylint/config/callback_actions.py",
+            19.832,
+            "direct_import;path_overlap:config,pylint; shared_imports:3; prebug_cochange:4c"
+          ]
+        ],
+        "v2_edges_count": 8,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "pytest-dev__pytest-5840",
+        "repo": "pytest-dev/pytest",
+        "seed_file": "src/_pytest/config/__init__.py",
+        "secondary_gold": [
+          "src/_pytest/pathlib.py"
+        ],
+        "lex_top5": [
+          "src/_pytest/python.py",
+          "src/_pytest/python_api.py",
+          "testing/python/collect.py",
+          "src/_pytest/config/argparsing.py",
+          "src/_pytest/config/exceptions.py"
+        ],
+        "v1_top5": [
+          "src/_pytest/python.py",
+          "src/_pytest/main.py",
+          "src/_pytest/warnings.py",
+          "src/_pytest/helpconfig.py",
+          "src/_pytest/outcomes.py"
+        ],
+        "v2_top5": [
+          "src/pytest.py",
+          "src/_pytest/warnings.py",
+          "src/_pytest/outcomes.py",
+          "src/_pytest/python.py",
+          "src/_pytest/config/findpaths.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "src/pytest.py",
+            41.977,
+            "reexport_via:config/__init__.py;reexport_mod:pytest; direct_import;path_overlap:pytest; prebug_cochange:2c"
+          ],
+          [
+            "src/_pytest/warnings.py",
+            29.55,
+            "reexport_via:config/__init__.py; direct_import;path_overlap:pytest"
+          ],
+          [
+            "src/_pytest/outcomes.py",
+            25.25,
+            "reexport_via:config/__init__.py; direct_import;callee:fail;path_overlap:pytest; direct_import;path_overlap:pytest"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "pytest-dev__pytest-8399",
+        "repo": "pytest-dev/pytest",
+        "seed_file": "src/_pytest/python.py",
+        "secondary_gold": [
+          "src/_pytest/unittest.py"
+        ],
+        "lex_top5": [
+          "src/_pytest/fixtures.py",
+          "src/_pytest/unittest.py",
+          "testing/example_scripts/acceptance/fixture_mock_integration.py",
+          "testing/example_scripts/fixtures/custom_item/foo/__init__.py",
+          "testing/example_scripts/tmpdir/tmpdir_fixture.py"
+        ],
+        "v1_top5": [
+          "src/_pytest/compat.py",
+          "src/_pytest/fixtures.py",
+          "src/_pytest/unittest.py",
+          "src/_pytest/pathlib.py",
+          "src/_pytest/config/__init__.py"
+        ],
+        "v2_top5": [
+          "src/_pytest/fixtures.py",
+          "src/_pytest/mark/structures.py",
+          "src/_pytest/compat.py",
+          "src/_pytest/main.py",
+          "src/_pytest/_code/code.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "src/_pytest/fixtures.py",
+            58.847,
+            "direct_import;issue_sym:fixtures;path_overlap:fixtures,pytest; direct_import;path_overlap:fixtures,pytest; sibling_imports_seed;shared_impor"
+          ],
+          [
+            "src/_pytest/mark/structures.py",
+            40.929,
+            "reexport_via:mark/__init__.py;reexport_sym:MARK_GEN; reexport_via:mark/__init__.py;reexport_sym:ParameterSet; direct_import;path_overlap:pyt"
+          ],
+          [
+            "src/_pytest/compat.py",
+            38.421,
+            "direct_import;path_overlap:pytest; direct_import;callee:getimfunc;path_overlap:pytest; shared_imports:3; prebug_cochange:6c"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 1,
+        "lexical_hits_at5": 1,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "scikit-learn__scikit-learn-12682",
+        "repo": "scikit-learn/scikit-learn",
+        "seed_file": "examples/decomposition/plot_sparse_coding.py",
+        "secondary_gold": [
+          "sklearn/decomposition/dict_learning.py"
+        ],
+        "lex_top5": [
+          "examples/decomposition/plot_beta_divergence.py",
+          "examples/decomposition/plot_faces_decomposition.py",
+          "examples/decomposition/plot_ica_blind_source_separation.py",
+          "examples/decomposition/plot_ica_vs_pca.py",
+          "examples/decomposition/plot_image_denoising.py"
+        ],
+        "v1_top5": [
+          "sklearn/decomposition/dict_learning.py",
+          "sklearn/linear_model/coordinate_descent.py",
+          "sklearn/covariance/graph_lasso_.py",
+          "sklearn/decomposition/sparse_pca.py",
+          "sklearn/linear_model/least_angle.py"
+        ],
+        "v2_top5": [
+          "sklearn/decomposition/dict_learning.py",
+          "examples/mixture/plot_gmm.py",
+          "examples/mixture/plot_gmm_sin.py",
+          "sklearn/linear_model/coordinate_descent.py",
+          "examples/decomposition/plot_image_denoising.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sklearn/decomposition/dict_learning.py",
+            28.918,
+            "reexport_via:decomposition/__init__.py;reexport_sym:SparseCoder;reexport_issue:SparseCoder; prebug_cochange:1c; issue_def:SparseCoder,__init"
+          ],
+          [
+            "examples/mixture/plot_gmm.py",
+            12.225,
+            "prebug_cochange:2c"
+          ],
+          [
+            "examples/mixture/plot_gmm_sin.py",
+            12.225,
+            "prebug_cochange:2c"
+          ]
+        ],
+        "v2_edges_count": 7,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "scikit-learn__scikit-learn-25102",
+        "repo": "scikit-learn/scikit-learn",
+        "seed_file": "sklearn/base.py",
+        "secondary_gold": [
+          "sklearn/feature_selection/_base.py"
+        ],
+        "lex_top5": [
+          "examples/miscellaneous/plot_set_output.py",
+          "sklearn/experimental/enable_halving_search_cv.py",
+          "sklearn/experimental/enable_hist_gradient_boosting.py",
+          "sklearn/experimental/enable_iterative_imputer.py",
+          "sklearn/utils/_set_output.py"
+        ],
+        "v1_top5": [
+          "sklearn/cluster/_kmeans.py",
+          "sklearn/cross_decomposition/_pls.py",
+          "sklearn/decomposition/_dict_learning.py",
+          "sklearn/decomposition/_fastica.py",
+          "sklearn/decomposition/_kernel_pca.py"
+        ],
+        "v2_top5": [
+          "sklearn/pipeline.py",
+          "sklearn/utils/_set_output.py",
+          "sklearn/utils/validation.py",
+          "sklearn/feature_selection/_univariate_selection.py",
+          "sklearn/decomposition/_kernel_pca.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sklearn/pipeline.py",
+            31.258,
+            "sibling_imports_seed;shared_imports:9;sibling_def:fit_transform,set_output; prebug_cochange:7c; issue_def:set_output,fit_transform"
+          ],
+          [
+            "sklearn/utils/_set_output.py",
+            29.327,
+            "direct_import;issue_sym:_SetOutputMixin;path_overlap:output; prebug_cochange:2c; issue_def:_wrap_in_pandas_container,_wrap_data_with_contain"
+          ],
+          [
+            "sklearn/utils/validation.py",
+            24.122,
+            "direct_import; prebug_cochange:6c"
+          ]
+        ],
+        "v2_edges_count": 10,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "sphinx-doc__sphinx-10673",
+        "repo": "sphinx-doc/sphinx",
+        "seed_file": "sphinx/directives/other.py",
+        "secondary_gold": [
+          "sphinx/environment/adapters/toctree.py",
+          "sphinx/environment/collectors/toctree.py"
+        ],
+        "lex_top5": [
+          "sphinx/domains/index.py",
+          "sphinx/environment/adapters/toctree.py",
+          "sphinx/environment/collectors/toctree.py",
+          "sphinx/ext/autodoc/directive.py",
+          "sphinx/search/__init__.py"
+        ],
+        "v1_top5": [
+          "sphinx/application.py",
+          "sphinx/util/matching.py",
+          "sphinx/util/docutils.py",
+          "sphinx/domains/__init__.py",
+          "sphinx/util/__init__.py"
+        ],
+        "v2_top5": [
+          "sphinx/directives/code.py",
+          "sphinx/application.py",
+          "sphinx/util/matching.py",
+          "sphinx/addnodes.py",
+          "sphinx/util/docutils.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sphinx/directives/code.py",
+            24.133,
+            "shared_imports:8;shared_base:SphinxDirective; caller(Include,setup); prebug_cochange:5c"
+          ],
+          [
+            "sphinx/application.py",
+            23.5,
+            "reexport_via:util/__init__.py;reexport_issue:Sphinx; direct_import;issue_sym:Sphinx;path_overlap:sphinx; caller(setup)"
+          ],
+          [
+            "sphinx/util/matching.py",
+            23.411,
+            "direct_import;callee:Matcher;callee:patfilter;path_overlap:sphinx; prebug_cochange:2c"
+          ]
+        ],
+        "v2_edges_count": 10,
+        "lexical_hits_at3": 2,
+        "lexical_hits_at5": 2,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "sphinx-doc__sphinx-7462",
+        "repo": "sphinx-doc/sphinx",
+        "seed_file": "sphinx/domains/python.py",
+        "secondary_gold": [
+          "sphinx/pycode/ast.py"
+        ],
+        "lex_top5": [
+          "sphinx/environment/collectors/dependencies.py",
+          "sphinx/domains/__init__.py",
+          "sphinx/domains/c.py",
+          "sphinx/domains/changeset.py",
+          "sphinx/domains/citation.py"
+        ],
+        "v1_top5": [
+          "sphinx/application.py",
+          "sphinx/domains/javascript.py",
+          "sphinx/addnodes.py",
+          "sphinx/directives/__init__.py",
+          "sphinx/util/inspect.py"
+        ],
+        "v2_top5": [
+          "sphinx/application.py",
+          "sphinx/domains/javascript.py",
+          "sphinx/util/typing.py",
+          "sphinx/util/nodes.py",
+          "sphinx/util/logging.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sphinx/application.py",
+            64.175,
+            "direct_import;issue_sym:Sphinx;path_overlap:sphinx; reexport_via:builders/__init__.py;reexport_sym:Sphinx;reexport_issue:Sphinx; reexport_vi"
+          ],
+          [
+            "sphinx/domains/javascript.py",
+            31.604,
+            "sibling_imports_seed;shared_imports:15; direct_importer(after_content,_pseudo_parse_arglist); prebug_cochange:2c"
+          ],
+          [
+            "sphinx/util/typing.py",
+            25.3,
+            "reexport_via:directives/__init__.py;reexport_mod:typing; reexport_via:domains/__init__.py;reexport_mod:typing; reexport_via:util/__init__.py"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "sphinx-doc__sphinx-7590",
+        "repo": "sphinx-doc/sphinx",
+        "seed_file": "sphinx/domains/c.py",
+        "secondary_gold": [
+          "sphinx/domains/cpp.py",
+          "sphinx/util/cfamily.py"
+        ],
+        "lex_top5": [
+          "sphinx/domains/__init__.py",
+          "sphinx/domains/changeset.py",
+          "sphinx/domains/citation.py",
+          "sphinx/domains/cpp.py",
+          "sphinx/domains/index.py"
+        ],
+        "v1_top5": [
+          "sphinx/application.py",
+          "sphinx/domains/cpp.py",
+          "sphinx/addnodes.py",
+          "sphinx/domains/javascript.py",
+          "sphinx/domains/python.py"
+        ],
+        "v2_top5": [
+          "sphinx/application.py",
+          "sphinx/domains/cpp.py",
+          "sphinx/domains/javascript.py",
+          "sphinx/domains/rst.py",
+          "sphinx/domains/python.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sphinx/application.py",
+            77.5,
+            "direct_import;callee:Sphinx;issue_sym:Sphinx;path_overlap:sphinx; reexport_via:builders/__init__.py;reexport_sym:Sphinx;reexport_issue:Sphin"
+          ],
+          [
+            "sphinx/domains/cpp.py",
+            34.525,
+            "shared_imports:16; caller(parse_namespace_object,parse_definition); prebug_cochange:20c; explicit_issue_file://github.com/sphinx-doc/sphinx/"
+          ],
+          [
+            "sphinx/domains/javascript.py",
+            18.96,
+            "shared_imports:15; caller(note_object,setup); prebug_cochange:13c"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 1,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "sphinx-doc__sphinx-8120",
+        "repo": "sphinx-doc/sphinx",
+        "seed_file": "sphinx/application.py",
+        "secondary_gold": [
+          "sphinx/locale/__init__.py"
+        ],
+        "lex_top5": [
+          "sphinx/domains/python.py",
+          "sphinx/environment/__init__.py",
+          "sphinx/environment/adapters/__init__.py",
+          "sphinx/environment/adapters/asset.py",
+          "sphinx/environment/adapters/indexentries.py"
+        ],
+        "v1_top5": [
+          "sphinx/registry.py",
+          "sphinx/config.py",
+          "sphinx/util/osutil.py",
+          "sphinx/errors.py",
+          "sphinx/util/__init__.py"
+        ],
+        "v2_top5": [
+          "sphinx/registry.py",
+          "sphinx/events.py",
+          "sphinx/util/logging.py",
+          "sphinx/util/osutil.py",
+          "sphinx/util/i18n.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sphinx/registry.py",
+            42.405,
+            "direct_import;callee:SphinxComponentRegistry;path_overlap:sphinx; sibling_imports_seed;shared_imports:13; direct_importer(Sphinx,add_source_"
+          ],
+          [
+            "sphinx/events.py",
+            31.1,
+            "direct_import;callee:EventManager;path_overlap:sphinx; sibling_imports_seed;shared_imports:5; prebug_cochange:5c"
+          ],
+          [
+            "sphinx/util/logging.py",
+            26.25,
+            "reexport_via:util/__init__.py;reexport_sym:logging;reexport_mod:logging; direct_import;path_overlap:sphinx; direct_import;callee:prefixed_wa"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "sphinx-doc__sphinx-8548",
+        "repo": "sphinx-doc/sphinx",
+        "seed_file": "sphinx/ext/autodoc/__init__.py",
+        "secondary_gold": [
+          "sphinx/ext/autodoc/importer.py"
+        ],
+        "lex_top5": [
+          "sphinx/ext/autodoc/deprecated.py",
+          "sphinx/ext/autodoc/directive.py",
+          "sphinx/ext/autodoc/importer.py",
+          "sphinx/ext/autodoc/mock.py",
+          "sphinx/ext/autodoc/type_comment.py"
+        ],
+        "v1_top5": [
+          "sphinx/ext/autodoc/deprecated.py",
+          "sphinx/application.py",
+          "sphinx/util/inspect.py",
+          "sphinx/config.py",
+          "sphinx/util/typing.py"
+        ],
+        "v2_top5": [
+          "sphinx/ext/autodoc/deprecated.py",
+          "sphinx/application.py",
+          "sphinx/ext/autodoc/importer.py",
+          "sphinx/util/inspect.py",
+          "sphinx/util/typing.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sphinx/ext/autodoc/deprecated.py",
+            91.743,
+            "reexport_via:autodoc/__init__.py; direct_import;path_overlap:autodoc,sphinx; sibling_imports_seed;shared_imports:1; prebug_cochange:2c"
+          ],
+          [
+            "sphinx/application.py",
+            37.175,
+            "reexport_via:autodoc/__init__.py;reexport_issue:Sphinx; direct_import;callee:Sphinx;issue_sym:Sphinx;path_overlap:sphinx; reexport_via:envir"
+          ],
+          [
+            "sphinx/ext/autodoc/importer.py",
+            35.025,
+            "reexport_via:autodoc/__init__.py; direct_import;path_overlap:autodoc,sphinx; sibling_imports_seed;shared_imports:6; prebug_cochange:6c"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 1,
+        "lexical_hits_at5": 1,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "sphinx-doc__sphinx-8551",
+        "repo": "sphinx-doc/sphinx",
+        "seed_file": "sphinx/domains/python.py",
+        "secondary_gold": [
+          "sphinx/util/docfields.py"
+        ],
+        "lex_top5": [
+          "sphinx/domains/index.py",
+          "sphinx/environment/__init__.py",
+          "sphinx/environment/adapters/__init__.py",
+          "sphinx/environment/adapters/asset.py",
+          "sphinx/environment/adapters/indexentries.py"
+        ],
+        "v1_top5": [
+          "sphinx/domains/javascript.py",
+          "sphinx/application.py",
+          "sphinx/domains/__init__.py",
+          "sphinx/util/nodes.py",
+          "sphinx/domains/c.py"
+        ],
+        "v2_top5": [
+          "sphinx/application.py",
+          "sphinx/domains/javascript.py",
+          "sphinx/domains/index.py",
+          "sphinx/roles.py",
+          "sphinx/domains/cpp.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sphinx/application.py",
+            74.4,
+            "direct_import;callee:Sphinx;issue_sym:Sphinx;path_overlap:sphinx; reexport_via:builders/__init__.py;reexport_sym:Sphinx;reexport_issue:Sphin"
+          ],
+          [
+            "sphinx/domains/javascript.py",
+            41.5,
+            "sibling_imports_seed;shared_imports:15;sibling_def:modules; direct_importer(modules,add_target_and_index); prebug_cochange:4c"
+          ],
+          [
+            "sphinx/domains/index.py",
+            26.4,
+            "reexport_via:directives/__init__.py;reexport_mod:index; reexport_via:environment/__init__.py;reexport_mod:index; shared_imports:9;sibling_st"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "sphinx-doc__sphinx-8593",
+        "repo": "sphinx-doc/sphinx",
+        "seed_file": "sphinx/ext/autodoc/__init__.py",
+        "secondary_gold": [
+          "sphinx/ext/autodoc/importer.py"
+        ],
+        "lex_top5": [
+          "sphinx/ext/autodoc/deprecated.py",
+          "sphinx/ext/autodoc/directive.py",
+          "sphinx/ext/autodoc/importer.py",
+          "sphinx/ext/autodoc/mock.py",
+          "sphinx/ext/autodoc/type_comment.py"
+        ],
+        "v1_top5": [
+          "sphinx/ext/autodoc/deprecated.py",
+          "sphinx/application.py",
+          "sphinx/util/inspect.py",
+          "sphinx/util/typing.py",
+          "sphinx/ext/autodoc/importer.py"
+        ],
+        "v2_top5": [
+          "sphinx/ext/autodoc/deprecated.py",
+          "sphinx/application.py",
+          "sphinx/ext/autodoc/importer.py",
+          "sphinx/util/inspect.py",
+          "sphinx/util/typing.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sphinx/ext/autodoc/deprecated.py",
+            91.224,
+            "reexport_via:autodoc/__init__.py; direct_import;path_overlap:autodoc,sphinx; sibling_imports_seed;shared_imports:1; prebug_cochange:2c"
+          ],
+          [
+            "sphinx/application.py",
+            56.2,
+            "reexport_via:autodoc/__init__.py;reexport_sym:Sphinx;reexport_issue:Sphinx; direct_import;issue_sym:Sphinx;path_overlap:sphinx; reexport_via"
+          ],
+          [
+            "sphinx/ext/autodoc/importer.py",
+            35.025,
+            "reexport_via:autodoc/__init__.py; direct_import;path_overlap:autodoc,sphinx; sibling_imports_seed;shared_imports:6; prebug_cochange:6c"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 1,
+        "lexical_hits_at5": 1,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "sphinx-doc__sphinx-9461",
+        "repo": "sphinx-doc/sphinx",
+        "seed_file": "sphinx/domains/python.py",
+        "secondary_gold": [
+          "sphinx/ext/autodoc/__init__.py",
+          "sphinx/util/inspect.py"
+        ],
+        "lex_top5": [
+          "sphinx/domains/__init__.py",
+          "sphinx/domains/c.py",
+          "sphinx/domains/changeset.py",
+          "sphinx/domains/citation.py",
+          "sphinx/domains/cpp.py"
+        ],
+        "v1_top5": [
+          "sphinx/application.py",
+          "sphinx/domains/javascript.py",
+          "sphinx/addnodes.py",
+          "sphinx/environment/__init__.py",
+          "sphinx/domains/c.py"
+        ],
+        "v2_top5": [
+          "sphinx/application.py",
+          "sphinx/util/docfields.py",
+          "sphinx/domains/javascript.py",
+          "sphinx/util/logging.py",
+          "sphinx/util/nodes.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sphinx/application.py",
+            45.9,
+            "direct_import;callee:Sphinx;issue_sym:Sphinx;path_overlap:sphinx; reexport_via:builders/__init__.py;reexport_issue:Sphinx; reexport_via:dire"
+          ],
+          [
+            "sphinx/util/docfields.py",
+            17.6,
+            "direct_import;path_overlap:sphinx; prebug_cochange:2c"
+          ],
+          [
+            "sphinx/domains/javascript.py",
+            16.935,
+            "sibling_imports_seed;shared_imports:16; prebug_cochange:4c"
+          ]
+        ],
+        "v2_edges_count": 11,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "sympy__sympy-13877",
+        "repo": "sympy/sympy",
+        "seed_file": "sympy/matrices/matrices.py",
+        "secondary_gold": [
+          "sympy/utilities/randtest.py"
+        ],
+        "lex_top5": [
+          "sympy/liealgebras/cartan_matrix.py",
+          "sympy/matrices/benchmarks/bench_matrix.py",
+          "sympy/matrices/expressions/determinant.py",
+          "sympy/printing/python.py",
+          "sympy/stats/symbolic_probability.py"
+        ],
+        "v1_top5": [
+          "sympy/matrices/__init__.py",
+          "sympy/matrices/dense.py",
+          "sympy/matrices/immutable.py",
+          "sympy/matrices/expressions/determinant.py",
+          "sympy/matrices/expressions/matexpr.py"
+        ],
+        "v2_top5": [
+          "sympy/matrices/dense.py",
+          "sympy/printing/python.py",
+          "sympy/matrices/expressions/__init__.py",
+          "sympy/matrices/sparse.py",
+          "sympy/matrices/immutable.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/matrices/dense.py",
+            218.7,
+            "reexport_via:matrices/__init__.py;reexport_sym:Matrix,eye;reexport_issue:Matrix; reexport_via:matrices/__init__.py;reexport_sym:Matrix,zeros"
+          ],
+          [
+            "sympy/printing/python.py",
+            62.0,
+            "reexport_via:printing/__init__.py;reexport_issue:python;reexport_mod:python; reexport_via:sympy/__init__.py;reexport_issue:python;reexport_m"
+          ],
+          [
+            "sympy/matrices/expressions/__init__.py",
+            56.7,
+            "reexport_via:matrices/__init__.py;reexport_sym:Determinant,det;reexport_issue:Determinant,det"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "sympy__sympy-14248",
+        "repo": "sympy/sympy",
+        "seed_file": "sympy/printing/latex.py",
+        "secondary_gold": [
+          "sympy/printing/pretty/pretty.py",
+          "sympy/printing/str.py"
+        ],
+        "lex_top5": [
+          "sympy/parsing/latex/__init__.py",
+          "sympy/parsing/latex/_antlr/__init__.py",
+          "sympy/parsing/latex/_antlr/latexlexer.py",
+          "sympy/parsing/latex/_antlr/latexparser.py",
+          "sympy/parsing/latex/_build_latex_antlr.py"
+        ],
+        "v1_top5": [
+          "sympy/matrices/__init__.py",
+          "sympy/__init__.py",
+          "sympy/printing/pretty/pretty.py",
+          "sympy/printing/__init__.py",
+          "sympy/printing/printer.py"
+        ],
+        "v2_top5": [
+          "sympy/printing/__init__.py",
+          "sympy/printing/precedence.py",
+          "sympy/printing/printer.py",
+          "sympy/printing/pretty/pretty.py",
+          "sympy/core/mod.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/printing/__init__.py",
+            35.25,
+            "reexport_via:sympy/__init__.py;reexport_sym:pprint;reexport_issue:pretty,pprint; reexport_via:sympy/__init__.py;reexport_sym:latex;reexport_"
+          ],
+          [
+            "sympy/printing/precedence.py",
+            18.809,
+            "direct_import;path_overlap:sympy; shared_imports:2; prebug_cochange:4c"
+          ],
+          [
+            "sympy/printing/printer.py",
+            18.758,
+            "direct_import;path_overlap:sympy; shared_imports:2; caller(latex,print_latex); prebug_cochange:2c"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 1
+      }
+    ]
+  },
+  "dev_hb1_verified4": {
+    "subset": "DEV_HB1_Verified_4",
+    "n_tasks": 4,
+    "total_secondary_gold_files": 5,
+    "single_file_flat_recall": 0.0,
+    "methods": {
+      "lexical": {
+        "secondary_file_recall_at3": 0.4,
+        "secondary_file_recall_at5": 0.4,
+        "task_any_hit_at3": "2/4",
+        "task_any_hit_rate_at3": 0.5,
+        "task_any_hit_at5": "2/4",
+        "task_any_hit_rate_at5": 0.5,
+        "task_full_coverage_at3": "2/4",
+        "task_full_coverage_rate_at3": 0.5,
+        "task_full_coverage_at5": "2/4",
+        "task_full_coverage_rate_at5": 0.5,
+        "layer2_dep_edge_recall_at3": 0.0,
+        "layer2_dep_edge_precision_at3": 0.0
+      },
+      "ast_v1": {
+        "secondary_file_recall_at3": 0.4,
+        "secondary_file_recall_at5": 0.4,
+        "task_any_hit_at3": "2/4",
+        "task_any_hit_rate_at3": 0.5,
+        "task_any_hit_at5": "2/4",
+        "task_any_hit_rate_at5": 0.5,
+        "task_full_coverage_at3": "2/4",
+        "task_full_coverage_rate_at3": 0.5,
+        "task_full_coverage_at5": "2/4",
+        "task_full_coverage_rate_at5": 0.5,
+        "layer2_dep_edge_recall_at3": 0.4,
+        "layer2_dep_edge_precision_at3": 0.1818
+      },
+      "ast_v2": {
+        "secondary_file_recall_at3": 0.4,
+        "secondary_file_recall_at5": 0.4,
+        "task_any_hit_at3": "2/4",
+        "task_any_hit_rate_at3": 0.5,
+        "task_any_hit_at5": "2/4",
+        "task_any_hit_rate_at5": 0.5,
+        "task_full_coverage_at3": "2/4",
+        "task_full_coverage_rate_at3": 0.5,
+        "task_full_coverage_at5": "2/4",
+        "task_full_coverage_rate_at5": 0.5,
+        "layer2_dep_edge_recall_at3": 0.4,
+        "layer2_dep_edge_precision_at3": 0.1667
+      }
+    },
+    "mcnemar_v2_vs_lexical_any_at3": {
+      "n": 4,
+      "n11": 2,
+      "n10_a_only": 0,
+      "n01_b_only": 0,
+      "n00": 2,
+      "delta_pp": 0.0,
+      "p_value": 1.0
+    },
+    "mcnemar_v2_vs_v1_any_at3": {
+      "n": 4,
+      "n11": 2,
+      "n10_a_only": 0,
+      "n01_b_only": 0,
+      "n00": 2,
+      "delta_pp": 0.0,
+      "p_value": 1.0
+    },
+    "mcnemar_v2_vs_v1_any_at5": {
+      "n": 4,
+      "n11": 2,
+      "n10_a_only": 0,
+      "n01_b_only": 0,
+      "n00": 2,
+      "delta_pp": 0.0,
+      "p_value": 1.0
+    },
+    "by_repo": {
+      "sympy/sympy": {
+        "tasks": 4,
+        "sec_total": 5,
+        "lex_h3": 2,
+        "v1_h3": 2,
+        "v2_h3": 2,
+        "v2_h5": 2,
+        "lex_r3": 0.4,
+        "v1_r3": 0.4,
+        "v2_r3": 0.4,
+        "v2_r5": 0.4
+      }
+    },
+    "per_task": [
+      {
+        "task_id": "sympy__sympy-17318",
+        "repo": "sympy/sympy",
+        "seed_file": "sympy/simplify/radsimp.py",
+        "secondary_gold": [
+          "sympy/simplify/sqrtdenest.py"
+        ],
+        "lex_top5": [
+          "sympy/simplify/sqrtdenest.py",
+          "sympy/simplify/__init__.py",
+          "sympy/simplify/combsimp.py",
+          "sympy/simplify/cse_main.py",
+          "sympy/simplify/cse_opts.py"
+        ],
+        "v1_top5": [
+          "sympy/simplify/sqrtdenest.py",
+          "sympy/simplify/simplify.py",
+          "sympy/core/function.py",
+          "sympy/core/__init__.py",
+          "sympy/core/expr.py"
+        ],
+        "v2_top5": [
+          "sympy/simplify/sqrtdenest.py",
+          "sympy/simplify/simplify.py",
+          "sympy/core/mul.py",
+          "sympy/core/function.py",
+          "sympy/core/add.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/simplify/sqrtdenest.py",
+            97.384,
+            "direct_import;callee:sqrtdenest;issue_sym:sqrtdenest;path_overlap:simplify,sqrtdenest; sibling_imports_seed;shared_imports:9;sibling_stem:sq"
+          ],
+          [
+            "sympy/simplify/simplify.py",
+            61.383,
+            "direct_import;callee:signsimp;path_overlap:simplify,sympy; direct_import;callee:nsimplify;path_overlap:simplify,sympy; sibling_imports_seed;"
+          ],
+          [
+            "sympy/core/mul.py",
+            33.323,
+            "reexport_via:core/__init__.py;reexport_sym:Mul;reexport_mod:mul; direct_import;callee:_unevaluated_Mul;path_overlap:sympy; direct_importer(r"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 1,
+        "lexical_hits_at5": 1,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "sympy__sympy-19783",
+        "repo": "sympy/sympy",
+        "seed_file": "sympy/physics/quantum/dagger.py",
+        "secondary_gold": [
+          "sympy/physics/quantum/operator.py"
+        ],
+        "lex_top5": [
+          "sympy/physics/quantum/operator.py",
+          "sympy/physics/quantum/__init__.py",
+          "sympy/physics/quantum/anticommutator.py",
+          "sympy/physics/quantum/boson.py",
+          "sympy/physics/quantum/cartesian.py"
+        ],
+        "v1_top5": [
+          "sympy/physics/quantum/operator.py",
+          "sympy/functions/elementary/complexes.py",
+          "sympy/physics/quantum/qapply.py",
+          "sympy/physics/quantum/__init__.py",
+          "sympy/physics/quantum/density.py"
+        ],
+        "v2_top5": [
+          "sympy/physics/quantum/operator.py",
+          "sympy/physics/quantum/state.py",
+          "sympy/physics/quantum/represent.py",
+          "sympy/physics/quantum/qexpr.py",
+          "sympy/physics/quantum/anticommutator.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/physics/quantum/operator.py",
+            66.309,
+            "sibling_imports_seed;sibling_stem:operator;sibling_def:IdentityOperator,Operator; direct_importer(Dagger); prebug_cochange:4c; issue_def:Ope"
+          ],
+          [
+            "sympy/physics/quantum/state.py",
+            23.309,
+            "sibling_imports_seed;sibling_def:operators; prebug_cochange:4c"
+          ],
+          [
+            "sympy/physics/quantum/represent.py",
+            21.924,
+            "sibling_imports_seed; direct_importer(Dagger); prebug_cochange:4c"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 1,
+        "lexical_hits_at5": 1,
+        "ast_v1_hits_at3": 1,
+        "ast_v1_hits_at5": 1,
+        "ast_v2_hits_at3": 1,
+        "ast_v2_hits_at5": 1
+      },
+      {
+        "task_id": "sympy__sympy-20438",
+        "repo": "sympy/sympy",
+        "seed_file": "sympy/core/relational.py",
+        "secondary_gold": [
+          "sympy/sets/handlers/comparison.py",
+          "sympy/sets/handlers/issubset.py"
+        ],
+        "lex_top5": [
+          "sympy/core/basic.py",
+          "sympy/core/benchmarks/bench_basic.py",
+          "sympy/plotting/pygletplot/plot_object.py",
+          "sympy/printing/python.py",
+          "sympy/sets/handlers/intersection.py"
+        ],
+        "v1_top5": [
+          "sympy/core/basic.py",
+          "sympy/solvers/solveset.py",
+          "sympy/core/add.py",
+          "sympy/polys/__init__.py",
+          "sympy/logic/boolalg.py"
+        ],
+        "v2_top5": [
+          "sympy/core/add.py",
+          "sympy/solvers/solveset.py",
+          "sympy/simplify/simplify.py",
+          "sympy/core/basic.py",
+          "sympy/sets/sets.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/core/add.py",
+            44.025,
+            "direct_import;callee:Add;path_overlap:sympy; direct_import;callee:_unevaluated_Add;callee:Add;path_overlap:sympy; shared_imports:13"
+          ],
+          [
+            "sympy/solvers/solveset.py",
+            39.669,
+            "direct_import;callee:linear_coeffs;path_overlap:sympy; direct_importer(Equality,equals); prebug_cochange:3c"
+          ],
+          [
+            "sympy/simplify/simplify.py",
+            32.5,
+            "direct_import;path_overlap:simplify,sympy; reexport_via:simplify/__init__.py;reexport_sym:simplify;reexport_issue:simplify;reexport_mod:simp"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      },
+      {
+        "task_id": "sympy__sympy-22080",
+        "repo": "sympy/sympy",
+        "seed_file": "sympy/printing/codeprinter.py",
+        "secondary_gold": [
+          "sympy/printing/precedence.py"
+        ],
+        "lex_top5": [
+          "sympy/core/function.py",
+          "sympy/core/mod.py",
+          "sympy/integrals/rubi/utility_function.py",
+          "sympy/parsing/autolev/test-examples/pydy-example-repo/chaos_pendulum.py",
+          "sympy/parsing/autolev/test-examples/pydy-example-repo/double_pendulum.py"
+        ],
+        "v1_top5": [
+          "sympy/core/function.py",
+          "sympy/utilities/lambdify.py",
+          "sympy/printing/c.py",
+          "sympy/plotting/experimental_lambdify.py",
+          "sympy/printing/jscode.py"
+        ],
+        "v2_top5": [
+          "sympy/core/function.py",
+          "sympy/printing/pycode.py",
+          "sympy/printing/mathematica.py",
+          "sympy/printing/c.py",
+          "sympy/printing/rust.py"
+        ],
+        "v2_top3_reasons": [
+          [
+            "sympy/core/function.py",
+            30.4,
+            "reexport_via:core/__init__.py;reexport_sym:Function;reexport_issue:Function;reexport_mod:function; direct_import;callee:Lambda;path_overlap:"
+          ],
+          [
+            "sympy/printing/pycode.py",
+            28.003,
+            "sibling_imports_seed;shared_imports:3; direct_importer(_print_Function); prebug_cochange:11c"
+          ],
+          [
+            "sympy/printing/mathematica.py",
+            26.415,
+            "sibling_imports_seed;shared_imports:3; direct_importer(_print_Function); prebug_cochange:5c"
+          ]
+        ],
+        "v2_edges_count": 12,
+        "lexical_hits_at3": 0,
+        "lexical_hits_at5": 0,
+        "ast_v1_hits_at3": 0,
+        "ast_v1_hits_at5": 0,
+        "ast_v2_hits_at3": 0,
+        "ast_v2_hits_at5": 0
+      }
+    ]
+  },
+  "combined_83": {
+    "lexical": {
+      "secondary_file_recall_at3": 0.2119,
+      "secondary_file_recall_at5": 0.2627,
+      "task_any_hit_at3": "22/83",
+      "task_any_hit_rate_at3": 0.2651,
+      "task_any_hit_at5": "27/83",
+      "task_any_hit_rate_at5": 0.3253
+    },
+    "ast_v1": {
+      "secondary_file_recall_at3": 0.3475,
+      "secondary_file_recall_at5": 0.4492,
+      "task_any_hit_at3": "39/83",
+      "task_any_hit_rate_at3": 0.4699,
+      "task_any_hit_at5": "49/83",
+      "task_any_hit_rate_at5": 0.5904
+    },
+    "ast_v2": {
+      "secondary_file_recall_at3": 0.3898,
+      "secondary_file_recall_at5": 0.4915,
+      "task_any_hit_at3": "42/83",
+      "task_any_hit_rate_at3": 0.506,
+      "task_any_hit_at5": "50/83",
+      "task_any_hit_rate_at5": 0.6024
+    }
+  },
+  "g2_audit": {
+    "gate": "G2_Phase2A_Offline_MultiFile_AST_v2_Audit",
+    "generated_at_utc": "2026-12-21T17:03:48.873663+00:00",
+    "elapsed_sec": 93.82,
+    "status": "PASS",
+    "dev_local33_v2_vs_v1": {
+      "v1_recall_at3": 0.3333,
+      "v2_recall_at3": 0.4048,
+      "v1_recall_at5": 0.4286,
+      "v2_recall_at5": 0.5238,
+      "mcnemar_v2_vs_v1_any3": {
+        "n": 33,
+        "n11": 11,
+        "n10_a_only": 5,
+        "n01_b_only": 2,
+        "n00": 15,
+        "delta_pp": 9.09,
+        "p_value": 0.453125
+      },
+      "mcnemar_v2_vs_lex_any3": {
+        "n": 33,
+        "n11": 6,
+        "n10_a_only": 10,
+        "n01_b_only": 3,
+        "n00": 14,
+        "delta_pp": 21.21,
+        "p_value": 0.092285
+      }
+    },
+    "blind_test_clean46_v2_vs_v1": {
+      "lex_recall_at3": 0.169,
+      "v1_recall_at3": 0.3521,
+      "v2_recall_at3": 0.3803,
+      "v1_recall_at5": 0.4648,
+      "v2_recall_at5": 0.4789,
+      "mcnemar_v2_vs_v1_any3": {
+        "n": 46,
+        "n11": 19,
+        "n10_a_only": 5,
+        "n01_b_only": 5,
+        "n00": 17,
+        "delta_pp": 0.0,
+        "p_value": 1.0
+      },
+      "mcnemar_v2_vs_lex_any3": {
+        "n": 46,
+        "n11": 8,
+        "n10_a_only": 16,
+        "n01_b_only": 3,
+        "n00": 19,
+        "delta_pp": 28.26,
+        "p_value": 0.004425
+      }
+    },
+    "combined_83_summary": {
+      "lexical": {
+        "secondary_file_recall_at3": 0.2119,
+        "secondary_file_recall_at5": 0.2627,
+        "task_any_hit_at3": "22/83",
+        "task_any_hit_rate_at3": 0.2651,
+        "task_any_hit_at5": "27/83",
+        "task_any_hit_rate_at5": 0.3253
+      },
+      "ast_v1": {
+        "secondary_file_recall_at3": 0.3475,
+        "secondary_file_recall_at5": 0.4492,
+        "task_any_hit_at3": "39/83",
+        "task_any_hit_rate_at3": 0.4699,
+        "task_any_hit_at5": "49/83",
+        "task_any_hit_rate_at5": 0.5904
+      },
+      "ast_v2": {
+        "secondary_file_recall_at3": 0.3898,
+        "secondary_file_recall_at5": 0.4915,
+        "task_any_hit_at3": "42/83",
+        "task_any_hit_rate_at3": 0.506,
+        "task_any_hit_at5": "50/83",
+        "task_any_hit_rate_at5": 0.6024
+      }
+    },
+    "mcnemar_83_v2_vs_v1_any3": {
+      "n": 83,
+      "n11": 32,
+      "n10_a_only": 10,
+      "n01_b_only": 7,
+      "n00": 34,
+      "delta_pp": 3.61,
+      "p_value": 0.629059
+    },
+    "mcnemar_83_v2_vs_lex_any3": {
+      "n": 83,
+      "n11": 16,
+      "n10_a_only": 26,
+      "n01_b_only": 6,
+      "n00": 35,
+      "delta_pp": 24.1,
+      "p_value": 0.000535
+    }
+  }
+}

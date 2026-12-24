@@ -1,0 +1,31 @@
+diff --git a/astropy/io/fits/card.py b/astropy/io/fits/card.py
+index 8c1ac5d738..453eaf80ae 100644
+--- a/astropy/io/fits/card.py
++++ b/astropy/io/fits/card.py
+@@ -554,6 +554,10 @@ class Card(_Verify):
+         """
+ 
+         card = cls()
++        if isinstance(image, bytes):
++            # FITS supports only ASCII, but decode as latin1 and just take all
++            # bytes for now; it will be re-encoded to ASCII as necessary
++            image = image.decode('latin1')
+         card._image = _pad(image)
+         card._verified = False
+         return card
+diff --git a/astropy/io/fits/header.py b/astropy/io/fits/header.py
+index ad07e6d52d..6c65b71777 100644
+--- a/astropy/io/fits/header.py
++++ b/astropy/io/fits/header.py
+@@ -350,6 +350,11 @@ class Header:
+ 
+         cards = []
+ 
++        if isinstance(data, bytes):
++            # FITS supports only ASCII, but decode as latin1 and just take all
++            # bytes for now; it will be re-encoded to ASCII as necessary
++            data = data.decode('latin1')
++
+         # If the card separator contains characters that may validly appear in
+         # a card, the only way to unambiguously distinguish between cards is to
+         # require that they be Card.length long.  However, if the separator

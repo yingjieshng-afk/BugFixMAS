@@ -1,0 +1,47 @@
+diff --git a/django/db/models/expressions.py b/django/db/models/expressions.py
+index 86a3a92f07..c0aa7c9c1b 100644
+--- a/django/db/models/expressions.py
++++ b/django/db/models/expressions.py
+@@ -200,6 +200,13 @@ class BaseExpression:
+     def set_source_expressions(self, exprs):
+         assert not exprs
+ 
++    def get_refs(self):
++        refs = set()
++        for expr in self.get_source_expressions():
++            if expr is not None:
++                refs |= expr.get_refs()
++        return refs
++
+     def _parse_expressions(self, *expressions):
+         return [
+             arg
+@@ -1160,6 +1167,9 @@ class Ref(Expression):
+     def set_source_expressions(self, exprs):
+         (self.source,) = exprs
+ 
++    def get_refs(self):
++        return {self.refs}
++
+     def resolve_expression(
+         self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False
+     ):
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 9735ce10c8..1255a357d4 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -550,6 +550,14 @@ class Query(BaseExpression):
+         Perform a COUNT() query using the current filter constraints.
+         """
+         obj = self.clone()
++        if len(obj.annotations) > 1:
++            # Remove any annotations that don't affect the count query.
++            refs = set()
++            for annotation in obj.annotations.values():
++                refs |= annotation.get_refs()
++            for alias in obj.annotations:
++                if alias not in refs:
++                    obj.annotations.pop(alias)
+         obj.add_annotation(Count("*"), alias="__count", is_summary=True)
+         return obj.get_aggregation(using, ["__count"])["__count"]
+ 

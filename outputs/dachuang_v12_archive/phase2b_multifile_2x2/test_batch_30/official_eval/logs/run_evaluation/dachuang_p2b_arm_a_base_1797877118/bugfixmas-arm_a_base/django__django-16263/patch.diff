@@ -1,0 +1,20 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 9735ce10c8..adcfaa9e5f 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -550,6 +550,15 @@ class Query(BaseExpression):
+         Perform a COUNT() query using the current filter constraints.
+         """
+         obj = self.clone()
++        # Remove any existing annotations that aren't referenced by filters,
++        # other annotations or ordering as they aren't required to compute the
++        # count and would otherwise force the use of a subquery.
++        if obj.annotations:
++            obj.set_annotation_mask([])
++            # Annotations referenced by filters or ordering must be kept.
++            for alias, annotation in self.annotations.items():
++                if alias in self.where.get_refs() or alias in self.order_by:
++                    obj.append_annotation_mask([alias])
+         obj.add_annotation(Count("*"), alias="__count", is_summary=True)
+         return obj.get_aggregation(using, ["__count"])["__count"]
+ 

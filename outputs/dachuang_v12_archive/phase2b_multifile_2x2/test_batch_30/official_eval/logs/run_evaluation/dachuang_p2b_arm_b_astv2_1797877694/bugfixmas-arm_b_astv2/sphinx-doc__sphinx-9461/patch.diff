@@ -1,0 +1,37 @@
+diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
+index 1cecb1f79..97bc03628 100644
+--- a/sphinx/ext/autodoc/__init__.py
++++ b/sphinx/ext/autodoc/__init__.py
+@@ -2666,6 +2666,13 @@ class PropertyDocumenter(DocstringStripSignatureMixin, ClassLevelDocumenter):  #
+     def document_members(self, all_members: bool = False) -> None:
+         pass
+ 
++    def import_object(self, raiseerror: bool = False) -> bool:
++        ret = super().import_object(raiseerror)
++        if inspect.isclassmethod(self.object):
++            # a classmethod wrapping a property (e.g. ``@classmethod @property``)
++            self.object = self.object.__func__
++        return ret
++
+     def get_real_modname(self) -> str:
+         real_modname = self.get_attr(self.parent or self.object, '__module__', None)
+         return real_modname or self.modname
+diff --git a/sphinx/util/inspect.py b/sphinx/util/inspect.py
+index 23dd9e930..f34909cf1 100644
+--- a/sphinx/util/inspect.py
++++ b/sphinx/util/inspect.py
+@@ -390,7 +390,13 @@ def isproperty(obj: Any) -> bool:
+         if isinstance(obj, cached_property):
+             return True
+ 
+-    return isinstance(obj, property)
++    if isinstance(obj, property):
++        return True
++    elif isinstance(obj, classmethod) and isinstance(obj.__func__, property):
++        # a classmethod wrapping a property (e.g. ``@classmethod @property``)
++        return True
++
++    return False
+ 
+ 
+ def isgenericalias(obj: Any) -> bool:

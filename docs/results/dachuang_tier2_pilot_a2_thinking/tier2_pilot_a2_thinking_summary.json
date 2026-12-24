@@ -1,0 +1,173 @@
+{
+  "generated_at_cst": "2026-12-24T17:04:49.073440+08:00",
+  "total_billed_usd": 1.654594,
+  "total_raw_usd": 3.349355,
+  "total_api_calls": 304,
+  "stopped_by_fuse": false,
+  "stopped_by_clock_cutoff": false,
+  "flash_fail_ids": [
+    "matplotlib__matplotlib-24177",
+    "psf__requests-1724",
+    "psf__requests-1921",
+    "pydata__xarray-7229",
+    "pylint-dev__pylint-4970",
+    "sphinx-doc__sphinx-8265",
+    "sympy__sympy-13091"
+  ],
+  "flash_pass_stress_ids": [
+    "django__django-13449",
+    "matplotlib__matplotlib-26113",
+    "pytest-dev__pytest-7324"
+  ],
+  "models": {
+    "deepseek-v4-pro": {
+      "n_completed": 10,
+      "flash_fail_tested": 7,
+      "rescued_count": 0,
+      "rescued_ids": [],
+      "flash_pass_tested": 3,
+      "flash_pass_kept": 0,
+      "mean_billed_usd": 0.033331,
+      "mean_raw_usd": 0.083024,
+      "passes_rescue_gate_ge_3": false,
+      "per_task": {
+        "django__django-13449": {
+          "resolved": false,
+          "flash_resolved": true,
+          "billed_usd": 0.033187,
+          "stop_reason": "max_steps"
+        },
+        "matplotlib__matplotlib-24177": {
+          "resolved": false,
+          "flash_resolved": false,
+          "billed_usd": 0.049776,
+          "stop_reason": "wall_timeout"
+        },
+        "matplotlib__matplotlib-26113": {
+          "resolved": false,
+          "flash_resolved": true,
+          "billed_usd": 0.034053,
+          "stop_reason": "wall_timeout"
+        },
+        "psf__requests-1724": {
+          "resolved": false,
+          "flash_resolved": false,
+          "billed_usd": 0.04001,
+          "stop_reason": "max_steps"
+        },
+        "psf__requests-1921": {
+          "resolved": false,
+          "flash_resolved": false,
+          "billed_usd": 0.050701,
+          "stop_reason": "max_steps"
+        },
+        "pydata__xarray-7229": {
+          "resolved": false,
+          "flash_resolved": false,
+          "billed_usd": 0.008527,
+          "stop_reason": "no_progress_parse"
+        },
+        "pylint-dev__pylint-4970": {
+          "resolved": false,
+          "flash_resolved": false,
+          "billed_usd": 0.030296,
+          "stop_reason": "no_progress_parse"
+        },
+        "pytest-dev__pytest-7324": {
+          "resolved": false,
+          "flash_resolved": true,
+          "billed_usd": 0.007942,
+          "stop_reason": "no_progress_parse"
+        },
+        "sphinx-doc__sphinx-8265": {
+          "resolved": false,
+          "flash_resolved": false,
+          "billed_usd": 0.045301,
+          "stop_reason": "max_steps"
+        },
+        "sympy__sympy-13091": {
+          "resolved": false,
+          "flash_resolved": false,
+          "billed_usd": 0.033517,
+          "stop_reason": "max_steps"
+        }
+      }
+    },
+    "qwen3.8-max": {
+      "n_completed": 10,
+      "flash_fail_tested": 7,
+      "rescued_count": 1,
+      "rescued_ids": [
+        "matplotlib__matplotlib-24177"
+      ],
+      "flash_pass_tested": 3,
+      "flash_pass_kept": 0,
+      "mean_billed_usd": 0.113063,
+      "mean_raw_usd": 0.200783,
+      "passes_rescue_gate_ge_3": false,
+      "per_task": {
+        "django__django-13449": {
+          "resolved": false,
+          "flash_resolved": true,
+          "billed_usd": 0.113637,
+          "stop_reason": "wall_timeout"
+        },
+        "matplotlib__matplotlib-24177": {
+          "resolved": true,
+          "flash_resolved": false,
+          "billed_usd": 0.113537,
+          "stop_reason": "wall_timeout"
+        },
+        "matplotlib__matplotlib-26113": {
+          "resolved": false,
+          "flash_resolved": true,
+          "billed_usd": 0.09319,
+          "stop_reason": "wall_timeout"
+        },
+        "psf__requests-1724": {
+          "resolved": false,
+          "flash_resolved": false,
+          "billed_usd": 0.115394,
+          "stop_reason": "agent_finish"
+        },
+        "psf__requests-1921": {
+          "resolved": false,
+          "flash_resolved": false,
+          "billed_usd": 0.09766,
+          "stop_reason": "wall_timeout"
+        },
+        "pydata__xarray-7229": {
+          "resolved": false,
+          "flash_resolved": false,
+          "billed_usd": 0.138263,
+          "stop_reason": "wall_timeout"
+        },
+        "pylint-dev__pylint-4970": {
+          "resolved": false,
+          "flash_resolved": false,
+          "billed_usd": 0.11973,
+          "stop_reason": "wall_timeout"
+        },
+        "pytest-dev__pytest-7324": {
+          "resolved": false,
+          "flash_resolved": true,
+          "billed_usd": 0.0917,
+          "stop_reason": "wall_timeout"
+        },
+        "sphinx-doc__sphinx-8265": {
+          "resolved": false,
+          "flash_resolved": false,
+          "billed_usd": 0.126007,
+          "stop_reason": "wall_timeout"
+        },
+        "sympy__sympy-13091": {
+          "resolved": false,
+          "flash_resolved": false,
+          "billed_usd": 0.121511,
+          "stop_reason": "wall_timeout"
+        }
+      }
+    }
+  },
+  "ANY_MODEL_PASSES_RESCUE_GATE": false
+}

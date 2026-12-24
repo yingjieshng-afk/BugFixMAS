@@ -1,0 +1,36 @@
+diff --git a/sympy/printing/latex.py b/sympy/printing/latex.py
+index 8253b2f682..7fc6ad6f19 100644
+--- a/sympy/printing/latex.py
++++ b/sympy/printing/latex.py
+@@ -1482,7 +1482,7 @@ def _print_MatAdd(self, expr):
+         return tex
+ 
+     def _print_MatMul(self, expr):
+-        from sympy import Add, MatAdd, HadamardProduct
++        from sympy import Add, MatAdd, HadamardProduct, MatMul, Mul
+ 
+         def parens(x):
+             if isinstance(x, (Add, MatAdd, HadamardProduct)):
+diff --git a/sympy/printing/str.py b/sympy/printing/str.py
+index 0baefe0f7f..b8741c85b1 100644
+--- a/sympy/printing/str.py
++++ b/sympy/printing/str.py
+@@ -304,9 +304,16 @@ def _print_Mul(self, expr):
+             return sign + '*'.join(a_str) + "/(%s)" % '*'.join(b_str)
+ 
+     def _print_MatMul(self, expr):
+-        return '*'.join([self.parenthesize(arg, precedence(expr))
+-            for arg in expr.args])
++        c, m = expr.as_coeff_Mul()
++        if c.is_number and c < 0:
++            expr = _keep_coeff(-c, m)
++            sign = "-"
++        else:
++            sign = ""
+ 
++        return sign + '*'.join(
++            [self.parenthesize(arg, precedence(expr)) for arg in expr.args]
++        )
+     def _print_HadamardProduct(self, expr):
+         return '.*'.join([self.parenthesize(arg, precedence(expr))
+             for arg in expr.args])

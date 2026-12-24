@@ -1,0 +1,48 @@
+diff --git a/lib/matplotlib/ticker.py b/lib/matplotlib/ticker.py
+index 209a3f92ce..c77cc2023e 100644
+--- a/lib/matplotlib/ticker.py
++++ b/lib/matplotlib/ticker.py
+@@ -2379,7 +2379,11 @@ class LogLocator(Locator):
+         if not np.isfinite(vmin) or not np.isfinite(vmax):
+             return 1, 10  # initial range, no data plotted yet
+ 
+-        if vmin > vmax:
++        # Handle inverted limits: the user may have passed the limits in
++        # decreasing order to invert the axis, in which case we must not
++        # swap them back.
++        inverted = vmin > vmax
++        if inverted:
+             vmin, vmax = vmax, vmin
+         if vmax <= 0:
+             cbook._warn_external(
+@@ -2395,6 +2399,8 @@ class LogLocator(Locator):
+         if vmin == vmax:
+             vmin = _decade_less(vmin, self._base)
+             vmax = _decade_greater(vmax, self._base)
++        if inverted:
++            vmin, vmax = vmax, vmin
+         return vmin, vmax
+ 
+ 
+@@ -2624,7 +2630,11 @@ class LogitLocator(Locator):
+         if not np.isfinite(vmin) or not np.isfinite(vmax):
+             return initial_range  # no data plotted yet
+ 
+-        if vmin > vmax:
++        # Handle inverted limits: the user may have passed the limits in
++        # decreasing order to invert the axis, in which case we must not
++        # swap them back.
++        inverted = vmin > vmax
++        if inverted:
+             vmin, vmax = vmax, vmin
+ 
+         # what to do if a window beyond ]0, 1[ is chosen
+@@ -2647,6 +2657,8 @@ class LogitLocator(Locator):
+         if vmin == vmax:
+             return 0.1 * vmin, 1 - 0.1 * vmin
+ 
++        if inverted:
++            vmin, vmax = vmax, vmin
+         return vmin, vmax
+ 
+ 

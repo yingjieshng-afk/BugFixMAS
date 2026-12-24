@@ -1,0 +1,43 @@
+diff --git a/sklearn/utils/_set_output.py b/sklearn/utils/_set_output.py
+index 335773c6a..813714f3c 100644
+--- a/sklearn/utils/_set_output.py
++++ b/sklearn/utils/_set_output.py
+@@ -12,6 +12,7 @@ def _wrap_in_pandas_container(
+     *,
+     columns,
+     index=None,
++    dtypes=None,
+ ):
+     """Create a Pandas DataFrame.
+ 
+@@ -36,6 +37,12 @@ def _wrap_in_pandas_container(
+     index : array-like, default=None
+         Index for data.
+ 
++    dtypes : dict, array-like, default=None
++        Determines the dtypes for the output dataframe. If dict, the return
++        value of `dtypes` will be used as the `dtype` argument of
++        `DataFrame.astype`. If array-like, it will be converted to dict
++        with the columns as keys and `dtypes` as values.
++
+     Returns
+     -------
+     dataframe : DataFrame
+@@ -59,8 +66,7 @@ def _wrap_in_pandas_container(
+             data_to_wrap.index = index
+         return data_to_wrap
+ 
+-    return pd.DataFrame(data_to_wrap, index=index, columns=columns)
+-
++    return pd.DataFrame(data_to_wrap, index=index, columns=columns, dtype=dtypes)
+ 
+ def _get_output_config(method, estimator=None):
+     """Get output config based on estimator and global configuration.
+@@ -131,6 +137,7 @@ def _wrap_data_with_container(method, data_to_wrap, original_input, estimator):
+         data_to_wrap=data_to_wrap,
+         index=getattr(original_input, "index", None),
+         columns=estimator.get_feature_names_out,
++        dtypes=getattr(original_input, "dtypes", None),
+     )
+ 
+ 

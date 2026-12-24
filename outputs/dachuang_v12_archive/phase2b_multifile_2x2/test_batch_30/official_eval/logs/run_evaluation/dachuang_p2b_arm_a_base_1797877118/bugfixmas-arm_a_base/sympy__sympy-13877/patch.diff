@@ -1,0 +1,41 @@
+diff --git a/sympy/core/exprtools.py b/sympy/core/exprtools.py
+index 4e0de9ec18..14469c353d 100644
+--- a/sympy/core/exprtools.py
++++ b/sympy/core/exprtools.py
+@@ -1176,7 +1176,7 @@ def do(expr):
+         if p.is_Add:
+             list_args = [do(a) for a in Add.make_args(p)]
+             # get a common negative (if there) which gcd_terms does not remove
+-            if all(a.as_coeff_Mul()[0] < 0 for a in list_args):
++            if all(a.as_coeff_Mul()[0].is_negative for a in list_args):
+                 cont = -cont
+                 list_args = [-a for a in list_args]
+             # watch out for exp(-(x+2)) which gcd_terms will change to exp(-x-2)
+diff --git a/sympy/matrices/matrices.py b/sympy/matrices/matrices.py
+index 97cde62e26..fa5143e3f3 100644
+--- a/sympy/matrices/matrices.py
++++ b/sympy/matrices/matrices.py
+@@ -174,14 +174,6 @@ def _eval_det_bareiss(self):
+         http://www.eecis.udel.edu/~saunders/papers/sffge/it5.ps.
+         """
+ 
+-        # XXX included as a workaround for issue #12362.  Should use `_find_reasonable_pivot` instead
+-        def _find_pivot(l):
+-            for pos,val in enumerate(l):
+-                if val:
+-                    return (pos, val, None, None)
+-            return (None, None, None, None)
+-
+-
+         # Recursively implemented Bareiss' algorithm as per Deanna Richelle Leggett's
+         # thesis http://www.math.usm.edu/perry/Research/Thesis_DRL.pdf
+         def bareiss(mat, cumm=1):
+@@ -192,7 +184,7 @@ def bareiss(mat, cumm=1):
+ 
+             # find a pivot and extract the remaining matrix
+             # XXX should use `_find_reasonable_pivot`.  Blocked by issue #12362
+-            pivot_pos, pivot_val, _, _ = _find_pivot(mat[:, 0])
++            pivot_pos, pivot_val, _, _ = _find_reasonable_pivot(mat[:, 0])
+             if pivot_pos == None:
+                 return S.Zero
+ 

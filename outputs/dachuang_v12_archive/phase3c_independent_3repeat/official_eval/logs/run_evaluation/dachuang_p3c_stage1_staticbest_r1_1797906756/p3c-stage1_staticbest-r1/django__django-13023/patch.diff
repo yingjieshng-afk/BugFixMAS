@@ -1,0 +1,19 @@
+diff --git a/django/db/models/fields/__init__.py b/django/db/models/fields/__init__.py
+index 0fd69059ee..9613d0787f 100644
+--- a/django/db/models/fields/__init__.py
++++ b/django/db/models/fields/__init__.py
+@@ -1506,7 +1506,13 @@ class DecimalField(Field):
+                 self.error_messages['invalid'],
+                 code='invalid',
+                 params={'value': value},
+-            )
++            ) from None
++        except (TypeError, ValueError):
++            raise exceptions.ValidationError(
++                self.error_messages['invalid'],
++                code='invalid',
++                params={'value': value},
++            ) from None
+ 
+     def get_db_prep_save(self, value, connection):
+         return connection.ops.adapt_decimalfield_value(self.to_python(value), self.max_digits, self.decimal_places)

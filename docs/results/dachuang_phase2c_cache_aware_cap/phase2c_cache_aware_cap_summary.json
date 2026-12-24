@@ -1,0 +1,132 @@
+{
+  "generated_at_utc": "2026-12-22T01:42:22.005798+00:00",
+  "label": "POST_PHASE2B_MECHANISM_VALIDATION_PHASE2C",
+  "disclosure": "Mechanism-driven follow-up testing Cache-Aware Billed Cap ($0.015 billed) symmetrically on all usd_cap-truncated tasks of Arm_A (6 runs) and Arm_D (19 runs); uncapped tasks reused verbatim.",
+  "phase2c_live_runs": 25,
+  "phase2c_billed_usd": 0.20652,
+  "phase2c_raw_usd": 0.727691,
+  "phase2c_api_calls": 479,
+  "stopped_by_fuse": false,
+  "arms": {
+    "Arm_A_RawCap_P2B": {
+      "arm": "Arm_A_Base",
+      "n": 30,
+      "usd_cap_stops": 6,
+      "empty_patches": 0,
+      "agent_finish_count": 9,
+      "l3_multifile_edit_count": 6,
+      "l3_full_gold_edit_count": 2,
+      "l4_resolved": 7,
+      "l4_resolve_rate_pct": 23.33,
+      "l4_clean_resolved": 7,
+      "l4_mean_billed_usd": 0.006352,
+      "l4_mean_raw_usd": 0.021566,
+      "avg_steps": 18.73,
+      "resolved_ids": [
+        "django__django-12155",
+        "matplotlib__matplotlib-25775",
+        "pydata__xarray-3305",
+        "pylint-dev__pylint-6528",
+        "pytest-dev__pytest-8399",
+        "scikit-learn__scikit-learn-12682",
+        "sympy__sympy-13877"
+      ]
+    },
+    "Arm_D_RawCap_P2B": {
+      "arm": "Arm_D_Full",
+      "n": 30,
+      "usd_cap_stops": 19,
+      "empty_patches": 5,
+      "agent_finish_count": 4,
+      "l3_multifile_edit_count": 3,
+      "l3_full_gold_edit_count": 2,
+      "l4_resolved": 5,
+      "l4_resolve_rate_pct": 16.67,
+      "l4_clean_resolved": 5,
+      "l4_mean_billed_usd": 0.007252,
+      "l4_mean_raw_usd": 0.025282,
+      "avg_steps": 18.03,
+      "resolved_ids": [
+        "django__django-12155",
+        "matplotlib__matplotlib-14623",
+        "pydata__xarray-3305",
+        "pytest-dev__pytest-8399",
+        "scikit-learn__scikit-learn-25102"
+      ]
+    },
+    "Arm_A_CacheAwareCap_P2C": {
+      "arm": "Arm_A_CacheAwareCap",
+      "n": 30,
+      "usd_cap_stops": 0,
+      "empty_patches": 0,
+      "agent_finish_count": 11,
+      "l3_multifile_edit_count": 7,
+      "l3_full_gold_edit_count": 2,
+      "l4_resolved": 5,
+      "l4_resolve_rate_pct": 16.67,
+      "l4_clean_resolved": 5,
+      "l4_mean_billed_usd": 0.006412,
+      "l4_mean_raw_usd": 0.021848,
+      "avg_steps": 18.97,
+      "resolved_ids": [
+        "django__django-12155",
+        "matplotlib__matplotlib-25775",
+        "pydata__xarray-3305",
+        "pylint-dev__pylint-6528",
+        "pytest-dev__pytest-8399"
+      ]
+    },
+    "Arm_D_CacheAwareCap_P2C": {
+      "arm": "Arm_D_CacheAwareCap",
+      "n": 30,
+      "usd_cap_stops": 0,
+      "empty_patches": 3,
+      "agent_finish_count": 6,
+      "l3_multifile_edit_count": 3,
+      "l3_full_gold_edit_count": 1,
+      "l4_resolved": 6,
+      "l4_resolve_rate_pct": 20.0,
+      "l4_clean_resolved": 6,
+      "l4_mean_billed_usd": 0.007778,
+      "l4_mean_raw_usd": 0.027496,
+      "avg_steps": 19.13,
+      "resolved_ids": [
+        "django__django-12155",
+        "matplotlib__matplotlib-14623",
+        "pydata__xarray-3305",
+        "pytest-dev__pytest-8399",
+        "scikit-learn__scikit-learn-25102",
+        "sphinx-doc__sphinx-8120"
+      ]
+    }
+  },
+  "mcnemar": {
+    "ArmD_CacheAware_vs_ArmD_Raw": {
+      "n": 30,
+      "n11": 5,
+      "n10_a_only": 1,
+      "n01_b_only": 0,
+      "n00": 24,
+      "delta_pp": 3.33,
+      "p_value": 1.0
+    },
+    "ArmA_CacheAware_vs_ArmA_Raw": {
+      "n": 30,
+      "n11": 5,
+      "n10_a_only": 0,
+      "n01_b_only": 2,
+      "n00": 23,
+      "delta_pp": -6.67,
+      "p_value": 0.5
+    },
+    "ArmD_CacheAware_vs_ArmA_CacheAware": {
+      "n": 30,
+      "n11": 3,
+      "n10_a_only": 3,
+      "n01_b_only": 2,
+      "n00": 22,
+      "delta_pp": 3.33,
+      "p_value": 1.0
+    }
+  }
+}

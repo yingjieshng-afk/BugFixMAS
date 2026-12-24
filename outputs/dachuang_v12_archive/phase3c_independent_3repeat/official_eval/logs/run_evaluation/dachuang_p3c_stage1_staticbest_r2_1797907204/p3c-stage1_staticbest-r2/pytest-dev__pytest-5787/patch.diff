@@ -1,0 +1,79 @@
+diff --git a/src/_pytest/reports.py b/src/_pytest/reports.py
+index 4682d5b6e..c8f9715b8 100644
+--- a/src/_pytest/reports.py
++++ b/src/_pytest/reports.py
+@@ -3,6 +3,7 @@ from typing import Optional
+ 
+ import py
+ 
++from _pytest._code.code import ExceptionChainRepr
+ from _pytest._code.code import ExceptionInfo
+ from _pytest._code.code import ReprEntry
+ from _pytest._code.code import ReprEntryNative
+@@ -178,12 +179,36 @@ class BaseReport:
+ 
+             reprtraceback["reprentries"] = new_entries
+ 
+-            return {
++            disassembled = {
+                 "reprcrash": reprcrash,
+                 "reprtraceback": reprtraceback,
+                 "sections": rep.longrepr.sections,
+             }
+ 
++            if hasattr(rep.longrepr, "chain"):
++                disassembled["chain"] = []
++                for entry in rep.longrepr.chain:
++                    entrytraceback = entry[0].__dict__.copy()
++                    entrycrash = entry[1].__dict__.copy()
++
++                    new_entries = []
++                    for entry_ in entrytraceback["reprentries"]:
++                        entry_data = {
++                            "type": type(entry_).__name__,
++                            "data": entry_.__dict__.copy(),
++                        }
++                        for key, value in entry_data["data"].items():
++                            if hasattr(value, "__dict__"):
++                                entry_data["data"][key] = value.__dict__.copy()
++                        new_entries.append(entry_data)
++
++                    entrytraceback["reprentries"] = new_entries
++                    disassembled["chain"].append(
++                        (entrytraceback, entrycrash, entry[2])
++                    )
++
++            return disassembled
++
+         d = self.__dict__.copy()
+         if hasattr(self.longrepr, "toterminal"):
+             if hasattr(self.longrepr, "reprtraceback") and hasattr(
+@@ -250,10 +275,24 @@ class BaseReport:
+                     unserialized_entries.append(reprentry)
+                 reprtraceback["reprentries"] = unserialized_entries
+ 
+-                exception_info = ReprExceptionInfo(
+-                    reprtraceback=ReprTraceback(**reprtraceback),
+-                    reprcrash=ReprFileLocation(**reprcrash),
+-                )
++                if "chain" in reportdict["longrepr"]:
++                    exception_info = ExceptionChainRepr(
++                        [
++                            (
++                                ReprTraceback(
++                                    **cls._unserialize_reprtraceback(entry[0])
++                                ),
++                                ReprFileLocation(**entry[1]),
++                                entry[2],
++                            )
++                            for entry in reportdict["longrepr"]["chain"]
++                        ]
++                    )
++                else:
++                    exception_info = ReprExceptionInfo(
++                        reprtraceback=ReprTraceback(**reprtraceback),
++                        reprcrash=ReprFileLocation(**reprcrash),
++                    )
+ 
+                 for section in reportdict["longrepr"]["sections"]:
+                     exception_info.addsection(*section)

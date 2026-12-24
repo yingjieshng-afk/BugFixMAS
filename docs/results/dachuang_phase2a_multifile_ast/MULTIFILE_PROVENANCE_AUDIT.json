@@ -1,0 +1,25 @@
+{
+  "generated_at_utc": "2026-12-21T17:02:15.057042+00:00",
+  "schema_sha256": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
+  "verified_67_to_50_selection_rule": "From 500 official SWE-bench_Verified tasks, excluding Dev-99 and SWE-bench_Lite-300 yields 67 eligible 2-4 prod-file tasks across 10 repos. All 36 non-Django tasks across 9 repos were retained intact, plus top 14 Django tasks sorted deterministically by (-n_prod_files, instance_id), excluding 17 excess Django tasks to preserve 10-repo diversity.",
+  "hardbone1_16_composition": {
+    "total": 16,
+    "from_local33": 12,
+    "from_verified50": 4,
+    "verified50_overlap_ids": [
+      "sympy__sympy-17318",
+      "sympy__sympy-19783",
+      "sympy__sympy-20438",
+      "sympy__sympy-22080"
+    ]
+  },
+  "strict_dev_test_split": {
+    "dev_local33_n": 33,
+    "dev_local33_sha256": "972057e058c66d6df6461ed37a0657449a2a62f12cedfd60e5628d2fc7b9390d",
+    "dev_hb1_verified4_n": 4,
+    "test_verified_clean46_n": 46,
+    "test_verified_clean46_sha256": "8f0cf4894881d2b1be1fc33a1f003f158e6c41ec15f9eafc99a5ffa1678e3273",
+    "prereg_clean46_sha256_match": true,
+    "sealed_corpus_note": "Overlap with sealed external corpora is unchecked by policy (zero read of sealed files)."
+  }
+}

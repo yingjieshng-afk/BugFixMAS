@@ -1,0 +1,43 @@
+{
+  "generated_at_utc": "2026-12-21T17:09:42.755502+00:00",
+  "n_completed_runs": 12,
+  "total_calls": 162,
+  "total_billed_usd": 0.056482,
+  "total_raw_usd": 0.169851,
+  "mean_billed_usd_per_run": 0.004707,
+  "mean_raw_usd_per_run": 0.014154,
+  "projected_135_runs_billed_usd": 0.6354,
+  "projected_135_runs_worst_case_raw_usd": 1.9108,
+  "fits_within_3usd_hard_cap_billed": true,
+  "stopped_by_fuse": false,
+  "by_arm": {
+    "Arm_A_Base": {
+      "n": 3,
+      "resolved": 0,
+      "multifile_edited": 0,
+      "mean_billed_usd": 0.003779,
+      "mean_raw_usd": 0.010861
+    },
+    "Arm_B_ASTv2": {
+      "n": 3,
+      "resolved": 0,
+      "multifile_edited": 0,
+      "mean_billed_usd": 0.00508,
+      "mean_raw_usd": 0.015516
+    },
+    "Arm_C_DynamicEdit": {
+      "n": 3,
+      "resolved": 0,
+      "multifile_edited": 0,
+      "mean_billed_usd": 0.004991,
+      "mean_raw_usd": 0.014472
+    },
+    "Arm_D_Full": {
+      "n": 3,
+      "resolved": 0,
+      "multifile_edited": 0,
+      "mean_billed_usd": 0.004978,
+      "mean_raw_usd": 0.015768
+    }
+  }
+}

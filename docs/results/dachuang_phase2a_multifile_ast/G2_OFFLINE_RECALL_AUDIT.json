@@ -1,0 +1,99 @@
+{
+  "gate": "G2_Phase2A_Offline_MultiFile_AST_v2_Audit",
+  "generated_at_utc": "2026-12-21T17:03:48.873663+00:00",
+  "elapsed_sec": 93.82,
+  "status": "PASS",
+  "dev_local33_v2_vs_v1": {
+    "v1_recall_at3": 0.3333,
+    "v2_recall_at3": 0.4048,
+    "v1_recall_at5": 0.4286,
+    "v2_recall_at5": 0.5238,
+    "mcnemar_v2_vs_v1_any3": {
+      "n": 33,
+      "n11": 11,
+      "n10_a_only": 5,
+      "n01_b_only": 2,
+      "n00": 15,
+      "delta_pp": 9.09,
+      "p_value": 0.453125
+    },
+    "mcnemar_v2_vs_lex_any3": {
+      "n": 33,
+      "n11": 6,
+      "n10_a_only": 10,
+      "n01_b_only": 3,
+      "n00": 14,
+      "delta_pp": 21.21,
+      "p_value": 0.092285
+    }
+  },
+  "blind_test_clean46_v2_vs_v1": {
+    "lex_recall_at3": 0.169,
+    "v1_recall_at3": 0.3521,
+    "v2_recall_at3": 0.3803,
+    "v1_recall_at5": 0.4648,
+    "v2_recall_at5": 0.4789,
+    "mcnemar_v2_vs_v1_any3": {
+      "n": 46,
+      "n11": 19,
+      "n10_a_only": 5,
+      "n01_b_only": 5,
+      "n00": 17,
+      "delta_pp": 0.0,
+      "p_value": 1.0
+    },
+    "mcnemar_v2_vs_lex_any3": {
+      "n": 46,
+      "n11": 8,
+      "n10_a_only": 16,
+      "n01_b_only": 3,
+      "n00": 19,
+      "delta_pp": 28.26,
+      "p_value": 0.004425
+    }
+  },
+  "combined_83_summary": {
+    "lexical": {
+      "secondary_file_recall_at3": 0.2119,
+      "secondary_file_recall_at5": 0.2627,
+      "task_any_hit_at3": "22/83",
+      "task_any_hit_rate_at3": 0.2651,
+      "task_any_hit_at5": "27/83",
+      "task_any_hit_rate_at5": 0.3253
+    },
+    "ast_v1": {
+      "secondary_file_recall_at3": 0.3475,
+      "secondary_file_recall_at5": 0.4492,
+      "task_any_hit_at3": "39/83",
+      "task_any_hit_rate_at3": 0.4699,
+      "task_any_hit_at5": "49/83",
+      "task_any_hit_rate_at5": 0.5904
+    },
+    "ast_v2": {
+      "secondary_file_recall_at3": 0.3898,
+      "secondary_file_recall_at5": 0.4915,
+      "task_any_hit_at3": "42/83",
+      "task_any_hit_rate_at3": 0.506,
+      "task_any_hit_at5": "50/83",
+      "task_any_hit_rate_at5": 0.6024
+    }
+  },
+  "mcnemar_83_v2_vs_v1_any3": {
+    "n": 83,
+    "n11": 32,
+    "n10_a_only": 10,
+    "n01_b_only": 7,
+    "n00": 34,
+    "delta_pp": 3.61,
+    "p_value": 0.629059
+  },
+  "mcnemar_83_v2_vs_lex_any3": {
+    "n": 83,
+    "n11": 16,
+    "n10_a_only": 26,
+    "n01_b_only": 6,
+    "n00": 35,
+    "delta_pp": 24.1,
+    "p_value": 0.000535
+  }
+}

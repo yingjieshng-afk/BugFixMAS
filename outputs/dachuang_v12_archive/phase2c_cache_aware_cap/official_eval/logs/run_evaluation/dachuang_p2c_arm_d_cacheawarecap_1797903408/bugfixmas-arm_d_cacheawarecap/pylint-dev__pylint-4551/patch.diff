@@ -1,0 +1,53 @@
+diff --git a/pylint/pyreverse/inspector.py b/pylint/pyreverse/inspector.py
+index 8fa122022..bbd03f2e4 100644
+--- a/pylint/pyreverse/inspector.py
++++ b/pylint/pyreverse/inspector.py
+@@ -166,6 +166,8 @@ class Linker(IdGeneratorMixIn, utils.LocalsVisitor):
+             for assignattr in assignattrs:
+                 if not isinstance(assignattr, astroid.Unknown):
+                     self.handle_assignattr_type(assignattr, node)
++        # resolve type annotations (PEP 484) for instance attributes
++        self._handle_annotation_types(node)
+         # resolve implemented interface
+         try:
+             node.implements = list(interfaces(node, self.inherited_interfaces))
+@@ -236,6 +238,39 @@ class Linker(IdGeneratorMixIn, utils.LocalsVisitor):
+         except astroid.InferenceError:
+             pass
+ 
++    def _handle_annotation_types(self, node):
++        """handle PEP 484 type annotations for instance attributes
++
++        Type annotations are resolved and stored in ``instance_attrs_type``
++        so that they take precedence over the (possibly ``None``) default
++        values when generating the diagram.
++        """
++        # annotations on the arguments of the __init__ method
++        for method in node.mymethods():
++            if method.name != "__init__":
++                continue
++            for arg, annotation in zip(method.args.args, method.args.annotations):
++                if annotation is None or arg.name == "self":
++                    continue
++                self._set_annotation_type(node, arg.name, annotation)
++        # annotations on class level assignments (e.g. ``attr: int = 0``)
++        for name, stmts in node.locals.items():
++            for stmt in stmts:
++                parent = stmt.parent
++                if isinstance(parent, astroid.AnnAssign) and parent.annotation:
++                    self._set_annotation_type(node, name, parent.annotation)
++
++    @staticmethod
++    def _set_annotation_type(node, name, annotation):
++        """resolve ``annotation`` and store it as the type of ``name``"""
++        try:
++            inferred = list(annotation.infer())
++        except astroid.InferenceError:
++            return
++        if not inferred:
++            return
++        node.instance_attrs_type[name] = inferred
++
+     def visit_import(self, node):
+         """visit an astroid.Import node
+ 

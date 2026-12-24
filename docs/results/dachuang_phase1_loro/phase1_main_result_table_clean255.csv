@@ -1,0 +1,17 @@
+name,category,n,resolved,micro_resolve_pct,micro_ci95,macro_resolve_pct,regression_pct,mean_billed_usd,cost_per_fix_billed_usd,mean_raw_usd,cost_per_fix_raw_usd,c_search_usd,escalation_rate_pct
+Group_A_SingleAgent,fixed_internal,255,33,12.94,"[2.38, 19.04]",5.39,9.8,0.00031,0.002396,0.00031,0.002396,0.0,0.0
+Group_B4_Standard4Stage,fixed_internal,255,63,24.71,"[10.4, 32.57]",18.95,11.76,0.001444,0.005844,0.001444,0.005844,0.0,0.0
+NSGA2_Hybrid_Build2_CUR,fixed_internal,255,127,49.8,"[32.69, 57.65]",37.53,8.63,0.005511,0.011066,0.017677,0.035494,0.5016,0.0
+Build2_Vanilla_Ablation,fixed_internal,255,129,50.59,"[33.79, 58.06]",38.3,6.27,0.005244,0.010365,0.016863,0.033334,0.0,0.0
+External_Agentless,reference_external,255,102,40.0,"[26.72, 46.69]",35.34,18.04,0.004683,0.011707,0.006421,0.016053,0.0,0.0
+External_SWE-agent,reference_external,255,110,43.14,"[24.74, 51.5]",33.47,12.94,0.013361,0.030973,0.051373,0.119092,0.0,0.0
+StaticBest_Fold,loro_baseline,255,129,50.59,"[33.79, 58.06]",38.3,6.27,0.005244,0.010365,0.016863,0.033334,0.0,0.0
+Heuristic_v1,rule_router,255,129,50.59,"[33.79, 58.06]",38.3,6.27,0.005215,0.010308,0.016751,0.033112,0.0,0.0
+ModeA_PreExec_Internal4,routed_mode_a,255,124,48.63,"[30.0, 58.61]",34.29,9.02,0.005158,0.010606,0.016349,0.033621,0.5016,0.0
+ModeA_PreExec_Ablation_PlusS1,ablation_s1,255,121,47.45,"[27.36, 57.56]",32.96,8.24,0.004997,0.010531,0.015818,0.033336,0.5016,0.0
+ModeB_Internal4_Cascade_PRIMARY,routed_mode_b_primary,255,133,52.16,"[35.0, 59.89]",39.21,7.84,0.006183,0.011855,0.019904,0.038162,0.5016,14.9
+ModeB_Internal4_Ablation_PlusS1,ablation_s1,255,134,52.55,"[35.94, 60.28]",41.29,7.84,0.006459,0.012292,0.020802,0.039587,0.5016,19.22
+ModeB_CostSave_CheapFirst,routed_mode_b_costsave,255,127,49.8,"[32.03, 57.85]",37.52,6.27,0.006499,0.01305,0.01771,0.035559,0.0,96.08
+ModeB_Ext6_Cascade,routed_mode_b_ext6,255,130,50.98,"[35.0, 58.17]",38.99,8.63,0.006091,0.011949,0.019121,0.037507,0.5016,13.73
+Oracle_Internal4_DIAGNOSTIC,diagnostic_oracle,255,148,58.04,"[38.92, 67.12]",46.77,4.71,0.001925,0.003317,0.005371,0.009254,0.0,0.0
+Oracle_All6_DIAGNOSTIC,diagnostic_oracle,255,159,62.35,"[45.57, 70.22]",53.92,4.31,0.002317,0.003716,0.006244,0.010014,0.0,0.0

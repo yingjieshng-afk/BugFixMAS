@@ -1,0 +1,46 @@
+diff --git a/pylint/pyreverse/diagrams.py b/pylint/pyreverse/diagrams.py
+index bf9f67af6..16804ce72 100644
+--- a/pylint/pyreverse/diagrams.py
++++ b/pylint/pyreverse/diagrams.py
+@@ -16,7 +16,7 @@
+ import astroid
+ 
+ from pylint.checkers.utils import decorated_with_property
+-from pylint.pyreverse.utils import FilterMixIn, is_interface
++from pylint.pyreverse.utils import FilterMixIn, get_annotation_label, is_interface
+ 
+ 
+ class Figure:
+diff --git a/pylint/pyreverse/utils.py b/pylint/pyreverse/utils.py
+index a24d227ee..7e9bc5630 100644
+--- a/pylint/pyreverse/utils.py
++++ b/pylint/pyreverse/utils.py
+@@ -20,6 +20,8 @@ import os
+ import re
+ import sys
+ 
++import astroid
++
+ RCFILE = ".pyreverserc"
+ 
+ 
+@@ -93,6 +95,19 @@ def is_exception(node):
+     return node.type == "exception"
+ 
+ 
++def get_annotation_label(annotation):
++    """return the label of an annotation node"""
++    if isinstance(annotation, astroid.Name):
++        return annotation.name
++    if isinstance(annotation, astroid.Attribute):
++        return annotation.attrname
++    if isinstance(annotation, astroid.Subscript):
++        return get_annotation_label(annotation.value)
++    if isinstance(annotation, astroid.Const):
++        return annotation.value
++    return annotation.as_string()
++
++
+ # Helpers #####################################################################
+ 
+ _CONSTRUCTOR = 1

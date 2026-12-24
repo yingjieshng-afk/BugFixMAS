@@ -1,0 +1,21 @@
+diff --git a/src/_pytest/compat.py b/src/_pytest/compat.py
+index 3d1531e77..d95f59974 100644
+--- a/src/_pytest/compat.py
++++ b/src/_pytest/compat.py
+@@ -63,8 +63,14 @@ def getlocation(function, curdir=None):
+     function = get_real_func(function)
+     fn = py.path.local(inspect.getfile(function))
+     lineno = function.__code__.co_firstlineno
+-    if curdir is not None and fn.relto(curdir):
+-        fn = fn.relto(curdir)
++    if curdir is not None:
++        # In Python 3.8 the __file__ attribute is an absolute path, so we
++        # need to make it relative to curdir.  Use os.path.relpath which
++        # preserves the original casing of the path components (unlike
++        # py.path.local.relto which may lowercase on Windows).
++        relfn = os.path.relpath(fn, curdir)
++        if not relfn.startswith(os.pardir):
++            return "%s:%d" % (relfn, lineno + 1)
+     return "%s:%d" % (fn, lineno + 1)
+ 
+ 

@@ -1,0 +1,34 @@
+diff --git a/xarray/core/variable.py b/xarray/core/variable.py
+index 45553eb9..9c976390 100644
+--- a/xarray/core/variable.py
++++ b/xarray/core/variable.py
+@@ -218,8 +218,8 @@ def as_compatible_data(data, fastpath=False):
+         data = np.timedelta64(getattr(data, "value", data), "ns")
+ 
+     # we don't want nested self-described arrays
+-    data = getattr(data, "values", data)
+-
++    if isinstance(data, (pd.Series, pd.Index, pd.DataFrame)):
++        data = data.values
+     if isinstance(data, np.ma.MaskedArray):
+         mask = np.ma.getmaskarray(data)
+         if mask.any():
+@@ -855,14 +855,15 @@ class Variable(
+         dims, index_tuple, new_order = self._broadcast_indexes(key)
+ 
+         if not isinstance(value, Variable):
+-            value = as_compatible_data(value)
+-            if value.ndim > len(dims):
++            if getattr(value, "ndim", 0) > 0:
++                value = as_compatible_data(value)
++            if getattr(value, "ndim", 0) > len(dims):
+                 raise ValueError(
+                     "shape mismatch: value array of shape %s could not be "
+                     "broadcast to indexing result with %s dimensions"
+                     % (value.shape, len(dims))
+                 )
+-            if value.ndim == 0:
++            if getattr(value, "ndim", 0) == 0:
+                 value = Variable((), value)
+             else:
+                 value = Variable(dims[-value.ndim :], value)

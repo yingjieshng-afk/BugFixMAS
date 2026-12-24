@@ -1,0 +1,13 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 9735ce10c8..2f69ef2f83 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -443,7 +443,7 @@ class Query(BaseExpression):
+             return {}
+         existing_annotations = [
+             annotation
+-            for alias, annotation in self.annotations.items()
++            for alias, annotation in self.annotation_select.items()
+             if alias not in added_aggregate_names
+         ]
+         # Decide if we need to use a subquery.

@@ -1,0 +1,42 @@
+diff --git a/src/_pytest/mark/expression.py b/src/_pytest/mark/expression.py
+index 04c73411a..53c2f83d0 100644
+--- a/src/_pytest/mark/expression.py
++++ b/src/_pytest/mark/expression.py
+@@ -161,10 +161,27 @@ def not_expr(s: Scanner) -> ast.expr:
+         return ret
+     ident = s.accept(TokenType.IDENT)
+     if ident:
+-        return ast.Name(ident.value, ast.Load())
++        return ast.Name(_mangle(ident.value), ast.Load())
+     s.reject((TokenType.NOT, TokenType.LPAREN, TokenType.IDENT))
+ 
+ 
++# ``True``, ``False`` and ``None`` are valid identifiers in match expressions,
++# but they cannot be represented as ``ast.Name`` nodes: doing so crashes the
++# interpreter on debug builds (see bpo-40870).  To keep them usable as plain
++# identifiers we mangle them into a safe name before building the AST and
++# translate them back when evaluating.
++_MANGLED_PREFIX = "__pytest_match_ident__"
++_MANGLED_NAMES = {
++    _MANGLED_PREFIX + name: name for name in ("True", "False", "None")
++}
++
++
++def _mangle(name: str) -> str:
++    if name in ("True", "False", "None"):
++        return _MANGLED_PREFIX + name
++    return name
++
++
+ class MatcherAdapter(Mapping[str, bool]):
+     """Adapts a matcher function to a locals mapping as required by eval()."""
+ 
+@@ -172,7 +189,7 @@ class MatcherAdapter(Mapping[str, bool]):
+         self.matcher = matcher
+ 
+     def __getitem__(self, key: str) -> bool:
+-        return self.matcher(key)
++        return self.matcher(_MANGLED_NAMES.get(key, key))
+ 
+     def __iter__(self) -> Iterator[str]:
+         raise NotImplementedError()

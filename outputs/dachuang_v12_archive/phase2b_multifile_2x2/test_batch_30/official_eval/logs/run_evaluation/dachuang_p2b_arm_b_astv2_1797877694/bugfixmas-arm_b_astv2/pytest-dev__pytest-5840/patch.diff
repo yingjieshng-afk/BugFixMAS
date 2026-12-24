@@ -1,0 +1,15 @@
+diff --git a/src/_pytest/config/__init__.py b/src/_pytest/config/__init__.py
+index 3a0eca546..ff9a8a299 100644
+--- a/src/_pytest/config/__init__.py
++++ b/src/_pytest/config/__init__.py
+@@ -439,6 +439,10 @@ class PytestPluginManager(PluginManager):
+         try:
+             return self._conftestpath2mod[conftestpath]
+         except KeyError:
++            # Import the conftest using its original (case-preserving) path,
++            # otherwise on case-insensitive file systems (e.g. Windows) the
++            # lower-cased path would be used to compute the module name,
++            # resulting in import errors (see #5741).
+             pkgpath = conftestpath.pypkgpath()
+             if pkgpath is None:
+                 _ensure_removed_sysmodule(conftestpath.purebasename)

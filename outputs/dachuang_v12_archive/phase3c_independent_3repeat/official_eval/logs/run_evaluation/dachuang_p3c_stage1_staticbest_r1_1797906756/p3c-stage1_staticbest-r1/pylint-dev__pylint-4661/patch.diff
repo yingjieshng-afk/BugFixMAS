@@ -1,0 +1,43 @@
+diff --git a/doc/faq.rst b/doc/faq.rst
+index c817855f8..bd7aea2ac 100644
+--- a/doc/faq.rst
++++ b/doc/faq.rst
+@@ -93,7 +93,8 @@ localized using the following rules:
+ 
+ * value of the PYLINTHOME environment variable if set
+ 
+-* ".pylint.d" subdirectory of the user's home directory if it is found
++* "$XDG_DATA_HOME/pylint" (or "~/.local/share/pylint" if XDG_DATA_HOME is not
++	set) subdirectory of the user's home directory if it is found
+ 	(not always findable on Windows platforms)
+ 
+ * ".pylint.d" directory in the current directory
+diff --git a/pylint/config/__init__.py b/pylint/config/__init__.py
+index 84774d0e3..4aa15c136 100644
+--- a/pylint/config/__init__.py
++++ b/pylint/config/__init__.py
+@@ -63,7 +63,12 @@ if "PYLINTHOME" in os.environ:
+ elif USER_HOME == "~":
+     PYLINT_HOME = ".pylint.d"
+ else:
+-    PYLINT_HOME = os.path.join(USER_HOME, ".pylint.d")
++    # Use the XDG Base Directory Specification for the data directory.
++    # https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html
++    xdg_data_home = os.environ.get("XDG_DATA_HOME")
++    if not xdg_data_home:
++        xdg_data_home = os.path.join(USER_HOME, ".local", "share")
++    PYLINT_HOME = os.path.join(xdg_data_home, "pylint")
+ 
+ 
+ def _get_pdata_path(base_name, recurs):
+@@ -110,8 +115,8 @@ ENV_HELP = (
+ The following environment variables are used:
+     * PYLINTHOME
+     Path to the directory where persistent data for the run will be stored. If
+-not found, it defaults to ~/.pylint.d/ or .pylint.d (in the current working
+-directory).
++not found, it defaults to $XDG_DATA_HOME/pylint (or ~/.local/share/pylint if
++XDG_DATA_HOME is not set), or .pylint.d (in the current working directory).
+     * PYLINTRC
+     Path to the configuration file. See the documentation for the method used
+ to search for configuration file.

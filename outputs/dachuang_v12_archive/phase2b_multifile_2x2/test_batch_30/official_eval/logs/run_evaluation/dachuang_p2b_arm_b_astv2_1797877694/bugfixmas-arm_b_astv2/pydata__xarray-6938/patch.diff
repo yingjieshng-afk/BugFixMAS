@@ -1,0 +1,18 @@
+diff --git a/xarray/core/dataset.py b/xarray/core/dataset.py
+index c775d05c..40c9f4e2 100644
+--- a/xarray/core/dataset.py
++++ b/xarray/core/dataset.py
+@@ -3773,7 +3773,12 @@ class Dataset(
+             dims = tuple(dims_dict.get(dim, dim) for dim in v.dims)
+             if k in result_dims:
+                 var = v.to_index_variable()
+-                var.dims = dims
++                if var.dims != dims:
++                    # to_index_variable() may return the same object (e.g. for
++                    # IndexVariable), so copy before mutating dims to avoid
++                    # modifying the original variable in place
++                    var = copy.copy(var)
++                    var.dims = dims
+                 if k in self._indexes:
+                     indexes[k] = self._indexes[k]
+                     variables[k] = var

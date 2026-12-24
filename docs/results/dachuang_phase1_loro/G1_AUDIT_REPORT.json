@@ -1,0 +1,67 @@
+{
+  "gate": "G1_Phase1_12Repo_LORO_Audit",
+  "generated_at_utc": "2026-12-21T17:01:03.834597+00:00",
+  "status": "PASS",
+  "checks": {
+    "schema_py_unchanged": true,
+    "schema_sha256": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
+    "clean_255_sha256_match": true,
+    "clean_255_sha256": "b6c358dae899e86475f76f71287ddd5096fd7c027eb022853c6b7174148d78ba",
+    "readonly_root_write_guard_enforced": true,
+    "leakage_sentinel_public_features_identical": true,
+    "leakage_sentinel_stage1_signals_identical": true,
+    "all_12_folds_zero_repo_overlap_asserted": true,
+    "s1_excluded_from_primary_ablation_only": true,
+    "single_seed_retrospective_disclosed": true
+  },
+  "primary_endpoint_PE1": {
+    "mcnemar": {
+      "n": 255,
+      "n11": 127,
+      "n10_a_only": 6,
+      "n01_b_only": 2,
+      "n00": 120,
+      "delta_pp": 1.57,
+      "p_value": 0.289062
+    },
+    "delta_resolve_pp_cluster_ci95": [
+      -1.37,
+      3.88
+    ],
+    "delta_resolve_pp_cluster_ci90": [
+      -0.78,
+      3.37
+    ],
+    "delta_macro_pp": 0.91,
+    "delta_macro_pp_ci95": [
+      -5.81,
+      8.33
+    ],
+    "delta_billed_usd_per_task": 0.00094,
+    "delta_billed_pct": 17.92,
+    "delta_billed_ci95": [
+      0.000611,
+      0.001502
+    ],
+    "budget_guardrail_passed": true,
+    "sweagent_guardrail_usd": 0.013361
+  },
+  "secondary_holm_family_m4": {
+    "SE1_ModeA_PreExec_Internal4": {
+      "raw_p": 0.404873,
+      "holm_p": 1.0
+    },
+    "SE2_ModeB_CostSave_CheapFirst": {
+      "raw_p": 0.5,
+      "holm_p": 1.0
+    },
+    "SE3_ModeB_Ext6_Cascade": {
+      "raw_p": 1.0,
+      "holm_p": 1.0
+    },
+    "SE4_NoDjango_11Repo_ModeB_Int4": {
+      "raw_p": 1.0,
+      "holm_p": 1.0
+    }
+  }
+}

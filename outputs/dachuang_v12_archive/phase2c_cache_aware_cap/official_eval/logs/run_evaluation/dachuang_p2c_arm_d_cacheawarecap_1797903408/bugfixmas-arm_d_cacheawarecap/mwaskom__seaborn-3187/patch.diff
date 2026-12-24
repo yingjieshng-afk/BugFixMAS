@@ -1,0 +1,66 @@
+diff --git a/seaborn/_core/plot.py b/seaborn/_core/plot.py
+index 8915616b..ae491efa 100644
+--- a/seaborn/_core/plot.py
++++ b/seaborn/_core/plot.py
+@@ -1555,13 +1555,14 @@ class Plotter:
+ 
+         # First pass: Identify the values that will be shown for each variable
+         schema: list[tuple[
+-            tuple[str, str | int], list[str], tuple[list, list[str]]
++            tuple[str, str | int], list[str], tuple[list, list[str], str | None]
+         ]] = []
+         schema = []
+         for var in legend_vars:
+             var_legend = scales[var]._legend
+             if var_legend is not None:
+-                values, labels = var_legend
++                values, labels = var_legend[:2]
++                offset = var_legend[2] if len(var_legend) > 2 else None
+                 for (_, part_id), part_vars, _ in schema:
+                     if data.ids[var] == part_id:
+                         # Allow multiple plot semantics to represent same data variable
+@@ -1569,18 +1570,20 @@ class Plotter:
+                         break
+                 else:
+                     title = self._resolve_label(p, var, data.names[var])
+-                    entry = (title, data.ids[var]), [var], (values, labels)
++                    entry = (title, data.ids[var]), [var], (values, labels, offset)
+                     schema.append(entry)
+ 
+         # Second pass, generate an artist corresponding to each value
+         contents: list[tuple[tuple[str, str | int], Any, list[str]]] = []
+-        for key, variables, (values, labels) in schema:
++        for key, variables, (values, labels, offset) in schema:
+             artists = []
+             for val in values:
+                 artist = mark._legend_artist(variables, val, scales)
+                 if artist is not None:
+                     artists.append(artist)
+             if artists:
++                if offset:
++                    key = (f"{key[0]} ({offset})", key[1])
+                 contents.append((key, artists, labels))
+ 
+         self._legend_contents.extend(contents)
+diff --git a/seaborn/_core/scales.py b/seaborn/_core/scales.py
+index 55874bf2..6a5855c7 100644
+--- a/seaborn/_core/scales.py
++++ b/seaborn/_core/scales.py
+@@ -60,7 +60,7 @@ class Scale:
+     _pipeline: Pipeline
+     _matplotlib_scale: ScaleBase
+     _spacer: staticmethod
+-    _legend: tuple[list[str], list[Any]] | None
++    _legend: tuple[list[str], list[Any], str | None] | None
+ 
+     def __post_init__(self):
+ 
+@@ -379,7 +379,7 @@ class ContinuousBase(Scale):
+             locs = axis.major.locator()
+             locs = locs[(vmin <= locs) & (locs <= vmax)]
+             labels = axis.major.formatter.format_ticks(locs)
+-            new._legend = list(locs), list(labels)
++            new._legend = list(locs), list(labels), axis.major.formatter.get_offset()
+ 
+         return new
+ 

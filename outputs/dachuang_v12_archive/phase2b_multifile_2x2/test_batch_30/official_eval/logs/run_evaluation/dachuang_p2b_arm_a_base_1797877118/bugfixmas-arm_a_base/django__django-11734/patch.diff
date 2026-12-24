@@ -1,0 +1,31 @@
+diff --git a/django/db/models/expressions.py b/django/db/models/expressions.py
+index 2b59dd301a..beb3f0fd33 100644
+--- a/django/db/models/expressions.py
++++ b/django/db/models/expressions.py
+@@ -558,6 +558,11 @@ class ResolvedOuterRef(F):
+             'only be used in a subquery.'
+         )
+ 
++    def resolve_expression(self, *args, **kwargs):
++        col = super().resolve_expression(*args, **kwargs)
++        # FIXME: Rename *ResolvedOuterRef* to *OuterRef* and remove this class.
++        return col
++
+     def relabeled_clone(self, relabels):
+         return self
+ 
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 35f3c5e1ea..f2d3030aec 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -1702,7 +1702,9 @@ class Query(BaseExpression):
+         handle.
+         """
+         filter_lhs, filter_rhs = filter_expr
+-        if isinstance(filter_rhs, F):
++        if isinstance(filter_rhs, OuterRef):
++            filter_expr = (filter_lhs, filter_rhs)
++        elif isinstance(filter_rhs, F):
+             filter_expr = (filter_lhs, OuterRef(filter_rhs.name))
+         # Generate the inner query.
+         query = Query(self.model)

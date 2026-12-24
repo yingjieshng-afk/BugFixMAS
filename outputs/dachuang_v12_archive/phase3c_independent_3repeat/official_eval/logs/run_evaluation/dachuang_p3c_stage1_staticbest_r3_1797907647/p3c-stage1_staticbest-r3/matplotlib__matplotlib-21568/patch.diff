@@ -1,0 +1,14 @@
+diff --git a/lib/matplotlib/dates.py b/lib/matplotlib/dates.py
+index 0766156d64..9ecdd3cf8f 100644
+--- a/lib/matplotlib/dates.py
++++ b/lib/matplotlib/dates.py
+@@ -598,6 +598,9 @@ def _wrap_in_tex(text):
+     # Braces ensure dashes are not spaced like binary operators.
+     ret_text = '$\\mathdefault{'+ret_text.replace('-', '{-}')+'}$'
+     ret_text = ret_text.replace('$\\mathdefault{}$', '')
++    # Spaces inside math mode are ignored by TeX; use escaped spaces so that
++    # e.g. the space in a datetime offset string is preserved.
++    ret_text = ret_text.replace(' ', r'\ ')
+     return ret_text
+ 
+ 

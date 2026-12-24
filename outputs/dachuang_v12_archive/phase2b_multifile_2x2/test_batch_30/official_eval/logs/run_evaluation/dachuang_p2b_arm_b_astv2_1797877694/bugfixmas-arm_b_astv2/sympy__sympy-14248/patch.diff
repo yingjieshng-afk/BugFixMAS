@@ -1,0 +1,44 @@
+diff --git a/sympy/core/function.py b/sympy/core/function.py
+index 3f7374fe61..c6ce87ca12 100644
+--- a/sympy/core/function.py
++++ b/sympy/core/function.py
+@@ -80,6 +80,8 @@ def _coeff_isneg(a):
+     """
+ 
+     if a.is_Mul:
++        if a.args[0] is S.NegativeOne:
++            return True
+         a = a.args[0]
+     return a.is_Number and a.is_negative
+ 
+diff --git a/sympy/printing/pretty/pretty.py b/sympy/printing/pretty/pretty.py
+index db24f4c612..0c2eb9d2bb 100644
+--- a/sympy/printing/pretty/pretty.py
++++ b/sympy/printing/pretty/pretty.py
+@@ -1484,6 +1484,13 @@ def _print_Mul(self, product):
+         a = []  # items in the numerator
+         b = []  # items that are in the denominator (if any)
+ 
++        # If this is a negative expression, print the sign separately
++        if _coeff_isneg(product):
++            product = -product
++            sign = prettyForm("-")
++        else:
++            sign = None
++
+         if self.order not in ('old', 'none'):
+             args = product.as_ordered_factors()
+         else:
+diff --git a/sympy/printing/str.py b/sympy/printing/str.py
+index 0baefe0f7f..e87bf1819d 100644
+--- a/sympy/printing/str.py
++++ b/sympy/printing/str.py
+@@ -261,7 +261,7 @@ def _print_Mul(self, expr):
+         prec = precedence(expr)
+ 
+         c, e = expr.as_coeff_Mul()
+-        if c < 0:
++        if c < 0 or (c is S.One and expr.args and expr.args[0] is S.NegativeOne):
+             expr = _keep_coeff(-c, e)
+             sign = "-"
+         else:

@@ -1,0 +1,30 @@
+{
+  "generated_at_cst": "2026-12-24T17:14:29.867163+08:00",
+  "n_paired": 12,
+  "total_billed_usd": 0.190816,
+  "total_raw_usd": 0.653676,
+  "total_api_calls": 482,
+  "stopped_by_fuse": false,
+  "stopped_by_clock_cutoff": false,
+  "Base_CacheAware": {
+    "resolved": 3,
+    "resolve_pct": 25.0,
+    "mean_billed_usd": 0.006217
+  },
+  "ClosedLoop_Full": {
+    "resolved": 2,
+    "resolve_pct": 16.67,
+    "mean_billed_usd": 0.008653,
+    "finish_guard_triggers": 0,
+    "rollback_calls": 4
+  },
+  "paired_delta_pp": -8.33,
+  "n10_closedloop_wins": [
+    "scikit-learn__scikit-learn-12682"
+  ],
+  "n01_base_wins": [
+    "django__django-11333",
+    "pydata__xarray-3095"
+  ],
+  "GO_FOR_BRANCH_C_SCALE": false
+}

@@ -1,0 +1,50 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 9735ce10c8..ce4b1f60bd 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -550,9 +550,45 @@ class Query(BaseExpression):
+         Perform a COUNT() query using the current filter constraints.
+         """
+         obj = self.clone()
++        obj.strip_unused_annotations()
+         obj.add_annotation(Count("*"), alias="__count", is_summary=True)
+         return obj.get_aggregation(using, ["__count"])["__count"]
+ 
++    def _get_annotation_refs(self, exprs):
++        """
++        Return the set of annotation aliases referenced by the given
++        expressions (directly via Ref or transitively through other
++        annotations).
++        """
++        refs = set()
++        stack = list(exprs)
++        while stack:
++            expr = stack.pop()
++            if isinstance(expr, Ref):
++                if expr.refs in self.annotations and expr.refs not in refs:
++                    refs.add(expr.refs)
++                    stack.append(self.annotations[expr.refs])
++            elif hasattr(expr, "get_source_expressions"):
++                stack.extend(expr.get_source_expressions())
++        return refs
++
++    def strip_unused_annotations(self):
++        """
++        Remove annotations that aren't referenced by filters, ordering, or
++        other annotations. This is used by count() to avoid unnecessary joins
++        and GROUP BY clauses.
++        """
++        if not self.annotations:
++            return
++        referenced = self._get_annotation_refs(
++            chain(self.where.children, self.order_by)
++        )
++        for alias in list(self.annotations):
++            if alias not in referenced:
++                del self.annotations[alias]
++        self.set_annotation_mask(None)
++        self._annotation_select_cache = None
++
+     def has_filters(self):
+         return self.where
+ 

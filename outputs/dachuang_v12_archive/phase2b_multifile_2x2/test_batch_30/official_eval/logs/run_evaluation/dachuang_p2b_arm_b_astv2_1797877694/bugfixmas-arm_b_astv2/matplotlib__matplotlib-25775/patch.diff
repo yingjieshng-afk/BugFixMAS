@@ -1,0 +1,27 @@
+diff --git a/lib/matplotlib/text.py b/lib/matplotlib/text.py
+index 4591316cf9..004dbaa9b9 100644
+--- a/lib/matplotlib/text.py
++++ b/lib/matplotlib/text.py
+@@ -181,6 +181,7 @@ class Text(Artist):
+         self._multialignment = multialignment
+         self.set_rotation(rotation)
+         self._transform_rotates_text = transform_rotates_text
++        self.set_antialiased(mpl.rcParams['text.antialiased'])
+         self._bbox_patch = None  # a FancyBboxPatch instance
+         self._renderer = None
+         if linespacing is None:
+@@ -774,6 +775,14 @@ class Text(Artist):
+         """Return the color of the text."""
+         return self._color
+ 
++    def get_antialiased(self):
++        """Return whether the text is antialiased."""
++        return self._antialiased
++
++    def set_antialiased(self, antialiased):
++        """Set whether to use antialiased rendering."""
++        self._antialiased = bool(antialiased)
++
+     def get_fontproperties(self):
+         """Return the `.font_manager.FontProperties`."""
+         return self._fontproperties

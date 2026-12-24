@@ -1,0 +1,115 @@
+diff --git a/sphinx/domains/cpp.py b/sphinx/domains/cpp.py
+index fe52d881d..8916df972 100644
+--- a/sphinx/domains/cpp.py
++++ b/sphinx/domains/cpp.py
+@@ -882,6 +882,23 @@ class ASTCharLiteral(ASTLiteral):
+         signode.append(nodes.Text(txt, txt))
+ 
+ 
++class ASTUserDefinedLiteral(ASTLiteral):
++    def __init__(self, literal: ASTLiteral, identOrOp: Union[ASTIdentifier, "ASTOperator"]) -> None:
++        self.literal = literal
++        self.identOrOp = identOrOp
++
++    def _stringify(self, transform: StringifyTransform) -> str:
++        return transform(self.literal) + transform(self.identOrOp)
++
++    def get_id(self, version: int) -> str:
++        return self.literal.get_id(version) + self.identOrOp.get_id(version)
++
++    def describe_signature(self, signode: TextElement, mode: str,
++                           env: "BuildEnvironment", symbol: "Symbol") -> None:
++        self.literal.describe_signature(signode, mode, env, symbol)
++        self.identOrOp.describe_signature(signode, mode, env, "", None, symbol)
++
++
+ class ASTThisLiteral(ASTExpression):
+     def _stringify(self, transform: StringifyTransform) -> str:
+         return "this"
+@@ -4653,37 +4670,55 @@ class DefinitionParser(BaseParser):
+         #  | user-defined-literal
+         self.skip_ws()
+         if self.skip_word('nullptr'):
+-            return ASTPointerLiteral()
+-        if self.skip_word('true'):
+-            return ASTBooleanLiteral(True)
+-        if self.skip_word('false'):
+-            return ASTBooleanLiteral(False)
+-        for regex in [float_literal_re, binary_literal_re, hex_literal_re,
+-                      integer_literal_re, octal_literal_re]:
+-            pos = self.pos
+-            if self.match(regex):
+-                while self.current_char in 'uUlLfF':
+-                    self.pos += 1
+-                return ASTNumberLiteral(self.definition[pos:self.pos])
+-
+-        string = self._parse_string()
+-        if string is not None:
+-            return ASTStringLiteral(string)
+-
+-        # character-literal
+-        if self.match(char_literal_re):
+-            prefix = self.last_match.group(1)  # may be None when no prefix
+-            data = self.last_match.group(2)
+-            try:
+-                return ASTCharLiteral(prefix, data)
+-            except UnicodeDecodeError as e:
+-                self.fail("Can not handle character literal. Internal error was: %s" % e)
+-            except UnsupportedMultiCharacterCharLiteral:
+-                self.fail("Can not handle character literal"
+-                          " resulting in multiple decoded characters.")
+-
+-        # TODO: user-defined lit
+-        return None
++            lit = ASTPointerLiteral()  # type: ASTLiteral
++        elif self.skip_word('true'):
++            lit = ASTBooleanLiteral(True)
++        elif self.skip_word('false'):
++            lit = ASTBooleanLiteral(False)
++        else:
++            lit = None
++            for regex in [float_literal_re, binary_literal_re, hex_literal_re,
++                          integer_literal_re, octal_literal_re]:
++                pos = self.pos
++                if self.match(regex):
++                    while self.current_char in 'uUlLfF':
++                        self.pos += 1
++                    lit = ASTNumberLiteral(self.definition[pos:self.pos])
++                    break
++
++            if lit is None:
++                string = self._parse_string()
++                if string is not None:
++                    lit = ASTStringLiteral(string)
++
++            if lit is None:
++                # character-literal
++                if self.match(char_literal_re):
++                    prefix = self.last_match.group(1)  # may be None when no prefix
++                    data = self.last_match.group(2)
++                    try:
++                        lit = ASTCharLiteral(prefix, data)
++                    except UnicodeDecodeError as e:
++                        self.fail("Can not handle character literal. "
++                                  "Internal error was: %s" % e)
++                    except UnsupportedMultiCharacterCharLiteral:
++                        self.fail("Can not handle character literal"
++                                  " resulting in multiple decoded characters.")
++
++            if lit is None:
++                return None
++
++        # user-defined literal
++        # -> literal ud-suffix
++        self.skip_ws()
++        if self.current_char != '_':
++            return lit
++        pos = self.pos
++        if not self.match(identifier_re):
++            self.fail("Expected identifier in user-defined literal.")
++        identifier = self.matched_text
++        identOrOp = ASTIdentifier(identifier)  # type: Union[ASTIdentifier, ASTOperator]
++        return ASTUserDefinedLiteral(lit, identOrOp)
+ 
+     def _parse_fold_or_paren_expression(self) -> ASTExpression:
+         # "(" expression ")"

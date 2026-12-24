@@ -1,0 +1,22 @@
+diff --git a/astropy/coordinates/sky_coordinate.py b/astropy/coordinates/sky_coordinate.py
+index ab475f7d0d..660a750d31 100644
+--- a/astropy/coordinates/sky_coordinate.py
++++ b/astropy/coordinates/sky_coordinate.py
+@@ -895,6 +895,17 @@ class SkyCoord(ShapedLikeNDArray):
+                 return self.transform_to(attr)
+ 
+         # Fail
++        # If the attribute is a property or other data descriptor defined on
++        # the class, then __getattr__ was called because the descriptor's
++        # __get__ raised an AttributeError. Re-invoke the descriptor so that
++        # the original (real) error propagates instead of being masked.
++        for cls in type(self).__mro__:
++            if attr in cls.__dict__:
++                obj = cls.__dict__[attr]
++                if hasattr(obj, '__get__'):
++                    return obj.__get__(self, type(self))
++                break
++
+         raise AttributeError(
+             f"'{self.__class__.__name__}' object has no attribute '{attr}'"
+         )

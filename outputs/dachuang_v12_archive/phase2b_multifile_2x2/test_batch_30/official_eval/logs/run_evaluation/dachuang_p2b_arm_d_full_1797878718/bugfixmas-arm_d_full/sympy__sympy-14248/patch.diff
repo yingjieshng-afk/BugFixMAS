@@ -1,0 +1,24 @@
+diff --git a/sympy/printing/str.py b/sympy/printing/str.py
+index 0baefe0f7f..541482590c 100644
+--- a/sympy/printing/str.py
++++ b/sympy/printing/str.py
+@@ -312,8 +312,17 @@ def _print_HadamardProduct(self, expr):
+             for arg in expr.args])
+ 
+     def _print_MatAdd(self, expr):
+-        return ' + '.join([self.parenthesize(arg, precedence(expr))
+-            for arg in expr.args])
++        s = None
++        for item in expr.args:
++            pform = self._print(item)
++            if s is None:
++                s = pform
++            else:
++                if S(item.args[0]).is_negative:
++                    s += ' - ' + pform
++                else:
++                    s += ' + ' + pform
++        return s
+ 
+     def _print_NaN(self, expr):
+         return 'nan'

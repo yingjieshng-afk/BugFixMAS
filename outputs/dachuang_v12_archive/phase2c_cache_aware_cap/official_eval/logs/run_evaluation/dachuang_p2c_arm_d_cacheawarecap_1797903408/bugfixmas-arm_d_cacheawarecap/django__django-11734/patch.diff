@@ -1,0 +1,14 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 35f3c5e1ea..990e64e775 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -1712,6 +1712,9 @@ class Query(BaseExpression):
+         # Try to have as simple as possible subquery -> trim leading joins from
+         # the subquery.
+         trimmed_prefix, contains_louter = query.trim_start(names_with_path)
++        # Try to have as simple as possible subquery -> trim leading joins from
++        # the subquery.
++        trimmed_prefix, contains_louter = query.trim_start(names_with_path)
+ 
+         # Add extra check to make sure the selected field will not be null
+         # since we are adding an IN <subquery> clause. This prevents the

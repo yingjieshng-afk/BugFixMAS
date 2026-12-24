@@ -1,0 +1,15 @@
+diff --git a/xarray/core/dataarray.py b/xarray/core/dataarray.py
+index 807badde..ab814c22 100644
+--- a/xarray/core/dataarray.py
++++ b/xarray/core/dataarray.py
+@@ -2872,7 +2872,9 @@ class DataArray(AbstractArray, DataWithCoords):
+         numpy.nanpercentile, pandas.Series.quantile, Dataset.quantile
+         """
+ 
+-        ds = self._to_temp_dataset().quantile(
++        ds = self._to_temp_dataset()
++        ds.attrs = self.attrs
++        ds = ds.quantile(
+             q, dim=dim, keep_attrs=keep_attrs, interpolation=interpolation
+         )
+         return self._from_temp_dataset(ds)

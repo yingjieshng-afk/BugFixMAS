@@ -1,0 +1,48 @@
+diff --git a/sklearn/utils/_set_output.py b/sklearn/utils/_set_output.py
+index 335773c6a..dca03c39c 100644
+--- a/sklearn/utils/_set_output.py
++++ b/sklearn/utils/_set_output.py
+@@ -12,6 +12,7 @@ def _wrap_in_pandas_container(
+     *,
+     columns,
+     index=None,
++    dtypes=None,
+ ):
+     """Create a Pandas DataFrame.
+ 
+@@ -36,6 +37,10 @@ def _wrap_in_pandas_container(
+     index : array-like, default=None
+         Index for data.
+ 
++    dtypes : dict, array-like of shape (n_features,), or None
++        Dtypes to assign to the columns of the resulting dataframe. If `None`,
++        the dtypes are inferred by pandas.
++
+     Returns
+     -------
+     dataframe : DataFrame
+@@ -59,7 +64,15 @@ def _wrap_in_pandas_container(
+             data_to_wrap.index = index
+         return data_to_wrap
+ 
+-    return pd.DataFrame(data_to_wrap, index=index, columns=columns)
++    data_to_wrap = pd.DataFrame(data_to_wrap, index=index, columns=columns)
++    if dtypes is not None:
++        # `dtypes` is indexed by the original input's column names, which may
++        # differ from the output columns (e.g. feature selection). Only apply
++        # the dtypes that correspond to the output columns.
++        if hasattr(dtypes, "reindex"):
++            dtypes = dtypes.reindex(data_to_wrap.columns)
++        data_to_wrap = data_to_wrap.astype(dtypes)
++    return data_to_wrap
+ 
+ 
+ def _get_output_config(method, estimator=None):
+@@ -131,6 +144,7 @@ def _wrap_data_with_container(method, data_to_wrap, original_input, estimator):
+         data_to_wrap=data_to_wrap,
+         index=getattr(original_input, "index", None),
+         columns=estimator.get_feature_names_out,
++        dtypes=getattr(original_input, "dtypes", None),
+     )
+ 
+ 

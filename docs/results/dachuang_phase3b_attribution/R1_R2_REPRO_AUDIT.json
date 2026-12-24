@@ -1,0 +1,48 @@
+{
+  "generated_at_utc": "2026-12-22T02:58:33.599360+00:00",
+  "r1": {
+    "level": "R1_offline_recomputation",
+    "status": "PASS",
+    "clean_255_sha256": "b6c358dae899e86475f76f71287ddd5096fd7c027eb022853c6b7174148d78ba",
+    "recomputed_counts": {
+      "Build2_Vanilla_Ablation": 129,
+      "NSGA2_Hybrid_Build2_CUR": 127,
+      "PE1_ModeB_Internal4": 133,
+      "escalations": 38,
+      "rescued": 6,
+      "damaged": 2
+    },
+    "offline_verifier_passed": true
+  },
+  "r2": {
+    "level": "R2_official_docker_regrade_sample",
+    "status": "PASS",
+    "concordance": "4/4",
+    "samples": [
+      {
+        "instance_id": "django__django-12155",
+        "original_resolved": true,
+        "regraded_resolved": true,
+        "concordant": true
+      },
+      {
+        "instance_id": "matplotlib__matplotlib-14623",
+        "original_resolved": true,
+        "regraded_resolved": true,
+        "concordant": true
+      },
+      {
+        "instance_id": "astropy__astropy-13398",
+        "original_resolved": false,
+        "regraded_resolved": false,
+        "concordant": true
+      },
+      {
+        "instance_id": "astropy__astropy-14369",
+        "original_resolved": false,
+        "regraded_resolved": false,
+        "concordant": true
+      }
+    ]
+  }
+}

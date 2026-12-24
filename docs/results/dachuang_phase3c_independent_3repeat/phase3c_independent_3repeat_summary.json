@@ -1,0 +1,119 @@
+{
+  "generated_at_utc": "2026-12-22T02:58:17.426688+00:00",
+  "cohort_name": "Fresh_External_Verified_20_x_3Repeats",
+  "cohort_ids_sha256": "8054c21e034ab7dd07b338a51dc622b692e38d59f9003480f7a7b84a0485c014",
+  "disjoint_from_lite300_dev99_mf50": true,
+  "sealed_corpus_boundary_note": "Overlap with sealed external corpora unchecked by policy (zero read of sealed files).",
+  "repeat_disclosure": "3 independent repeated runs (temperature=0.2); evaluated hierarchically by task (NOT pooled as 60 independent tasks).",
+  "total_billed_usd": 0.309748,
+  "total_raw_usd": 1.047392,
+  "total_api_calls": 1002,
+  "stopped_by_fuse": false,
+  "strategies": {
+    "StaticBest": {
+      "n_tasks": 20,
+      "n_independent_repeats": 3,
+      "per_repeat_resolve_pct": [
+        60.0,
+        65.0,
+        65.0
+      ],
+      "mean_resolve_pct": 63.33,
+      "sd_across_repeats_pp": 2.36,
+      "mean_billed_usd": 0.00477,
+      "mean_raw_usd": 0.016151,
+      "regression_rate_pct": 18.33,
+      "total_escalations": 0,
+      "escalation_rate_pct": 0.0,
+      "rescued_fail_to_pass": 0,
+      "damaged_pass_to_fail": 0
+    },
+    "Frozen_PE1_Cascade": {
+      "n_tasks": 20,
+      "n_independent_repeats": 3,
+      "per_repeat_resolve_pct": [
+        60.0,
+        65.0,
+        70.0
+      ],
+      "mean_resolve_pct": 65.0,
+      "sd_across_repeats_pp": 4.08,
+      "mean_billed_usd": 0.005162,
+      "mean_raw_usd": 0.017456,
+      "regression_rate_pct": 20.0,
+      "total_escalations": 5,
+      "escalation_rate_pct": 8.33,
+      "rescued_fail_to_pass": 1,
+      "damaged_pass_to_fail": 0
+    },
+    "Frozen_EmptyPatchOnly": {
+      "n_tasks": 20,
+      "n_independent_repeats": 3,
+      "per_repeat_resolve_pct": [
+        60.0,
+        65.0,
+        65.0
+      ],
+      "mean_resolve_pct": 63.33,
+      "sd_across_repeats_pp": 2.36,
+      "mean_billed_usd": 0.00477,
+      "mean_raw_usd": 0.016151,
+      "regression_rate_pct": 18.33,
+      "total_escalations": 0,
+      "escalation_rate_pct": 0.0,
+      "rescued_fail_to_pass": 0,
+      "damaged_pass_to_fail": 0
+    }
+  },
+  "hierarchical_task_paired_deltas": {
+    "PE1_vs_StaticBest": {
+      "delta_pp": 1.67,
+      "task_bootstrap_95ci": [
+        0.0,
+        5.0
+      ],
+      "tasks_improved": 1,
+      "tasks_worsened": 0
+    },
+    "EmptyPatchOnly_vs_StaticBest": {
+      "delta_pp": 0.0,
+      "task_bootstrap_95ci": [
+        0.0,
+        0.0
+      ],
+      "tasks_improved": 0,
+      "tasks_worsened": 0
+    },
+    "PE1_vs_EmptyPatchOnly": {
+      "delta_pp": 1.67,
+      "task_bootstrap_95ci": [
+        0.0,
+        5.0
+      ],
+      "tasks_improved": 1,
+      "tasks_worsened": 0
+    }
+  },
+  "task_ids": [
+    "astropy__astropy-13033",
+    "astropy__astropy-14309",
+    "django__django-13023",
+    "django__django-13670",
+    "matplotlib__matplotlib-21568",
+    "matplotlib__matplotlib-22719",
+    "pallets__flask-5014",
+    "psf__requests-2931",
+    "psf__requests-5414",
+    "pydata__xarray-2905",
+    "pydata__xarray-4356",
+    "pylint-dev__pylint-4661",
+    "pylint-dev__pylint-7277",
+    "pytest-dev__pytest-5787",
+    "pytest-dev__pytest-7571",
+    "scikit-learn__scikit-learn-14053",
+    "scikit-learn__scikit-learn-25973",
+    "sphinx-doc__sphinx-7985",
+    "sphinx-doc__sphinx-9320",
+    "sympy__sympy-18211"
+  ]
+}
