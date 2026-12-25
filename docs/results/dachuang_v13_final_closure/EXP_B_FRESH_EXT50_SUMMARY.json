@@ -1,0 +1,110 @@
+{
+  "generated_at_utc": "2026-12-25T06:36:18.267579+00:00",
+  "stopped_by_fuse": false,
+  "fresh_ext30_standalone": {
+    "n_tasks": 30,
+    "n_runs": 90,
+    "strategies": {
+      "StaticBest": {
+        "per_repeat_pct": [
+          36.67,
+          33.33,
+          36.67
+        ],
+        "mean_pct": 35.56,
+        "sd_pct": 1.57,
+        "escalation_count": 0,
+        "escalation_rate_pct": 0.0,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "mean_billed_usd": 0.005095
+      },
+      "Frozen_PE1_Cascade": {
+        "per_repeat_pct": [
+          43.33,
+          40.0,
+          43.33
+        ],
+        "mean_pct": 42.22,
+        "sd_pct": 1.57,
+        "escalation_count": 46,
+        "escalation_rate_pct": 51.11,
+        "rescue_count": 7,
+        "damage_count": 1,
+        "mean_billed_usd": 0.007404
+      },
+      "Frozen_EmptyPatchOnly": {
+        "per_repeat_pct": [
+          43.33,
+          40.0,
+          46.67
+        ],
+        "mean_pct": 43.33,
+        "sd_pct": 2.72,
+        "escalation_count": 40,
+        "escalation_rate_pct": 44.44,
+        "rescue_count": 7,
+        "damage_count": 0,
+        "mean_billed_usd": 0.007047
+      }
+    },
+    "pe1_vs_static_delta_pp": 6.67,
+    "pe1_vs_static_ci95_pp": [
+      1.11,
+      13.33
+    ]
+  },
+  "unified_fresh_ext50": {
+    "n_tasks": 50,
+    "n_runs": 150,
+    "strategies": {
+      "StaticBest": {
+        "per_repeat_pct": [
+          46.0,
+          46.0,
+          48.0
+        ],
+        "mean_pct": 46.67,
+        "sd_pct": 0.94,
+        "escalation_count": 0,
+        "escalation_rate_pct": 0.0,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "mean_billed_usd": 0.004965
+      },
+      "Frozen_PE1_Cascade": {
+        "per_repeat_pct": [
+          50.0,
+          50.0,
+          54.0
+        ],
+        "mean_pct": 51.33,
+        "sd_pct": 1.89,
+        "escalation_count": 51,
+        "escalation_rate_pct": 34.0,
+        "rescue_count": 8,
+        "damage_count": 1,
+        "mean_billed_usd": 0.006507
+      },
+      "Frozen_EmptyPatchOnly": {
+        "per_repeat_pct": [
+          50.0,
+          50.0,
+          54.0
+        ],
+        "mean_pct": 51.33,
+        "sd_pct": 1.89,
+        "escalation_count": 40,
+        "escalation_rate_pct": 26.67,
+        "rescue_count": 7,
+        "damage_count": 0,
+        "mean_billed_usd": 0.006136
+      }
+    },
+    "pe1_vs_static_delta_pp": 4.67,
+    "pe1_vs_static_ci95_pp": [
+      0.67,
+      8.67
+    ]
+  }
+}

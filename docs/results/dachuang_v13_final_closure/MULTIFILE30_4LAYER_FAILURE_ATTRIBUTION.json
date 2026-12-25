@@ -1,0 +1,638 @@
+{
+  "generated_at_utc": "2026-12-25T02:30:17.722863+00:00",
+  "cohort": "MultiFile-Locked-30",
+  "n_tasks": 30,
+  "p2b_4arms_oracle_resolved": 10,
+  "p2b_4arms_oracle_pct": 33.33,
+  "all_6_deployable_arms_oracle_resolved": 10,
+  "all_6_deployable_arms_oracle_pct": 33.33,
+  "p2b_arm_taxonomy": {
+    "Arm_A_Base": {
+      "n": 30,
+      "taxonomy": {
+        "L1_INCOMPLETE_GOLD_LOCALIZATION": 19,
+        "L4_SEMANTIC_EDIT_WITH_REGRESSION": 1,
+        "RESOLVED": 7,
+        "L3_SINGLE_FILE_ONLY_MISSED_OBLIGATION": 3
+      },
+      "stop_reasons": {
+        "max_steps": 15,
+        "agent_finish": 9,
+        "usd_cap": 6
+      },
+      "resolved": 7
+    },
+    "Arm_B_ASTv2": {
+      "n": 30,
+      "taxonomy": {
+        "L1_INCOMPLETE_GOLD_LOCALIZATION": 14,
+        "L4_SEMANTIC_EDIT_WITH_REGRESSION": 1,
+        "RESOLVED": 7,
+        "L4_SEMANTIC_LOGIC_INCORRECT_ON_RIGHT_FILES": 1,
+        "L3_SINGLE_FILE_ONLY_MISSED_OBLIGATION": 5,
+        "L0_EMPTY_BUDGET_CAP": 1,
+        "L0_EMPTY_PATCH_OTHER": 1
+      },
+      "stop_reasons": {
+        "max_steps": 11,
+        "usd_cap": 11,
+        "agent_finish": 6,
+        "no_progress_repeat": 2
+      },
+      "resolved": 7
+    },
+    "Arm_C_DynamicEdit": {
+      "n": 30,
+      "taxonomy": {
+        "L1_INCOMPLETE_GOLD_LOCALIZATION": 16,
+        "L4_SEMANTIC_EDIT_WITH_REGRESSION": 1,
+        "L0_EMPTY_PATCH_OTHER": 2,
+        "RESOLVED": 6,
+        "L3_WRONG_SECONDARY_FILE_EDITED": 1,
+        "L3_SINGLE_FILE_ONLY_MISSED_OBLIGATION": 1,
+        "L0_EMPTY_BUDGET_CAP": 2,
+        "L4_SEMANTIC_LOGIC_INCORRECT_ON_RIGHT_FILES": 1
+      },
+      "stop_reasons": {
+        "usd_cap": 8,
+        "agent_finish": 7,
+        "max_steps": 15
+      },
+      "resolved": 6
+    },
+    "Arm_D_Full": {
+      "n": 30,
+      "taxonomy": {
+        "L1_INCOMPLETE_GOLD_LOCALIZATION": 14,
+        "L4_SEMANTIC_EDIT_WITH_REGRESSION": 1,
+        "L0_EMPTY_BUDGET_CAP": 5,
+        "RESOLVED": 5,
+        "L3_WRONG_SECONDARY_FILE_EDITED": 1,
+        "L3_SINGLE_FILE_ONLY_MISSED_OBLIGATION": 4
+      },
+      "stop_reasons": {
+        "usd_cap": 19,
+        "max_steps": 7,
+        "agent_finish": 4
+      },
+      "resolved": 5
+    }
+  },
+  "p2c_cache_aware_taxonomy": {
+    "Arm_A_CacheAwareCap": {
+      "n": 30,
+      "resolved": 5,
+      "taxonomy": {
+        "L1_INCOMPLETE_GOLD_LOCALIZATION": 21,
+        "L4_SEMANTIC_EDIT_WITH_REGRESSION": 1,
+        "RESOLVED": 5,
+        "L3_SINGLE_FILE_ONLY_MISSED_OBLIGATION": 3
+      },
+      "stop_reasons": {
+        "max_steps": 19,
+        "agent_finish": 11
+      }
+    },
+    "Arm_D_CacheAwareCap": {
+      "n": 30,
+      "resolved": 6,
+      "taxonomy": {
+        "L1_INCOMPLETE_GOLD_LOCALIZATION": 15,
+        "L4_SEMANTIC_EDIT_WITH_REGRESSION": 1,
+        "RESOLVED": 6,
+        "L3_SINGLE_FILE_ONLY_MISSED_OBLIGATION": 4,
+        "L0_EMPTY_PATCH_OTHER": 3,
+        "L3_WRONG_SECONDARY_FILE_EDITED": 1
+      },
+      "stop_reasons": {
+        "agent_finish": 6,
+        "max_steps": 22,
+        "no_progress_repeat": 2
+      }
+    }
+  },
+  "per_task_arm_d_cache_aware": {
+    "astropy__astropy-13398": {
+      "category": "L1_INCOMPLETE_GOLD_LOCALIZATION",
+      "stop_reason": "agent_finish",
+      "n_steps": 20,
+      "gold_files": [
+        "astropy/coordinates/builtin_frames/__init__.py",
+        "astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py",
+        "astropy/coordinates/builtin_frames/itrs.py",
+        "astropy/coordinates/builtin_frames/itrs_observed_transforms.py"
+      ],
+      "edited_files": [
+        "astropy/coordinates/builtin_frames/__init__.py"
+      ],
+      "l1_full_gold_covered": false,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 0,
+      "f2p_failed": 4,
+      "p2p_failed": 68
+    },
+    "astropy__astropy-14369": {
+      "category": "L1_INCOMPLETE_GOLD_LOCALIZATION",
+      "stop_reason": "max_steps",
+      "n_steps": 20,
+      "gold_files": [
+        "astropy/units/format/cds.py",
+        "astropy/units/format/cds_parsetab.py"
+      ],
+      "edited_files": [
+        "astropy/units/format/cds.py"
+      ],
+      "l1_full_gold_covered": false,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 0,
+      "f2p_failed": 3,
+      "p2p_failed": 0
+    },
+    "astropy__astropy-8707": {
+      "category": "L4_SEMANTIC_EDIT_WITH_REGRESSION",
+      "stop_reason": "max_steps",
+      "n_steps": 20,
+      "gold_files": [
+        "astropy/io/fits/card.py",
+        "astropy/io/fits/header.py"
+      ],
+      "edited_files": [
+        "astropy/io/fits/card.py",
+        "astropy/io/fits/header.py"
+      ],
+      "l1_full_gold_covered": true,
+      "l3_full_gold_edited": true,
+      "f2p_passed": 0,
+      "f2p_failed": 1,
+      "p2p_failed": 7
+    },
+    "django__django-11734": {
+      "category": "L1_INCOMPLETE_GOLD_LOCALIZATION",
+      "stop_reason": "max_steps",
+      "n_steps": 20,
+      "gold_files": [
+        "django/db/models/fields/__init__.py",
+        "django/db/models/fields/related_lookups.py",
+        "django/db/models/sql/query.py"
+      ],
+      "edited_files": [
+        "django/db/models/sql/query.py"
+      ],
+      "l1_full_gold_covered": false,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 0,
+      "f2p_failed": 1,
+      "p2p_failed": 28
+    },
+    "django__django-12155": {
+      "category": "RESOLVED",
+      "stop_reason": "agent_finish",
+      "n_steps": 14,
+      "gold_files": [
+        "django/contrib/admindocs/utils.py",
+        "django/contrib/admindocs/views.py"
+      ],
+      "edited_files": [
+        "django/contrib/admindocs/utils.py"
+      ],
+      "l1_full_gold_covered": true,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 1,
+      "f2p_failed": 0,
+      "p2p_failed": 0
+    },
+    "django__django-13195": {
+      "category": "L3_SINGLE_FILE_ONLY_MISSED_OBLIGATION",
+      "stop_reason": "agent_finish",
+      "n_steps": 14,
+      "gold_files": [
+        "django/contrib/messages/storage/cookie.py",
+        "django/contrib/sessions/middleware.py",
+        "django/http/response.py"
+      ],
+      "edited_files": [
+        "django/http/response.py"
+      ],
+      "l1_full_gold_covered": true,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 4,
+      "f2p_failed": 1,
+      "p2p_failed": 1
+    },
+    "django__django-16263": {
+      "category": "L1_INCOMPLETE_GOLD_LOCALIZATION",
+      "stop_reason": "max_steps",
+      "n_steps": 20,
+      "gold_files": [
+        "django/db/models/expressions.py",
+        "django/db/models/query_utils.py",
+        "django/db/models/sql/query.py",
+        "django/db/models/sql/where.py"
+      ],
+      "edited_files": [
+        "django/db/models/expressions.py",
+        "django/db/models/sql/query.py"
+      ],
+      "l1_full_gold_covered": false,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 0,
+      "f2p_failed": 3,
+      "p2p_failed": 1
+    },
+    "matplotlib__matplotlib-14623": {
+      "category": "RESOLVED",
+      "stop_reason": "max_steps",
+      "n_steps": 20,
+      "gold_files": [
+        "lib/matplotlib/axes/_base.py",
+        "lib/matplotlib/ticker.py",
+        "lib/mpl_toolkits/mplot3d/axes3d.py"
+      ],
+      "edited_files": [
+        "lib/matplotlib/ticker.py"
+      ],
+      "l1_full_gold_covered": false,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 1,
+      "f2p_failed": 0,
+      "p2p_failed": 0
+    },
+    "matplotlib__matplotlib-24870": {
+      "category": "L1_INCOMPLETE_GOLD_LOCALIZATION",
+      "stop_reason": "no_progress_repeat",
+      "n_steps": 19,
+      "gold_files": [
+        "lib/matplotlib/contour.py",
+        "lib/matplotlib/tri/_tricontour.py"
+      ],
+      "edited_files": [
+        "lib/matplotlib/contour.py"
+      ],
+      "l1_full_gold_covered": false,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 0,
+      "f2p_failed": 1,
+      "p2p_failed": 53
+    },
+    "matplotlib__matplotlib-25479": {
+      "category": "L3_SINGLE_FILE_ONLY_MISSED_OBLIGATION",
+      "stop_reason": "max_steps",
+      "n_steps": 20,
+      "gold_files": [
+        "lib/matplotlib/cm.py",
+        "lib/matplotlib/colors.py"
+      ],
+      "edited_files": [
+        "lib/matplotlib/cm.py"
+      ],
+      "l1_full_gold_covered": true,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 0,
+      "f2p_failed": 2,
+      "p2p_failed": 1
+    },
+    "matplotlib__matplotlib-25775": {
+      "category": "L0_EMPTY_PATCH_OTHER",
+      "stop_reason": "max_steps",
+      "n_steps": 20,
+      "gold_files": [
+        "lib/matplotlib/backends/backend_agg.py",
+        "lib/matplotlib/backends/backend_cairo.py",
+        "lib/matplotlib/text.py"
+      ],
+      "edited_files": [],
+      "l1_full_gold_covered": false,
+      "l3_full_gold_edited": false,
+      "f2p_passed": null,
+      "f2p_failed": null,
+      "p2p_failed": 0
+    },
+    "mwaskom__seaborn-3187": {
+      "category": "L3_WRONG_SECONDARY_FILE_EDITED",
+      "stop_reason": "max_steps",
+      "n_steps": 20,
+      "gold_files": [
+        "seaborn/_core/scales.py",
+        "seaborn/utils.py"
+      ],
+      "edited_files": [
+        "seaborn/_core/plot.py",
+        "seaborn/_core/scales.py"
+      ],
+      "l1_full_gold_covered": true,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 0,
+      "f2p_failed": 2,
+      "p2p_failed": 0
+    },
+    "pydata__xarray-3305": {
+      "category": "RESOLVED",
+      "stop_reason": "max_steps",
+      "n_steps": 20,
+      "gold_files": [
+        "xarray/core/dataset.py",
+        "xarray/core/variable.py"
+      ],
+      "edited_files": [
+        "xarray/core/dataarray.py"
+      ],
+      "l1_full_gold_covered": true,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 1,
+      "f2p_failed": 0,
+      "p2p_failed": 0
+    },
+    "pydata__xarray-3993": {
+      "category": "L3_SINGLE_FILE_ONLY_MISSED_OBLIGATION",
+      "stop_reason": "agent_finish",
+      "n_steps": 20,
+      "gold_files": [
+        "xarray/core/dataarray.py",
+        "xarray/core/dataset.py"
+      ],
+      "edited_files": [
+        "xarray/core/dataarray.py"
+      ],
+      "l1_full_gold_covered": true,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 0,
+      "f2p_failed": 2,
+      "p2p_failed": 0
+    },
+    "pydata__xarray-6938": {
+      "category": "L1_INCOMPLETE_GOLD_LOCALIZATION",
+      "stop_reason": "max_steps",
+      "n_steps": 20,
+      "gold_files": [
+        "xarray/core/dataset.py",
+        "xarray/core/variable.py"
+      ],
+      "edited_files": [
+        "xarray/core/dataset.py"
+      ],
+      "l1_full_gold_covered": false,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 0,
+      "f2p_failed": 1,
+      "p2p_failed": 0
+    },
+    "pydata__xarray-6992": {
+      "category": "L3_SINGLE_FILE_ONLY_MISSED_OBLIGATION",
+      "stop_reason": "agent_finish",
+      "n_steps": 20,
+      "gold_files": [
+        "xarray/core/dataset.py",
+        "xarray/core/indexes.py"
+      ],
+      "edited_files": [
+        "xarray/core/dataset.py"
+      ],
+      "l1_full_gold_covered": true,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 0,
+      "f2p_failed": 12,
+      "p2p_failed": 0
+    },
+    "pylint-dev__pylint-4551": {
+      "category": "L1_INCOMPLETE_GOLD_LOCALIZATION",
+      "stop_reason": "max_steps",
+      "n_steps": 20,
+      "gold_files": [
+        "pylint/pyreverse/diagrams.py",
+        "pylint/pyreverse/inspector.py",
+        "pylint/pyreverse/utils.py",
+        "pylint/pyreverse/writer.py"
+      ],
+      "edited_files": [
+        "pylint/pyreverse/inspector.py"
+      ],
+      "l1_full_gold_covered": false,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 0,
+      "f2p_failed": 10,
+      "p2p_failed": 0
+    },
+    "pylint-dev__pylint-4604": {
+      "category": "L1_INCOMPLETE_GOLD_LOCALIZATION",
+      "stop_reason": "max_steps",
+      "n_steps": 20,
+      "gold_files": [
+        "pylint/checkers/variables.py",
+        "pylint/constants.py"
+      ],
+      "edited_files": [
+        "pylint/checkers/variables.py"
+      ],
+      "l1_full_gold_covered": false,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 0,
+      "f2p_failed": 21,
+      "p2p_failed": 0
+    },
+    "pylint-dev__pylint-6386": {
+      "category": "L1_INCOMPLETE_GOLD_LOCALIZATION",
+      "stop_reason": "max_steps",
+      "n_steps": 20,
+      "gold_files": [
+        "pylint/config/argument.py",
+        "pylint/config/arguments_manager.py",
+        "pylint/config/utils.py",
+        "pylint/lint/base_options.py"
+      ],
+      "edited_files": [
+        "pylint/lint/base_options.py"
+      ],
+      "l1_full_gold_covered": false,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 0,
+      "f2p_failed": 1,
+      "p2p_failed": 0
+    },
+    "pylint-dev__pylint-6528": {
+      "category": "L1_INCOMPLETE_GOLD_LOCALIZATION",
+      "stop_reason": "max_steps",
+      "n_steps": 20,
+      "gold_files": [
+        "pylint/lint/expand_modules.py",
+        "pylint/lint/pylinter.py"
+      ],
+      "edited_files": [
+        "pylint/lint/pylinter.py"
+      ],
+      "l1_full_gold_covered": false,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 0,
+      "f2p_failed": 4,
+      "p2p_failed": 0
+    },
+    "pytest-dev__pytest-5840": {
+      "category": "L1_INCOMPLETE_GOLD_LOCALIZATION",
+      "stop_reason": "max_steps",
+      "n_steps": 20,
+      "gold_files": [
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/pathlib.py"
+      ],
+      "edited_files": [
+        "src/_pytest/pathlib.py"
+      ],
+      "l1_full_gold_covered": false,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 0,
+      "f2p_failed": 2,
+      "p2p_failed": 0
+    },
+    "pytest-dev__pytest-8399": {
+      "category": "RESOLVED",
+      "stop_reason": "max_steps",
+      "n_steps": 20,
+      "gold_files": [
+        "src/_pytest/python.py",
+        "src/_pytest/unittest.py"
+      ],
+      "edited_files": [
+        "src/_pytest/unittest.py"
+      ],
+      "l1_full_gold_covered": true,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 1,
+      "f2p_failed": 0,
+      "p2p_failed": 0
+    },
+    "scikit-learn__scikit-learn-12682": {
+      "category": "L1_INCOMPLETE_GOLD_LOCALIZATION",
+      "stop_reason": "max_steps",
+      "n_steps": 20,
+      "gold_files": [
+        "examples/decomposition/plot_sparse_coding.py",
+        "sklearn/decomposition/dict_learning.py"
+      ],
+      "edited_files": [
+        "sklearn/decomposition/dict_learning.py"
+      ],
+      "l1_full_gold_covered": false,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 0,
+      "f2p_failed": 1,
+      "p2p_failed": 0
+    },
+    "scikit-learn__scikit-learn-25102": {
+      "category": "RESOLVED",
+      "stop_reason": "max_steps",
+      "n_steps": 20,
+      "gold_files": [
+        "sklearn/base.py",
+        "sklearn/feature_selection/_base.py"
+      ],
+      "edited_files": [
+        "sklearn/utils/_set_output.py"
+      ],
+      "l1_full_gold_covered": false,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 2,
+      "f2p_failed": 0,
+      "p2p_failed": 0
+    },
+    "sphinx-doc__sphinx-7462": {
+      "category": "L1_INCOMPLETE_GOLD_LOCALIZATION",
+      "stop_reason": "agent_finish",
+      "n_steps": 19,
+      "gold_files": [
+        "sphinx/domains/python.py",
+        "sphinx/pycode/ast.py"
+      ],
+      "edited_files": [
+        "sphinx/domains/python.py"
+      ],
+      "l1_full_gold_covered": false,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 0,
+      "f2p_failed": 2,
+      "p2p_failed": 0
+    },
+    "sphinx-doc__sphinx-7590": {
+      "category": "L0_EMPTY_PATCH_OTHER",
+      "stop_reason": "max_steps",
+      "n_steps": 20,
+      "gold_files": [
+        "sphinx/domains/c.py",
+        "sphinx/domains/cpp.py",
+        "sphinx/util/cfamily.py"
+      ],
+      "edited_files": [],
+      "l1_full_gold_covered": true,
+      "l3_full_gold_edited": false,
+      "f2p_passed": null,
+      "f2p_failed": null,
+      "p2p_failed": 0
+    },
+    "sphinx-doc__sphinx-8120": {
+      "category": "RESOLVED",
+      "stop_reason": "max_steps",
+      "n_steps": 20,
+      "gold_files": [
+        "sphinx/application.py",
+        "sphinx/locale/__init__.py"
+      ],
+      "edited_files": [
+        "sphinx/application.py"
+      ],
+      "l1_full_gold_covered": false,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 1,
+      "f2p_failed": 0,
+      "p2p_failed": 0
+    },
+    "sphinx-doc__sphinx-9461": {
+      "category": "L1_INCOMPLETE_GOLD_LOCALIZATION",
+      "stop_reason": "max_steps",
+      "n_steps": 20,
+      "gold_files": [
+        "sphinx/domains/python.py",
+        "sphinx/ext/autodoc/__init__.py",
+        "sphinx/util/inspect.py"
+      ],
+      "edited_files": [
+        "sphinx/util/inspect.py"
+      ],
+      "l1_full_gold_covered": false,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 0,
+      "f2p_failed": 3,
+      "p2p_failed": 0
+    },
+    "sympy__sympy-13877": {
+      "category": "L0_EMPTY_PATCH_OTHER",
+      "stop_reason": "no_progress_repeat",
+      "n_steps": 8,
+      "gold_files": [
+        "sympy/matrices/matrices.py",
+        "sympy/utilities/randtest.py"
+      ],
+      "edited_files": [],
+      "l1_full_gold_covered": false,
+      "l3_full_gold_edited": false,
+      "f2p_passed": null,
+      "f2p_failed": null,
+      "p2p_failed": 0
+    },
+    "sympy__sympy-14248": {
+      "category": "L1_INCOMPLETE_GOLD_LOCALIZATION",
+      "stop_reason": "max_steps",
+      "n_steps": 20,
+      "gold_files": [
+        "sympy/printing/latex.py",
+        "sympy/printing/pretty/pretty.py",
+        "sympy/printing/str.py"
+      ],
+      "edited_files": [
+        "sympy/printing/str.py"
+      ],
+      "l1_full_gold_covered": false,
+      "l3_full_gold_edited": false,
+      "f2p_passed": 0,
+      "f2p_failed": 2,
+      "p2p_failed": 0
+    }
+  }
+}

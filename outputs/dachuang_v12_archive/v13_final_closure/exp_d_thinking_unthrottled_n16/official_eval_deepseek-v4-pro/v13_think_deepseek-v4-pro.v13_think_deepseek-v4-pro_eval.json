@@ -1,0 +1,56 @@
+{
+    "total_instances": 16,
+    "submitted_instances": 9,
+    "completed_instances": 9,
+    "resolved_instances": 6,
+    "unresolved_instances": 3,
+    "empty_patch_instances": 0,
+    "error_instances": 0,
+    "completed_ids": [
+        "astropy__astropy-14096",
+        "astropy__astropy-7671",
+        "matplotlib__matplotlib-26113",
+        "psf__requests-1724",
+        "pydata__xarray-4629",
+        "pytest-dev__pytest-5262",
+        "pytest-dev__pytest-7324",
+        "scikit-learn__scikit-learn-10844",
+        "sympy__sympy-13091"
+    ],
+    "incomplete_ids": [
+        "django__django-13449",
+        "django__django-15375",
+        "matplotlib__matplotlib-24177",
+        "psf__requests-1921",
+        "pydata__xarray-7229",
+        "pylint-dev__pylint-4970",
+        "sphinx-doc__sphinx-8265"
+    ],
+    "empty_patch_ids": [],
+    "submitted_ids": [
+        "astropy__astropy-14096",
+        "astropy__astropy-7671",
+        "matplotlib__matplotlib-26113",
+        "psf__requests-1724",
+        "pydata__xarray-4629",
+        "pytest-dev__pytest-5262",
+        "pytest-dev__pytest-7324",
+        "scikit-learn__scikit-learn-10844",
+        "sympy__sympy-13091"
+    ],
+    "resolved_ids": [
+        "astropy__astropy-14096",
+        "astropy__astropy-7671",
+        "matplotlib__matplotlib-26113",
+        "pydata__xarray-4629",
+        "pytest-dev__pytest-5262",
+        "scikit-learn__scikit-learn-10844"
+    ],
+    "unresolved_ids": [
+        "psf__requests-1724",
+        "pytest-dev__pytest-7324",
+        "sympy__sympy-13091"
+    ],
+    "error_ids": [],
+    "schema_version": 2
+}

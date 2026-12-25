@@ -1,0 +1,70 @@
+{
+    "total_instances": 30,
+    "submitted_instances": 9,
+    "completed_instances": 9,
+    "resolved_instances": 5,
+    "unresolved_instances": 4,
+    "empty_patch_instances": 0,
+    "error_instances": 0,
+    "completed_ids": [
+        "astropy__astropy-13977",
+        "django__django-12039",
+        "django__django-12419",
+        "psf__requests-6028",
+        "pydata__xarray-4695",
+        "pydata__xarray-6721",
+        "pydata__xarray-7233",
+        "pytest-dev__pytest-5262",
+        "pytest-dev__pytest-7205"
+    ],
+    "incomplete_ids": [
+        "astropy__astropy-13236",
+        "astropy__astropy-14096",
+        "astropy__astropy-14539",
+        "django__django-13837",
+        "django__django-15103",
+        "matplotlib__matplotlib-22865",
+        "matplotlib__matplotlib-23412",
+        "matplotlib__matplotlib-26113",
+        "psf__requests-1724",
+        "psf__requests-1921",
+        "pylint-dev__pylint-4970",
+        "pytest-dev__pytest-5631",
+        "scikit-learn__scikit-learn-10844",
+        "scikit-learn__scikit-learn-11578",
+        "scikit-learn__scikit-learn-13135",
+        "sphinx-doc__sphinx-10435",
+        "sphinx-doc__sphinx-10449",
+        "sphinx-doc__sphinx-8056",
+        "sympy__sympy-13974",
+        "sympy__sympy-15017",
+        "sympy__sympy-15976"
+    ],
+    "empty_patch_ids": [],
+    "submitted_ids": [
+        "astropy__astropy-13977",
+        "django__django-12039",
+        "django__django-12419",
+        "psf__requests-6028",
+        "pydata__xarray-4695",
+        "pydata__xarray-6721",
+        "pydata__xarray-7233",
+        "pytest-dev__pytest-5262",
+        "pytest-dev__pytest-7205"
+    ],
+    "resolved_ids": [
+        "django__django-12039",
+        "django__django-12419",
+        "pydata__xarray-4695",
+        "pydata__xarray-7233",
+        "pytest-dev__pytest-5262"
+    ],
+    "unresolved_ids": [
+        "astropy__astropy-13977",
+        "psf__requests-6028",
+        "pydata__xarray-6721",
+        "pytest-dev__pytest-7205"
+    ],
+    "error_ids": [],
+    "schema_version": 2
+}

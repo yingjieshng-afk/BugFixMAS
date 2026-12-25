@@ -1,0 +1,33 @@
+{
+  "generated_at_utc": "2026-12-25T05:07:53.689958+00:00",
+  "cohort": "MultiFile-Locked-30 (Expanded C1 N=12 -> N=30)",
+  "n_paired": 30,
+  "stopped_by_fuse": false,
+  "arms": {
+    "Base_CacheAware": {
+      "resolved": 2,
+      "resolve_pct": 6.67,
+      "nonempty": 13,
+      "reached_finish": 3,
+      "rollbacks_total": 0,
+      "guard_triggered_total": 0,
+      "total_billed_usd": 0.166562,
+      "mean_billed_usd": 0.005552
+    },
+    "ClosedLoop_Full": {
+      "resolved": 3,
+      "resolve_pct": 10.0,
+      "nonempty": 6,
+      "reached_finish": 0,
+      "rollbacks_total": 0,
+      "guard_triggered_total": 0,
+      "total_billed_usd": 0.168998,
+      "mean_billed_usd": 0.005633
+    }
+  },
+  "closedloop_vs_base_mcnemar": {
+    "n10": 2,
+    "n01": 1,
+    "exact_p": 1.0
+  }
+}

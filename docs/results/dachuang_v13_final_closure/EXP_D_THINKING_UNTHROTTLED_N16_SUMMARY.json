@@ -1,0 +1,29 @@
+{
+  "generated_at_utc": "2026-12-25T09:51:04.612483+00:00",
+  "max_wall_s": 480.0,
+  "stopped_by_fuse": false,
+  "models": {
+    "deepseek-v4-pro": {
+      "n_tasks": 16,
+      "resolved": 6,
+      "resolve_pct": 37.5,
+      "nonempty": 9,
+      "wall_timeouts": 0,
+      "rescued_vs_flash_fail": "0/7",
+      "retained_vs_flash_pass": "6/9",
+      "total_billed_usd": 0.623297,
+      "mean_billed_usd": 0.038956
+    },
+    "qwen3.8-max": {
+      "n_tasks": 16,
+      "resolved": 5,
+      "resolve_pct": 31.25,
+      "nonempty": 9,
+      "wall_timeouts": 7,
+      "rescued_vs_flash_fail": "2/7",
+      "retained_vs_flash_pass": "3/9",
+      "total_billed_usd": 2.544734,
+      "mean_billed_usd": 0.159046
+    }
+  }
+}

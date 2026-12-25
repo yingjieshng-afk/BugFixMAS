@@ -1,0 +1,511 @@
+{
+  "generated_at_utc": "2026-12-25T02:30:17.719565+00:00",
+  "cohort": "Clean-255",
+  "n_tasks": 255,
+  "arm_stats": {
+    "Group_A_SingleAgent": {
+      "resolved": 33,
+      "resolve_pct": 12.94,
+      "regression_pct": 9.8,
+      "mean_billed_usd": 0.00031,
+      "mean_raw_usd": 0.00031,
+      "cache_discount_pct": 0.0
+    },
+    "Group_B4_Standard4Stage": {
+      "resolved": 63,
+      "resolve_pct": 24.71,
+      "regression_pct": 11.76,
+      "mean_billed_usd": 0.001444,
+      "mean_raw_usd": 0.001444,
+      "cache_discount_pct": 0.0
+    },
+    "NSGA2_Hybrid_Build2_CUR": {
+      "resolved": 127,
+      "resolve_pct": 49.8,
+      "regression_pct": 8.63,
+      "mean_billed_usd": 0.005511,
+      "mean_raw_usd": 0.017677,
+      "cache_discount_pct": 68.8
+    },
+    "Build2_Vanilla_Ablation": {
+      "resolved": 129,
+      "resolve_pct": 50.59,
+      "regression_pct": 6.27,
+      "mean_billed_usd": 0.005244,
+      "mean_raw_usd": 0.016863,
+      "cache_discount_pct": 68.9
+    },
+    "External_Agentless": {
+      "resolved": 102,
+      "resolve_pct": 40.0,
+      "regression_pct": 18.04,
+      "mean_billed_usd": 0.004683,
+      "mean_raw_usd": 0.006421,
+      "cache_discount_pct": 27.1
+    },
+    "External_SWE-agent": {
+      "resolved": 110,
+      "resolve_pct": 43.14,
+      "regression_pct": 12.94,
+      "mean_billed_usd": 0.013361,
+      "mean_raw_usd": 0.051373,
+      "cache_discount_pct": 74.0
+    }
+  },
+  "oracle_internal4": {
+    "label": "Oracle_Internal4",
+    "pool": [
+      "Group_A_SingleAgent",
+      "Group_B4_Standard4Stage",
+      "NSGA2_Hybrid_Build2_CUR",
+      "Build2_Vanilla_Ablation"
+    ],
+    "oracle_resolved": 148,
+    "oracle_resolve_pct": 58.04,
+    "unsolved_all": 107,
+    "unsolved_all_pct": 41.96,
+    "headroom_over_build2_tasks": 19,
+    "headroom_over_build2_pct": 7.45,
+    "cheapest_oracle_mean_billed_usd": 0.001925,
+    "cheapest_oracle_mean_raw_usd": 0.005371,
+    "cheapest_oracle_picks": {
+      "NSGA2_Hybrid_Build2_CUR": 32,
+      "Group_A_SingleAgent": 140,
+      "Build2_Vanilla_Ablation": 46,
+      "Group_B4_Standard4Stage": 37
+    },
+    "unique_solves_per_arm": {
+      "Group_A_SingleAgent": 0,
+      "Group_B4_Standard4Stage": 0,
+      "NSGA2_Hybrid_Build2_CUR": 15,
+      "Build2_Vanilla_Ablation": 16
+    },
+    "per_repo_headroom": {
+      "astropy/astropy": {
+        "n": 6,
+        "build2_resolved": 3,
+        "oracle_resolved": 4,
+        "headroom_tasks": 1,
+        "headroom_pct": 16.67
+      },
+      "django/django": {
+        "n": 114,
+        "build2_resolved": 69,
+        "oracle_resolved": 81,
+        "headroom_tasks": 12,
+        "headroom_pct": 10.53
+      },
+      "matplotlib/matplotlib": {
+        "n": 23,
+        "build2_resolved": 11,
+        "oracle_resolved": 12,
+        "headroom_tasks": 1,
+        "headroom_pct": 4.35
+      },
+      "mwaskom/seaborn": {
+        "n": 4,
+        "build2_resolved": 2,
+        "oracle_resolved": 3,
+        "headroom_tasks": 1,
+        "headroom_pct": 25.0
+      },
+      "pallets/flask": {
+        "n": 3,
+        "build2_resolved": 1,
+        "oracle_resolved": 1,
+        "headroom_tasks": 0,
+        "headroom_pct": 0.0
+      },
+      "psf/requests": {
+        "n": 6,
+        "build2_resolved": 0,
+        "oracle_resolved": 0,
+        "headroom_tasks": 0,
+        "headroom_pct": 0.0
+      },
+      "pydata/xarray": {
+        "n": 5,
+        "build2_resolved": 1,
+        "oracle_resolved": 1,
+        "headroom_tasks": 0,
+        "headroom_pct": 0.0
+      },
+      "pylint-dev/pylint": {
+        "n": 6,
+        "build2_resolved": 0,
+        "oracle_resolved": 2,
+        "headroom_tasks": 2,
+        "headroom_pct": 33.33
+      },
+      "pytest-dev/pytest": {
+        "n": 17,
+        "build2_resolved": 8,
+        "oracle_resolved": 10,
+        "headroom_tasks": 2,
+        "headroom_pct": 11.76
+      },
+      "scikit-learn/scikit-learn": {
+        "n": 23,
+        "build2_resolved": 16,
+        "oracle_resolved": 16,
+        "headroom_tasks": 0,
+        "headroom_pct": 0.0
+      },
+      "sphinx-doc/sphinx": {
+        "n": 16,
+        "build2_resolved": 8,
+        "oracle_resolved": 8,
+        "headroom_tasks": 0,
+        "headroom_pct": 0.0
+      },
+      "sympy/sympy": {
+        "n": 32,
+        "build2_resolved": 10,
+        "oracle_resolved": 10,
+        "headroom_tasks": 0,
+        "headroom_pct": 0.0
+      }
+    }
+  },
+  "oracle_all6": {
+    "label": "Oracle_All6_WithExternal",
+    "pool": [
+      "Group_A_SingleAgent",
+      "Group_B4_Standard4Stage",
+      "NSGA2_Hybrid_Build2_CUR",
+      "Build2_Vanilla_Ablation",
+      "External_Agentless",
+      "External_SWE-agent"
+    ],
+    "oracle_resolved": 159,
+    "oracle_resolve_pct": 62.35,
+    "unsolved_all": 96,
+    "unsolved_all_pct": 37.65,
+    "headroom_over_build2_tasks": 30,
+    "headroom_over_build2_pct": 11.76,
+    "cheapest_oracle_mean_billed_usd": 0.002317,
+    "cheapest_oracle_mean_raw_usd": 0.006244,
+    "cheapest_oracle_picks": {
+      "External_Agentless": 28,
+      "Group_A_SingleAgent": 129,
+      "Build2_Vanilla_Ablation": 32,
+      "Group_B4_Standard4Stage": 35,
+      "NSGA2_Hybrid_Build2_CUR": 15,
+      "External_SWE-agent": 16
+    },
+    "unique_solves_per_arm": {
+      "Group_A_SingleAgent": 0,
+      "Group_B4_Standard4Stage": 0,
+      "NSGA2_Hybrid_Build2_CUR": 5,
+      "Build2_Vanilla_Ablation": 8,
+      "External_Agentless": 4,
+      "External_SWE-agent": 7
+    },
+    "per_repo_headroom": {
+      "astropy/astropy": {
+        "n": 6,
+        "build2_resolved": 3,
+        "oracle_resolved": 4,
+        "headroom_tasks": 1,
+        "headroom_pct": 16.67
+      },
+      "django/django": {
+        "n": 114,
+        "build2_resolved": 69,
+        "oracle_resolved": 83,
+        "headroom_tasks": 14,
+        "headroom_pct": 12.28
+      },
+      "matplotlib/matplotlib": {
+        "n": 23,
+        "build2_resolved": 11,
+        "oracle_resolved": 13,
+        "headroom_tasks": 2,
+        "headroom_pct": 8.7
+      },
+      "mwaskom/seaborn": {
+        "n": 4,
+        "build2_resolved": 2,
+        "oracle_resolved": 4,
+        "headroom_tasks": 2,
+        "headroom_pct": 50.0
+      },
+      "pallets/flask": {
+        "n": 3,
+        "build2_resolved": 1,
+        "oracle_resolved": 1,
+        "headroom_tasks": 0,
+        "headroom_pct": 0.0
+      },
+      "psf/requests": {
+        "n": 6,
+        "build2_resolved": 0,
+        "oracle_resolved": 0,
+        "headroom_tasks": 0,
+        "headroom_pct": 0.0
+      },
+      "pydata/xarray": {
+        "n": 5,
+        "build2_resolved": 1,
+        "oracle_resolved": 2,
+        "headroom_tasks": 1,
+        "headroom_pct": 20.0
+      },
+      "pylint-dev/pylint": {
+        "n": 6,
+        "build2_resolved": 0,
+        "oracle_resolved": 3,
+        "headroom_tasks": 3,
+        "headroom_pct": 50.0
+      },
+      "pytest-dev/pytest": {
+        "n": 17,
+        "build2_resolved": 8,
+        "oracle_resolved": 10,
+        "headroom_tasks": 2,
+        "headroom_pct": 11.76
+      },
+      "scikit-learn/scikit-learn": {
+        "n": 23,
+        "build2_resolved": 16,
+        "oracle_resolved": 18,
+        "headroom_tasks": 2,
+        "headroom_pct": 8.7
+      },
+      "sphinx-doc/sphinx": {
+        "n": 16,
+        "build2_resolved": 8,
+        "oracle_resolved": 8,
+        "headroom_tasks": 0,
+        "headroom_pct": 0.0
+      },
+      "sympy/sympy": {
+        "n": 32,
+        "build2_resolved": 10,
+        "oracle_resolved": 13,
+        "headroom_tasks": 3,
+        "headroom_pct": 9.38
+      }
+    }
+  },
+  "pairwise_complementarity": {
+    "Group_A_SingleAgent__VS__Group_B4_Standard4Stage": {
+      "both": 26,
+      "only_a": 7,
+      "only_b": 37,
+      "union": 70,
+      "union_pct": 27.45,
+      "combined_cost_billed_usd": 0.001754
+    },
+    "Group_A_SingleAgent__VS__NSGA2_Hybrid_Build2_CUR": {
+      "both": 32,
+      "only_a": 1,
+      "only_b": 95,
+      "union": 128,
+      "union_pct": 50.2,
+      "combined_cost_billed_usd": 0.005821
+    },
+    "Group_A_SingleAgent__VS__Build2_Vanilla_Ablation": {
+      "both": 31,
+      "only_a": 2,
+      "only_b": 98,
+      "union": 131,
+      "union_pct": 51.37,
+      "combined_cost_billed_usd": 0.005554
+    },
+    "Group_A_SingleAgent__VS__External_Agentless": {
+      "both": 28,
+      "only_a": 5,
+      "only_b": 74,
+      "union": 107,
+      "union_pct": 41.96,
+      "combined_cost_billed_usd": 0.004993
+    },
+    "Group_A_SingleAgent__VS__External_SWE-agent": {
+      "both": 29,
+      "only_a": 4,
+      "only_b": 81,
+      "union": 114,
+      "union_pct": 44.71,
+      "combined_cost_billed_usd": 0.013671
+    },
+    "Group_B4_Standard4Stage__VS__NSGA2_Hybrid_Build2_CUR": {
+      "both": 58,
+      "only_a": 5,
+      "only_b": 69,
+      "union": 132,
+      "union_pct": 51.76,
+      "combined_cost_billed_usd": 0.006955
+    },
+    "Group_B4_Standard4Stage__VS__Build2_Vanilla_Ablation": {
+      "both": 61,
+      "only_a": 2,
+      "only_b": 68,
+      "union": 131,
+      "union_pct": 51.37,
+      "combined_cost_billed_usd": 0.006687
+    },
+    "Group_B4_Standard4Stage__VS__External_Agentless": {
+      "both": 53,
+      "only_a": 10,
+      "only_b": 49,
+      "union": 112,
+      "union_pct": 43.92,
+      "combined_cost_billed_usd": 0.006127
+    },
+    "Group_B4_Standard4Stage__VS__External_SWE-agent": {
+      "both": 54,
+      "only_a": 9,
+      "only_b": 56,
+      "union": 119,
+      "union_pct": 46.67,
+      "combined_cost_billed_usd": 0.014805
+    },
+    "NSGA2_Hybrid_Build2_CUR__VS__Build2_Vanilla_Ablation": {
+      "both": 108,
+      "only_a": 19,
+      "only_b": 21,
+      "union": 148,
+      "union_pct": 58.04,
+      "combined_cost_billed_usd": 0.010755
+    },
+    "NSGA2_Hybrid_Build2_CUR__VS__External_Agentless": {
+      "both": 90,
+      "only_a": 37,
+      "only_b": 12,
+      "union": 139,
+      "union_pct": 54.51,
+      "combined_cost_billed_usd": 0.010194
+    },
+    "NSGA2_Hybrid_Build2_CUR__VS__External_SWE-agent": {
+      "both": 94,
+      "only_a": 33,
+      "only_b": 16,
+      "union": 143,
+      "union_pct": 56.08,
+      "combined_cost_billed_usd": 0.018872
+    },
+    "Build2_Vanilla_Ablation__VS__External_Agentless": {
+      "both": 90,
+      "only_a": 39,
+      "only_b": 12,
+      "union": 141,
+      "union_pct": 55.29,
+      "combined_cost_billed_usd": 0.009926
+    },
+    "Build2_Vanilla_Ablation__VS__External_SWE-agent": {
+      "both": 96,
+      "only_a": 33,
+      "only_b": 14,
+      "union": 143,
+      "union_pct": 56.08,
+      "combined_cost_billed_usd": 0.018604
+    },
+    "External_Agentless__VS__External_SWE-agent": {
+      "both": 78,
+      "only_a": 24,
+      "only_b": 32,
+      "union": 134,
+      "union_pct": 52.55,
+      "combined_cost_billed_usd": 0.018044
+    }
+  },
+  "equal_budget_frontier": [
+    {
+      "budget_usd_per_task": 0.001,
+      "best_static_arm": "Group_A_SingleAgent",
+      "best_static_resolved": 33,
+      "best_static_pct": 12.94,
+      "best_loro_strategy": null,
+      "best_loro_resolved": 0,
+      "best_loro_pct": 0.0,
+      "oracle_all6_at_budget_resolved": 115,
+      "oracle_all6_at_budget_pct": 45.1,
+      "selection_gap_pct": 45.1
+    },
+    {
+      "budget_usd_per_task": 0.005,
+      "best_static_arm": "External_Agentless",
+      "best_static_resolved": 102,
+      "best_static_pct": 40.0,
+      "best_loro_strategy": null,
+      "best_loro_resolved": 0,
+      "best_loro_pct": 0.0,
+      "oracle_all6_at_budget_resolved": 159,
+      "oracle_all6_at_budget_pct": 62.35,
+      "selection_gap_pct": 62.35
+    },
+    {
+      "budget_usd_per_task": 0.006,
+      "best_static_arm": "Build2_Vanilla_Ablation",
+      "best_static_resolved": 129,
+      "best_static_pct": 50.59,
+      "best_loro_strategy": "StaticBest_Fold",
+      "best_loro_resolved": 129,
+      "best_loro_pct": 50.59,
+      "oracle_all6_at_budget_resolved": 159,
+      "oracle_all6_at_budget_pct": 62.35,
+      "selection_gap_pct": 11.76
+    },
+    {
+      "budget_usd_per_task": 0.007,
+      "best_static_arm": "Build2_Vanilla_Ablation",
+      "best_static_resolved": 129,
+      "best_static_pct": 50.59,
+      "best_loro_strategy": "PE1_ModeB_Internal4",
+      "best_loro_resolved": 133,
+      "best_loro_pct": 52.16,
+      "oracle_all6_at_budget_resolved": 159,
+      "oracle_all6_at_budget_pct": 62.35,
+      "selection_gap_pct": 10.2
+    },
+    {
+      "budget_usd_per_task": 0.008,
+      "best_static_arm": "Build2_Vanilla_Ablation",
+      "best_static_resolved": 129,
+      "best_static_pct": 50.59,
+      "best_loro_strategy": "PE1_ModeB_Internal4",
+      "best_loro_resolved": 133,
+      "best_loro_pct": 52.16,
+      "oracle_all6_at_budget_resolved": 159,
+      "oracle_all6_at_budget_pct": 62.35,
+      "selection_gap_pct": 10.2
+    },
+    {
+      "budget_usd_per_task": 0.01,
+      "best_static_arm": "Build2_Vanilla_Ablation",
+      "best_static_resolved": 129,
+      "best_static_pct": 50.59,
+      "best_loro_strategy": "PE1_ModeB_Internal4",
+      "best_loro_resolved": 133,
+      "best_loro_pct": 52.16,
+      "oracle_all6_at_budget_resolved": 159,
+      "oracle_all6_at_budget_pct": 62.35,
+      "selection_gap_pct": 10.2
+    },
+    {
+      "budget_usd_per_task": 0.014,
+      "best_static_arm": "Build2_Vanilla_Ablation",
+      "best_static_resolved": 129,
+      "best_static_pct": 50.59,
+      "best_loro_strategy": "PE1_ModeB_Internal4",
+      "best_loro_resolved": 133,
+      "best_loro_pct": 52.16,
+      "oracle_all6_at_budget_resolved": 159,
+      "oracle_all6_at_budget_pct": 62.35,
+      "selection_gap_pct": 10.2
+    },
+    {
+      "budget_usd_per_task": 0.02,
+      "best_static_arm": "Build2_Vanilla_Ablation",
+      "best_static_resolved": 129,
+      "best_static_pct": 50.59,
+      "best_loro_strategy": "PE1_ModeB_Internal4",
+      "best_loro_resolved": 133,
+      "best_loro_pct": 52.16,
+      "oracle_all6_at_budget_resolved": 159,
+      "oracle_all6_at_budget_pct": 62.35,
+      "selection_gap_pct": 10.2
+    }
+  ]
+}

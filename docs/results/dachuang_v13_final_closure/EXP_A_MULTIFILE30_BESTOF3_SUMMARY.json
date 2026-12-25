@@ -1,0 +1,32 @@
+{
+  "generated_at_utc": "2026-12-25T04:33:10.055799+00:00",
+  "cohort": "MultiFile-Locked-30",
+  "n_completed": 30,
+  "k_candidates": 3,
+  "stopped_by_fuse": false,
+  "per_k_resolved": [
+    2,
+    2,
+    1
+  ],
+  "per_k_pct": [
+    6.67,
+    6.67,
+    3.33
+  ],
+  "pass1_mean_pct": 5.56,
+  "pass1_sd_pct": 1.57,
+  "select3_zero_oracle_resolved": 3,
+  "select3_zero_oracle_pct": 10.0,
+  "pass3_oracle_resolved": 4,
+  "pass3_oracle_pct": 13.33,
+  "select3_vs_k1_mcnemar": {
+    "n10": 2,
+    "n01": 1,
+    "exact_p": 1.0
+  },
+  "total_billed_usd": 0.476868,
+  "total_raw_usd": 1.639368,
+  "mean_billed_usd_per_task_bo3": 0.015896,
+  "mean_billed_usd_per_candidate": 0.005299
+}
