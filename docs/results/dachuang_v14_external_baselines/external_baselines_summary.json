@@ -1,0 +1,2063 @@
+{
+  "generated_at_utc": "2026-12-28T08:57:33.017218+00:00",
+  "schema_sha256": "bb56f29575e5f4dd245d93e5a6c4207ec4ab536488a64783935790f95705b8d2",
+  "total_api_cost_usd": 0.0,
+  "suite_a_localization_clean46": {
+    "cohort": "MultiFile-Verified-Clean-46",
+    "n_tasks": 46,
+    "total_secondary_gold_files": 71,
+    "elapsed_seconds": 172.34,
+    "parity_verified_with_phase2a": true,
+    "methods": {
+      "single_file_flat": {
+        "secondary_file_recall_at3": 0.0,
+        "secondary_file_recall_at5": 0.0,
+        "task_any_hit_at3": "0/46",
+        "task_any_hit_rate_at3": 0.0,
+        "task_any_hit_at5": "0/46",
+        "task_any_hit_rate_at5": 0.0,
+        "task_full_coverage_at3": "0/46",
+        "task_full_coverage_at5": "0/46"
+      },
+      "lexical": {
+        "hits_at3": "12/71",
+        "secondary_file_recall_at3": 0.169,
+        "hits_at5": "16/71",
+        "secondary_file_recall_at5": 0.2254,
+        "task_any_hit_at3": "11/46",
+        "task_any_hit_rate_at3": 0.2391,
+        "task_any_hit_at5": "14/46",
+        "task_any_hit_rate_at5": 0.3043,
+        "task_full_coverage_at3": "8/46",
+        "task_full_coverage_rate_at3": 0.1739,
+        "task_full_coverage_at5": "9/46",
+        "task_full_coverage_rate_at5": 0.1957
+      },
+      "bm25": {
+        "hits_at3": "29/71",
+        "secondary_file_recall_at3": 0.4085,
+        "hits_at5": "40/71",
+        "secondary_file_recall_at5": 0.5634,
+        "task_any_hit_at3": "23/46",
+        "task_any_hit_rate_at3": 0.5,
+        "task_any_hit_at5": "31/46",
+        "task_any_hit_rate_at5": 0.6739,
+        "task_full_coverage_at3": "18/46",
+        "task_full_coverage_rate_at3": 0.3913,
+        "task_full_coverage_at5": "23/46",
+        "task_full_coverage_rate_at5": 0.5
+      },
+      "repograph_ppr": {
+        "hits_at3": "19/71",
+        "secondary_file_recall_at3": 0.2676,
+        "hits_at5": "28/71",
+        "secondary_file_recall_at5": 0.3944,
+        "task_any_hit_at3": "19/46",
+        "task_any_hit_rate_at3": 0.413,
+        "task_any_hit_at5": "24/46",
+        "task_any_hit_rate_at5": 0.5217,
+        "task_full_coverage_at3": "11/46",
+        "task_full_coverage_rate_at3": 0.2391,
+        "task_full_coverage_at5": "14/46",
+        "task_full_coverage_rate_at5": 0.3043
+      },
+      "ast_v1": {
+        "hits_at3": "25/71",
+        "secondary_file_recall_at3": 0.3521,
+        "hits_at5": "33/71",
+        "secondary_file_recall_at5": 0.4648,
+        "task_any_hit_at3": "24/46",
+        "task_any_hit_rate_at3": 0.5217,
+        "task_any_hit_at5": "30/46",
+        "task_any_hit_rate_at5": 0.6522,
+        "task_full_coverage_at3": "13/46",
+        "task_full_coverage_rate_at3": 0.2826,
+        "task_full_coverage_at5": "15/46",
+        "task_full_coverage_rate_at5": 0.3261
+      },
+      "ast_v2": {
+        "hits_at3": "27/71",
+        "secondary_file_recall_at3": 0.3803,
+        "hits_at5": "34/71",
+        "secondary_file_recall_at5": 0.4789,
+        "task_any_hit_at3": "24/46",
+        "task_any_hit_rate_at3": 0.5217,
+        "task_any_hit_at5": "29/46",
+        "task_any_hit_rate_at5": 0.6304,
+        "task_full_coverage_at3": "14/46",
+        "task_full_coverage_rate_at3": 0.3043,
+        "task_full_coverage_at5": "16/46",
+        "task_full_coverage_rate_at5": 0.3478
+      }
+    },
+    "paired_mcnemar": {
+      "ast_v2_vs_lexical_any3": {
+        "n": 46,
+        "n11": 8,
+        "n10_a_only": 16,
+        "n01_b_only": 3,
+        "n00": 19,
+        "delta_pp": 28.26,
+        "p_value": 0.004425
+      },
+      "ast_v2_vs_lexical_file3": {
+        "n": 71,
+        "n11": 7,
+        "n10_a_only": 20,
+        "n01_b_only": 5,
+        "n00": 39,
+        "delta_pp": 21.13,
+        "p_value": 0.004077
+      },
+      "ast_v2_vs_lexical_any5": {
+        "n": 46,
+        "n11": 10,
+        "n10_a_only": 19,
+        "n01_b_only": 4,
+        "n00": 13,
+        "delta_pp": 32.61,
+        "p_value": 0.002599
+      },
+      "ast_v2_vs_bm25_any3": {
+        "n": 46,
+        "n11": 12,
+        "n10_a_only": 12,
+        "n01_b_only": 11,
+        "n00": 11,
+        "delta_pp": 2.17,
+        "p_value": 1.0
+      },
+      "ast_v2_vs_bm25_file3": {
+        "n": 71,
+        "n11": 12,
+        "n10_a_only": 15,
+        "n01_b_only": 17,
+        "n00": 27,
+        "delta_pp": -2.82,
+        "p_value": 0.86005
+      },
+      "ast_v2_vs_bm25_any5": {
+        "n": 46,
+        "n11": 21,
+        "n10_a_only": 8,
+        "n01_b_only": 10,
+        "n00": 7,
+        "delta_pp": -4.35,
+        "p_value": 0.814529
+      },
+      "ast_v2_vs_repograph_ppr_any3": {
+        "n": 46,
+        "n11": 15,
+        "n10_a_only": 9,
+        "n01_b_only": 4,
+        "n00": 18,
+        "delta_pp": 10.87,
+        "p_value": 0.266846
+      },
+      "ast_v2_vs_repograph_ppr_file3": {
+        "n": 71,
+        "n11": 13,
+        "n10_a_only": 14,
+        "n01_b_only": 6,
+        "n00": 38,
+        "delta_pp": 11.27,
+        "p_value": 0.115318
+      },
+      "ast_v2_vs_repograph_ppr_any5": {
+        "n": 46,
+        "n11": 19,
+        "n10_a_only": 10,
+        "n01_b_only": 5,
+        "n00": 12,
+        "delta_pp": 10.87,
+        "p_value": 0.301758
+      },
+      "ast_v2_vs_ast_v1_any3": {
+        "n": 46,
+        "n11": 19,
+        "n10_a_only": 5,
+        "n01_b_only": 5,
+        "n00": 17,
+        "delta_pp": 0.0,
+        "p_value": 1.0
+      },
+      "ast_v2_vs_ast_v1_file3": {
+        "n": 71,
+        "n11": 18,
+        "n10_a_only": 9,
+        "n01_b_only": 7,
+        "n00": 37,
+        "delta_pp": 2.82,
+        "p_value": 0.803619
+      },
+      "ast_v2_vs_ast_v1_any5": {
+        "n": 46,
+        "n11": 26,
+        "n10_a_only": 3,
+        "n01_b_only": 4,
+        "n00": 13,
+        "delta_pp": -2.17,
+        "p_value": 1.0
+      }
+    },
+    "per_task": [
+      {
+        "task_id": "astropy__astropy-13398",
+        "repo": "astropy/astropy",
+        "n_prod_files": 503,
+        "n_secondary_gold": 3,
+        "bm25_top5": [
+          "astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py",
+          "astropy/coordinates/builtin_frames/cirs_observed_transforms.py",
+          "astropy/coordinates/builtin_frames/icrs_observed_transforms.py",
+          "astropy/coordinates/earth.py",
+          "astropy/coordinates/builtin_frames/ecliptic_transforms.py"
+        ],
+        "repograph_ppr_top5": [
+          "astropy/coordinates/baseframe.py",
+          "astropy/coordinates/representation.py",
+          "astropy/coordinates/transformations.py",
+          "astropy/units/__init__.py",
+          "astropy/coordinates/earth.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 1,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 0,
+        "ast_v1_h3": 0,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 0,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "astropy__astropy-14369",
+        "repo": "astropy/astropy",
+        "n_prod_files": 510,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "astropy/io/ascii/cds.py",
+          "astropy/io/ascii/mrt.py",
+          "astropy/io/votable/exceptions.py",
+          "astropy/io/ascii/ui.py",
+          "astropy/units/cds.py"
+        ],
+        "repograph_ppr_top5": [
+          "astropy/units/__init__.py",
+          "astropy/units/core.py",
+          "astropy/units/format/generic.py",
+          "astropy/__init__.py",
+          "astropy/units/format/__init__.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 1,
+        "bm25_h3": 0,
+        "bm25_h5": 0,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 0,
+        "ast_v1_h3": 0,
+        "ast_v1_h5": 0,
+        "ast_v2_h3": 0,
+        "ast_v2_h5": 0
+      },
+      {
+        "task_id": "astropy__astropy-8707",
+        "repo": "astropy/astropy",
+        "n_prod_files": 438,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "astropy/io/fits/hdu/base.py",
+          "astropy/io/fits/hdu/hdulist.py",
+          "astropy/io/fits/header.py",
+          "astropy/io/fits/hdu/table.py",
+          "astropy/io/fits/file.py"
+        ],
+        "repograph_ppr_top5": [
+          "astropy/io/fits/header.py",
+          "astropy/io/fits/util.py",
+          "astropy/io/fits/hdu/base.py",
+          "astropy/io/fits/hdu/hdulist.py",
+          "astropy/io/fits/column.py"
+        ],
+        "lexical_h3": 1,
+        "lexical_h5": 1,
+        "bm25_h3": 1,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 1,
+        "repograph_ppr_h5": 1,
+        "ast_v1_h3": 1,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 1,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "django__django-10554",
+        "repo": "django/django",
+        "n_prod_files": 820,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "django/db/models/query.py",
+          "django/db/models/sql/subqueries.py",
+          "django/db/backends/utils.py",
+          "django/db/models/sql/query.py",
+          "django/contrib/admin/views/main.py"
+        ],
+        "repograph_ppr_top5": [
+          "django/db/models/sql/query.py",
+          "django/db/models/expressions.py",
+          "django/db/models/query.py",
+          "django/db/models/fields/__init__.py",
+          "django/core/exceptions.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 0,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 1,
+        "repograph_ppr_h5": 1,
+        "ast_v1_h3": 1,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 1,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "django__django-11138",
+        "repo": "django/django",
+        "n_prod_files": 820,
+        "n_secondary_gold": 3,
+        "bm25_top5": [
+          "django/utils/timezone.py",
+          "django/db/backends/oracle/operations.py",
+          "django/templatetags/tz.py",
+          "django/db/backends/sqlite3/operations.py",
+          "django/db/backends/base/operations.py"
+        ],
+        "repograph_ppr_top5": [
+          "django/db/backends/base/operations.py",
+          "django/db/models/fields/__init__.py",
+          "django/utils/timezone.py",
+          "django/db/backends/oracle/operations.py",
+          "django/db/backends/sqlite3/operations.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 1,
+        "bm25_h5": 2,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 2,
+        "ast_v1_h3": 1,
+        "ast_v1_h5": 2,
+        "ast_v2_h3": 2,
+        "ast_v2_h5": 2
+      },
+      {
+        "task_id": "django__django-11333",
+        "repo": "django/django",
+        "n_prod_files": 823,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "django/urls/resolvers.py",
+          "django/core/handlers/base.py",
+          "django/urls/__init__.py",
+          "django/conf/urls/i18n.py",
+          "django/core/handlers/exception.py"
+        ],
+        "repograph_ppr_top5": [
+          "django/urls/resolvers.py",
+          "django/urls/__init__.py",
+          "django/utils/translation/__init__.py",
+          "django/core/exceptions.py",
+          "django/conf/__init__.py"
+        ],
+        "lexical_h3": 1,
+        "lexical_h5": 1,
+        "bm25_h3": 1,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 1,
+        "repograph_ppr_h5": 1,
+        "ast_v1_h3": 1,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 1,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "django__django-11400",
+        "repo": "django/django",
+        "n_prod_files": 824,
+        "n_secondary_gold": 2,
+        "bm25_top5": [
+          "django/contrib/admin/options.py",
+          "django/contrib/admin/__init__.py",
+          "django/contrib/admin/views/main.py",
+          "django/contrib/admin/checks.py",
+          "django/contrib/admin/templatetags/admin_list.py"
+        ],
+        "repograph_ppr_top5": [
+          "django/contrib/admin/options.py",
+          "django/core/exceptions.py",
+          "django/contrib/admin/views/main.py",
+          "django/db/models/query.py",
+          "django/contrib/admin/utils.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 0,
+        "bm25_h5": 0,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 0,
+        "ast_v1_h3": 0,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 1,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "django__django-11734",
+        "repo": "django/django",
+        "n_prod_files": 824,
+        "n_secondary_gold": 2,
+        "bm25_top5": [
+          "django/db/models/sql/query.py",
+          "django/db/models/query.py",
+          "django/forms/models.py",
+          "django/db/models/__init__.py",
+          "django/contrib/auth/backends.py"
+        ],
+        "repograph_ppr_top5": [
+          "django/db/models/expressions.py",
+          "django/db/models/sql/query.py",
+          "django/db/models/__init__.py",
+          "django/db/models/query.py",
+          "django/core/exceptions.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 1,
+        "bm25_h3": 1,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 1,
+        "repograph_ppr_h5": 1,
+        "ast_v1_h3": 1,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 0,
+        "ast_v2_h5": 0
+      },
+      {
+        "task_id": "django__django-11885",
+        "repo": "django/django",
+        "n_prod_files": 825,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "django/db/models/deletion.py",
+          "django/db/models/fields/related.py",
+          "django/contrib/admin/migrations/0001_initial.py",
+          "django/contrib/contenttypes/fields.py",
+          "django/contrib/admin/options.py"
+        ],
+        "repograph_ppr_top5": [
+          "django/contrib/admin/options.py",
+          "django/core/exceptions.py",
+          "django/db/models/fields/related.py",
+          "django/db/models/__init__.py",
+          "django/db/models/fields/__init__.py"
+        ],
+        "lexical_h3": 1,
+        "lexical_h5": 1,
+        "bm25_h3": 1,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 0,
+        "ast_v1_h3": 1,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 1,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "django__django-12155",
+        "repo": "django/django",
+        "n_prod_files": 826,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "docs/_ext/djangodocs.py",
+          "django/contrib/admindocs/views.py",
+          "django/template/base.py",
+          "django/template/defaultfilters.py",
+          "django/views/debug.py"
+        ],
+        "repograph_ppr_top5": [
+          "django/contrib/admindocs/views.py",
+          "django/template/defaultfilters.py",
+          "django/utils/regex_helper.py",
+          "django/urls/__init__.py",
+          "django/conf/__init__.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 1,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 1,
+        "repograph_ppr_h5": 1,
+        "ast_v1_h3": 1,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 1,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "django__django-12325",
+        "repo": "django/django",
+        "n_prod_files": 827,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "django/db/models/fields/reverse_related.py",
+          "django/db/models/fields/related.py",
+          "django/db/models/options.py",
+          "django/db/models/deletion.py",
+          "django/db/models/fields/related_descriptors.py"
+        ],
+        "repograph_ppr_top5": [
+          "django/db/models/fields/related.py",
+          "django/core/exceptions.py",
+          "django/db/models/fields/__init__.py",
+          "django/db/models/query.py",
+          "django/db/models/__init__.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 1,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 0,
+        "ast_v1_h3": 0,
+        "ast_v1_h5": 0,
+        "ast_v2_h3": 0,
+        "ast_v2_h5": 0
+      },
+      {
+        "task_id": "django__django-12406",
+        "repo": "django/django",
+        "n_prod_files": 827,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "django/forms/widgets.py",
+          "django/forms/models.py",
+          "django/contrib/admin/options.py",
+          "django/contrib/admin/widgets.py",
+          "django/forms/boundfield.py"
+        ],
+        "repograph_ppr_top5": [
+          "django/db/models/fields/__init__.py",
+          "django/contrib/admin/options.py",
+          "django/core/exceptions.py",
+          "django/db/models/__init__.py",
+          "django/forms/models.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 1,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 1,
+        "ast_v1_h3": 0,
+        "ast_v1_h5": 0,
+        "ast_v2_h3": 0,
+        "ast_v2_h5": 0
+      },
+      {
+        "task_id": "django__django-13121",
+        "repo": "django/django",
+        "n_prod_files": 846,
+        "n_secondary_gold": 3,
+        "bm25_top5": [
+          "django/db/models/query.py",
+          "django/db/backends/sqlite3/operations.py",
+          "django/db/models/expressions.py",
+          "django/db/backends/mysql/operations.py",
+          "django/db/models/sql/compiler.py"
+        ],
+        "repograph_ppr_top5": [
+          "django/db/models/expressions.py",
+          "django/db/backends/oracle/operations.py",
+          "django/db/models/sql/compiler.py",
+          "django/db/models/fields/__init__.py",
+          "django/db/backends/sqlite3/operations.py"
+        ],
+        "lexical_h3": 1,
+        "lexical_h5": 1,
+        "bm25_h3": 2,
+        "bm25_h5": 3,
+        "repograph_ppr_h3": 1,
+        "repograph_ppr_h5": 2,
+        "ast_v1_h3": 1,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 0,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "django__django-13195",
+        "repo": "django/django",
+        "n_prod_files": 850,
+        "n_secondary_gold": 2,
+        "bm25_top5": [
+          "django/http/response.py",
+          "django/contrib/sessions/middleware.py",
+          "django/conf/global_settings.py",
+          "django/middleware/csrf.py",
+          "django/views/i18n.py"
+        ],
+        "repograph_ppr_top5": [
+          "django/contrib/messages/storage/base.py",
+          "django/conf/__init__.py",
+          "django/contrib/messages/storage/fallback.py",
+          "django/contrib/messages/storage/session.py",
+          "django/core/signing.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 2,
+        "bm25_h5": 2,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 0,
+        "ast_v1_h3": 1,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 1,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "django__django-13344",
+        "repo": "django/django",
+        "n_prod_files": 851,
+        "n_secondary_gold": 2,
+        "bm25_top5": [
+          "django/core/handlers/asgi.py",
+          "django/core/handlers/base.py",
+          "django/utils/decorators.py",
+          "django/middleware/cache.py",
+          "django/utils/cache.py"
+        ],
+        "repograph_ppr_top5": [
+          "django/core/exceptions.py",
+          "django/utils/deprecation.py",
+          "django/conf/__init__.py",
+          "django/contrib/sessions/backends/base.py",
+          "django/utils/cache.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 0,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 0,
+        "ast_v1_h3": 0,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 1,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "django__django-15629",
+        "repo": "django/django",
+        "n_prod_files": 859,
+        "n_secondary_gold": 3,
+        "bm25_top5": [
+          "django/db/models/fields/__init__.py",
+          "django/db/backends/mysql/schema.py",
+          "django/db/backends/oracle/schema.py",
+          "django/db/backends/sqlite3/schema.py",
+          "django/core/management/commands/inspectdb.py"
+        ],
+        "repograph_ppr_top5": [
+          "django/db/backends/sqlite3/schema.py",
+          "django/db/models/fields/__init__.py",
+          "django/db/backends/oracle/schema.py",
+          "django/db/backends/mysql/schema.py",
+          "django/db/__init__.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 0,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 1,
+        "repograph_ppr_h5": 1,
+        "ast_v1_h3": 1,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 2,
+        "ast_v2_h5": 2
+      },
+      {
+        "task_id": "django__django-16263",
+        "repo": "django/django",
+        "n_prod_files": 861,
+        "n_secondary_gold": 3,
+        "bm25_top5": [
+          "django/db/models/query.py",
+          "django/db/models/sql/query.py",
+          "django/db/models/sql/compiler.py",
+          "django/contrib/admin/views/main.py",
+          "django/db/models/query_utils.py"
+        ],
+        "repograph_ppr_top5": [
+          "django/db/models/sql/query.py",
+          "django/db/models/fields/__init__.py",
+          "django/db/models/sql/compiler.py",
+          "django/db/models/query.py",
+          "django/core/exceptions.py"
+        ],
+        "lexical_h3": 1,
+        "lexical_h5": 1,
+        "bm25_h3": 1,
+        "bm25_h5": 2,
+        "repograph_ppr_h3": 1,
+        "repograph_ppr_h5": 1,
+        "ast_v1_h3": 1,
+        "ast_v1_h5": 2,
+        "ast_v2_h3": 1,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "matplotlib__matplotlib-14623",
+        "repo": "matplotlib/matplotlib",
+        "n_prod_files": 763,
+        "n_secondary_gold": 2,
+        "bm25_top5": [
+          "tutorials/introductory/usage.py",
+          "tutorials/advanced/transforms_tutorial.py",
+          "examples/misc/custom_projection.py",
+          "tutorials/toolkits/axisartist.py",
+          "lib/matplotlib/axes/_secondary_axes.py"
+        ],
+        "repograph_ppr_top5": [
+          "lib/matplotlib/pyplot.py",
+          "lib/matplotlib/axes/_axes.py",
+          "lib/matplotlib/backend_bases.py",
+          "lib/matplotlib/transforms.py",
+          "lib/mpl_toolkits/mplot3d/axes3d.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 0,
+        "bm25_h5": 0,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 1,
+        "ast_v1_h3": 0,
+        "ast_v1_h5": 0,
+        "ast_v2_h3": 0,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "matplotlib__matplotlib-24870",
+        "repo": "matplotlib/matplotlib",
+        "n_prod_files": 798,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "tutorials/introductory/images.py",
+          "lib/matplotlib/colors.py",
+          "lib/matplotlib/tri/_tricontour.py",
+          "lib/matplotlib/cbook/__init__.py",
+          "examples/images_contours_and_fields/contour_image.py"
+        ],
+        "repograph_ppr_top5": [
+          "lib/matplotlib/axes/_base.py",
+          "lib/matplotlib/backend_bases.py",
+          "lib/matplotlib/axes/_axes.py",
+          "lib/matplotlib/figure.py",
+          "lib/matplotlib/pyplot.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 1,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 0,
+        "ast_v1_h3": 1,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 0,
+        "ast_v2_h5": 0
+      },
+      {
+        "task_id": "matplotlib__matplotlib-25479",
+        "repo": "matplotlib/matplotlib",
+        "n_prod_files": 784,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "lib/matplotlib/_cm.py",
+          "galleries/examples/color/colormap_reference.py",
+          "galleries/users_explain/colors/colormaps.py",
+          "lib/matplotlib/image.py",
+          "lib/matplotlib/colors.py"
+        ],
+        "repograph_ppr_top5": [
+          "lib/matplotlib/pyplot.py",
+          "lib/matplotlib/colors.py",
+          "lib/matplotlib/axes/_axes.py",
+          "lib/matplotlib/axes/_base.py",
+          "lib/matplotlib/backend_bases.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 0,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 1,
+        "repograph_ppr_h5": 1,
+        "ast_v1_h3": 0,
+        "ast_v1_h5": 0,
+        "ast_v2_h3": 1,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "matplotlib__matplotlib-25775",
+        "repo": "matplotlib/matplotlib",
+        "n_prod_files": 784,
+        "n_secondary_gold": 2,
+        "bm25_top5": [
+          "lib/matplotlib/backend_bases.py",
+          "lib/matplotlib/__init__.py",
+          "lib/matplotlib/artist.py",
+          "lib/matplotlib/figure.py",
+          "lib/matplotlib/collections.py"
+        ],
+        "repograph_ppr_top5": [
+          "lib/matplotlib/backend_bases.py",
+          "lib/matplotlib/figure.py",
+          "lib/matplotlib/axes/_base.py",
+          "lib/matplotlib/artist.py",
+          "lib/matplotlib/patches.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 0,
+        "bm25_h5": 0,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 0,
+        "ast_v1_h3": 1,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 1,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "mwaskom__seaborn-3187",
+        "repo": "mwaskom/seaborn",
+        "n_prod_files": 112,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "seaborn/utils.py",
+          "seaborn/_core/plot.py",
+          "doc/sphinxext/tutorial_builder.py",
+          "seaborn/categorical.py",
+          "seaborn/relational.py"
+        ],
+        "repograph_ppr_top5": [
+          "seaborn/_core/plot.py",
+          "seaborn/_marks/base.py",
+          "seaborn/axisgrid.py",
+          "seaborn/__init__.py",
+          "seaborn/_core/properties.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 1,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 0,
+        "ast_v1_h3": 0,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 0,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "pydata__xarray-3095",
+        "repo": "pydata/xarray",
+        "n_prod_files": 92,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "xarray/core/dataset.py",
+          "asv_bench/benchmarks/dataset_io.py",
+          "xarray/core/dataarray.py",
+          "xarray/core/alignment.py",
+          "xarray/core/variable.py"
+        ],
+        "repograph_ppr_top5": [
+          "xarray/core/dataset.py",
+          "xarray/core/dataarray.py",
+          "xarray/core/variable.py",
+          "xarray/core/utils.py",
+          "xarray/core/common.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 0,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 1,
+        "repograph_ppr_h5": 1,
+        "ast_v1_h3": 1,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 1,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "pydata__xarray-3305",
+        "repo": "pydata/xarray",
+        "n_prod_files": 93,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "xarray/util/print_versions.py",
+          "doc/conf.py",
+          "xarray/backends/api.py",
+          "versioneer.py",
+          "xarray/core/dataarray.py"
+        ],
+        "repograph_ppr_top5": [
+          "xarray/core/dataarray.py",
+          "xarray/core/variable.py",
+          "xarray/__init__.py",
+          "xarray/core/utils.py",
+          "xarray/core/common.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 0,
+        "bm25_h5": 0,
+        "repograph_ppr_h3": 1,
+        "repograph_ppr_h5": 1,
+        "ast_v1_h3": 1,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 1,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "pydata__xarray-3993",
+        "repo": "pydata/xarray",
+        "n_prod_files": 100,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "xarray/core/dataset.py",
+          "xarray/core/computation.py",
+          "xarray/core/common.py",
+          "xarray/core/groupby.py",
+          "xarray/conventions.py"
+        ],
+        "repograph_ppr_top5": [
+          "xarray/core/dataset.py",
+          "xarray/core/variable.py",
+          "xarray/core/common.py",
+          "xarray/core/utils.py",
+          "xarray/core/computation.py"
+        ],
+        "lexical_h3": 1,
+        "lexical_h5": 1,
+        "bm25_h3": 1,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 1,
+        "repograph_ppr_h5": 1,
+        "ast_v1_h3": 1,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 1,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "pydata__xarray-6938",
+        "repo": "pydata/xarray",
+        "n_prod_files": 112,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "xarray/util/print_versions.py",
+          "doc/conf.py",
+          "xarray/backends/api.py",
+          "xarray/core/dataarray.py",
+          "xarray/core/variable.py"
+        ],
+        "repograph_ppr_top5": [
+          "xarray/core/dataarray.py",
+          "xarray/core/variable.py",
+          "xarray/core/common.py",
+          "xarray/core/groupby.py",
+          "xarray/core/utils.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 0,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 1,
+        "repograph_ppr_h5": 1,
+        "ast_v1_h3": 0,
+        "ast_v1_h5": 0,
+        "ast_v2_h3": 0,
+        "ast_v2_h5": 0
+      },
+      {
+        "task_id": "pydata__xarray-6992",
+        "repo": "pydata/xarray",
+        "n_prod_files": 111,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "doc/conf.py",
+          "xarray/core/dataarray.py",
+          "xarray/conventions.py",
+          "xarray/core/coordinates.py",
+          "xarray/core/computation.py"
+        ],
+        "repograph_ppr_top5": [
+          "xarray/core/dataarray.py",
+          "xarray/core/variable.py",
+          "xarray/core/common.py",
+          "xarray/core/groupby.py",
+          "xarray/core/utils.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 0,
+        "bm25_h5": 0,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 0,
+        "ast_v1_h3": 1,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 1,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "pylint-dev__pylint-4551",
+        "repo": "pylint-dev/pylint",
+        "n_prod_files": 118,
+        "n_secondary_gold": 3,
+        "bm25_top5": [
+          "pylint/checkers/base.py",
+          "pylint/lint/run.py",
+          "pylint/lint/pylinter.py",
+          "pylint/pyreverse/main.py",
+          "doc/conf.py"
+        ],
+        "repograph_ppr_top5": [
+          "pylint/checkers/utils.py",
+          "pylint/pyreverse/diadefslib.py",
+          "pylint/pyreverse/utils.py",
+          "pylint/lint/pylinter.py",
+          "pylint/pyreverse/main.py"
+        ],
+        "lexical_h3": 1,
+        "lexical_h5": 2,
+        "bm25_h3": 0,
+        "bm25_h5": 0,
+        "repograph_ppr_h3": 1,
+        "repograph_ppr_h5": 1,
+        "ast_v1_h3": 1,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 2,
+        "ast_v2_h5": 3
+      },
+      {
+        "task_id": "pylint-dev__pylint-4604",
+        "repo": "pylint-dev/pylint",
+        "n_prod_files": 118,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "pylint/extensions/typing.py",
+          "pylint/checkers/stdlib.py",
+          "pylint/checkers/base.py",
+          "pylint/lint/pylinter.py",
+          "examples/deprecation_checker.py"
+        ],
+        "repograph_ppr_top5": [
+          "pylint/checkers/utils.py",
+          "pylint/interfaces.py",
+          "pylint/checkers/__init__.py",
+          "pylint/lint/pylinter.py",
+          "pylint/__init__.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 0,
+        "bm25_h5": 0,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 0,
+        "ast_v1_h3": 0,
+        "ast_v1_h5": 0,
+        "ast_v2_h3": 0,
+        "ast_v2_h5": 0
+      },
+      {
+        "task_id": "pylint-dev__pylint-6386",
+        "repo": "pylint-dev/pylint",
+        "n_prod_files": 357,
+        "n_secondary_gold": 3,
+        "bm25_top5": [
+          "pylint/config/utils.py",
+          "pylint/lint/base_options.py",
+          "pylint/config/arguments_manager.py",
+          "pylint/config/option_manager_mixin.py",
+          "pylint/config/config_initialization.py"
+        ],
+        "repograph_ppr_top5": [
+          "pylint/lint/pylinter.py",
+          "pylint/config/utils.py",
+          "pylint/__init__.py",
+          "pylint/config/arguments_manager.py",
+          "pylint/interfaces.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 3,
+        "bm25_h5": 3,
+        "repograph_ppr_h3": 1,
+        "repograph_ppr_h5": 2,
+        "ast_v1_h3": 2,
+        "ast_v1_h5": 2,
+        "ast_v2_h3": 1,
+        "ast_v2_h5": 2
+      },
+      {
+        "task_id": "pylint-dev__pylint-6528",
+        "repo": "pylint-dev/pylint",
+        "n_prod_files": 405,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "pylint/lint/base_options.py",
+          "doc/conf.py",
+          "pylint/checkers/base/name_checker/checker.py",
+          "pylint/pyreverse/main.py",
+          "pylint/checkers/spelling.py"
+        ],
+        "repograph_ppr_top5": [
+          "pylint/lint/pylinter.py",
+          "pylint/typing.py",
+          "pylint/checkers/utils.py",
+          "pylint/lint/utils.py",
+          "pylint/lint/__init__.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 0,
+        "bm25_h5": 0,
+        "repograph_ppr_h3": 1,
+        "repograph_ppr_h5": 1,
+        "ast_v1_h3": 1,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 1,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "pylint-dev__pylint-8898",
+        "repo": "pylint-dev/pylint",
+        "n_prod_files": 1008,
+        "n_secondary_gold": 2,
+        "bm25_top5": [
+          "pylint/config/arguments_manager.py",
+          "pylint/config/config_initialization.py",
+          "pylint/config/callback_actions.py",
+          "pylint/config/utils.py",
+          "pylint/lint/base_options.py"
+        ],
+        "repograph_ppr_top5": [
+          "pylint/lint/pylinter.py",
+          "pylint/__init__.py",
+          "pylint/config/utils.py",
+          "pylint/checkers/utils.py",
+          "pylint/config/arguments_manager.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 0,
+        "bm25_h5": 0,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 0,
+        "ast_v1_h3": 0,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 0,
+        "ast_v2_h5": 0
+      },
+      {
+        "task_id": "pytest-dev__pytest-5840",
+        "repo": "pytest-dev/pytest",
+        "n_prod_files": 92,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "testing/python/collect.py",
+          "src/_pytest/pathlib.py",
+          "src/_pytest/main.py",
+          "src/_pytest/monkeypatch.py",
+          "src/_pytest/hookspec.py"
+        ],
+        "repograph_ppr_top5": [
+          "src/_pytest/python.py",
+          "src/pytest.py",
+          "src/_pytest/main.py",
+          "src/_pytest/pytester.py",
+          "src/_pytest/compat.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 1,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 0,
+        "ast_v1_h3": 0,
+        "ast_v1_h5": 0,
+        "ast_v2_h3": 0,
+        "ast_v2_h5": 0
+      },
+      {
+        "task_id": "pytest-dev__pytest-8399",
+        "repo": "pytest-dev/pytest",
+        "n_prod_files": 108,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "src/_pytest/unittest.py",
+          "src/_pytest/fixtures.py",
+          "src/_pytest/doctest.py",
+          "src/_pytest/mark/structures.py",
+          "src/_pytest/main.py"
+        ],
+        "repograph_ppr_top5": [
+          "src/_pytest/config/__init__.py",
+          "src/_pytest/fixtures.py",
+          "src/_pytest/compat.py",
+          "src/pytest/__init__.py",
+          "src/_pytest/nodes.py"
+        ],
+        "lexical_h3": 1,
+        "lexical_h5": 1,
+        "bm25_h3": 1,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 0,
+        "ast_v1_h3": 1,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 0,
+        "ast_v2_h5": 0
+      },
+      {
+        "task_id": "scikit-learn__scikit-learn-12682",
+        "repo": "scikit-learn/scikit-learn",
+        "n_prod_files": 516,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "sklearn/decomposition/dict_learning.py",
+          "sklearn/covariance/graph_lasso_.py",
+          "sklearn/linear_model/least_angle.py",
+          "sklearn/linear_model/coordinate_descent.py",
+          "sklearn/decomposition/__init__.py"
+        ],
+        "repograph_ppr_top5": [
+          "sklearn/decomposition/__init__.py",
+          "sklearn/utils/__init__.py",
+          "sklearn/utils/validation.py",
+          "sklearn/base.py",
+          "sklearn/datasets/__init__.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 1,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 0,
+        "ast_v1_h3": 1,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 1,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "scikit-learn__scikit-learn-25102",
+        "repo": "scikit-learn/scikit-learn",
+        "n_prod_files": 619,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "examples/release_highlights/plot_release_highlights_1_2_0.py",
+          "sklearn/compose/_column_transformer.py",
+          "examples/compose/plot_column_transformer_mixed_types.py",
+          "sklearn/utils/_set_output.py",
+          "sklearn/datasets/_arff_parser.py"
+        ],
+        "repograph_ppr_top5": [
+          "sklearn/utils/validation.py",
+          "sklearn/utils/__init__.py",
+          "sklearn/datasets/__init__.py",
+          "sklearn/utils/_param_validation.py",
+          "sklearn/preprocessing/__init__.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 0,
+        "bm25_h5": 0,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 0,
+        "ast_v1_h3": 0,
+        "ast_v1_h5": 0,
+        "ast_v2_h3": 0,
+        "ast_v2_h5": 0
+      },
+      {
+        "task_id": "sphinx-doc__sphinx-10673",
+        "repo": "sphinx-doc/sphinx",
+        "n_prod_files": 185,
+        "n_secondary_gold": 2,
+        "bm25_top5": [
+          "sphinx/builders/_epub_base.py",
+          "sphinx/builders/html/__init__.py",
+          "sphinx/domains/std.py",
+          "sphinx/environment/adapters/toctree.py",
+          "sphinx/application.py"
+        ],
+        "repograph_ppr_top5": [
+          "sphinx/application.py",
+          "sphinx/addnodes.py",
+          "sphinx/environment/__init__.py",
+          "sphinx/util/__init__.py",
+          "sphinx/util/logging.py"
+        ],
+        "lexical_h3": 2,
+        "lexical_h5": 2,
+        "bm25_h3": 0,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 0,
+        "ast_v1_h3": 0,
+        "ast_v1_h5": 0,
+        "ast_v2_h3": 0,
+        "ast_v2_h5": 0
+      },
+      {
+        "task_id": "sphinx-doc__sphinx-7462",
+        "repo": "sphinx-doc/sphinx",
+        "n_prod_files": 193,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "sphinx/cmd/quickstart.py",
+          "setup.py",
+          "sphinx/ext/napoleon/__init__.py",
+          "sphinx/application.py",
+          "sphinx/util/inspect.py"
+        ],
+        "repograph_ppr_top5": [
+          "sphinx/application.py",
+          "sphinx/addnodes.py",
+          "sphinx/environment/__init__.py",
+          "sphinx/util/__init__.py",
+          "sphinx/util/logging.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 0,
+        "bm25_h5": 0,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 0,
+        "ast_v1_h3": 0,
+        "ast_v1_h5": 0,
+        "ast_v2_h3": 0,
+        "ast_v2_h5": 0
+      },
+      {
+        "task_id": "sphinx-doc__sphinx-7590",
+        "repo": "sphinx-doc/sphinx",
+        "n_prod_files": 193,
+        "n_secondary_gold": 2,
+        "bm25_top5": [
+          "sphinx/domains/cpp.py",
+          "sphinx/application.py",
+          "sphinx/util/cfamily.py",
+          "sphinx/cmd/build.py",
+          "doc/usage/extensions/example_numpy.py"
+        ],
+        "repograph_ppr_top5": [
+          "sphinx/domains/cpp.py",
+          "sphinx/application.py",
+          "sphinx/addnodes.py",
+          "sphinx/util/cfamily.py",
+          "sphinx/util/__init__.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 1,
+        "bm25_h3": 2,
+        "bm25_h5": 2,
+        "repograph_ppr_h3": 1,
+        "repograph_ppr_h5": 2,
+        "ast_v1_h3": 1,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 1,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "sphinx-doc__sphinx-8120",
+        "repo": "sphinx-doc/sphinx",
+        "n_prod_files": 194,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "sphinx/locale/__init__.py",
+          "sphinx/cmd/quickstart.py",
+          "setup.py",
+          "sphinx/builders/gettext.py",
+          "doc/conf.py"
+        ],
+        "repograph_ppr_top5": [
+          "sphinx/util/__init__.py",
+          "sphinx/environment/__init__.py",
+          "sphinx/builders/__init__.py",
+          "sphinx/util/logging.py",
+          "sphinx/locale/__init__.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 1,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 1,
+        "ast_v1_h3": 0,
+        "ast_v1_h5": 0,
+        "ast_v2_h3": 0,
+        "ast_v2_h5": 0
+      },
+      {
+        "task_id": "sphinx-doc__sphinx-8548",
+        "repo": "sphinx-doc/sphinx",
+        "n_prod_files": 195,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "sphinx/ext/autodoc/importer.py",
+          "sphinx/ext/napoleon/__init__.py",
+          "sphinx/ext/apidoc.py",
+          "sphinx/ext/autosummary/generate.py",
+          "sphinx/locale/__init__.py"
+        ],
+        "repograph_ppr_top5": [
+          "sphinx/application.py",
+          "sphinx/util/inspect.py",
+          "sphinx/ext/autodoc/importer.py",
+          "sphinx/util/__init__.py",
+          "sphinx/ext/autosummary/generate.py"
+        ],
+        "lexical_h3": 1,
+        "lexical_h5": 1,
+        "bm25_h3": 1,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 1,
+        "repograph_ppr_h5": 1,
+        "ast_v1_h3": 0,
+        "ast_v1_h5": 0,
+        "ast_v2_h3": 1,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "sphinx-doc__sphinx-8551",
+        "repo": "sphinx-doc/sphinx",
+        "n_prod_files": 195,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "sphinx/domains/__init__.py",
+          "sphinx/domains/javascript.py",
+          "sphinx/ext/napoleon/__init__.py",
+          "sphinx/domains/std.py",
+          "sphinx/transforms/i18n.py"
+        ],
+        "repograph_ppr_top5": [
+          "sphinx/application.py",
+          "sphinx/addnodes.py",
+          "sphinx/domains/cpp.py",
+          "sphinx/domains/c.py",
+          "sphinx/util/__init__.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 0,
+        "bm25_h5": 0,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 0,
+        "ast_v1_h3": 0,
+        "ast_v1_h5": 0,
+        "ast_v2_h3": 0,
+        "ast_v2_h5": 0
+      },
+      {
+        "task_id": "sphinx-doc__sphinx-8593",
+        "repo": "sphinx-doc/sphinx",
+        "n_prod_files": 195,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "sphinx/application.py",
+          "sphinx/cmd/quickstart.py",
+          "sphinx/ext/autosummary/generate.py",
+          "sphinx/ext/apidoc.py",
+          "doc/usage/extensions/example_google.py"
+        ],
+        "repograph_ppr_top5": [
+          "sphinx/application.py",
+          "sphinx/util/inspect.py",
+          "sphinx/util/__init__.py",
+          "sphinx/deprecation.py",
+          "sphinx/ext/autosummary/generate.py"
+        ],
+        "lexical_h3": 1,
+        "lexical_h5": 1,
+        "bm25_h3": 0,
+        "bm25_h5": 0,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 0,
+        "ast_v1_h3": 0,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 1,
+        "ast_v2_h5": 1
+      },
+      {
+        "task_id": "sphinx-doc__sphinx-9461",
+        "repo": "sphinx-doc/sphinx",
+        "n_prod_files": 190,
+        "n_secondary_gold": 2,
+        "bm25_top5": [
+          "sphinx/ext/autodoc/__init__.py",
+          "sphinx/util/inspect.py",
+          "sphinx/ext/napoleon/__init__.py",
+          "doc/usage/extensions/example_numpy.py",
+          "doc/usage/extensions/example_google.py"
+        ],
+        "repograph_ppr_top5": [
+          "sphinx/application.py",
+          "sphinx/addnodes.py",
+          "sphinx/environment/__init__.py",
+          "sphinx/ext/autodoc/__init__.py",
+          "sphinx/util/__init__.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 2,
+        "bm25_h5": 2,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 1,
+        "ast_v1_h3": 0,
+        "ast_v1_h5": 0,
+        "ast_v2_h3": 0,
+        "ast_v2_h5": 0
+      },
+      {
+        "task_id": "sympy__sympy-13877",
+        "repo": "sympy/sympy",
+        "n_prod_files": 685,
+        "n_secondary_gold": 1,
+        "bm25_top5": [
+          "sympy/matrices/dense.py",
+          "sympy/matrices/sparse.py",
+          "sympy/matrices/immutable.py",
+          "sympy/matrices/expressions/matexpr.py",
+          "sympy/matrices/common.py"
+        ],
+        "repograph_ppr_top5": [
+          "sympy/__init__.py",
+          "sympy/core/expr.py",
+          "sympy/matrices/dense.py",
+          "sympy/matrices/common.py",
+          "sympy/core/compatibility.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 0,
+        "bm25_h5": 0,
+        "repograph_ppr_h3": 0,
+        "repograph_ppr_h5": 0,
+        "ast_v1_h3": 0,
+        "ast_v1_h5": 0,
+        "ast_v2_h3": 0,
+        "ast_v2_h5": 0
+      },
+      {
+        "task_id": "sympy__sympy-14248",
+        "repo": "sympy/sympy",
+        "n_prod_files": 697,
+        "n_secondary_gold": 2,
+        "bm25_top5": [
+          "sympy/printing/julia.py",
+          "sympy/printing/octave.py",
+          "sympy/codegen/ast.py",
+          "sympy/printing/pretty/pretty.py",
+          "sympy/simplify/cse_main.py"
+        ],
+        "repograph_ppr_top5": [
+          "sympy/__init__.py",
+          "sympy/printing/pretty/pretty.py",
+          "sympy/core/function.py",
+          "sympy/core/compatibility.py",
+          "sympy/core/expr.py"
+        ],
+        "lexical_h3": 0,
+        "lexical_h5": 0,
+        "bm25_h3": 0,
+        "bm25_h5": 1,
+        "repograph_ppr_h3": 1,
+        "repograph_ppr_h5": 1,
+        "ast_v1_h3": 1,
+        "ast_v1_h5": 1,
+        "ast_v2_h3": 0,
+        "ast_v2_h5": 1
+      }
+    ]
+  },
+  "suite_b_routing_clean255_loro": {
+    "cohort": "Clean-255 (12-Repo strict LORO)",
+    "n_tasks": 255,
+    "n_repos": 12,
+    "feature_dim": 27,
+    "cost_disclosure": "Exact per-task billed_usd used for 217/255 Build2 tasks and 10/255 B4 tasks from frozen Phase 1 per_task_decisions; remaining tasks use exact Phase 1 cohort mean billed_usd per arm.",
+    "elapsed_seconds": 0.81,
+    "frozen_phase1_refs": {
+      "External_Agentless": {
+        "resolved": 102,
+        "micro_resolve_pct": 40.0,
+        "micro_ci95_cluster": [
+          26.72,
+          46.69
+        ],
+        "macro_resolve_pct": 35.34,
+        "mean_billed_usd": 0.004683,
+        "cost_per_fix_usd": 0.011707
+      },
+      "External_SWE-agent": {
+        "resolved": 110,
+        "micro_resolve_pct": 43.14,
+        "micro_ci95_cluster": [
+          24.74,
+          51.5
+        ],
+        "macro_resolve_pct": 33.47,
+        "mean_billed_usd": 0.013361,
+        "cost_per_fix_usd": 0.030973
+      },
+      "StaticBest_Fold": {
+        "resolved": 129,
+        "micro_resolve_pct": 50.59,
+        "micro_ci95_cluster": [
+          33.79,
+          58.06
+        ],
+        "macro_resolve_pct": 38.3,
+        "mean_billed_usd": 0.005244,
+        "cost_per_fix_usd": 0.010365
+      },
+      "ModeA_PreExec_Internal4": {
+        "resolved": 124,
+        "micro_resolve_pct": 48.63,
+        "micro_ci95_cluster": [
+          30.0,
+          58.61
+        ],
+        "macro_resolve_pct": 34.29,
+        "mean_billed_usd": 0.005158,
+        "cost_per_fix_usd": 0.010606
+      },
+      "ModeB_Internal4_Cascade_PRIMARY": {
+        "resolved": 133,
+        "micro_resolve_pct": 52.16,
+        "micro_ci95_cluster": [
+          35.0,
+          59.89
+        ],
+        "macro_resolve_pct": 39.21,
+        "mean_billed_usd": 0.006183,
+        "cost_per_fix_usd": 0.011855
+      }
+    },
+    "new_external_routing_baselines": [
+      {
+        "name": "RouteLLM_PrefLR_B4_vs_Build2",
+        "resolved": 119,
+        "micro_resolve_pct": 46.67,
+        "micro_ci95_cluster": [
+          29.58,
+          55.4
+        ],
+        "macro_resolve_pct": 34.42,
+        "mean_billed_usd": 0.004776,
+        "cost_per_fix_usd": 0.010235,
+        "vs_staticbest_mcnemar": {
+          "n": 255,
+          "n11": 119,
+          "n10_a_only": 0,
+          "n01_b_only": 10,
+          "n00": 126,
+          "delta_pp": -3.92,
+          "p_value": 0.001953
+        },
+        "vs_pe1_mcnemar": {
+          "n": 255,
+          "n11": 118,
+          "n10_a_only": 1,
+          "n01_b_only": 15,
+          "n00": 121,
+          "delta_pp": -5.49,
+          "p_value": 0.000519
+        },
+        "strong_arm": "Build2_Vanilla_Ablation",
+        "cheap_arm": "Group_B4_Standard4Stage",
+        "routed_to_strong_pct": 89.8
+      },
+      {
+        "name": "RouteLLM_PrefLR_Build2_vs_NSGA2",
+        "resolved": 128,
+        "micro_resolve_pct": 50.2,
+        "micro_ci95_cluster": [
+          32.35,
+          58.13
+        ],
+        "macro_resolve_pct": 35.77,
+        "mean_billed_usd": 0.005159,
+        "cost_per_fix_usd": 0.010278,
+        "vs_staticbest_mcnemar": {
+          "n": 255,
+          "n11": 126,
+          "n10_a_only": 2,
+          "n01_b_only": 3,
+          "n00": 124,
+          "delta_pp": -0.39,
+          "p_value": 1.0
+        },
+        "vs_pe1_mcnemar": {
+          "n": 255,
+          "n11": 127,
+          "n10_a_only": 1,
+          "n01_b_only": 6,
+          "n00": 121,
+          "delta_pp": -1.96,
+          "p_value": 0.125
+        },
+        "strong_arm": "NSGA2_Hybrid_Build2_CUR",
+        "cheap_arm": "Build2_Vanilla_Ablation",
+        "routed_to_strong_pct": 17.65
+      },
+      {
+        "name": "FrugalGPT_Cascade_B4_to_Build2",
+        "resolved": 122,
+        "micro_resolve_pct": 47.84,
+        "micro_ci95_cluster": [
+          33.85,
+          54.32
+        ],
+        "macro_resolve_pct": 37.78,
+        "mean_billed_usd": 0.005768,
+        "cost_per_fix_usd": 0.012056,
+        "vs_staticbest_mcnemar": {
+          "n": 255,
+          "n11": 122,
+          "n10_a_only": 0,
+          "n01_b_only": 7,
+          "n00": 126,
+          "delta_pp": -2.75,
+          "p_value": 0.015625
+        },
+        "vs_pe1_mcnemar": {
+          "n": 255,
+          "n11": 120,
+          "n10_a_only": 2,
+          "n01_b_only": 13,
+          "n00": 120,
+          "delta_pp": -4.31,
+          "p_value": 0.007385
+        },
+        "stage1": "Group_B4_Standard4Stage",
+        "stage2": "Build2_Vanilla_Ablation",
+        "escalated_count": 212,
+        "escalation_rate_pct": 83.14
+      },
+      {
+        "name": "FrugalGPT_Cascade_Build2_to_NSGA2_Matched15",
+        "resolved": 128,
+        "micro_resolve_pct": 50.2,
+        "micro_ci95_cluster": [
+          31.82,
+          57.97
+        ],
+        "macro_resolve_pct": 34.43,
+        "mean_billed_usd": 0.006226,
+        "cost_per_fix_usd": 0.012403,
+        "vs_staticbest_mcnemar": {
+          "n": 255,
+          "n11": 124,
+          "n10_a_only": 4,
+          "n01_b_only": 5,
+          "n00": 122,
+          "delta_pp": -0.39,
+          "p_value": 1.0
+        },
+        "vs_pe1_mcnemar": {
+          "n": 255,
+          "n11": 125,
+          "n10_a_only": 3,
+          "n01_b_only": 8,
+          "n00": 119,
+          "delta_pp": -1.96,
+          "p_value": 0.226562
+        },
+        "stage1": "Build2_Vanilla_Ablation",
+        "stage2": "NSGA2_Hybrid_Build2_CUR",
+        "escalated_count": 52,
+        "escalation_rate_pct": 20.39
+      }
+    ],
+    "pe1_escalated_count": 38
+  },
+  "suite_c_workflow_search_5seed": {
+    "seeds": [
+      42,
+      101,
+      202,
+      303,
+      404
+    ],
+    "n_tasks_surrogate": 36,
+    "exact_eval_calls_per_seed": {
+      "42": 56,
+      "101": 56,
+      "202": 56,
+      "303": 56,
+      "404": 56
+    },
+    "parity_verified_with_v13": true,
+    "disclosure": "5-seed equal-eval-call comparison on the exact V1.3 Clean-255-calibrated surrogate evaluator ($0.00 API). Pair with Stage-1 real-LLM equal-budget Holdout-35 results (NSGA-II HV 0.4511 vs Scalar All-Archive 0.3803 / Top-3 0.3509).",
+    "elapsed_seconds": 1.97,
+    "summaries": {
+      "Full_NSGA2_Subgraph_Guided": {
+        "hv_summary": {
+          "n": 5,
+          "mean": 0.552088,
+          "std": 0.008325,
+          "median": 0.551605,
+          "min": 0.539203,
+          "max": 0.561713,
+          "iqr": 0.004761
+        },
+        "best_pass_rate_summary": {
+          "n": 5,
+          "mean": 0.73888,
+          "std": 0.024865,
+          "median": 0.75,
+          "min": 0.6944,
+          "max": 0.75,
+          "iqr": 0.0
+        },
+        "mean_front_size": 4,
+        "mean_eval_calls": 56,
+        "seeds": [
+          {
+            "seed": 42,
+            "hypervolume_2d": 0.556341,
+            "best_pass_rate": 0.75,
+            "pareto_front_size": 3,
+            "eval_calls": 56
+          },
+          {
+            "seed": 101,
+            "hypervolume_2d": 0.561713,
+            "best_pass_rate": 0.75,
+            "pareto_front_size": 4,
+            "eval_calls": 56
+          },
+          {
+            "seed": 202,
+            "hypervolume_2d": 0.55158,
+            "best_pass_rate": 0.75,
+            "pareto_front_size": 5,
+            "eval_calls": 56
+          },
+          {
+            "seed": 303,
+            "hypervolume_2d": 0.551605,
+            "best_pass_rate": 0.75,
+            "pareto_front_size": 5,
+            "eval_calls": 56
+          },
+          {
+            "seed": 404,
+            "hypervolume_2d": 0.539203,
+            "best_pass_rate": 0.6944,
+            "pareto_front_size": 3,
+            "eval_calls": 56
+          }
+        ]
+      },
+      "AFlow_MCTS_SingleObj [11]": {
+        "hv_summary": {
+          "n": 5,
+          "mean": 0.527848,
+          "std": 6.4e-05,
+          "median": 0.527877,
+          "min": 0.527733,
+          "max": 0.527877,
+          "iqr": 0.0
+        },
+        "best_pass_rate_summary": {
+          "n": 5,
+          "mean": 0.75,
+          "std": 0.0,
+          "median": 0.75,
+          "min": 0.75,
+          "max": 0.75,
+          "iqr": 0.0
+        },
+        "mean_front_size": 4.8,
+        "mean_eval_calls": 56,
+        "seeds": [
+          {
+            "seed": 42,
+            "hypervolume_2d": 0.527877,
+            "best_pass_rate": 0.75,
+            "pareto_front_size": 5,
+            "eval_calls": 56
+          },
+          {
+            "seed": 101,
+            "hypervolume_2d": 0.527877,
+            "best_pass_rate": 0.75,
+            "pareto_front_size": 5,
+            "eval_calls": 56
+          },
+          {
+            "seed": 202,
+            "hypervolume_2d": 0.527877,
+            "best_pass_rate": 0.75,
+            "pareto_front_size": 5,
+            "eval_calls": 56
+          },
+          {
+            "seed": 303,
+            "hypervolume_2d": 0.527877,
+            "best_pass_rate": 0.75,
+            "pareto_front_size": 5,
+            "eval_calls": 56
+          },
+          {
+            "seed": 404,
+            "hypervolume_2d": 0.527733,
+            "best_pass_rate": 0.75,
+            "pareto_front_size": 4,
+            "eval_calls": 56
+          }
+        ]
+      },
+      "EvoMAS_Scalar_SingleWeight [14]": {
+        "hv_summary": {
+          "n": 5,
+          "mean": 0.510267,
+          "std": 0.023601,
+          "median": 0.526739,
+          "min": 0.483994,
+          "max": 0.527877,
+          "iqr": 0.043029
+        },
+        "best_pass_rate_summary": {
+          "n": 5,
+          "mean": 0.70556,
+          "std": 0.060852,
+          "median": 0.75,
+          "min": 0.6389,
+          "max": 0.75,
+          "iqr": 0.1111
+        },
+        "mean_front_size": 4.6,
+        "mean_eval_calls": 56,
+        "seeds": [
+          {
+            "seed": 42,
+            "hypervolume_2d": 0.484848,
+            "best_pass_rate": 0.6389,
+            "pareto_front_size": 4,
+            "eval_calls": 56
+          },
+          {
+            "seed": 101,
+            "hypervolume_2d": 0.526739,
+            "best_pass_rate": 0.75,
+            "pareto_front_size": 5,
+            "eval_calls": 56
+          },
+          {
+            "seed": 202,
+            "hypervolume_2d": 0.483994,
+            "best_pass_rate": 0.6389,
+            "pareto_front_size": 4,
+            "eval_calls": 56
+          },
+          {
+            "seed": 303,
+            "hypervolume_2d": 0.527877,
+            "best_pass_rate": 0.75,
+            "pareto_front_size": 5,
+            "eval_calls": 56
+          },
+          {
+            "seed": 404,
+            "hypervolume_2d": 0.527877,
+            "best_pass_rate": 0.75,
+            "pareto_front_size": 5,
+            "eval_calls": 56
+          }
+        ]
+      },
+      "EvoMAS_Scalar_MultiWeight_K3 [14]": {
+        "hv_summary": {
+          "n": 5,
+          "mean": 0.528389,
+          "std": 0.001145,
+          "median": 0.527877,
+          "min": 0.527877,
+          "max": 0.530437,
+          "iqr": 0.0
+        },
+        "best_pass_rate_summary": {
+          "n": 5,
+          "mean": 0.75,
+          "std": 0.0,
+          "median": 0.75,
+          "min": 0.75,
+          "max": 0.75,
+          "iqr": 0.0
+        },
+        "mean_front_size": 5,
+        "mean_eval_calls": 56,
+        "seeds": [
+          {
+            "seed": 42,
+            "hypervolume_2d": 0.527877,
+            "best_pass_rate": 0.75,
+            "pareto_front_size": 5,
+            "eval_calls": 56
+          },
+          {
+            "seed": 101,
+            "hypervolume_2d": 0.527877,
+            "best_pass_rate": 0.75,
+            "pareto_front_size": 5,
+            "eval_calls": 56
+          },
+          {
+            "seed": 202,
+            "hypervolume_2d": 0.527877,
+            "best_pass_rate": 0.75,
+            "pareto_front_size": 5,
+            "eval_calls": 56
+          },
+          {
+            "seed": 303,
+            "hypervolume_2d": 0.527877,
+            "best_pass_rate": 0.75,
+            "pareto_front_size": 5,
+            "eval_calls": 56
+          },
+          {
+            "seed": 404,
+            "hypervolume_2d": 0.530437,
+            "best_pass_rate": 0.75,
+            "pareto_front_size": 5,
+            "eval_calls": 56
+          }
+        ]
+      }
+    },
+    "paired_comparisons": {
+      "NSGA2_vs_AFlow_MCTS_SingleObj [11]": {
+        "hv_delta_mean": 0.02424,
+        "cliffs_delta": 1.0,
+        "wilcoxon_p": 0.0625
+      },
+      "NSGA2_vs_EvoMAS_Scalar_SingleWeight [14]": {
+        "hv_delta_mean": 0.041821,
+        "cliffs_delta": 1.0,
+        "wilcoxon_p": 0.0625
+      },
+      "NSGA2_vs_EvoMAS_Scalar_MultiWeight_K3 [14]": {
+        "hv_delta_mean": 0.023699,
+        "cliffs_delta": 1.0,
+        "wilcoxon_p": 0.0625
+      }
+    }
+  }
+}
